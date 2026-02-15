@@ -1,0 +1,23 @@
+
+ID - ok    
+RODIC_ID - ok
+UROVEN_ZANORENI - ok
+NAZEV - je tam ale nesedi     
+NAZEV_ANGLICKY - ok
+    - nie su kody odboru  [B0613A140004, 23005]      
+FAKULTA_SABLONY - chyba
+PREZENTOVAT_VCETNE_PODUZLU - netusim co to je
+KOD_PREDMETU - je
+FAKULTA_PREDMETU - chyba
+PROFILACE - chyba/co to je
+MIN_POCET - ok, nedava zmysel, na predmetoch je 1 a na nepredmetoch 'vse', takze
+MIN_KREDITU - ok, nic tam neni
+ZACATEK_KONTROLNI_SABLONY ok, nic tam neni
+POZADOVANE_UKONCENI: chyba
+SEMESTR - chyba
+POVINNOST - chyba, neviem co to je
+TYP_SABLONY - ok, neviem co je
+OBSAHUJE_DUPLICITNI_KODY - neviem, co je
+POKYNY - chyba
+POKYNY_ANGL - ok     
+ZMENENO a ZMENIL - chyba, ale predpokladam ze pri vytvarani sablony tam nastavim konstantny datum a cas 
