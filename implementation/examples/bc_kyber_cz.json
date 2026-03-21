@@ -1,0 +1,110 @@
+{
+    "nameCZ":"Kyberbezpečnost",
+    "nameEN":"Cybersecurity",
+    "trace_status":"ready",
+    "type":"bc",
+    "garantuco":"98724",
+    "garant":"doc. RNDr. Jan Vykopal, Ph.D.",
+    "lang":"CZ",
+    "descCZ":"Program reaguje na rostoucí zájem ze strany jak absolventů středních škol, tak již zaměstnaných uchazečů bez formálního vzdělání v oboru, kteří vykonávají profese, kde se vyžadují a očekávají znalosti a dovednosti z oblasti kyberbezpečnosti.",
+    "gradCZ":"Absolventi budou připraveni pro výkon profesí jako jsou operátoři dohledových center (SOC), členové týmů CSIRT/CERT, nižší, příp. střední management kyberbezpečnosti, příp. správci a bezpečnostní inženýři IT systémů a aplikací, ale i školicí pracovníci v oblasti kyberbezpečnosti.",
+    "descEN":"The program will meet the growing interest of both high school graduates and already employed jobseekers without formal education in the field who carry out professions where knowledge and skills in cybersecurity.",
+    "gradEN":"Graduates will be prepared for work roles of operators of security operations centers, members of CSIRT/CERT teams, junior or mid-level cybersecurity managers, IT system administrators, security engineers, or cybersecurity educators.",
+    "reqs":[
+	"TXT_180KR",
+	"TXT_BACHELOR",
+	"TXT_ALLCOURSES",
+	"TXT_BCINTERNREQ"
+    ],
+    "base":[
+	{"code":"FSS:BSSb1203"},
+	{"code":"FSS:BSSb1103"},
+	{"code":"PrF:BI201K"},
+	{"code":"PrF:BI301K"},
+	{"code":"PrF:BVV03K"},
+	{"code":"PrF:BVV14K"},
+	{"code":"IB000"},
+	{"code":"IB002", "completion":"k", "credits":5},
+	{"code":"IB110"},
+	{"code":"IB111"},
+	{"code":"PB007"},
+	{"code":"PB015"},
+	{"code":"PB111"},
+	{"code":"PB112", "completion":"z", "credits":3},
+	{"code":"PB151"},
+	{"code":"PB152"},
+	{"code":"PB152cv"},
+	{"code":"PB156"},
+	{"code":"PB156cv"},
+	{"code":"PB168"},
+	{"code":"PB177"},
+	{"code":"PV004"},
+	{"code":"PV017"},
+	{"code":"PV028"},
+	{"code":"PV080"},
+	{"code":"PV157"},
+	{"code":"PV175"},
+	{"code":"PV210"},
+	{"choice":"styl"},
+	{"code":"VB001"},
+	{"code":"SB200Reg"},
+	{"code":"SB200"},
+	{"code":"SBAPR"},
+	{"choice":"lang"},
+	{"choice":"tv"},
+	{"choice":"voluntary"},
+	{"code":"SOBHA"},
+	{"code":"SZB"}
+    ],
+
+    "choices":{
+	"lang":{
+	    "type":"0:3",
+	    "list":["VB035","VB036","VV064"],
+	    "refnCZ":"Angličtina",
+	    "refnEN":"English"
+	},
+	"styl":{
+	    "type":"1:0",
+	    "list":["VB000","VB000Eng","PB029"],
+	    "refnCZ":"Sazba a akademické psaní",
+	    "refnEN":"Typesetting and academic writing"
+	},
+	"tv":{
+	    "type":"0:2",
+	    "list":[{ "code":"FSpS:p9*",
+		      "nazevCZ":"Předměty povinné tělesné výchovy",
+		      "nazevEN":"Courses for compulsory physical education",
+                      "credits":1 }
+		   ],
+	    "refnCZ":"Tělesná výchova",
+	    "refnEN":"Physical education"
+	},
+	"voluntary":{
+	    "type":"0:0",
+	    "credits":0,
+	    "list":["FSS:BSSb1152","PrF:MVV57911K","PA211","PV280","PV285","PV300","IV130","MB141","PB161"],
+	    "refnCZ":"Relevantní nepovinné kurzy",
+	    "refnEN":"Relevant voluntary courses"
+	}
+    },
+
+    "spec":{
+	"single":{"nameCZ":"Jednooborové studium kyberbezpečnosti",
+		  "nameEN":"Single-field study of Cybersecurity",
+		  "descCZ":"",
+		  "recoCZ":"",
+		  "descEN":"",
+		  "recoEN":"",
+		  "base":[],
+		  "plan":{
+		    "1":[{"code":"FSS:BSSb1203"},{"code":"IB000"},{"code":"IB111"},{"code":"PB151"},{"code":"PB168"},{"code":"VB035"},{"choice":"tv","credits":1}],
+		    "2":[{"code":"IB002"},{"code":"PB111"},{"code":"PB112"},{"code":"PB152"},{"code":"PB156"},{"code":"PB156cv"},{"code":"PV004"},{"code":"PV080"},{"code":"VB036"}],
+		    "3":[{"code":"PrF:BVV14K"},{"code":"PB152cv"},{"code":"PB177"},{"code":"PV017"},{"code":"PV175"},{"code":"PV210"},{"code":"VB001"},{"code":"PB007"}],
+		    "4":[{"code":"FSS:BSSb1103"},{"code":"IB110"},{"code":"PB015"},{"code":"PrF:BI201K"},{"code":"SB200Reg"},{"choice":"tv","credits":1}],
+		    "5":[{"code":"PrF:BI301K"},{"code":"PV028"},{"code":"PV157"},{"code":"SB200"},{"code":"SBAPR","credits":2},{"choice":"voluntary"}],
+	      	    "6":[{"code":"PrF:BVV03K"},{"code":"VB000"},{"code":"SBAPR","credits":8},{"code":"SOBHA"},{"code":"SZB"},{"choice":"voluntary"}]
+		}
+	      }
+    }
+}

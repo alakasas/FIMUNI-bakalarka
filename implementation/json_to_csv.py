@@ -225,7 +225,7 @@ def align_txt(separator: str, file: Path):
 
 
 BASE_DIR = Path(__file__).resolve().parent
-OUTPUT_PATH = BASE_DIR / "results" / "result.txt"
+OUTPUT_PATH = BASE_DIR / "results" / "result.csv"
 INPUT_PATH = BASE_DIR / "examples" / "bc_prog_cz.json"
 
 
@@ -258,10 +258,10 @@ data = json_to_csv_lines(INPUT_PATH)
 
 
 with open(OUTPUT_PATH, "w", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file, delimiter=":")
+    writer = csv.writer(file, delimiter=";")
 
     writer.writerow(header)
 
     writer.writerows(data)
 
-align_txt(":", OUTPUT_PATH)
+#align_txt(":", OUTPUT_PATH)
