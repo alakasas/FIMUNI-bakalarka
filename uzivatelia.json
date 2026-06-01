@@ -1,0 +1,162 @@
+{
+  "nameCZ": "empty",
+  "nameEN": "empty",
+  "trace_status": "empty",
+  "type": "empty",
+  "garantuco": "empty",
+  "garant": "empty",
+  "lang": "empty",
+  "descCZ": "empty",
+  "gradCZ": "empty",
+  "descEN": "empty",
+  "gradEN": "empty",
+  "reqs": [],
+  "base": [
+    {
+      "code": "IB000"
+    },
+    {
+      "code": "IB002"
+    },
+    {
+      "code": "IB015"
+    },
+    {
+      "code": "IB109"
+    },
+    {
+      "code": "IB110"
+    },
+    {
+      "code": "IB111"
+    },
+    {
+      "code": "PB006"
+    },
+    {
+      "code": "PB007"
+    },
+    {
+      "code": "PB111"
+    },
+    {
+      "code": "PB138"
+    },
+    {
+      "code": "PB151"
+    },
+    {
+      "code": "PB152"
+    },
+    {
+      "code": "PB152cv"
+    },
+    {
+      "code": "PB154"
+    },
+    {
+      "code": "PB156"
+    },
+    {
+      "code": "PB156cv"
+    },
+    {
+      "code": "PB175"
+    },
+    {
+      "code": "PB176"
+    },
+    {
+      "code": "PV004"
+    },
+    {
+      "code": "PV028"
+    },
+    {
+      "code": "PV080"
+    },
+    {
+      "code": "PV170"
+    },
+    {
+      "code": "MB141"
+    },
+    {
+      "code": "MB142"
+    },
+    {
+      "code": "MB143"
+    },
+    {
+      "choice": "Saz"
+    },
+    {
+      "code": "SB100Reg"
+    },
+    {
+      "code": "SB100"
+    },
+    {
+      "code": "SBPrip"
+    },
+    {
+      "choice": "Bak"
+    },
+    {
+      "choice": "Pro"
+    },
+    {
+      "code": "SOBHA"
+    },
+    {
+      "code": "SZB"
+    },
+    {
+      "choice": "Jaz"
+    }
+  ],
+  "choices": {
+    "Saz": {
+      "type": "empty",
+      "list": [
+        "PB029",
+        "VB000",
+        "VB000Eng"
+      ],
+      "refnCZ": "empty",
+      "refnEN": "empty"
+    },
+    "Bak": {
+      "type": "empty",
+      "list": [
+        "SBAPR"
+      ],
+      "refnCZ": "empty",
+      "refnEN": "empty"
+    },
+    "Pro": {
+      "type": "empty",
+      "list": [
+        "PB160",
+        "PB161",
+        "PB162",
+        "PB174",
+        "PV178"
+      ],
+      "refnCZ": "empty",
+      "refnEN": "empty"
+    },
+    "Jaz": {
+      "type": "empty",
+      "list": [
+        "VB001",
+        "VB035",
+        "VB036",
+        "VV064"
+      ],
+      "refnCZ": "empty",
+      "refnEN": "empty"
+    }
+  },
+  "spec": {}
+}

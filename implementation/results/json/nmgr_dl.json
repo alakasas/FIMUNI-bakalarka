@@ -1,0 +1,766 @@
+{
+    "id": 2352872,
+    "code": "DL",
+    "nameCZ": "Digitální lingvistika [DL1111]",
+    "FAKULTA_SABLONY": "1433",
+    "MIN_POCET": "vše",
+    "TYP_SABLONY": "a",
+    "children": [
+        {
+            "id": 2352873,
+            "code": "DL",
+            "nameCZ": "Digitální lingvistika [26479]",
+            "nameEN": "Digital Linguistics [26479]",
+            "FAKULTA_SABLONY": "1433",
+            "PREZENTOVAT_VCETNE_PODUZLU": "a",
+            "MIN_POCET": "vše",
+            "MIN_KREDITU": "0",
+            "TYP_SABLONY": "a",
+            "POKYNY": "Studenti programu mají povinnost splnit podmínky v sekci Studijní povinnosti pro místní studenty. Sekce Studijní podmínky pro zahraniční studenty popisuje studijní povinnosti pro studenty programu, kteří na FI MU tráví svůj zahraniční semestr.",
+            "POKYNY_ANGL": "Students of the program are required to meet the conditions in the Study Obligations for Local Students section. The Study Conditions for Foreign Students section describes the study obligations for students of the program who spend their foreign semester at FI MU.",
+            "children": [
+                {
+                    "id": 2418232,
+                    "nameCZ": "Studijní povinnosti pro místní studenty / Study Obligations for Local Students",
+                    "FAKULTA_SABLONY": "1433",
+                    "MIN_POCET": "vše",
+                    "TYP_SABLONY": "a",
+                    "POKYNY": "Přípravu diplomové práce by studenti měli zahájit již ve druhém semestru před povinným semestrem v zahraničí.",
+                    "POKYNY_ANGL": "Students should start preparing their thesis in the second semester before the obligatory semester abroad.",
+                    "children": [
+                        {
+                            "id": 2352874,
+                            "nameCZ": "Povinné předměty programu / Obligatory courses",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "POVINNOST": "P",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Získat nejméně 120 kreditů za celou dobu studia a složit státní závěrečnou zkoušku. Získat 20 kreditů za předmět SDIPR a obhájit diplomovou práci. Absolvovat všechny povinné a povinně volitelné předměty programu a vybrané specializace nejvyšší formou ukončení.",
+                            "children": [
+                                {
+                                    "id": 2375173,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MV013",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2375174,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA153",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2375176,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "SA400",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2375172,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "CJBB105",
+                                    "FAKULTA_PREDMETU": "1421",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3082485,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "CJJ60",
+                                    "FAKULTA_PREDMETU": "1421",
+                                    "MIN_POCET": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2375178,
+                                    "nameCZ": "Foundations I",
+                                    "FAKULTA_SABLONY": "1433",
+                                    "MIN_POCET": "2",
+                                    "TYP_SABLONY": "a",
+                                    "POKYNY": "2 předměty z následujících",
+                                    "POKYNY_ANGL": "2 of the following courses",
+                                    "children": [
+                                        {
+                                            "id": 2753473,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "IB000",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2375180,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "IV029",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3082486,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "CJJ14",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2375182,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN041",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": 2375183,
+                                    "nameCZ": "Introduction to programming",
+                                    "FAKULTA_SABLONY": "1433",
+                                    "MIN_POCET": "1",
+                                    "TYP_SABLONY": "a",
+                                    "POKYNY": "1 předmět z následujících",
+                                    "POKYNY_ANGL": "1 of the following courses",
+                                    "children": [
+                                        {
+                                            "id": 2375184,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "IB111",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2375185,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "IB113",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": 2375186,
+                                    "nameCZ": "Application Oriented Electives I",
+                                    "FAKULTA_SABLONY": "1433",
+                                    "MIN_POCET": "1",
+                                    "TYP_SABLONY": "a",
+                                    "POKYNY": "1 předmět z následujících",
+                                    "POKYNY_ANGL": "1 of the following courses",
+                                    "children": [
+                                        {
+                                            "id": 2375189,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PV061",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2375191,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PV251",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3082549,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN025",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2375188,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN055",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3082550,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "CJJ63",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": 2375193,
+                                    "nameCZ": "Application Oriented Electives II",
+                                    "FAKULTA_SABLONY": "1433",
+                                    "MIN_POCET": "1",
+                                    "TYP_SABLONY": "a",
+                                    "POKYNY": "1 předmět z následujících. Studenti by také měli začít pracovat na své diplomové práci před zahájením povinného semestru v zahraničí.",
+                                    "POKYNY_ANGL": "1 of the following courses. Students should also start working on the diploma thesis before their semester abroad.",
+                                    "children": [
+                                        {
+                                            "id": 2375203,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PA107",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "2",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2375205,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PB138",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "2",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2375206,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PV211",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "2",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3082992,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "CJBB66",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "2",
+                                            "TYP_SABLONY": "a"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": 2375192,
+                                    "nameCZ": "Methods and Tools I",
+                                    "FAKULTA_SABLONY": "1433",
+                                    "MIN_POCET": "3",
+                                    "TYP_SABLONY": "a",
+                                    "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                                    "POKYNY_ANGL": "In the first semester 1 of the following courses, in the second semester 2 of the following courses",
+                                    "children": [
+                                        {
+                                            "id": 2753476,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PB095",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3103874,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "IV161",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3001360,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "CJBB184",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3082993,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN082",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "1",
+                                            "TYP_SABLONY": "a"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": 2779953,
+                                    "nameCZ": "Methods and Tools II",
+                                    "FAKULTA_SABLONY": "1433",
+                                    "MIN_POCET": "vše",
+                                    "TYP_SABLONY": "a",
+                                    "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                                    "children": [
+                                        {
+                                            "id": 2779957,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PV004",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "2",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3136972,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PV026",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "POZADOVANE_UKONCENI": "zk",
+                                            "SEMESTR": "2",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2779958,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PV056",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "2",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2779959,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PV080",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "2",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2779960,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PA152",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "2",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2779954,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN037",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "2",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2779955,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN077",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "2",
+                                            "TYP_SABLONY": "a"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": 2375194,
+                                    "nameCZ": "Advanced Topics in Digital Linguistics",
+                                    "FAKULTA_SABLONY": "1433",
+                                    "MIN_POCET": "2",
+                                    "TYP_SABLONY": "a",
+                                    "POKYNY": "2 předměty z následujících",
+                                    "POKYNY_ANGL": "2 of the following courses",
+                                    "children": [
+                                        {
+                                            "id": 2375207,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "IV003",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "4",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2375208,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PA128",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "4",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2375209,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PA154",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "4",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2375211,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "CJJ45",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "4",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2753477,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN065",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "4",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2753478,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN068",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "4",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2753479,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN069",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "4",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3083012,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PA212",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "4",
+                                            "TYP_SABLONY": "a"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": 2375177,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "SDIPR",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2779951,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "SOBHA",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2779952,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "SZMGR",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 2352880,
+                            "nameCZ": "Volitelné předměty / Recommended elective courses",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "POVINNOST": "V",
+                            "TYP_SABLONY": "a",
+                            "children": [
+                                {
+                                    "id": 2375212,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV173",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2375213,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "VV043",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 2375214,
+                            "nameCZ": "Zahraniční studijní pobyt / Study stay abroad",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "MIN_KREDITU": "30",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Z celkového počtu 120 kreditů za celé studium musí student/studentka získat nejméně 90 kreditů (tři semestry) na domovské univerzitě a nejméně 30 kreditů (jeden semestr, v doporučeném plánu třetí) v zahraničí na zvolené partnerské univerzitě tohoto programu.",
+                            "POKYNY_ANGL": "Out of the total of 120 credits for the entire study, the student must earn at least 90 credits (three semesters) at the home university and at least 30 credits (one semester, in the recommended study plan the third one) abroad at a chosen partner university of this program."
+                        }
+                    ]
+                },
+                {
+                    "id": 2418233,
+                    "nameCZ": "Studijní povinnosti pro zahraniční studenty / Study Obligations for Foreign Students",
+                    "FAKULTA_SABLONY": "1433",
+                    "MIN_POCET": "vše",
+                    "TYP_SABLONY": "a",
+                    "children": [
+                        {
+                            "id": 2375219,
+                            "nameCZ": "Povinně-volitelné předměty / Obligatory elective courses",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "POVINNOST": "PV",
+                            "TYP_SABLONY": "a",
+                            "children": [
+                                {
+                                    "id": 2762493,
+                                    "nameCZ": "Special Topics in Digital Linguistics",
+                                    "FAKULTA_SABLONY": "1433",
+                                    "MIN_POCET": "3",
+                                    "TYP_SABLONY": "a",
+                                    "POKYNY": "nejméně 3 předměty z následujících",
+                                    "POKYNY_ANGL": "at least 3 of the following courses",
+                                    "children": [
+                                        {
+                                            "id": 2762495,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PA164",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2762496,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PA220",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2762500,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PV021",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2762499,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PV061",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2762503,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PV251",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3083014,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "IV029",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2762504,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "IV111",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3083015,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "CJJ63",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2762501,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "CJBB184",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2762497,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN035",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2762498,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN064",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "id": 2762494,
+                                    "nameCZ": "Projects",
+                                    "FAKULTA_SABLONY": "1433",
+                                    "MIN_POCET": "2",
+                                    "TYP_SABLONY": "a",
+                                    "POKYNY": "Získat alespoň 4 kredity absolvováním předmětů z následujícího seznamu",
+                                    "POKYNY_ANGL": "Obtain at least 4 credits by passing courses of the following list",
+                                    "children": [
+                                        {
+                                            "id": 2762505,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PB106",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 2762507,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PV277",
+                                            "FAKULTA_PREDMETU": "1433",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3083016,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN075",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        },
+                                        {
+                                            "id": 3083017,
+                                            "FAKULTA_SABLONY": "1433",
+                                            "KOD_PREDMETU": "PLIN081",
+                                            "FAKULTA_PREDMETU": "1421",
+                                            "MIN_POCET": "1",
+                                            "SEMESTR": "3",
+                                            "TYP_SABLONY": "a"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "id": 2375239,
+                            "nameCZ": "Povinné předměty / Obligatory courses",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "POVINNOST": "P",
+                            "TYP_SABLONY": "a",
+                            "children": [
+                                {
+                                    "id": 3103875,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IV161",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2375241,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PLIN055",
+                                    "FAKULTA_PREDMETU": "1421",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 2762712,
+                            "nameCZ": "Volitelné předměty / Recommended elective courses",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "POVINNOST": "V",
+                            "TYP_SABLONY": "a",
+                            "children": [
+                                {
+                                    "id": 2762713,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV173",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "type": "nmgr"
+}

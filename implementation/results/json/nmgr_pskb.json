@@ -1,0 +1,2639 @@
+{
+    "id": 1543737,
+    "code": "PSKB",
+    "nameCZ": "Počítačové systémy, komunikace a bezpečnost [N0612A140002]",
+    "FAKULTA_SABLONY": "1433",
+    "MIN_POCET": "vše",
+    "TYP_SABLONY": "a",
+    "children": [
+        {
+            "id": 1587274,
+            "code": "HW",
+            "nameCZ": "Hardwarové systémy [22982]",
+            "nameEN": "Hardware systems [22982]",
+            "FAKULTA_SABLONY": "1433",
+            "PREZENTOVAT_VCETNE_PODUZLU": "a",
+            "MIN_POCET": "vše",
+            "TYP_SABLONY": "a",
+            "children": [
+                {
+                    "id": 3092380,
+                    "nameCZ": "Obligatory courses of the programme / Povinné předměty studijního programu",
+                    "FAKULTA_SABLONY": "1433",
+                    "PREZENTOVAT_VCETNE_PODUZLU": "a",
+                    "MIN_POCET": "vše",
+                    "POVINNOST": "P",
+                    "TYP_SABLONY": "a",
+                    "children": [
+                        {
+                            "id": 3092405,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "IA174",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092381,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA191",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092382,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV079",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092406,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "SOBHA",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "SZk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092407,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "SZMGR",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "SZk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092408,
+                            "nameCZ": "Volba předmětu Statistika",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3092409,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA012",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092410,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MV013",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3092385,
+                            "nameCZ": "Volba předmětu Matematika",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3092386,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IV111",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092387,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA007",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092388,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA010",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092390,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA015",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092389,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA018",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092391,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA026",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3092392,
+                            "nameCZ": "Volba předmětu Teorie informatiky",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3092395,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA008",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092400,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA066",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092393,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA101",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "Z",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092396,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA159",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092394,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA169",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "Z",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092398,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA267",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092397,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IV003",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092399,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV021",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3092401,
+                            "nameCZ": "Volba předmětu HW Systémy",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3092404,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA192",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092402,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV198",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092403,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV286",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3092383,
+                            "nameCZ": "Master's Thesis / Diplomová práce",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "It is necessary to collect 20 credits for completing Master's Thesis. / Povinnost získat 20 kreditů z předmětu SDIPR.",
+                            "children": [
+                                {
+                                    "id": 3092384,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "SDIPR",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": 3092411,
+                    "nameCZ": "Obligatory courses for specialization / Povinné předměty specializace",
+                    "FAKULTA_SABLONY": "1433",
+                    "PREZENTOVAT_VCETNE_PODUZLU": "a",
+                    "MIN_POCET": "vše",
+                    "POVINNOST": "P",
+                    "TYP_SABLONY": "a",
+                    "children": [
+                        {
+                            "id": 3092413,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PB170",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092414,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PB171",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092420,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA121",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092421,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA122",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092422,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA174",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092412,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA176",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092416,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV200",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092423,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA221",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092415,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV191",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092424,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "F8118",
+                            "FAKULTA_PREDMETU": "1431",
+                            "MIN_POCET": "1",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3092417,
+                            "nameCZ": "Digitální systémy",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3092418,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA175",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3092419,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA190",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": 1622610,
+                    "nameCZ": "Free credits / Volné kredity",
+                    "FAKULTA_SABLONY": "1433",
+                    "MIN_POCET": "vše",
+                    "MIN_KREDITU": "13",
+                    "TYP_SABLONY": "a",
+                    "POKYNY": "Graduate from other courses in order to collect at least 120 credits in total within the study of this programme. / Absolvovat další předměty tak, aby celkový zisk kreditů byl minimálně 120 kreditů za celé studium tohoto studijního programu."
+                }
+            ]
+        },
+        {
+            "id": 1543738,
+            "code": "IB",
+            "nameCZ": "Informační bezpečnost [22986]",
+            "nameEN": "Information security [22986]",
+            "FAKULTA_SABLONY": "1433",
+            "PREZENTOVAT_VCETNE_PODUZLU": "a",
+            "MIN_POCET": "vše",
+            "TYP_SABLONY": "a",
+            "children": [
+                {
+                    "id": 3159492,
+                    "nameCZ": "Obligatory courses of the programme / Povinné předměty studijního programu",
+                    "FAKULTA_SABLONY": "1433",
+                    "PREZENTOVAT_VCETNE_PODUZLU": "a",
+                    "MIN_POCET": "vše",
+                    "POVINNOST": "P",
+                    "TYP_SABLONY": "a",
+                    "children": [
+                        {
+                            "id": 3159517,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "IA174",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3159493,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA191",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3159494,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV079",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3159518,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "SOBHA",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "SZk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3159519,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "SZMGR",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "SZk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3159520,
+                            "nameCZ": "Volba předmětu Statistika",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "1",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3159521,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA012",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159522,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MV013",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3159497,
+                            "nameCZ": "Volba předmětu Matematika",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "2",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3159498,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IV111",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159499,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA007",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159500,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA010",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159502,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA015",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159501,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA018",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159503,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA026",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3159504,
+                            "nameCZ": "Volba předmětu Teorie informatiky",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "1",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3159507,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA008",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159512,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA066",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159505,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA101",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "Z",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159508,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA159",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159506,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA169",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "Z",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159510,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA267",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159509,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IV003",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159511,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV021",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3159513,
+                            "nameCZ": "Volba předmětu HW Systémy",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "2",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3159516,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA192",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159514,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV198",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3159515,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV286",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3159495,
+                            "nameCZ": "Master's Thesis / Diplomová práce",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "It is necessary to collect 20 credits for completing Master's Thesis. / Povinnost získat 20 kreditů z předmětu SDIPR.",
+                            "children": [
+                                {
+                                    "id": 3159496,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "SDIPR",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": 3001567,
+                    "nameCZ": "Obligatory courses for specialization / Povinné předměty specializace",
+                    "FAKULTA_SABLONY": "1433",
+                    "MIN_POCET": "vše",
+                    "POVINNOST": "P",
+                    "TYP_SABLONY": "a",
+                    "children": [
+                        {
+                            "id": 3001572,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV181",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "z",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001573,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV204",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001571,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA197",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001570,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA193",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001574,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV286",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001568,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA018",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001569,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA168",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064823,
+                            "nameCZ": "Bezpečnost",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3064825,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA211",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064824,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA192",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064826,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV285",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "k",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3001575,
+                            "nameCZ": "Programování",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Získat alespoň 4 kredity absolvováním předmětů z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3001584,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA164",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001576,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA165",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001585,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA228",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001577,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV179",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001578,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV197",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001579,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV248",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "k",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001580,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV249",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "k",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001583,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV260",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001586,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV275",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001581,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV284",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "k",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001582,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV288",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "z",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": 1648816,
+                    "nameCZ": "Free credits / Volné kredity",
+                    "FAKULTA_SABLONY": "1433",
+                    "MIN_POCET": "vše",
+                    "MIN_KREDITU": "13",
+                    "TYP_SABLONY": "a",
+                    "POKYNY": "Graduate from other courses in order to collect at least 120 credits in total within the study of this programme. / Absolvovat další předměty tak, aby celkový zisk kreditů byl minimálně 120 kreditů za celé studium tohoto studijního programu."
+                }
+            ]
+        },
+        {
+            "id": 1622801,
+            "code": "PSK",
+            "nameCZ": "Počítačové sítě a komunikace [22985]",
+            "nameEN": "Computer Networks and Communications [22985]",
+            "FAKULTA_SABLONY": "1433",
+            "PREZENTOVAT_VCETNE_PODUZLU": "a",
+            "MIN_POCET": "vše",
+            "TYP_SABLONY": "a",
+            "children": [
+                {
+                    "id": 3064827,
+                    "nameCZ": "Obligatory courses of the programme / Povinné předměty studijního programu",
+                    "FAKULTA_SABLONY": "1433",
+                    "PREZENTOVAT_VCETNE_PODUZLU": "a",
+                    "MIN_POCET": "vše",
+                    "POVINNOST": "P",
+                    "TYP_SABLONY": "a",
+                    "children": [
+                        {
+                            "id": 3064852,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "IA174",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064828,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA191",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064829,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV079",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064853,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "SOBHA",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "SZk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064854,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "SZMGR",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "SZk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064855,
+                            "nameCZ": "Volba předmětu Statistika",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3064856,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA012",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064857,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MV013",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3064832,
+                            "nameCZ": "Volba předmětu Matematika",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3064833,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IV111",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064834,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA007",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064835,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA010",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064837,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA015",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064836,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA018",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064838,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA026",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3064839,
+                            "nameCZ": "Volba předmětu Teorie informatiky",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3064842,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA008",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064847,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA066",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064840,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA101",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "Z",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064843,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA159",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064841,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA169",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "Z",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064845,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA267",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064844,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IV003",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064846,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV021",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3064848,
+                            "nameCZ": "Volba předmětu HW Systémy",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3064851,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA192",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064849,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV198",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064850,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV286",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3064830,
+                            "nameCZ": "Master's Thesis / Diplomová práce",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "It is necessary to collect 20 credits for completing Master's Thesis. / Povinnost získat 20 kreditů z předmětu SDIPR.",
+                            "children": [
+                                {
+                                    "id": 3064831,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "SDIPR",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": 1622893,
+                    "nameCZ": "Obligatory courses for specialization / Povinné předměty specializace",
+                    "FAKULTA_SABLONY": "1433",
+                    "MIN_POCET": "vše",
+                    "POVINNOST": "P",
+                    "TYP_SABLONY": "a",
+                    "children": [
+                        {
+                            "id": 1623563,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA053",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 1623564,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA151",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 1623565,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA160",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064858,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA197",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 1623566,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV169",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 1623567,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV188",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 1623568,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV233",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 1623569,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV234",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001625,
+                            "nameCZ": "Výpočetní infrastruktury",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3001626,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA039",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001627,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA234",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 2780179,
+                            "nameCZ": "Programování",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Získat alespoň 4 kredity absolvováním předmětů z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3001628,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA164",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2780180,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA165",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001629,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA228",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2780181,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV179",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2780182,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV197",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2780183,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV248",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "k",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2780184,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV249",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "k",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2780187,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV260",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001630,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV275",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2780185,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV284",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "k",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 2780186,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV288",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "z",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": 1648817,
+                    "nameCZ": "Free credits / Volné kredity",
+                    "FAKULTA_SABLONY": "1433",
+                    "MIN_POCET": "vše",
+                    "MIN_KREDITU": "13",
+                    "TYP_SABLONY": "a"
+                }
+            ]
+        },
+        {
+            "id": 1622846,
+            "code": "SW",
+            "nameCZ": "Softwarové systémy [22984]",
+            "nameEN": "Software systems [22984]",
+            "FAKULTA_SABLONY": "1433",
+            "PREZENTOVAT_VCETNE_PODUZLU": "a",
+            "MIN_POCET": "vše",
+            "TYP_SABLONY": "a",
+            "children": [
+                {
+                    "id": 3064859,
+                    "nameCZ": "Obligatory courses of the programme / Povinné předměty studijního programu",
+                    "FAKULTA_SABLONY": "1433",
+                    "PREZENTOVAT_VCETNE_PODUZLU": "a",
+                    "MIN_POCET": "vše",
+                    "POVINNOST": "P",
+                    "TYP_SABLONY": "a",
+                    "children": [
+                        {
+                            "id": 3064884,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "IA174",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064860,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA191",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064861,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV079",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064885,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "SOBHA",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "SZk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064886,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "SZMGR",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "SZk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3064887,
+                            "nameCZ": "Volba předmětu Statistika",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3064888,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA012",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064889,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MV013",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3064864,
+                            "nameCZ": "Volba předmětu Matematika",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3064865,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IV111",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064866,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA007",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064867,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA010",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064869,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA015",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064868,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA018",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064870,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA026",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3064871,
+                            "nameCZ": "Volba předmětu Teorie informatiky",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3064874,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA008",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064879,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA066",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064872,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA101",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "Z",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064875,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA159",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064873,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA169",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "Z",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064877,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA267",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064876,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IV003",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064878,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV021",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3064880,
+                            "nameCZ": "Volba předmětu HW Systémy",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3064883,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA192",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064881,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV198",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064882,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV286",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3064862,
+                            "nameCZ": "Master's Thesis / Diplomová práce",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "It is necessary to collect 20 credits for completing Master's Thesis. / Povinnost získat 20 kreditů z předmětu SDIPR.",
+                            "children": [
+                                {
+                                    "id": 3064863,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "SDIPR",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": 3001517,
+                    "nameCZ": "Obligatory courses for specialization / Povinné předměty specializace",
+                    "FAKULTA_SABLONY": "1433",
+                    "MIN_POCET": "vše",
+                    "POVINNOST": "P",
+                    "TYP_SABLONY": "a",
+                    "children": [
+                        {
+                            "id": 3001518,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA017",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001519,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA103",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001520,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA152",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001521,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA160",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001523,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV217",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001524,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV258",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001525,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV260",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3001526,
+                            "nameCZ": "Výpočetní infrastruktury",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3001527,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA039",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064891,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA200",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "k",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3001528,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA234",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064892,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV293",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "k",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3064890,
+                            "nameCZ": "Programování",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu.",
+                            "children": [
+                                {
+                                    "id": 3064893,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA165",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064894,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV179",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "k",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3064895,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV281",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "k",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": 1648882,
+                    "nameCZ": "Free credits / Volné kredity",
+                    "FAKULTA_SABLONY": "1433",
+                    "MIN_POCET": "vše",
+                    "MIN_KREDITU": "13",
+                    "TYP_SABLONY": "a"
+                }
+            ]
+        },
+        {
+            "id": 3083018,
+            "code": "EVC",
+            "nameCZ": "Ekosystémy vývoje čipů [28404]",
+            "nameEN": "Chip Development Ecosystems [28404]",
+            "FAKULTA_SABLONY": "1433",
+            "PREZENTOVAT_VCETNE_PODUZLU": "a",
+            "MIN_POCET": "vše",
+            "TYP_SABLONY": "a",
+            "children": [
+                {
+                    "id": 3083035,
+                    "nameCZ": "Obligatory courses of the programme / Povinné předměty studijního programu",
+                    "FAKULTA_SABLONY": "1433",
+                    "PREZENTOVAT_VCETNE_PODUZLU": "a",
+                    "MIN_POCET": "vše",
+                    "POVINNOST": "P",
+                    "TYP_SABLONY": "a",
+                    "children": [
+                        {
+                            "id": 3083060,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "IA174",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083036,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA191",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083037,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV079",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "Z",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083061,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "SOBHA",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "SZk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083062,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "SZMGR",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "SZk",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083063,
+                            "nameCZ": "Volba předmětu Statistika",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "1",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3083064,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA012",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083065,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MV013",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3083040,
+                            "nameCZ": "Volba předmětu Matematika",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "2",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3083041,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IV111",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083042,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA007",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083043,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA010",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083045,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA015",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083044,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA018",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "P",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083046,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "MA026",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "1",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3083047,
+                            "nameCZ": "Volba předmětu Teorie informatiky",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "1",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3083050,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA008",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083055,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA066",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083048,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA101",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "Z",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083051,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA159",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083049,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA169",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "PROFILACE": "Z",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083053,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IA267",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083052,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "IV003",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083054,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV021",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3083056,
+                            "nameCZ": "Volba předmětu HW Systémy",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "2",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 2 předměty z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3083059,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA192",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083057,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV198",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "3",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083058,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PV286",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "2",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        },
+                        {
+                            "id": 3083038,
+                            "nameCZ": "Master's Thesis / Diplomová práce",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "vše",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "It is necessary to collect 20 credits for completing Master's Thesis. / Povinnost získat 20 kreditů z předmětu SDIPR.",
+                            "children": [
+                                {
+                                    "id": 3083039,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "SDIPR",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": 3083066,
+                    "nameCZ": "Obligatory courses for specialization / Povinné předměty specializace",
+                    "FAKULTA_SABLONY": "1433",
+                    "PREZENTOVAT_VCETNE_PODUZLU": "a",
+                    "MIN_POCET": "vše",
+                    "POVINNOST": "P",
+                    "TYP_SABLONY": "a",
+                    "children": [
+                        {
+                            "id": 3083068,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PB170",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083069,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PB171",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083075,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA121",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "4",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083076,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA122",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083077,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA174",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "3",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083067,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA176",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "zk",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083071,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV200",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "1",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083078,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PA221",
+                            "FAKULTA_PREDMETU": "1433",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083070,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "PV191",
+                            "FAKULTA_PREDMETU": "1433",
+                            "PROFILACE": "P",
+                            "MIN_POCET": "1",
+                            "POZADOVANE_UKONCENI": "k",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083082,
+                            "FAKULTA_SABLONY": "1433",
+                            "KOD_PREDMETU": "F8118",
+                            "FAKULTA_PREDMETU": "1431",
+                            "MIN_POCET": "1",
+                            "SEMESTR": "2",
+                            "TYP_SABLONY": "a"
+                        },
+                        {
+                            "id": 3083072,
+                            "nameCZ": "Digitální systémy",
+                            "FAKULTA_SABLONY": "1433",
+                            "MIN_POCET": "1",
+                            "TYP_SABLONY": "a",
+                            "POKYNY": "Absolvovat alespoň 1 předmět z následujícího seznamu",
+                            "children": [
+                                {
+                                    "id": 3083073,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA175",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                },
+                                {
+                                    "id": 3083074,
+                                    "FAKULTA_SABLONY": "1433",
+                                    "KOD_PREDMETU": "PA190",
+                                    "FAKULTA_PREDMETU": "1433",
+                                    "MIN_POCET": "1",
+                                    "POZADOVANE_UKONCENI": "zk",
+                                    "SEMESTR": "4",
+                                    "TYP_SABLONY": "a"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": 3083080,
+                    "nameCZ": "Free credits / Volné kredity",
+                    "FAKULTA_SABLONY": "1433",
+                    "MIN_POCET": "vše",
+                    "MIN_KREDITU": "13",
+                    "TYP_SABLONY": "a",
+                    "POKYNY": "Absolvovat další předměty tak, aby celkový zisk kreditů byl minimálně 120 kreditů za celé studium tohoto studijního programu.",
+                    "POKYNY_ANGL": "Graduate from other courses in order to collect at least 120 credits in total within the study of this programme."
+                }
+            ]
+        }
+    ],
+    "type": "nmgr"
+}
