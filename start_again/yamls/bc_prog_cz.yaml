@@ -1,0 +1,92 @@
+---
+nameCZ: Programování a vývoj aplikací
+nameEN: Programming and Development
+trace_status: ready
+type: bc
+garantuco: '4085'
+garant: doc. RNDr. Petr Švenda, Ph.D.
+lang: CZ
+descCZ: Bakalářský studijní program Programování a vývoj aplikací je zaměřen na technologii
+  návrhu, tvorby, implementace a údržby programového vybavení a v přiměřené míře i
+  technického vybavení moderních počítačových systémů a zařízení počítači řízených.
+  Absolventi programu získají základní znalosti pokrývající celý životní cyklus počítačových
+  systémů, od základů počítačových architektur, programování a softwarového inženýrství
+  přes počítačové sítě a operační systémy až po vývoj vestavěných systémů. Tento technologický
+  pohled je podpořen nezbytným základem matematiky a teoretických  principů a s principy
+  návrhu a realizace bezpečných počítačových systémů. Podstatným rysem programu je
+  důraz na průběžné praktické ověřování všech získaných znalostí, včetně semestrálního
+  projektu a volitelné semestrální praxe. Cílem studijního programu je absolventy
+  nasměrovat na řešení konkrétních technologických (praktických) problémů.
+gradCZ: Absolventi budou moci okamžitě  pracovat jako juniorní programátoři, vývojáři
+  nebo členové testovacích týmů s dostatečně širokými základy pro další odborný a
+  kariérní růst.
+descEN: The focus of the Programming and development bachelor program is design, creation,
+  implementation, and program maintenance technology and in lesser amount also technical
+  equipment of modern computer systems and digitally controlled systems. Graduates
+  of the program will have a fundamental understanding of the whole computer systems
+  life cycle, starting with computer architectures, programming and software engineering,
+  through computer networks and operating systems and ending with the development
+  of embedded systems. This technological view is supported by the necessary mathematical
+  foundations and by an introduction to design principles of secure computer systems.
+  An important feature of the program is the focus on continuous practical verification
+  of attained knowledge, including semestral project and voluntary semester-long internship.
+  The goal of this program is to focus the graduates on the solving the technological
+  (real world) problems.
+gradEN: Graduates are able to immediately work as junior programmers, designers or
+  members of a test team with fundamentals broad enough for following professional
+  and career growth.
+reqs: {	"TXT_180KR","TXT_BACHELOR","TXT_ALLCOURSES","TXT_BCINTERNREQ"}
+base:
+- {code: IB000, profile: Z, semester: 1}
+- {code: IB002, profile: Z, semester: 2}
+- {code: IB015, profile: Z, semester: 1}
+- {code: IB109, profile: Z, semester: 6}
+- {code: IB110, profile: Z, semester: 4}
+- {code: IB111, profile: Z, semester: 1}
+- {code: PB006, profile: Z, semester: 3}
+- {code: PB007, profile: P, semester: 3}
+- {code: PB111, semester: 2}
+- {code: PB138, semester: 4}
+- {code: PB151, profile: P, semester: 1}
+- {code: PB152, profile: P, semester: 2}
+- {code: PB154, profile: Z, semester: 1}
+- {code: PB156, profile: Z, semester: 2}
+- {code: PB156cv, semester: 4}
+- {code: PB173, semester: 3}
+- {code: PB175, semester: 4}
+- {code: PB176, semester: 4}
+- {code: PV004, semester: 2}
+- {code: PV080, profile: Z, semester: 6}
+- {code: MB141, profile: P, semester: 2}
+- {code: MB142, profile: P, semester: 3}
+- {code: MB143, profile: P, semester: 4}
+- {choice: styl, sub: 1, semester: 5,
+   list: {VB000,VB000Eng},
+   refnCZ: Sazba a akademické psaní, refnEN: Typesetting and academic writing}
+- {code: VB001, semester: 3}
+- {code: SB100Reg, semester: 4}
+- {code: SB100, semester: 5}
+- {code: SBPrip, semester: 6}
+- {code: SBAPR, semester: "5,6/5,5"}
+- {choice: lowprog, sub: 1, semester: 6,
+   list: {PB160,PB161,PV170},
+   refnCZ: Vývoj nízkoúrovňových systémů, refnEN: Low-Level System Development}
+- {choice: highprog, sub: 1, semester: 4,
+   list: {PB162,PB178},
+   refnCZ: Vysokoúrovňové programování, refnEN: High-Level Programming}
+- {choice: lang, kr: 3,
+   list: {VB035,VB036,VV064},
+   refnCZ: Angličtina, refnEN: English}
+- {choice: tv, kr: 2, semester: "2,3/1,1",
+   list: {code: FSpS:p9*,
+      nazevCZ: Předměty povinné tělesné výchovy,
+      nazevEN: Courses for compulsory physical education,
+      credits: 1},
+   refnCZ: Tělesná výchova,refnEN: Physical education}
+- {code: SOBHA, semester: 6}
+- {code: SZB, semester: 6}
+
+spec:
+  single:
+    nameCZ: Jednooborové studium informatiky
+    nameEN: Single-field study of Informatics

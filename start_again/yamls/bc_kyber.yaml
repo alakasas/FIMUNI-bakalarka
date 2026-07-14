@@ -1,0 +1,79 @@
+---
+nameCZ: Kyberbezpečnost
+nameEN: Cybersecurity
+trace_status: ready
+type: bc
+garantuco: '98724'
+garant: doc. RNDr. Jan Vykopal, Ph.D.
+lang: CZ
+descCZ: Program reaguje na rostoucí zájem ze strany jak absolventů středních škol,
+  tak již zaměstnaných uchazečů bez formálního vzdělání v oboru, kteří vykonávají
+  profese, kde se vyžadují a očekávají znalosti a dovednosti z oblasti kyberbezpečnosti.
+gradCZ: Absolventi budou připraveni pro výkon profesí jako jsou operátoři dohledových
+  center (SOC), členové týmů CSIRT/CERT, nižší, příp. střední management kyberbezpečnosti,
+  příp. správci a bezpečnostní inženýři IT systémů a aplikací, ale i školicí pracovníci
+  v oblasti kyberbezpečnosti.
+descEN: The program will meet the growing interest of both high school graduates and
+  already employed jobseekers without formal education in the field who carry out
+  professions where knowledge and skills in cybersecurity.
+gradEN: Graduates will be prepared for work roles of operators of security operations
+  centers, members of CSIRT/CERT teams, junior or mid-level cybersecurity managers,
+  IT system administrators, security engineers, or cybersecurity educators.
+reqs: {TXT_180KR,TXT_BACHELOR,TXT_ALLCOURSES,TXT_BCINTERNREQ}
+base:
+- {code: FSS:BSSb1203, profile: Z, semester: 1}
+- {code: FSS:BSSb1103, profile: Z, semester: 4}
+- {code: PrF:BVV14K, semester: 3}
+- {code: PrF:BI201K, semester: 3}
+- {code: PrF:BI301K, profile: P, semester: 3}
+- {code: PrF:BVV03K, profile: Z, semester: 3}
+- {code: PV080, profile: Z, semester: 3}
+- {code: PV017, profile: P, semester: 3}
+- {code: PB177, profile: P, semester: 3}
+- {code: PV210, profile: P, semester: 3}
+- {code: PV157, profile: P, semester: 3}
+- {choice: profil, sub: 1, semester: 4,
+   list: {PV302,PV280,PV297,PA211,PV301,PV300},
+   refnCZ: Profilace,refnEN: Focus Area}
+- {code: IB000, semester: 3}
+- {code: IB002, completion: k, credits: 5, semester: 3}
+- {code: IB110,semester: 3}
+- {code: IB111,semester: 3}
+- {code: PB007,semester: 3, profile: P}
+- {code: PB015, semester: 3}
+- {code: PB111, semester: 3}
+- {code: PB112, completion: z, credits: 3}
+- {code: PB151, profile: Z}
+- {code: PB152, profile: Z}
+- {code: PB156, profile: Z}
+- {code: PB156cv, profile: P}
+- {code: PB168, profile: Z}
+- {code: PV004, profile: P}
+- {code: PV028, profile: P}
+- {code: PV175, profile: P}
+- {choice: styl, sub: 1, semester: 5,
+   list: {VB000,VB000Eng},
+   refnCZ: Sazba a akademické psaní, refnEN: Typesetting and academic writing}
+- {code: VB001}
+- {code: SB200Reg, semester: 4}
+- {code: SB200, semester: "5,6/14,6"}
+- {code: SBAPR, semester: "5,6/2,8"}
+- {choice: lang, kr: 3,
+   list: {VB035,VB036,VV064},
+   refnCZ: Angličtina, refnEN: English}
+- {choice: tv, kr: 2, semester: "1,4/1,1",
+   list: {code: FSpS:p9*,
+      nazevCZ: Předměty povinné tělesné výchovy,
+      nazevEN: Courses for compulsory physical education,
+      credits: 1},
+   refnCZ: Tělesná výchova,refnEN: Physical education}
+- {choice: voluntary,	kr: 0, credits: 0, semester: "5,6/0,0",
+  list: {"FSS:BSSb1152","PrF:MVV57911K","PA232","PV285","IV130","MB141","PB161"},
+  refnCZ: "Relevantní nepovinné kurzy", refnEN: "Relevant Voluntary Courses"}
+- {code: SOBHA, semester: 6}
+- {code: SZB, semester: 6}
+
+spec:
+  single:
+    nameCZ: Jednooborové studium kyberbezpečnosti
+    nameEN: Single-field study of Cybersecurity
