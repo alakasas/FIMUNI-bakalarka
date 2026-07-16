@@ -1,0 +1,203 @@
+---
+nameCZ: Softwarové inženýrství
+nameEN: Software Engineering
+trace_status: ready
+type: nmgr
+garantuco: '3636'
+garant: doc. RNDr. Radek Ošlejšek, Ph.D.
+lang: CZ
+descCZ: Softwarové systémy ve vzrůstající míře stojí na pozadí většiny aktivit lidské
+  činnosti, čímž roste i důraz na kvalitu jejich návrhu, vývoje, testování, nasazení
+  a provozu. Softwarové inženýrství sdružuje dovednosti, techniky a nástroje pro systematickou
+  podporu těchto aktivit s důrazem na zaručenou kvalitu výsledného softwarového systému.
+  Cílem studijního programu je zvýšení kompetencí studentů v oblastech softwarového
+  inženýrství, včetně pochopení hlubších souvislostí potřebných při práci na rozsáhlých
+  softwarových projektech, kdy mají jednotlivá rozhodnutí v rámci softwarového vývoje
+  kritický dopad na kvalitu a životaschopnost výsledného systému a služeb, které poskytuje.
+  Nedílnou součástí přípravy studenta je výrazná složka praktického tréninku, a to
+  jak v softwarovém vývoji, tak fungování v rámci softwarových týmů, včetně vedení
+  týmu. Tyto kompetence jsou nezbytné pro splnění nástupních podmínek zamýšlených
+  pracovních pozic. Praktické dovednosti budou studenti získávat zejména na stážích
+  ve firmách, ale také prací na projektech pod vedením odborníků z praxe. Vzhledem
+  k tomu, že studijní program je akreditován v profesním profilu, obsahuje blok povinné
+  praxe. Od uchazeče se očekává středně pokročilá znalost programování ve zvoleném
+  objektově orientovaném jazyce, případně ochota si tuto znalost během studia doplnit.
+  Současně se od uchazeče očekává znalost angličtiny alespoň na úrovni B2, potřebná
+  pro práci se studijními materiály v angličtině a spolupráci se studujícími a vyučujícími
+  ze zahraničí.
+gradCZ: Absolventi programu jsou připraveni pro odborné působení na pozicích seniorních
+  softwarových vývojářů (při zaměření Návrh a vývoj softwarových systémů) a inženýrů
+  pro nasazení systémů, tzv. DevOps inženýrů (při zaměření Nasazení a provoz softwarových
+  systémů), včetně vedoucích rolí v rámci takto odborně složených týmů.
+descEN: Software systems are in an increasing way supporting most activities of human
+  endeavour, which puts emphasis on the quality of their design, development, testing,
+  deployment and operations. Software engineering integrates skills, techniques and
+  tools for systematic support of these activities, with emphasis on guaranteed quality
+  of the software product. The goal of the study programme is to build the competencies
+  of the students related to software engineering, including their understanding of
+  deeper relations necessary when developing large-scale software systems, where each
+  individual design decision critically impacts the quality and vitality of the final
+  system or service. An integral part of the education is the practical training in
+  terms of software development, as well as working within a software team, including
+  experience with team-leading. These skills are necessary for meeting the expectations
+  of the relevant job positions in industry. The practical skills will be acquired
+  mainly within internships in industry but also when working on projects under the
+  supervision of experts from practice. Given that the degree program is accredited
+  in a professional profile, the curriculum includes a compulsory practice block.
+  The study applicant is expected to have intermediate knowledge of programming in
+  the chosen object-oriented language, or the willingness to complete this knowledge
+  during the course of study. At the same time, the applicant is expected to know
+  English at least at the B2 level, which is necessary for working with study materials
+  in English and cooperation with students and teachers from abroad.
+gradEN: The graduates of this study programme are equipped for the position of a senior
+  software developer (in case of the Design and development of software systems) and
+  a deployment (or DevOps) engineer (in case of the Deployment and operations of software
+  systems), including leading roles within software development teams.
+reqs: {TXT_120KR,TXT_MASTER,TXT_ALLCOURSESSPEC,TXT_SPECCHOICE,TXT_NMGRINTERNREQ_OUR}
+base:
+- {code: PA015, profile: Z, semester: 1}
+- {code: PA017, profile: P, semester: 3}
+- {code: PV157, profile: Z, semester: 1}
+- {code: PA053, profile: P, semester: 4}
+- {code: PA191, profile: Z, semester: 1}
+- {code: SOBHA, semester: 4}
+- {code: SZMGR, semester: 4}
+- {code: SA200Reg, semester: 2}
+- {code: SA200, semester: 3}
+- {code: SDIPR, semester: "3,4/5,15"}
+# - progbase:
+#     semester: "dev:2 ops:1"
+#     type: '1:0'
+#     list: 
+#       - {code: PA165, profile: P}
+#       - {code: PV179, profile: P}
+#     refnCZ: Programování
+#     refnEN: Programing
+
+- data:
+    semester: 2
+    type: '1:0'
+    list:
+    - {code: PV003, profile: P}
+    - {code: PA152, profile: P}
+    refnCZ: Ukládání dat
+    refnEN: Data Storage
+
+- quality:
+    semester: 4
+    type: '1:0'
+    list:
+    - {code: PA013, profile: P}
+    - {code: PV260, profile: P}
+    refnCZ: Zajištění kvality
+    refnEN: Quality assuarance 
+
+#---------------
+dev:
+- {code: PA103, profile: P}
+- {code: PA036, profile: P}
+- progdev:
+    semester: 1,2/10,7
+    type: '0:17'
+    list: [IA014, IB016, PA165, PA200, PV179, PV168, PV264, PV294, PV255, PV197, PV198, PV239, PV281, PV292]
+    refnCZ: Rozšířené Programování
+    refnEN: Extended Programing
+
+- danal:
+    semester: 3
+    type: '1:0'
+    list: 
+    - {code: PA220, profile: Z}
+    - {code: PA212, profile: P}
+    - {code: PA231, profile: P}
+    refnCZ: Datová analytika
+    refnEN: Data Analysis
+
+- ananas: 
+    semester: 1
+    type: '1:0'
+    list:
+    - {code: PV167, profile: P}
+    - {code: PV258, profile: P}
+    - {code: PV293, profile: P}
+    refnCZ: Analýza a návrh
+    refnEN: Design and Analysis
+
+- mngdev:
+    semester: 2
+    type: '1:0'
+    list:
+    - {code: PA179, profile: P}
+    - {code: PA187, profile: P}
+    refnCZ: Řízení vývoje
+    refnEN: Management of Development}
+
+- securitydev:
+    semester: 2
+    type: '1:0'
+    list:
+      - {code: PV286, profile: P}
+      - {code: PV017, profile: P}
+    refnCZ: Bezpečný kód
+    refnEN: Secure Code}
+
+- ui: 
+    semester: 3
+    type: '1:0'
+    list: 
+    - {code: PV247, profile: P}
+    - {code: PV252, profile: P}
+    - {code: PV182, profile: P}
+    refnCZ: Uživatelská rozhraní
+    refnEN: User Interfaces}
+
+#---------------
+ops:   
+- {code: PA195, profile: Z, semester: 1}
+- {code: PV301, profile: P, semester: 3}
+- {code: PA234, profile: P, semester: 2}
+- {code: PV175, profile: P, semester: 1}
+- {code: PV065, profile: P, semester: 1}
+- {code: PV077, profile: P, semester: 2}
+- {code: PA200, profile: P, semesetr: 4}
+- securityops:
+    semester: 1,2,3/5,5,5
+    type: '3:0'
+    list:
+    - {code: PA018, profile: Z}
+    - {code: PA211, profile: P}
+    - {code: PA232, profile: P}
+    - {code: PB177, profile: P}
+    refnCZ: Bezpečná infrastruktura
+    refnEN: Secure Infrastructure
+
+
+spec:
+  dev:
+    nameCZ: Návrh a vývoj softwarových systémů
+    nameEN: Design and Development of Software Systems
+    descCZ: V rámci specializace Návrh a vývoj softwarových systémů je důraz kladen
+      na návrh kvalitní softwarové architektury a dovednosti v oblasti programování
+      a softwarového vývoje jako takového (včetně návrhu uživatelského rozhranní,
+      principů bezpečného programování, datové analytiky).
+    recoCZ: ''
+    descEN: Within the Design and development of software systems specialization,
+      the emphasis is put on the design of high-quality software architecture and
+      skills in programming and software development as such (including user-interface
+      design, secure coding principles, data analytics).
+    recoEN: ''
+
+  ops:
+    nameCZ: Nasazení a provoz softwarových systémů
+    nameEN: Deployment and Operations of Software Systems
+    descCZ: V rámci specializace Nasazení a provoz softwarových systémů je důraz kladen
+      na návrh kvalitní infrastruktury pro provoz softwarového systému a schopnost
+      provázání softwarového vývoje na jeho nasazení do provozu (včetně návrhu bezpečné
+      infrastruktury, počítačových sítí, cloud computingu, administrace UNIXu).
+    recoCZ: ''
+    descEN: Within the Deployment and operations of software systems specialization,
+      the emphasis is put on the design of high-quality infrastructure for the operation
+      of the software system and the ability to interlink the software development
+      with its deployment and operation (including topics like secure infrastructure
+      design, computer networks, cloud computing, UNIX administration).
+    recoEN: ''
