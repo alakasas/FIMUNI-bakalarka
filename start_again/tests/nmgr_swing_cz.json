@@ -10,13 +10,13 @@
     "gradCZ": "Absolventi programu jsou připraveni pro odborné působení na pozicích seniorních softwarových vývojářů (při zaměření Návrh a vývoj softwarových systémů) a inženýrů pro nasazení systémů, tzv. DevOps inženýrů (při zaměření Nasazení a provoz softwarových systémů), včetně vedoucích rolí v rámci takto odborně složených týmů.",
     "descEN": "Software systems are in an increasing way supporting most activities of human endeavour, which puts emphasis on the quality of their design, development, testing, deployment and operations. Software engineering integrates skills, techniques and tools for systematic support of these activities, with emphasis on guaranteed quality of the software product. The goal of the study programme is to build the competencies of the students related to software engineering, including their understanding of deeper relations necessary when developing large-scale software systems, where each individual design decision critically impacts the quality and vitality of the final system or service. An integral part of the education is the practical training in terms of software development, as well as working within a software team, including experience with team-leading. These skills are necessary for meeting the expectations of the relevant job positions in industry. The practical skills will be acquired mainly within internships in industry but also when working on projects under the supervision of experts from practice. Given that the degree program is accredited in a professional profile, the curriculum includes a compulsory practice block. The study applicant is expected to have intermediate knowledge of programming in the chosen object-oriented language, or the willingness to complete this knowledge during the course of study. At the same time, the applicant is expected to know English at least at the B2 level, which is necessary for working with study materials in English and cooperation with students and teachers from abroad.",
     "gradEN": "The graduates of this study programme are equipped for the position of a senior software developer (in case of the Design and development of software systems) and a deployment (or DevOps) engineer (in case of the Deployment and operations of software systems), including leading roles within software development teams.",
-    "reqs": {
-        "TXT_120KR": null,
-        "TXT_MASTER": null,
-        "TXT_ALLCOURSESSPEC": null,
-        "TXT_SPECCHOICE": null,
-        "TXT_NMGRINTERNREQ_OUR": null
-    },
+    "reqs": [
+        "TXT_120KR",
+        "TXT_MASTER",
+        "TXT_ALLCOURSESSPEC",
+        "TXT_SPECCHOICE",
+        "TXT_NMGRINTERNREQ_OUR"
+    ],
     "base": [
         {
             "code": "PA015",
@@ -54,6 +54,9 @@
             "code": "SDIPR"
         },
         {
+            "choice": "progbase"
+        },
+        {
             "choice": "data"
         },
         {
@@ -61,6 +64,21 @@
         }
     ],
     "choices": {
+        "progbase": {
+            "type": "1:0",
+            "list": [
+                {
+                    "code": "PA165",
+                    "profile": "P"
+                },
+                {
+                    "code": "PV179",
+                    "profile": "P"
+                }
+            ],
+            "refnCZ": "Programování",
+            "refnEN": "Programing"
+        },
         "data": {
             "type": "1:0",
             "list": [
@@ -223,6 +241,10 @@
             "refnEN": "Secure Infrastructure"
         }
     },
+    "specializations": [
+        "dev",
+        "ops"
+    ],
     "spec": {
         "dev": {
             "nameCZ": "Návrh a vývoj softwarových systémů",
@@ -265,6 +287,12 @@
                         "code": "PA015"
                     },
                     {
+                        "code": "PV157"
+                    },
+                    {
+                        "code": "PA191"
+                    },
+                    {
                         "choice": "progdev",
                         "credits": "10"
                     },
@@ -273,6 +301,12 @@
                     }
                 ],
                 "2": [
+                    {
+                        "code": "SA200Reg"
+                    },
+                    {
+                        "choice": "progbase"
+                    },
                     {
                         "choice": "progdev",
                         "credits": "7"
@@ -286,13 +320,37 @@
                 ],
                 "3": [
                     {
+                        "code": "PA017"
+                    },
+                    {
+                        "code": "SA200"
+                    },
+                    {
+                        "code": "SDIPR",
+                        "credits": "5"
+                    },
+                    {
                         "choice": "danal"
                     },
                     {
                         "choice": "ui"
                     }
                 ],
-                "4": []
+                "4": [
+                    {
+                        "code": "PA053"
+                    },
+                    {
+                        "code": "SOBHA"
+                    },
+                    {
+                        "code": "SZMGR"
+                    },
+                    {
+                        "code": "SDIPR",
+                        "credits": "15"
+                    }
+                ]
             }
         },
         "ops": {
@@ -341,13 +399,13 @@
                         "code": "PA015"
                     },
                     {
-                        "code": "PA015"
-                    },
-                    {
                         "code": "PV157"
                     },
                     {
                         "code": "PA191"
+                    },
+                    {
+                        "choice": "progbase"
                     },
                     {
                         "code": "PA195"

@@ -1,12 +1,11 @@
-import customtkinter as ctk
 import csv
 from pathlib import Path
 import json
 from typing import *
 from datetime import datetime
 import itertools
-from header import header
-from codes_of_facults import codes_of_facults
+from start_again.functions.header import header
+from start_again.functions.codes_of_facults import codes_of_facults
 
 
 def json_to_kontrolni_csv(
@@ -230,7 +229,7 @@ def json_to_kontrolni_csv(
             )
             uroven_zanoreni += 1
 
-            List_of_spec_subjects: List[Dict[str, str]] = data["spec"][specialization]["base"]
+            List_of_spec_subjects: List[Dict] = data[specialization]
             #povinne predmety a zamerania specializacie
             for dict in List_of_spec_subjects:
                 posledne_id_urovne[uroven_zanoreni] = next(counter)
@@ -342,33 +341,33 @@ def json_to_kontrolni_csv(
     return result
 
 
-def align_txt(separator: str, file: Path):
-    with open(file, "r", encoding="utf-8") as f:
+# def align_txt(separator: str, file: Path):
+#     with open(file, "r", encoding="utf-8") as f:
 
-        rows = [line.strip().split(separator) for line in f if line.strip()]
+#         rows = [line.strip().split(separator) for line in f if line.strip()]
 
-    num_columns = len(rows[0])
-    col_widths = []
+#     num_columns = len(rows[0])
+#     col_widths = []
 
-    for i in range(num_columns):
+#     for i in range(num_columns):
 
-        max_len = max(len(row[i]) for row in rows)
-        col_widths.append(max_len)
+#         max_len = max(len(row[i]) for row in rows)
+#         col_widths.append(max_len)
 
-    with open(file, "w", encoding="utf-8") as f:
-        for row in rows:
-            formatted_row = []
-            for i, cell in enumerate(row):
+#     with open(file, "w", encoding="utf-8") as f:
+#         for row in rows:
+#             formatted_row = []
+#             for i, cell in enumerate(row):
 
-                formatted_cell = f"{cell:<{col_widths[i]}}"
-                formatted_row.append(formatted_cell)
+#                 formatted_cell = f"{cell:<{col_widths[i]}}"
+#                 formatted_row.append(formatted_cell)
 
-            f.write(separator.join(formatted_row) + "\n")
+#             f.write(separator.join(formatted_row) + "\n")
 
 
 BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_PATH = BASE_DIR / "results" / "result_new.csv"
-INPUT_PATH = BASE_DIR / "examples" / "bc_kyber_cz.json"
+INPUT_PATH = BASE_DIR / "examples" / "bc_prog_cz.json"
 
 choices_to_omit = {"tv","voluntary"}
 subjects_to_omit = {"SOBHA","SZB","SZMGR"}

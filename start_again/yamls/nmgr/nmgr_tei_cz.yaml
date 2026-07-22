@@ -1,0 +1,204 @@
+---
+nameCZ: Teoretická informatika
+nameEN: Theoretical Computer Science
+trace_status: ready
+type: nmgr
+garantuco: '2508'
+garant: prof. RNDr. Antonín Kučera, Ph.D.
+lang: CZ
+name_sablona_kontrolni: B-PVA ProgramovĂˇnĂ­ a vĂ˝voj aplikacĂ­ - 2025/2026
+name_sablona_akreditace: Programování a vývoj aplikací [B0613A140004]
+faculty_code: 1433
+descCZ: Studium teoretické informatiky je zaměřeno na hlubší pochopení základních
+  principů, ze kterých vycházejí soudobé informační technologie, včetně neklasických
+  výpočetních systémů jako jsou neuronové sítě nebo kvantové počítače. Mimo aktivního
+  osvojení poznatků teoretické i technické povahy je kladen zvláštní důraz na rozvoj
+  abstraktního myšlení. Studenti si osvojí pokročilé algoritmické postupy, získají
+  vhled do principů moderních programovacích jazyků, seznámí se s metodami pro analýzu,
+  testování a verifikaci kódu, a porozumí možnostem a omezením nastupujících výpočetních
+  zařízení, která fungují na odlišných principech, než klasické počítače. Získané
+  poznatky a dovednosti připraví studenty k expertní analytické práci, která může
+  zahrnovat i samostatný výzkum.
+gradCZ: Absolvent programu je připraven k práci ve společnostech zaměřených na návrh
+  a vývoj softwarových systémů, zejména na pozicích analytika, softwarového architekta,
+  nebo verifikátora. Uplatnění nalezne rovněž ve společnostech poskytujících konzultace
+  a poradenství v oblasti informatiky. Solidní matematické základy společně se znalostí
+  netriviálních algoritmických postupů jsou dobrým předpokladem i pro práci ve finančním
+  sektoru. Získané vědomosti a dovednosti může absolvent velmi dobře zužitkovat rovněž
+  v navazujícím doktorském studiu.
+descEN: The study of theoretical computer science focuses on a deeper understanding
+  of basic principles underpinning the development of contemporary information technologies,
+  including non-classical computational devices such as neural networks or quantum
+  computers. Together with the active mastering of advanced theoretical as well as
+  practical concepts, a special emphasis is put on the development of abstract thinking.
+  The students gain a deeper understanding of advanced algorithms, principles of modern
+  programming languages, and methods for verification and analysis of computer programs.
+  Further, they understand the basic advantages and limitations of non-classical computational
+  devices. After successfully completing the programme, the students are qualified
+  for a wide variety of positions requiring complex expert skills.
+gradEN: After successfully completing the study programme, the students are qualified
+  for a variety of IT positions including a developer, system architect, or verification
+  engineer. Solid mathematical skills together with deep knowledge of non-trivial
+  algorithms enable the students to find jobs in the financial sector. The acquired
+  knowledge and skills may be well used also in the follow-up Ph.D. programme.
+reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC, TXT_SPECCHOICE]
+base:
+- {code: IA006,  profile: Z, semester: 1}
+- {code: IA011,  profile: Z, semester: "fai:2 dam:4 faps:4 ppj:4"}
+- {code: IA012,  profile: Z, semester: "fai:1 dam:3 faps:3 ppj:3"}
+- {code: IV003,  profile: Z, semester: 2}
+- {code: IV111,  profile: P, semester: 1}
+- {code: MA007,  profile: Z, semester: 1}
+- {code: MA012,  profile: P, semester: 1}
+- {code: PV027,  profile: P, semester: 2}
+- {code: SOBHA, semester: 4}
+- {code: SZMGR, semester: 4}
+- {code: SDIPR, semester: "fai:3,4/5,15 dam:3,4/10,10 faps:3,4/10,10 ppj:3,4/5,15"}
+
+dam:
+- {code: IA101, profile: Z}
+- {code: IA168, profile: Z}
+- {code: MA010, profile: P}
+- {code: MA015, profile: P}
+- advmath:
+    type: '4:0'
+    list: [MA017,PV021,IA008,IA066,IA085,IA174,PřF:M8170,PřF:M8190,MA009,MA026]
+    refnCZ: Pokročilá matematika a algoritmy
+    refnEN: Advanced mathematics and algorithms
+- sem6:
+    type: '0:6'
+    list:
+    - [IA072,IV115,IV131,IV132,IV125]
+    refnCZ: Volba Semináře
+    refnEN: Choice of Seminar
+
+faps:
+- {code: IA023, profile: Z}
+- {code: IA085, profile: P}
+- {code: IA159, profile: Z}
+- {code: IA168, profile: Z}
+- {code: IA169, profile: Z}
+- {code: IA175, profile: Z}
+- {code: IV120}
+- {code: PA013}
+- sem3:
+    type: '0:3'
+    list: [IA072, IV115, IV131, IV132, IV125]
+    refnCZ: Volba Semináře
+    refnEN: Choice of Seminar
+
+ppj:
+- {code: IA008, profile: Z}
+- {code: IA010, profile: Z}
+- {code: IA014, profile: Z}
+- typ:
+    type: '1:0'
+    list:
+    - {code: IA038, profile: Z}
+    - {code: IA081, profile: Z}
+    refnCZ: Pokročilé typování
+    refnEN: Advanced Types
+- {code: IA159, todo-profile: Z}
+- {code: IA174, todo-profile-je-ve-statnicich: Z}
+- {code: PA008, profile: P}
+- {code: PA037}    
+- sem6:
+    type: '0:6'
+    list: [IA072, IV115, IV131, IV132, IV125]
+    refnCZ: Volba Semináře
+    refnEN: Choice of Seminar
+
+fai:
+- {code: IA168, profile: P}
+- {code: IA176, profile: Z}
+- {code: IA177, profile: P}
+- {code: IA178, profile: P}
+- {code: PA230, profile: P}
+- {code: PV021, profile: Z}
+- reasonver:
+    type: '1:0'
+    list: [IA085,IA175]
+    refnCZ: 'Automatické odvozování a verifikace '
+    refnEN: Automated Reasoning and Verification
+- faisem6:
+    type: '0:6'
+    list: [IV115,IV125,IV132]
+    refnCZ: Volba Semináře
+    refnEN: Choice of Seminar
+
+spec:
+  dam:
+    nameCZ: Diskrétní algoritmy a modely
+    nameEN: Discrete algorithms and models
+    descCZ: Studenti specializace Diskrétní algoritmy a modely získají pokročilé znalosti
+      v širokém spektru oblastí teoretické informatiky a souvisejících oblastech matematiky.
+      Absolventi specializace budou umět řešit velmi náročné úlohy z vybraných oblastí
+      teoretické informatiky a budou mít základní zkušenost s vědeckou prací podobnou
+      doktorskému studiu.
+    recoCZ: ''
+    descEN: Students specializing in Discrete Algorithms and Models will gain advanced
+      knowledge in a wide range of areas of theoretical computer science and related
+      areas of mathematics. Graduates of the specialization will be able to solve
+      very demanding tasks from selected areas of theoretical computer science and
+      will have basic experience with scientific work similar to doctoral studies.
+    recoEN: ''
+
+  fai:
+    nameCZ: Fundamenty umělé inteligence
+    nameEN: Fungaments of Artificial Intelligence
+    descCZ: Specializace je orientována na fundamenty umělé inteligence se zvláštním
+      zřetelem na spolehlivost a vysvětlitelnost AI. Hlavní rozdíl oproti existujícímu
+      studijnímu programu ''Umělá inteligence a zpracování dat'' na Fakultě informatiky
+      je orientace na formální (matematické) základy AI a jejich hlubší pochopení,
+      nikoliv primárně na osvojení technických dovedností umožňujících přímé nasazení
+      AI technologií v průmyslové praxi. Studenti budou seznámeni s nejnovějšími výzkumnými
+      trendy a výsledky formou dedikovaných seminářů, v rámci nichž se mohou aktivně
+      zapojit do probíhajících vědeckých projektů. Specializace tak cílí na výchovu
+      špičkových odborníků, kteří jsou schopni nejen používat ale i aktivně rozvíjet
+      soudobé AI technologie.
+    recoCZ: ''
+    descEN: The specialization is focused on the fundamentals of artificial intelligence
+      with special attention to the reliability and explainability of AI. The main
+      difference compared to the existing study program ''Artificial Intelligence
+      and Data Processing'' at the Faculty of Informatics is the orientation towards
+      the formal (mathematical) foundations of AI and their deeper understanding,
+      and not primarily on the acquisition of technical skills enabling the direct
+      deployment of AI technologies in industrial practice. Students will be introduced
+      to the latest research trends and results in the form of dedicated seminars,
+      within which they can actively participate in ongoing scientific projects. The
+      specialization thus aims to educate top experts who are able not only to use
+      but also actively develop contemporary AI technologies.
+    recoEN: ''
+
+  faps:
+    nameCZ: Formální analýza počítačových systémů
+    nameEN: Formal Analysis of Computer Systems
+    descCZ: Specializace Formální analýza počítačových systémů je zaměřena na formální
+      metody pro modelování, analýzu, testování a verifikaci počítačových programů,
+      které jsou klíčovou součástí vývoje moderních softwarových systémů. Studenti
+      získají potřebný teoretický základ v oblasti formálních metod, hlubší vhled
+      do principů moderních verifikačních nástrojů a soubor prakticky orientovaných
+      dovedností využitelných při působení v týmech zodpovědných za zajištění kvality
+      softwarových produktů.
+    recoCZ: ''
+    descEN: The specialization Formal Analysis of Computer Systems focuses on formal
+      methods for modeling, analysis, testing, and verification of computer programs
+      as one of the basic building blocks of software systems development. Students
+      get acquainted with the principles of modern verification tools and master practical
+      skills required for working in teams responsible for ensuring the quality of
+      the software products (quality assurance teams).
+    recoEN: ''
+
+  ppj:
+    nameCZ: Principy programovacích jazyků
+    nameEN: Principles of Programming Languages
+    descCZ: Specializace Principy programovacích jazyků poskytuje hlubší vhled do
+      paradigmat moderních programovacích jazyků a struktury jejich překladačů. Absolventi
+      umí zvolit optimální programovací prostředky pro daný typ aplikace a dokáží
+      si rychle osvojit nové programovací jazyky.
+    recoCZ: ''
+    descEN: Specialization Principles of programming languages provide a deeper insight
+      into the paradigms of modern programming languages and the structure of their
+      compilers. Graduates can choose the optimal programming tools for a given application
+      type and can quickly acquire new programming languages.
+    recoEN: ''

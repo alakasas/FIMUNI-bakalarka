@@ -1,0 +1,165 @@
+{
+    "nameCZ":"Bioinformatika",
+    "nameEN":"Bioinformatics",
+    "trace_status":"ready",
+    "type":"bc",
+    "garantuco":"3159",
+    "garant":"doc. RNDr. David Šafránek, Ph.D.",
+    "lang":"CZ",
+    "descCZ":"Program je určen studentům, kteří chtějí získat pevné základy v oblasti bioinformatiky – dynamického a rychle se rozvíjejícího oboru na pomezí informatiky, biologie a chemie. Studenti se seznámí s povahou biologických a biochemických dat a naučí se navrhovat a využívat moderní informační technologie pro jejich analýzu i řešení konkrétních biologických problémů. Kromě úvodní orientace v této mezioborové oblasti si osvojí i praktické dovednosti klíčové pro hladký vstup do profesní praxe. Program zároveň nabízí možnost profilace prostřednictvím povinně volitelných předmětů podle zvoleného zaměření – buď na vývoj bioinformatických nástrojů (s důrazem na kurzy Fakulty informatiky), nebo na jejich aplikaci v biologické praxi (s důrazem na předměty Přírodovědecké fakulty).",
+    "gradCZ":"Absolventi mohou po ukončení studia rovnou nastoupit do praxe jako kvalifikovaní bakaláři, přičemž mají možnost dále rozvíjet své odborné dovednosti podle potřeb zaměstnavatele. Přirozenou volbou je také pokračování v navazujícím magisterském programu Bioinformatika, který je společně organizován Přírodovědeckou fakultou a Fakultou informatiky. Tento program umožňuje prohloubení znalostí a dovedností v některé z mezioborových specializací – například modelování struktur, modelování systémů nebo analýze sekvencí. Absolventi však mohou dále studovat i v jiných příbuzných magisterských programech nabízených Přírodovědeckou fakultou či Fakultou informatiky.",
+    "descEN":"The programme is intended for students who wish to gain a solid foundation in bioinformatics – a dynamic and rapidly evolving field at the intersection of computer science, biology, and chemistry. Students will become familiar with the nature of biological and biochemical data and will learn to design and apply modern information technologies for their analysis and for solving specific biological problems. In addition to an initial orientation within this interdisciplinary domain, students will acquire practical skills essential for a smooth transition into professional practice. The programme also offers the opportunity for specialisation through elective courses based on the chosen study track – either focused on the development of bioinformatics tools (with an emphasis on courses taught at the Faculty of Informatics), or on their application in biological research (with an emphasis on courses at the Faculty of Science).",
+    "gradEN":"After completing the programme, graduates are well-prepared to enter the job market as qualified bachelor’s degree holders, with the option to further develop their expertise in line with career goals. A common path is to continue in the follow-up Master’s programme in Bioinformatics, jointly run by the Faculty of Science and the Faculty of Informatics, which offers specialisations in structural modelling, systems modelling, or sequence analysis. Alternatively, graduates may pursue other relevant Master's degrees offered by either faculty.",
+    "reqs":[
+	"TXT_180KR",
+	"TXT_BACHELOR",
+	"TXT_ALLCOURSESZAM"
+    ],
+    "base":[
+	{"code":"IB000ext"},
+	{"code":"IB113","profile":"Z"},
+	{"code":"IV107","profile":"Z"},
+	{"code":"IV109"},
+	{"code":"IV114"},
+	{"code":"MB141","profile":"Z"},
+	{"code":"MB142","profile":"Z"},
+	{"choice":"stat"},
+	{"code":"PA052","profile":"P"},
+	{"code":"PA055","profile":"P"},
+	{"code":"PB001","profile":"Z"},
+	{"code":"PB007","profile":"P"},
+	{"code":"PB050","profile":"P"},
+	{"code":"PB051","profile":"P"},
+	{"code":"PB153"},
+	{"code":"PB168","profile":"P"},
+	{"code":"PB176"},
+	{"code":"PV225"},
+	{"code":"PřF:C2110"},
+	{"code":"PřF:C2115"},
+	{"code":"PřF:C7119","profile":"P"},
+	{"code":"PřF:C2131","profile":"Z"},
+	{"code":"PřF:C2132"},
+	{"code":"PřF:C2133","profile":"P"},
+	{"code":"PřF:C2144"},
+	{"code":"PřF:C7019"},
+	{"code":"PřF:C3210","profile":"P"},
+	{"code":"VB001"},
+	{"choice":"naval"},
+	{"choice":"styl"},
+	{"choice":"lang"},
+	{"choice":"core"},
+	{"choice":"tv"},
+	{"code":"SBPrip"},
+	{"code":"SBAPR"},
+	{"code":"SOBHA"},
+	{"code":"SZB"}
+    ],
+    "choices":{
+    	"stat":{
+    		"type":"1:0",
+    		"list":[{"code":"MB143","profile":"Z"},{"code":"PřF:C1170","profile":"Z"}],
+    		"refnCZ":"Statistika",
+    		"refnEN":"Statistics"
+    	},
+    	"lang":{
+    		"type":"0:3",
+    		"list":["VB035","VB036","VV064"],
+    		"refnCZ":"Angličtina",
+    		"refnEN":"English"
+    	},
+    	"styl":{
+    		"type":"1:0",
+    		"list":["VB000","VB000Eng"],
+    		"refnCZ":"Sazba a akademické psaní",
+    		"refnEN":"Typesetting and academic writing"
+    	},
+    	"core":{
+    		"type":"0:9",
+    		"list":[{ "code": "*:CORE*",
+    			"nazevCZ": "Předměty s prefixem CORE",
+    			"nazevEN": "Courses with prefix CORE",
+    			"credits": 3 }
+    		],
+    		"refnCZ":"Společenskovědní a přírodovědní rozhled",
+    		"refnEN":"Social science, natural sciences, and humanities background"
+    	},
+    	"tv":{
+    		"type":"0:2",
+    		"list":[{ "code": "FSpS:p9*",
+    			"nazevCZ": "Předměty povinné tělesné výchovy",
+    			"nazevEN": "Courses for compulsory physical education",
+    			"credits": 1 }
+    		],
+    		"refnCZ":"Tělesná výchova",
+    		"refnEN":"Physical education"
+    	},
+    	"naval":{
+    		"type":"1:0",
+    		"list":["IB114",{"choice":"naval_bio"}],
+    		"refnCZ":"Návrh algoritmů",
+    		"refnEN":"Design of algorithms"
+    	},
+    	"naval_bio":{
+    		"type":"2:0",
+    		"list":["PřF:C2142","PřF:C2143"],
+    		"refnCZ":"Návrh algoritmů na PřF",
+    		"refnEN":"Design of algorithms at Sci"
+    	},
+    	"vypmet":{
+    		"type":"2:0",
+    		"list":["IB031","PB016","MA018"],
+    		"refnCZ":"Výpočetní metody",
+    		"refnEN":"Computational methods"
+    	},
+    	"poctech":{
+    		"type":"2:0",
+    		"list":[{"code":"PV003","completion":"k","credits":4},"PV005","PA039"],
+    		"refnCZ":"Počítačové technologie",
+    		"refnEN":"Computational technologies"
+    	}
+    },
+    "focs":["apl","vyvoj"],
+    "spec":{
+	"apl":{ "nameCZ":"Aplikovaná bioinformatika",
+		 "nameEN":"Applied Bioinformatics",
+		 "descCZ":"Zaměření umožňuje získat orientaci v informacích o struktuře, aktivitě a reaktivitě biomolekul a porozumění organizaci chemických a biologických dat.",
+		 "descEN":"The specialisation provides an understanding of the structure, activity, and reactivity of biomolecules, as well as insight into the organisation of chemical and biological data.",
+		  "base":[
+			{"code":"PřF:C9530"},
+			{"code":"PřF:C2135"},
+			{"code":"PřF:C2150"},
+			{"code":"PřF:C2145"},
+			{"code":"PřF:C7170"},
+			{"code":"PřF:C9088"}
+		 ],
+		  "plan":{
+		      "1":[{"code":"IB000ext"},{"code":"IB113"},{"code":"PA052"},{"code":"PB001"},{"code":"PřF:C2110"},{"code":"PřF:C7019"},{"code":"VB035"}],
+		      "2":[{"code":"MB141"},{"code":"PřF:C2142"},{"code":"PřF:C2143"},{"code":"PB051"},{"code":"PřF:C2131"},{"code":"PřF:C2132"},{"code":"PřF:C2144"},{"code":"VB036"},{"code":"VB001"},{"choice":"tv","credits":1}],
+		      "3":[{"code":"MB142"},{"code":"IV107"},{"code":"PA055"},{"code":"PB168"},{"code":"PřF:C2133"},{"code":"PřF:C7170"},{"code":"PV225"}],
+		    "4":[{"code":"PřF:C1170"},{"code":"IV109"},{"code":"IV114"},{"code":"PB153"},{"code":"PB176"},{"code":"PřF:C2115"},{"code":"PřF:C7119"},{"choice":"tv","credits":1}],
+		    "5":[{"code":"PB007"},{"code":"PB050"},{"code":"PřF:C2145"},{"code":"PřF:C3210"},{"code":"PřF:C9530"},{"choice":"core","credits":3},{"choice":"styl"},{"code":"SBAPR","credits":5}],
+		    "6":[{"code":"PřF:C2135"},{"code":"PřF:C2150"},{"code":"PřF:C9088"},{"choice":"core","credits":3},{"choice":"core","credits":3},{"code":"SBPrip"},{"code":"SBAPR","credits":5},{"code":"SOBHA"},{"code":"SZB"}]
+                  }
+	       },
+	"vyvoj":{ "nameCZ":"Vývoj bioinformatického software",
+		 "nameEN":"Development of bioinformatics software",
+		 "descCZ":"Zaměření poskytuje dovednosti nutné pro práci s technologiemi potřebnými pro návrh a vývoj bioinformatických softwarových nástrojů včetně metod strojového učení a umělé inteligence.",
+		 "descEN":"The specialisation equips students with the skills needed to work with technologies essential for the design and development of bioinformatics software tools, including methods from machine learning and artificial intelligence.",
+		 "base":[
+			{"code":"PV004"},
+			{"code":"PB112"},
+			{"code":"PB138"},
+			{"choice":"vypmet"},
+			{"choice":"poctech"}
+		 ],
+		  "plan":{
+		      "1":[{"code":"IB000ext"},{"code":"IB113"},{"code":"PA052"},{"code":"PB001"},{"code":"PřF:C2110"},{"code":"PřF:C7019"},{"code":"VB035"}],
+		      "2":[{"code":"IB114"},{"code":"MB141"},{"code":"PV004"},{"code":"PB051"},{"code":"PřF:C2131"},{"code":"PřF:C2132"},{"code":"PřF:C2144"},{"code":"VB036"},{"code":"VB001"},{"choice":"tv","credits":1}],
+		      "3":[{"code":"MB142"},{"code":"IV107"},{"code":"PA055"},{"code":"PB168"},{"code":"PV005"},{"code":"PřF:C2133"},{"code":"PV225"}],
+		      "4":[{"code":"PřF:C1170"},{"code":"IV109"},{"code":"PřF:C2115"},{"code":"PřF:C7119"},{"code":"IV114"},{"code":"PB112"},{"code":"PB153"},{"code":"PB176"},{"choice":"tv","credits":1}],
+		    "5":[{"code":"PB007"},{"code":"PB016"},{"code":"PB050"},{"code":"PřF:C3210"},{"choice":"core","credits":3},{"choice":"styl"},{"code":"SBAPR","credits":5}],
+		    "6":[{"code":"IB031"},{"code":"PB138"},{"code":"PV003","completion":"k","credits":4},{"choice":"core","credits":3},{"choice":"core","credits":3},{"code":"SBPrip"},{"code":"SBAPR","credits":5},{"code":"SOBHA"},{"code":"SZB"}]
+                  }
+	}
+	}
+}

@@ -6,6 +6,9 @@ type: bc
 garantuco: '4085'
 garant: doc. RNDr. Petr Švenda, Ph.D.
 lang: CZ
+name_sablona_kontrolni: B-PVA ProgramovĂˇnĂ­ a vĂ˝voj aplikacĂ­ - 2025/2026
+name_sablona_akreditace: Programování a vývoj aplikací [B0613A140004]
+faculty_code: 1433
 descCZ: Bakalářský studijní program Programování a vývoj aplikací je zaměřen na technologii
   návrhu, tvorby, implementace a údržby programového vybavení a v přiměřené míře i
   technického vybavení moderních počítačových systémů a zařízení počítači řízených.
@@ -35,13 +38,13 @@ descEN: The focus of the Programming and development bachelor program is design,
 gradEN: Graduates are able to immediately work as junior programmers, designers or
   members of a test team with fundamentals broad enough for following professional
   and career growth.
-reqs: {"TXT_180KR","TXT_BACHELOR","TXT_ALLCOURSES","TXT_BCINTERNREQ"}
+reqs: ["TXT_180KR","TXT_BACHELOR","TXT_ALLCOURSES","TXT_BCINTERNREQ"]
 base:
-- {code: IB000, profile: Z, semester: 1}
-- {code: IB002, profile: Z, semester: 2}
+- {code: IB000, profile: Z, semester: 1, ukonceni: zk}
+- {code: IB002, profile: Z, semester: 2, ukonceni: k}
 - {code: IB015, profile: Z, semester: 1}
 - {code: IB109, profile: Z, semester: 6}
-- {code: IB110, profile: Z, semester: 4}
+- {code: IB110, profile: Z, semester: 4, ukonceni: z}
 - {code: IB111, profile: Z, semester: 1}
 - {code: PB006, profile: Z, semester: 3}
 - {code: PB007, profile: P, semester: 3}
@@ -66,36 +69,42 @@ base:
     list: [VB000,VB000Eng]
     refnCZ: Sazba a akademické psaní
     refnEN: Typesetting and academic writing
+    pokiny: sadfasdf
 - {code: VB001, semester: 3}
 - {code: SB100Reg, semester: 4}
 - {code: SB100, semester: 5}
 - {code: SBPrip, semester: 6}
-- {code: SBAPR, semester: "5,6/5,5"}
+- {code: SBAPR, semester: "5,6/5,5", min_kredit: 10}
 - lowprog:
     type: "1:0"
     semester: 6
     list: ["PB160","PB161","PV170"]
     refnCZ: Vývoj nízkoúrovňových systémů
     refnEN: Low-Level System Development
+    pokiny: sadfasdf
 - highprog:
     type: "1:0"
     semester: 4
     list: [PB162,PB178]
     refnCZ: Vysokoúrovňové programování
     refnEN: High-Level Programming
+    pokiny: sadfasdf
 - lang:
     type: 0:3
     list: [VB035,VB036,VV064]
     refnCZ: Angličtina
     refnEN: English
+    pokiny: sadfasdf
 - tv:
     type: 0:2
     semester: "2,3/1,1"
+    omit: true
     list: [{code: FSpS:p9*,nazevCZ: Předměty povinné tělesné výchovy, nazevEN: Courses for compulsory physical education,credits: 1}]
     refnCZ: Tělesná výchova
     refnEN: Physical education
-- {code: SOBHA, semester: 6}
-- {code: SZB, semester: 6}
+    pokiny: sadfasdf
+- {code: SOBHA, semester: 6, omit: true}
+- {code: SZB, semester: 6, omit: true}
 
 spec:
   single:
@@ -105,3 +114,5 @@ spec:
     recoCZ: ""
     descEN: ""
     recoEN: ""
+    akreditCZ: Programování a vývoj aplikací [23005]
+    akreditEN: Programming and development [23005]
