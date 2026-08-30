@@ -1,11 +1,10 @@
-import csv
 from pathlib import Path
 from typing import *
 from datetime import datetime
 import itertools
 import yaml
-from header import header
-from codes_of_facults import codes_of_facults
+from .header import header
+from .codes_of_facults import codes_of_facults
 
 
 def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
@@ -16,6 +15,8 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
     uroven_zanoreni = 2
     posledne_id_urovne = {0: 0, 1 : 1}
     result = []
+
+    choices_to_skip = set()
 
     print(input_path)
     with open(input_path, "r", encoding="utf-8") as file:
@@ -61,8 +62,8 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
                 str(posledne_id_urovne[uroven_zanoreni]),
                 str(posledne_id_urovne[uroven_zanoreni - 1]),
                 str(uroven_zanoreni),
-                spec_dict["akreditCZ"],
-                spec_dict["akreditEN"],
+                spec_dict["akreditCZ"] if "akreditCZ" in spec_dict else "",
+                spec_dict["akreditEN"] if "akreditEN" in spec_dict else "",
                 data["faculty_code"],
                 "a",
                 "",
@@ -155,6 +156,10 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
                         "lukas",
                     ]
                 )
+
+            elif "textCZ" in dict or "textEN" in dict:
+                continue
+            
             elif "code" not in dict:
                 name_of_choice, info = next(iter(dict.items()))
                 if name_of_choice == "tv":
@@ -195,33 +200,109 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
                 uroven_zanoreni += 1
                 posledne_id_urovne[uroven_zanoreni] = next(counter)
                 for code_of_subject in info["list"]:
-                    posledne_id_urovne[uroven_zanoreni] = next(counter)
-                    result.append(
-                        [
-                            str(posledne_id_urovne[uroven_zanoreni]),
-                            str(posledne_id_urovne[uroven_zanoreni - 1]),
-                            str(uroven_zanoreni),
-                            "",
-                            "",
-                            data["faculty_code"],
-                            "",
-                            code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
-                            data["faculty_code"],
-                            "" if "profile" not in dict else dict["profile"],
-                            "1",
-                            "",
-                            "",
-                            "" if "ukonceni" not in dict else dict["ukonceni"],
-                            "",
-                            "",
-                            "a",
-                            "",
-                            "",
-                            "",
-                            today.strftime("%d. %m. %Y %H.%M.%S"),
-                            "lukas",
-                        ]
-                    )
+                    if "choice" not in code_of_subject:
+
+                        posledne_id_urovne[uroven_zanoreni] = next(counter)
+                        result.append(
+                            [
+                                str(posledne_id_urovne[uroven_zanoreni]),
+                                str(posledne_id_urovne[uroven_zanoreni - 1]),
+                                str(uroven_zanoreni),
+                                "",
+                                "",
+                                data["faculty_code"],
+                                "",
+                                code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
+                                data["faculty_code"],
+                                "" if "profile" not in dict else dict["profile"],
+                                "1",
+                                "",
+                                "",
+                                "" if "ukonceni" not in dict else dict["ukonceni"],
+                                "",
+                                "",
+                                "a",
+                                "",
+                                "",
+                                "",
+                                today.strftime("%d. %m. %Y %H.%M.%S"),
+                                "lukas",
+                            ]
+                        )
+
+                    else:
+                        name_of_sub_choice, sub_info = next(iter(next((d for d in data["base"] if code_of_subject["choice"] in d), None).items()))
+
+                        choices_to_skip.add(name_of_sub_choice)
+
+                        parts = sub_info["type"].split(":")
+                        if parts[0] == "0":
+                            min_count = ""
+                            min_credits = parts[1]
+                        else:
+                            min_count = parts[0]
+                            min_credits = ""
+
+                        posledne_id_urovne[uroven_zanoreni] = next(counter)
+                        result.append(
+                            [
+                                str(posledne_id_urovne[uroven_zanoreni]),
+                                str(posledne_id_urovne[uroven_zanoreni - 1]),
+                                str(uroven_zanoreni),
+                                sub_info["refnCZ"],
+                                "",
+                                data["faculty_code"],
+                                "",
+                                "",
+                                "",
+                                "",
+                                min_count,
+                                min_credits,
+                                "",
+                                "",
+                                "",
+                                "",
+                                "",
+                                "",
+                                "",
+                                "",
+                                today.strftime("%d. %m. %Y %H.%M.%S"),
+                                "lukas",
+                            ]
+                        )
+                        uroven_zanoreni += 1
+                        posledne_id_urovne[uroven_zanoreni] = next(counter)
+                        
+                        for code_of_subject in sub_info["list"]:
+                        
+                            posledne_id_urovne[uroven_zanoreni] = next(counter)
+                            result.append(
+                                [
+                                    str(posledne_id_urovne[uroven_zanoreni]),
+                                    str(posledne_id_urovne[uroven_zanoreni - 1]),
+                                    str(uroven_zanoreni),
+                                    "",
+                                    "",
+                                    data["faculty_code"],
+                                    "",
+                                    code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
+                                    data["faculty_code"],
+                                    "",
+                                    "1",
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    "",
+                                    today.strftime("%d. %m. %Y %H.%M.%S"),
+                                    "lukas",
+                                ]
+                            )
+                        uroven_zanoreni -= 1                    
                 uroven_zanoreni -= 1
 
         if spec_name == "single":
@@ -267,9 +348,13 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
                         "lukas",
                     ]
                 )
+
+            elif "textCZ" in dict or "textEN" in dict:
+                continue
+            
             elif "code" not in dict:
                 name_of_choice, info = next(iter(dict.items()))
-
+                print(name_of_choice)
                 parts = info["type"].split(":")
                 if parts[0] == "0":
                     min_count = ""
@@ -338,43 +423,43 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
     return result
 
 
-def align_txt(separator: str, file: Path):
-    with open(file, "r", encoding="utf-8") as f:
+# def align_txt(separator: str, file: Path):
+#     with open(file, "r", encoding="utf-8") as f:
 
-        rows = [line.strip().split(separator) for line in f if line.strip()]
+#         rows = [line.strip().split(separator) for line in f if line.strip()]
 
-    num_columns = len(rows[0])
-    col_widths = []
+#     num_columns = len(rows[0])
+#     col_widths = []
 
-    for i in range(num_columns):
+#     for i in range(num_columns):
 
-        max_len = max(len(row[i]) for row in rows)
-        col_widths.append(max_len)
+#         max_len = max(len(row[i]) for row in rows)
+#         col_widths.append(max_len)
 
-    with open(file, "w", encoding="utf-8") as f:
-        for row in rows:
-            formatted_row = []
-            for i, cell in enumerate(row):
+#     with open(file, "w", encoding="utf-8") as f:
+#         for row in rows:
+#             formatted_row = []
+#             for i, cell in enumerate(row):
 
-                formatted_cell = f"{cell:<{col_widths[i]}}"
-                formatted_row.append(formatted_cell)
+#                 formatted_cell = f"{cell:<{col_widths[i]}}"
+#                 formatted_row.append(formatted_cell)
 
-            f.write(separator.join(formatted_row) + "\n")
-
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-OUTPUT_PATH = BASE_DIR / "tests" / "test_prog.csv"
-INPUT_PATH = BASE_DIR / "yamls" / "bc_prog_cz.yaml"
+#             f.write(separator.join(formatted_row) + "\n")
 
 
+# BASE_DIR = Path(__file__).resolve().parent.parent
+# OUTPUT_PATH = BASE_DIR / "tests" / "test_prog.csv"
+# INPUT_PATH = BASE_DIR / "yamls" / "bc_prog_cz.yaml"
 
 
-with open(OUTPUT_PATH, "w", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file, delimiter=";")
 
-    writer.writerow(header)
 
-    writer.writerows(yaml_to_akreditace(
-        INPUT_PATH
-    ))
+# with open(OUTPUT_PATH, "w", newline="", encoding="utf-8") as file:
+#     writer = csv.writer(file, delimiter=";")
+
+#     writer.writerow(header)
+
+#     writer.writerows(yaml_to_akreditace(
+#         INPUT_PATH
+#     ))
 

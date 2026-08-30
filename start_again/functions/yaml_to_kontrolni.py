@@ -4,20 +4,22 @@ from typing import *
 from datetime import datetime
 import itertools
 import yaml
-from header import header
-from codes_of_facults import codes_of_facults
+from .header import header
+from .codes_of_facults import codes_of_facults
 
 
 def yaml_to_kontrolni_csv(
         input_path: Path,
-        specialization,) -> List[List[str]]:
+        specialization) -> List[List[str]]:
 
     today = datetime.now()
 
     counter = itertools.count(start=1)
     uroven_zanoreni = 1
-    posledne_id_urovne = {0: 0}
+    posledne_id_urovne = {0: 0, -1: -1}
     result = []
+
+    choices_to_skip = set()
 
     print(input_path)
     with open(input_path, "r", encoding="utf-8") as file:
@@ -32,7 +34,7 @@ def yaml_to_kontrolni_csv(
             str(posledne_id_urovne[uroven_zanoreni]),
             str(posledne_id_urovne[uroven_zanoreni - 1]),
             str(uroven_zanoreni),
-            data["name_sablona"],
+            data["name_sablona_kontrolni"],
             "",
             data["faculty_code"],
             "a",
@@ -137,6 +139,7 @@ def yaml_to_kontrolni_csv(
             else:
                 min_count = parts[0]
                 min_credits = ""
+            print(input_path)
             result.append(
                 [
                     str(posledne_id_urovne[uroven_zanoreni]),
@@ -165,37 +168,115 @@ def yaml_to_kontrolni_csv(
             )
             uroven_zanoreni += 1
             posledne_id_urovne[uroven_zanoreni] = next(counter)
+            
             for code_of_subject in info["list"]:
-                posledne_id_urovne[uroven_zanoreni] = next(counter)
-                result.append(
-                    [
-                        str(posledne_id_urovne[uroven_zanoreni]),
-                        str(posledne_id_urovne[uroven_zanoreni - 1]),
-                        str(uroven_zanoreni),
-                        "",
-                        "",
-                        data["faculty_code"],
-                        "",
-                        code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
-                        data["faculty_code"],
-                        "",
-                        "1",
-                        "",
-                        "",
-                        "",
-                        "",
-                        "",
-                        "",
-                        "",
-                        "",
-                        "",
-                        today.strftime("%d. %m. %Y %H.%M.%S"),
-                        "lukas",
-                    ]
-                )
+                if "choice" not in code_of_subject:
+
+                    posledne_id_urovne[uroven_zanoreni] = next(counter)
+                    result.append(
+                        [
+                            str(posledne_id_urovne[uroven_zanoreni]),
+                            str(posledne_id_urovne[uroven_zanoreni - 1]),
+                            str(uroven_zanoreni),
+                            "",
+                            "",
+                            data["faculty_code"],
+                            "",
+                            code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
+                            data["faculty_code"],
+                            "",
+                            "1",
+                            "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            today.strftime("%d. %m. %Y %H.%M.%S"),
+                            "lukas",
+                        ]
+                    )
+
+                else:
+                    name_of_sub_choice, sub_info = next(iter(next((d for d in data["base"] if code_of_subject["choice"] in d), None).items()))
+
+                    choices_to_skip.add(name_of_sub_choice)
+
+                    parts = sub_info["type"].split(":")
+                    if parts[0] == "0":
+                        min_count = ""
+                        min_credits = parts[1]
+                    else:
+                        min_count = parts[0]
+                        min_credits = ""
+
+                    posledne_id_urovne[uroven_zanoreni] = next(counter)
+                    result.append(
+                        [
+                            str(posledne_id_urovne[uroven_zanoreni]),
+                            str(posledne_id_urovne[uroven_zanoreni - 1]),
+                            str(uroven_zanoreni),
+                            sub_info["refnCZ"],
+                            "",
+                            data["faculty_code"],
+                            "",
+                            "",
+                            "",
+                            "",
+                            min_count,
+                            min_credits,
+                            "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            "",
+                            today.strftime("%d. %m. %Y %H.%M.%S"),
+                            "lukas",
+                        ]
+                    )
+                    uroven_zanoreni += 1
+                    posledne_id_urovne[uroven_zanoreni] = next(counter)
+                    
+                    for code_of_subject in sub_info["list"]:
+                       
+                        posledne_id_urovne[uroven_zanoreni] = next(counter)
+                        result.append(
+                            [
+                                str(posledne_id_urovne[uroven_zanoreni]),
+                                str(posledne_id_urovne[uroven_zanoreni - 1]),
+                                str(uroven_zanoreni),
+                                "",
+                                "",
+                                data["faculty_code"],
+                                "",
+                                code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
+                                data["faculty_code"],
+                                "",
+                                "1",
+                                "",
+                                "",
+                                "",
+                                "",
+                                "",
+                                "",
+                                "",
+                                "",
+                                "",
+                                today.strftime("%d. %m. %Y %H.%M.%S"),
+                                "lukas",
+                            ]
+                        )
+                    uroven_zanoreni -= 1
+
             uroven_zanoreni -= 1
 
-    if specialization != "":
+    if specialization != "" and specialization != "single":
         uroven_zanoreni = 2
         posledne_id_urovne[uroven_zanoreni] = next(counter)
         #prvy riadok specializacie
@@ -267,8 +348,13 @@ def yaml_to_kontrolni_csv(
                         "lukas",
                     ]
                 )
+
+            elif "textCZ" in dict or "textEN" in dict:
+                continue
+
             elif "code" not in dict:
                 name_of_choice, info = next(iter(dict.items()))
+                
 
                 parts = info["type"].split(":")
                 if parts[0] == "0":
@@ -306,6 +392,7 @@ def yaml_to_kontrolni_csv(
                 uroven_zanoreni += 1
                 posledne_id_urovne[uroven_zanoreni] = next(counter)
                 for code_of_subject in info["list"]:
+                    print(code_of_subject)
                     posledne_id_urovne[uroven_zanoreni] = next(counter)
                     result.append(
                         [
@@ -338,45 +425,45 @@ def yaml_to_kontrolni_csv(
     return result
 
 
-def align_txt(separator: str, file: Path):
-    with open(file, "r", encoding="utf-8") as f:
+# def align_txt(separator: str, file: Path):
+#     with open(file, "r", encoding="utf-8") as f:
 
-        rows = [line.strip().split(separator) for line in f if line.strip()]
+#         rows = [line.strip().split(separator) for line in f if line.strip()]
 
-    num_columns = len(rows[0])
-    col_widths = []
+#     num_columns = len(rows[0])
+#     col_widths = []
 
-    for i in range(num_columns):
+#     for i in range(num_columns):
 
-        max_len = max(len(row[i]) for row in rows)
-        col_widths.append(max_len)
+#         max_len = max(len(row[i]) for row in rows)
+#         col_widths.append(max_len)
 
-    with open(file, "w", encoding="utf-8") as f:
-        for row in rows:
-            formatted_row = []
-            for i, cell in enumerate(row):
+#     with open(file, "w", encoding="utf-8") as f:
+#         for row in rows:
+#             formatted_row = []
+#             for i, cell in enumerate(row):
 
-                formatted_cell = f"{cell:<{col_widths[i]}}"
-                formatted_row.append(formatted_cell)
+#                 formatted_cell = f"{cell:<{col_widths[i]}}"
+#                 formatted_row.append(formatted_cell)
 
-            f.write(separator.join(formatted_row) + "\n")
-
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-OUTPUT_PATH = BASE_DIR / "tests" / "test_prog.csv"
-INPUT_PATH = BASE_DIR / "yamls" / "nmgr_swing_cz.yaml"
-
-specialization = "dev"
+#             f.write(separator.join(formatted_row) + "\n")
 
 
+# BASE_DIR = Path(__file__).resolve().parent.parent
+# OUTPUT_PATH = BASE_DIR / "tests" / "test_prog.csv"
+# INPUT_PATH = BASE_DIR / "yamls" / "nmgr_swing_cz.yaml"
 
-with open(OUTPUT_PATH, "w", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file, delimiter=";")
+# specialization = "dev"
 
-    writer.writerow(header)
 
-    writer.writerows(yaml_to_kontrolni_csv(
-        INPUT_PATH,
-        specialization,
-    ))
+
+# with open(OUTPUT_PATH, "w", newline="", encoding="utf-8") as file:
+#     writer = csv.writer(file, delimiter=";")
+
+#     writer.writerow(header)
+
+#     writer.writerows(yaml_to_kontrolni_csv(
+#         INPUT_PATH,
+#         specialization,
+#     ))
 

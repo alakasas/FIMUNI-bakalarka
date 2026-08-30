@@ -67,8 +67,7 @@ dam:
     refnEN: Advanced mathematics and algorithms
 - sem6:
     type: '0:6'
-    list:
-    - [IA072,IV115,IV131,IV132,IV125]
+    list: [IA072,IV115,IV131,IV132,IV125]
     refnCZ: Volba Semináře
     refnEN: Choice of Seminar
 

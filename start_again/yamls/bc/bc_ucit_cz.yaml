@@ -96,6 +96,7 @@ minor:
 - {code: SBPrip, semester: 6}
 - free:
     semester: 6
+    list: []
     type: '0:14'
     refnCZ: předměty FI s prefixem I nebo P
     refnEN: courses of FI prefixed with I or P

@@ -10,12 +10,12 @@
     "gradCZ": "Absolventi budou moci okamžitě  pracovat jako juniorní programátoři, vývojáři nebo členové testovacích týmů s dostatečně širokými základy pro další odborný a kariérní růst.",
     "descEN": "The focus of the Programming and development bachelor program is design, creation, implementation, and program maintenance technology and in lesser amount also technical equipment of modern computer systems and digitally controlled systems. Graduates of the program will have a fundamental understanding of the whole computer systems life cycle, starting with computer architectures, programming and software engineering, through computer networks and operating systems and ending with the development of embedded systems. This technological view is supported by the necessary mathematical foundations and by an introduction to design principles of secure computer systems. An important feature of the program is the focus on continuous practical verification of attained knowledge, including semestral project and voluntary semester-long internship. The goal of this program is to focus the graduates on the solving the technological (real world) problems.",
     "gradEN": "Graduates are able to immediately work as junior programmers, designers or members of a test team with fundamentals broad enough for following professional and career growth.",
-    "reqs": {
-        "TXT_180KR": null,
-        "TXT_BACHELOR": null,
-        "TXT_ALLCOURSES": null,
-        "TXT_BCINTERNREQ": null
-    },
+    "reqs": [
+        "TXT_180KR",
+        "TXT_BACHELOR",
+        "TXT_ALLCOURSES",
+        "TXT_BCINTERNREQ"
+    ],
     "base": [
         {
             "code": "IB000",
@@ -203,9 +203,6 @@
             "base": [],
             "plan": {
                 "1": [
-                    {
-                        "code": "IB000"
-                    },
                     {
                         "code": "IB000"
                     },

@@ -1,0 +1,904 @@
+{
+    "nameCZ": "Informatika",
+    "nameEN": "Informatics",
+    "trace_status": "ready",
+    "type": "bc",
+    "garantuco": "3366",
+    "garant": "prof. RNDr. Jan Strejček, Ph.D.",
+    "lang": "CZ",
+    "descCZ": "Program je určen pro studenty, kteří chtějí získat základní znalosti v informatice a seznámit se s principy tvorby a používání informačních technologií. Vyjma základní orientace v oboru získají posluchači znalosti a praktické dovednosti, které mohou použít bezprostředně po nástupu do praxe. V rámci povinně volitelných předmětů nabízí studijní program možnost zaměření studia na vybrané základní oblasti informatiky, jako jsou například počítačová grafika, zpracování dat, informační bezpečnost, síťování, umělá inteligence či teorie informatiky, jako disciplíny.",
+    "gradCZ": "Absolventi mohou po ukončení studijního programu nastoupit do praxe jako absolventi bakalářského programu s možností zvyšování kvalifikace a prohloubení konkrétních profesních znalostí realizované podle potřeb zaměstnavatele, případně pokračovat ve studiu magisterských programů zaměřených na informatiku včetně studia teoretické informatiky nebo pokračovat ve studiu magisterských programů jiného zaměření a získat tak perspektivní interdisciplinární znalosti.",
+    "descEN": "This study programme is recommended to students who intend to get fundamental knowledge in informatics and get acquainted with the general principals of making and using information technology. Besides, the basic orientation in the field students will get enough knowledge and practical training to be able to find employment in the field immediately after graduation. The programme offers some options to aim the profile of the education towards selected basic areas of computer science, such as computer graphics, data processing, information security, networking, artificial intelligence, and computer science.",
+    "gradEN": "Graduates may immediately start working on junior IT positions and will be ready to deepen their knowledge according to the needs of their employer. Graduates are also ready to continue their studies in any master degree programme related to informatics or to opt for some other discipline to get interesting interdisciplinary knowledge.",
+    "reqs": [
+        "TXT_180KR",
+        "TXT_BACHELOR",
+        "TXT_VARIANTINF",
+        "TXT_ALLCOURSESVAR"
+    ],
+    "base": [
+        {
+            "code": "IB000",
+            "profile": "Z"
+        },
+        {
+            "code": "IB002",
+            "profile": "Z"
+        },
+        {
+            "code": "IB005",
+            "profile": "Z"
+        },
+        {
+            "code": "IB015",
+            "profile": "Z"
+        },
+        {
+            "code": "IB111",
+            "profile": "Z"
+        },
+        {
+            "code": "MB151",
+            "profile": "P"
+        },
+        {
+            "code": "MB152",
+            "profile": "P"
+        },
+        {
+            "code": "MB153",
+            "profile": "P"
+        },
+        {
+            "code": "MB154",
+            "profile": "P"
+        },
+        {
+            "code": "PB006",
+            "profile": "Z"
+        },
+        {
+            "code": "PB016",
+            "profile": "P"
+        },
+        {
+            "code": "PB111",
+            "profile": "P"
+        },
+        {
+            "code": "PB151",
+            "profile": "P"
+        },
+        {
+            "code": "PB152",
+            "profile": "P"
+        },
+        {
+            "code": "PB152zk",
+            "profile": "P"
+        },
+        {
+            "code": "PB154",
+            "profile": "Z"
+        },
+        {
+            "code": "PB156",
+            "profile": "Z"
+        },
+        {
+            "code": "PV004",
+            "profile": "P"
+        },
+        {
+            "code": "PV080",
+            "profile": "Z"
+        },
+        {
+            "code": "VB001"
+        },
+        {
+            "code": "VB035"
+        },
+        {
+            "code": "VB036"
+        },
+        {
+            "code": "VB000"
+        },
+        {
+            "code": "SBPrip"
+        },
+        {
+            "code": "SBAPR"
+        },
+        {
+            "code": "SOBHA"
+        },
+        {
+            "code": "SZB"
+        },
+        {
+            "choice": "styl"
+        },
+        {
+            "choice": "lang"
+        },
+        {
+            "choice": "core"
+        },
+        {
+            "choice": "tv"
+        }
+    ],
+    "choices": {
+        "styl": {
+            "type": "1:0",
+            "list": [
+                "VB000",
+                "VB000Eng"
+            ],
+            "refnCZ": "Akademické psaní",
+            "refnEN": "Academic writing"
+        },
+        "lang": {
+            "type": "0:3",
+            "list": [
+                "VB035",
+                "VB036",
+                "VV064"
+            ],
+            "refnCZ": "Angličtina",
+            "refnEN": "English"
+        },
+        "core": {
+            "type": "0:9",
+            "list": [
+                {
+                    "code": "*:CORE*",
+                    "nazevCZ": "Předměty s prefixem CORE",
+                    "nazevEN": "Courses with prefix CORE",
+                    "credits": 3
+                }
+            ],
+            "refnCZ": "Společenskovědní a přírodovědní rozhled",
+            "refnEN": "Social science, natural sciences, and humanities background"
+        },
+        "tv": {
+            "type": "0:2",
+            "list": [
+                {
+                    "code": "FSpS:p9*",
+                    "nazevCZ": "Předměty povinné tělesné výchovy",
+                    "nazevEN": "Courses for compulsory physical education",
+                    "credits": 1
+                }
+            ],
+            "refnCZ": "Tělesná výchova",
+            "refnEN": "Physical education"
+        },
+        "prog": {
+            "type": "1:0",
+            "list": [
+                "PB160",
+                "PB161",
+                "PB162",
+                "PB174",
+                "PB178"
+            ],
+            "refnCZ": "Programování",
+            "refnEN": "Programming"
+        },
+        "minorsem": {
+            "type": "0:15",
+            "list": [],
+            "refnCZ": "Minor",
+            "refnEN": "Minor"
+        },
+        "connect": {
+            "type": "0:3",
+            "list": [
+                "PV165",
+                "IV057",
+                "IV109"
+            ],
+            "refnCZ": "Předmět propojující studijní obory Major a Minor.",
+            "refnEN": "Subject interconnecting study fields of Major and Minor."
+        },
+        "openlist": {
+            "type": "0:25",
+            "list": [
+                "MA010",
+                "MA018",
+                "MV008",
+                "IA006",
+                "IV029",
+                "IV100",
+                "IV107",
+                "IV119",
+                "IV126",
+                "PB015",
+                "PB050",
+                "PB095",
+                "PB173",
+                "PV005",
+                "PV017",
+                "PV061",
+                "PV065",
+                "PV090",
+                "PV112",
+                "PV119",
+                "PV123",
+                "PV168",
+                "PV169",
+                "PV170",
+                "PV175",
+                "PV197",
+                "PV210",
+                "PV248",
+                "PV251",
+                "PV281",
+                "PV288",
+                "IB016",
+                "IB030",
+                "IB047",
+                "IB109",
+                "IV109",
+                "IV124",
+                "IV128",
+                "IV130",
+                "PB009",
+                "PB051",
+                "PB138",
+                "PB176",
+                "PV003",
+                "PV056",
+                "PV077",
+                "PV291",
+                "PV165",
+                "PV182",
+                "PV211",
+                "PV254",
+                "PV285",
+                "PV287"
+            ],
+            "refnCZ": "Volba v otevřené informatice",
+            "refnEN": "Choice in open informatics"
+        },
+        "system1": {
+            "type": "1:0",
+            "list": [
+                "PB176",
+                "PB173"
+            ],
+            "refnCZ": "Volba v počítačových systémech",
+            "refnEN": "Choice in computer systems"
+        },
+        "robot": {
+            "type": "1:0",
+            "list": [
+                "PV191",
+                "MA018",
+                "IV109"
+            ],
+            "refnCZ": "Volba v robotice",
+            "refnEN": "Choice in robotics"
+        },
+        "fviz": {
+            "type": "0:2",
+            "list": [
+                "PV160",
+                "PV162"
+            ],
+            "refnCZ": "Volba ve vizuální informatice",
+            "refnEN": "Choice in visual informatics"
+        },
+        "extmath": {
+            "type": "1:0",
+            "list": [
+                "PřF:M3150",
+                "PřF:M3100"
+            ],
+            "refnCZ": "Volba v pokročilé matematice",
+            "refnEN": "Choice in advanced mathematics"
+        }
+    },
+    "variants": [
+        "uni",
+        "major",
+        "minor"
+    ],
+    "spec": {
+        "uni": {
+            "nameCZ": "Jednooborové studium informatiky",
+            "nameEN": "Single-field study of Informatics",
+            "descCZ": "",
+            "recoCZ": "",
+            "descEN": "",
+            "recoEN": "",
+            "focs": [
+                "open",
+                "pssb",
+                "robo",
+                "vizi",
+                "grad",
+                "fnlp",
+                "fundmat"
+            ],
+            "base": [
+                {
+                    "textCZ": "Absolvovat povinné předměty programu.",
+                    "textEN": "Pass all obligatory courses of the program."
+                },
+                {
+                    "code": "IB107",
+                    "profile": "Z"
+                },
+                {
+                    "code": "IB031",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PB007"
+                },
+                {
+                    "choice": "prog"
+                },
+                {
+                    "textCZ": "Splnit podmínky alespoň jednoho povinně volitelného zaměření.",
+                    "textEN": "Fulfil the conditions of at least one focus group."
+                }
+            ],
+            "plan": {
+                "1": [
+                    {
+                        "code": "IB000"
+                    },
+                    {
+                        "code": "IB015"
+                    },
+                    {
+                        "code": "IB111"
+                    },
+                    {
+                        "code": "PB151"
+                    },
+                    {
+                        "code": "PB154"
+                    },
+                    {
+                        "code": "VB035"
+                    },
+                    {
+                        "choice": "tv",
+                        "credits": "1"
+                    }
+                ],
+                "2": [
+                    {
+                        "code": "IB002"
+                    },
+                    {
+                        "code": "MB151"
+                    },
+                    {
+                        "code": "PB111"
+                    },
+                    {
+                        "code": "PB152"
+                    },
+                    {
+                        "code": "PB152zk"
+                    },
+                    {
+                        "code": "PB156"
+                    },
+                    {
+                        "code": "PV004"
+                    },
+                    {
+                        "code": "VB001"
+                    },
+                    {
+                        "code": "VB036"
+                    },
+                    {
+                        "choice": "tv",
+                        "credits": "1"
+                    }
+                ],
+                "3": [
+                    {
+                        "code": "MB152"
+                    },
+                    {
+                        "code": "MB154"
+                    },
+                    {
+                        "code": "PB006"
+                    }
+                ],
+                "4": [
+                    {
+                        "code": "IB005"
+                    },
+                    {
+                        "code": "MB153"
+                    },
+                    {
+                        "code": "PV080"
+                    },
+                    {
+                        "choice": "core",
+                        "credits": "3"
+                    },
+                    {
+                        "choice": "prog"
+                    }
+                ],
+                "5": [
+                    {
+                        "code": "PB016"
+                    },
+                    {
+                        "code": "VB000"
+                    },
+                    {
+                        "code": "SBAPR",
+                        "credits": "5"
+                    },
+                    {
+                        "choice": "core",
+                        "credits": "3"
+                    },
+                    {
+                        "code": "IB107"
+                    },
+                    {
+                        "code": "PB007"
+                    }
+                ],
+                "6": [
+                    {
+                        "code": "SBPrip"
+                    },
+                    {
+                        "code": "SBAPR",
+                        "credits": "5"
+                    },
+                    {
+                        "code": "SOBHA"
+                    },
+                    {
+                        "code": "SZB"
+                    },
+                    {
+                        "choice": "core",
+                        "credits": "3"
+                    },
+                    {
+                        "code": "IB031"
+                    }
+                ]
+            }
+        },
+        "major": {
+            "nameCZ": "Major",
+            "nameEN": "Major",
+            "descCZ": "",
+            "recoCZ": "",
+            "descEN": "",
+            "recoEN": "",
+            "base": [
+                {
+                    "textCZ": "Absolvovat povinné předměty programu.",
+                    "textEN": "Pass all obligatory courses of the program."
+                },
+                {
+                    "textCZ": "Splnit studijní variantu Minor jiného studijního programu.",
+                    "textEN": "Fulfill conditions of Minor of another study program."
+                },
+                {
+                    "choice": "minorsem"
+                },
+                {
+                    "choice": "connect"
+                }
+            ],
+            "plan": {
+                "1": [
+                    {
+                        "code": "IB000"
+                    },
+                    {
+                        "code": "IB015"
+                    },
+                    {
+                        "code": "IB111"
+                    },
+                    {
+                        "code": "PB151"
+                    },
+                    {
+                        "code": "PB154"
+                    },
+                    {
+                        "code": "VB035"
+                    },
+                    {
+                        "choice": "tv",
+                        "credits": "1"
+                    }
+                ],
+                "2": [
+                    {
+                        "code": "IB002"
+                    },
+                    {
+                        "code": "MB151"
+                    },
+                    {
+                        "code": "PB111"
+                    },
+                    {
+                        "code": "PB152"
+                    },
+                    {
+                        "code": "PB152zk"
+                    },
+                    {
+                        "code": "PB156"
+                    },
+                    {
+                        "code": "PV004"
+                    },
+                    {
+                        "code": "VB036"
+                    },
+                    {
+                        "choice": "tv",
+                        "credits": "1"
+                    }
+                ],
+                "3": [
+                    {
+                        "code": "MB152"
+                    },
+                    {
+                        "code": "MB154"
+                    },
+                    {
+                        "code": "PB006"
+                    },
+                    {
+                        "code": "VB001"
+                    },
+                    {
+                        "choice": "core",
+                        "credits": "3"
+                    },
+                    {
+                        "choice": "minorsem"
+                    }
+                ],
+                "4": [
+                    {
+                        "code": "IB005"
+                    },
+                    {
+                        "code": "MB153"
+                    },
+                    {
+                        "code": "PV080"
+                    }
+                ],
+                "5": [
+                    {
+                        "code": "PB016"
+                    },
+                    {
+                        "code": "SBAPR",
+                        "credits": "5"
+                    },
+                    {
+                        "choice": "core",
+                        "credits": "3"
+                    }
+                ],
+                "6": [
+                    {
+                        "code": "VB000"
+                    },
+                    {
+                        "code": "SBPrip"
+                    },
+                    {
+                        "code": "SBAPR",
+                        "credits": "5"
+                    },
+                    {
+                        "code": "SOBHA"
+                    },
+                    {
+                        "code": "SZB"
+                    },
+                    {
+                        "choice": "core",
+                        "credits": "3"
+                    }
+                ]
+            }
+        },
+        "minor": {
+            "nameCZ": "Minor",
+            "nameEN": "Minor",
+            "descCZ": "",
+            "recoCZ": "",
+            "descEN": "",
+            "recoEN": "",
+            "base": [
+                {
+                    "code": "IB000ext",
+                    "profile": "Z"
+                },
+                {
+                    "code": "IB110",
+                    "profile": "Z"
+                },
+                {
+                    "code": "IB113",
+                    "profile": "Z"
+                },
+                {
+                    "code": "IB114",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PB001",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PB153",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PB168",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PV157",
+                    "profile": "Z"
+                },
+                {
+                    "code": "IV130"
+                },
+                {
+                    "code": "IV109"
+                }
+            ],
+            "plan": {
+                "1": [],
+                "2": [],
+                "3": [
+                    {
+                        "code": "IB000ext"
+                    },
+                    {
+                        "code": "IB113"
+                    },
+                    {
+                        "code": "PB001"
+                    }
+                ],
+                "4": [
+                    {
+                        "code": "PB156"
+                    },
+                    {
+                        "code": "PV004"
+                    },
+                    {
+                        "code": "IB114"
+                    },
+                    {
+                        "code": "PB153"
+                    }
+                ],
+                "5": [
+                    {
+                        "code": "PB016"
+                    },
+                    {
+                        "code": "PB168"
+                    },
+                    {
+                        "code": "PV157"
+                    }
+                ],
+                "6": [
+                    {
+                        "code": "SZB"
+                    },
+                    {
+                        "code": "IB110"
+                    },
+                    {
+                        "code": "IV130"
+                    },
+                    {
+                        "code": "IV109"
+                    }
+                ]
+            }
+        },
+        "open": {
+            "nameCZ": "Otevřená informatika",
+            "nameEN": "Open Informatics",
+            "descCZ": "Toto zaměření je doporučeno studentům, kteří se svůj profil chtěji zvolit sami.",
+            "descEN": "This focus is recommended for students who want to choose their own profile.",
+            "base": [
+                {
+                    "choice": "openlist"
+                }
+            ]
+        },
+        "pssb": {
+            "nameCZ": "Počítačové systémy, komunikace a bezpečnost",
+            "nameEN": "Computer Systems, Communication and Security",
+            "descCZ": "Toto zaměření je doporučeno studentům, kteří mají v úmyslu studovat navazující magisterský studijní program Počítačové systémy, komunikace a bezpečnost.",
+            "descEN": "This focus is recommended to students who intend to continue their studies in follow-up Masters' degree program Computer Systems, Communication and Security.",
+            "base": [
+                {
+                    "code": "PV170"
+                },
+                {
+                    "code": "PV065"
+                },
+                {
+                    "code": "PB138"
+                },
+                {
+                    "code": "PV077"
+                },
+                {
+                    "code": "PV005"
+                },
+                {
+                    "code": "IB109"
+                },
+                {
+                    "choice": "system1"
+                }
+            ]
+        },
+        "robo": {
+            "nameCZ": "Robotika",
+            "nameEN": "Robotics",
+            "descCZ": "Toto zaměření je doporučeno studentům, kteří mají zájem o oblast designu a programování HW systémů.",
+            "descEN": "This focus is recommended to students who are interested in the area of design and programming of HW systems.",
+            "base": [
+                {
+                    "code": "PB120"
+                },
+                {
+                    "code": "PV170"
+                },
+                {
+                    "code": "PV194"
+                },
+                {
+                    "code": "PV198"
+                },
+                {
+                    "choice": "robot"
+                }
+            ]
+        },
+        "vizi": {
+            "nameCZ": "Vizuální informatika",
+            "nameEN": "Visual Informatics",
+            "descCZ": "Toto zaměření je doporučeno studentům, kteří mají v úmyslu studovat navazující magisterský studijní program Vizuální informatika.",
+            "descEN": "This focus is recommended to students who intend to continue their studies in follow-up Masters' degree program Visual Informatics.",
+            "base": [
+                {
+                    "code": "PB130"
+                },
+                {
+                    "code": "PB009"
+                },
+                {
+                    "code": "PV112"
+                },
+                {
+                    "code": "PV291"
+                },
+                {
+                    "choice": "fviz"
+                }
+            ]
+        },
+        "grad": {
+            "nameCZ": "Grafický design",
+            "nameEN": "Graphic Design",
+            "descCZ": "Toto zaměření je doporučeno studentům, kteří mají v úmyslu studovat navazující magisterský studijní program Vizuální informatika ve specializaci Grafický design.",
+            "descEN": "This focus is recommended to students who intend to continue their studies in follow-up Masters' degree program Visual Informatics specialized in Graphic Design.",
+            "base": [
+                {
+                    "code": "PB130"
+                },
+                {
+                    "code": "PV123"
+                },
+                {
+                    "code": "PB009"
+                },
+                {
+                    "code": "PV078"
+                },
+                {
+                    "code": "VV035"
+                },
+                {
+                    "code": "PV066"
+                },
+                {
+                    "code": "PV291"
+                },
+                {
+                    "code": "PV084"
+                }
+            ]
+        },
+        "fnlp": {
+            "nameCZ": "Zpracování přirozeného jazyka",
+            "nameEN": "Natural Language Processing",
+            "descCZ": "Toto zaměření je doporučeno studentům, kteří mají v úmyslu studovat navazující magisterský studijní program Umělá inteligence a zpracování dat ve specializaci Zpracování přirozeného jazyka.",
+            "descEN": "This focus is recommended to students who intend to continue their studies in follow-up Masters' degree program Artificial Intelligence and Data Processing specialized in Natural Language Processing.",
+            "base": [
+                {
+                    "code": "IV161"
+                },
+                {
+                    "code": "IB030"
+                },
+                {
+                    "code": "IB047"
+                },
+                {
+                    "code": "PB095"
+                },
+                {
+                    "code": "PB106"
+                },
+                {
+                    "code": "PV173"
+                }
+            ]
+        },
+        "fundmat": {
+            "nameCZ": "Fundamenty matematiky",
+            "nameEN": "Fundaments of mathematics",
+            "descCZ": "Při volbě tohoto zaměření není třeba absolvovat povinné předměty programu s prefixem MB151 a MB152. Toto zaměření lze doporučit studentům, kteří mají v úmyslu studovat navazující magisterský studijní program Teoretická informatika nebo studijní program Umělá inteligence a zpracování dat.",
+            "descEN": "When selecting this option, the obligation of courses with prefixes MB151 and MB152 is cancelled. This focus is recommended to students who intend to continue their studies in follow-up Masters' degree program Theoretical Computer Science or follow-up Masters' degree program Artificial Intelligence and Data Processing.",
+            "base": [
+                {
+                    "code": "PřF:M1110"
+                },
+                {
+                    "code": "PřF:M2110"
+                },
+                {
+                    "code": "PřF:M1100"
+                },
+                {
+                    "code": "PřF:M2100"
+                },
+                {
+                    "code": "PřF:M2150"
+                },
+                {
+                    "choice": "extmath"
+                }
+            ]
+        }
+    }
+}

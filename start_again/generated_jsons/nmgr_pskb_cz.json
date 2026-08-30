@@ -1,0 +1,403 @@
+{
+    "nameCZ": "Počítačové systémy, komunikace a bezpečnost",
+    "nameEN": "Computer Systems, Communication and Security",
+    "trace_status": "draft - add plan for Cagliari",
+    "type": "nmgr",
+    "garantuco": "344",
+    "garant": "prof. RNDr. Václav Matyáš, M.Sc., Ph.D.",
+    "lang": "CZ",
+    "descCZ": "Program Počítačové systémy, komunikace a bezpečnost umožní dobře pochopit architektury, principy, metody navrhování a provozu bezpečných počítačových systémů se zohledněním hardwarových i softwarových aspektů, včetně síťové komunikace. Absolvent získá také v jedné ze zvolených specializací oboru hlubší znalosti.",
+    "gradCZ": "Absolvent programu bude připraven na navrhování a zajištění provozu bezpečných počítačových systémů se zohledněním hardwarových i softwarových aspektů, včetně síťové komunikace. Absolvent specializace Hardwarové systémy bude připraven navrhovat řešení praktických problémů s využitím počítačového hardwaru, tvořivě upravovat hardwarové systémy a nasazovat je, najde uplatnění mj. v pozicích: Vývojář vestavěných systémů; Návrhář a analytik hardwarových systémů; Programátor jednočipových řadičů. Absolvent specializace Softwarové systémy bude schopen zastávat různé role (např. Vývojář systémového softwaru; Vývojář podnikových systémů; Systémový inženýr pro cloud) v IT odděleních podílejících se na vývoji a provozu informačních systémů a při využívání IT pro činnost organizací. Absolventi specializace Informační bezpečnost najdou uplatnění ve společnostech vyvíjejících či dodávajících systémy zohledňující bezpečnostní požadavky, ale i při pokročilé správě a provozu takových systémů, mj. v pozicích: Vývojář bezpečnostního softwaru nebo hardwaru; Analytik bezpečnosti a zranitelnosti systémů; Specialista na testování a hodnocení bezpečnosti systémů či Specialista pro reakce na bezpečnostní incidenty. Absolvent specializace Počítačové sítě a komunikace bude schopen působit mj. jako Síťový analytik; Síťový inženýr; Inženýr síťových aplikací.",
+    "descEN": "The study program Computer Systems, Communications and Security provides a solid understanding of architectures, principles, design methods and operations of secure computer systems, respecting both hardware and software aspects, including network communications. The graduate will also gain deeper knowledge in of the selected specializations of the programme.",
+    "gradEN": "Program graduate will be prepared to design and maintain operations of secure computer systems with respect to both hardware and software aspects, including network communications. Graduate in the specialization Hardware Systems will be prepared to design solutions to practical problems with the use of computer hardware, to creatively adjust hardware systems and to deploy them, working in positions such as Embedded systems developer; Hardware systems designer and analyst; Onechip controllers programmer. Graduate in the specialization Software Systems will be ready to take various roles (e.g., System software developer; Enterprise system developer or Cloud system engineer) in the IT departments taking part in the development and operations of information systems and in the use of IT for support of organizations. Graduates of the specialization Information Security will be able to work in organizations developing or providing systems respecting security requirements, but also in advanced management and operations of such systems, in positions like Security software or hardware developer; Systems security and vulnerability analyst; Systems security testing and evaluation specialist or Security incident response specialist. Graduate on the specialization Computer Networks and Communications will be able to work, for example, as Network analyst; Network engineer or Network applications engineer.",
+    "reqs": [
+        "TXT_120KR",
+        "TXT_MASTER",
+        "TXT_ALLCOURSESSPEC",
+        "TXT_SPECCHOICE"
+    ],
+    "base": [
+        {
+            "code": "IA174",
+            "profile": "Z"
+        },
+        {
+            "code": "PA191",
+            "profile": "P"
+        },
+        {
+            "code": "PV079",
+            "profile": "P"
+        },
+        {
+            "code": "MV013"
+        },
+        {
+            "code": "SOBHA"
+        },
+        {
+            "code": "SZMGR"
+        },
+        {
+            "code": "SDIPR"
+        },
+        {
+            "choice": "stat"
+        },
+        {
+            "choice": "mat"
+        },
+        {
+            "choice": "inf"
+        },
+        {
+            "choice": "hws"
+        }
+    ],
+    "choices": {
+        "stat": {
+            "type": "1:0",
+            "list": [
+                {
+                    "code": "MV013",
+                    "profile": "Z"
+                },
+                {
+                    "code": "MA012",
+                    "profile": "Z"
+                }
+            ],
+            "refnCZ": "Statistika",
+            "refnEN": "Statistics"
+        },
+        "mat": {
+            "type": "2:0",
+            "list": [
+                {
+                    "code": "IV111",
+                    "profile": "P"
+                },
+                "MA007",
+                {
+                    "code": "MA010",
+                    "profile": "P"
+                },
+                "MA015",
+                "MA018",
+                "MA026"
+            ],
+            "refnCZ": "Matematika",
+            "refnEN": "Math"
+        },
+        "inf": {
+            "type": "1:0",
+            "list": [
+                "IA008",
+                "IA066",
+                "IA101",
+                "IA159",
+                "IA169",
+                "IA267",
+                "IV003",
+                "PV021"
+            ],
+            "refnCZ": "Teorie Informatiky",
+            "refnEN": "Theory of Informatics"
+        },
+        "hws": {
+            "type": "2:0",
+            "list": [
+                "PA192",
+                "PV198",
+                "PV286"
+            ],
+            "refnCZ": "Hardwarové systémy",
+            "refnEN": "Hardware Systems"
+        },
+        "chipchoice": {
+            "type": "1:0",
+            "list": [
+                "PA175",
+                "PA190"
+            ],
+            "refnCZ": "Digitální systémy",
+            "refnEN": "Digital Systems"
+        },
+        "swchoice": {
+            "type": "2:0",
+            "list": [
+                "PA039",
+                "PA200",
+                "PA234",
+                "PV293"
+            ],
+            "refnCZ": "Výpočetní infrastruktury",
+            "refnEN": "Computational Infrastructures"
+        },
+        "swprog": {
+            "type": "1:0",
+            "list": [
+                "PA165",
+                "PV179",
+                "PV281"
+            ],
+            "refnCZ": "Programování",
+            "refnEN": "Programming"
+        },
+        "secchoice": {
+            "type": "1:0",
+            "list": [
+                "PA211",
+                "PA192",
+                "PV285"
+            ],
+            "refnCZ": "Bezpečnost",
+            "refnEN": "Security"
+        },
+        "hwprog": {
+            "type": "0:4",
+            "list": [
+                "PA164",
+                "PA165",
+                "PA228",
+                "PV179",
+                "PV197",
+                "PV260"
+            ],
+            "refnCZ": "Programování",
+            "refnEN": "Programming"
+        },
+        "compinfra": {
+            "type": "1:0",
+            "list": [
+                "PA039",
+                "PA234"
+            ],
+            "refnCZ": "Výpočetní infrastruktury",
+            "refnEN": "Computational Infrastructures"
+        },
+        "netchoice": {
+            "type": "1:0",
+            "list": [
+                "PV285",
+                "PA232",
+                "PV280"
+            ],
+            "refnCZ": "Bezpečnost pro sítě",
+            "refnEN": "Security for networks"
+        }
+    },
+    "spec": {
+        "hw": {
+            "nameCZ": "Ekosystémy vývoje čipů",
+            "nameEN": "Chip Development Ecosystems",
+            "descCZ": "Specializace Ekosystémy vývoje čipů poskytuje specifické znalosti pro práci s programovatelnými strukturami rozšiřujícími se na paralelní a distribuované systémy, počítačové sítě a kryptografii. Výuka zdůrazňuje rovnováhu kurzů poskytujících potřebný teoretický základ a kurzů zaměřených na praktické dovednosti, ve kterých se studenti podílejí na návrhu, implementaci, analýze, testování a provozu vestavěných systémů. Nedílnou součástí studia je rovněž práce na projektu s malým týmem zaměřeným na experimentální a prototypová řešení zajímavých problémů spojených s řešením praktických problémů vyplývajících z výzkumné a vývojové činnosti fakulty.",
+            "recoCZ": "",
+            "descEN": "Specialization Chip Development Ecosystems provides specific knowledge to work with programmable structures extending into parallel and distributed systems, computer networks and cryptography. Teaching emphasizes the balance of courses providing the necessary theoretical basis and courses focusing on practical skills that are involved in the design, implementation, analysis, testing and operation of embedded systems. An integral part of the study is also working on a project with a small team and oriented towards experimental and prototype solutions to interesting problems associated with the solution of practical problems arising from research and development activities of the faculty.",
+            "recoEN": "",
+            "base": [
+                {
+                    "code": "PB170",
+                    "profile": "P"
+                },
+                {
+                    "code": "PB171",
+                    "profile": "P"
+                },
+                {
+                    "code": "PA121"
+                },
+                {
+                    "code": "PA122"
+                },
+                {
+                    "code": "PA174",
+                    "profile": "P"
+                },
+                {
+                    "code": "PA176",
+                    "profile": "P"
+                },
+                {
+                    "code": "PV200"
+                },
+                {
+                    "code": "PA221"
+                },
+                {
+                    "code": "PV191",
+                    "profile": "P"
+                },
+                {
+                    "code": "PřF:F8118"
+                },
+                {
+                    "code": "MA018"
+                },
+                {
+                    "code": "IV111"
+                },
+                {
+                    "code": "PV286"
+                },
+                {
+                    "code": "PV198"
+                },
+                {
+                    "choice": "chipchoice"
+                }
+            ]
+        },
+        "sw": {
+            "nameCZ": "Softwarové systémy",
+            "nameEN": "Software Systems",
+            "descCZ": "Specializace Softwarové systémy orientuje absolventa na znalosti a dovednosti potřebné ve všech etapách vývoje a úprav rozsáhlých softwarových systémů, zejména informačních systémů. Důraz je kladen na znalosti potřebné pro návrh a vývoj systémů s nasazenými moderními softwarovými technologiemi.",
+            "recoCZ": "",
+            "descEN": "Specialization Software Systems will lead the graduate to knowledge and skills necessary in all stages of development and changes in extensive software systems, especially information systems. Emphasis is set on knowledge necessary at the design and development of systems with on deployed modern software technologies.",
+            "recoEN": "",
+            "base": [
+                {
+                    "code": "PA017",
+                    "profile": "P"
+                },
+                {
+                    "code": "PA103",
+                    "profile": "P"
+                },
+                {
+                    "code": "PA152",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PA160",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PV217",
+                    "profile": "P"
+                },
+                {
+                    "code": "PV258",
+                    "profile": "P"
+                },
+                {
+                    "code": "PV260"
+                },
+                {
+                    "code": "IV003"
+                },
+                {
+                    "code": "PA165"
+                },
+                {
+                    "choice": "swchoice"
+                },
+                {
+                    "choice": "swprog"
+                }
+            ]
+        },
+        "sec": {
+            "nameCZ": "Informační bezpečnost",
+            "nameEN": "Information Security",
+            "descCZ": "Specializace Informační bezpečnost se zaměřuje na oblasti bezpečnosti počítačových systémů a sítí, kryptografie a jejich aplikací. Cílem je připravit takového absolventa, který bude schopen pracovat v řadě úloh, které jsou rozhodující pro zajištění bezpečnosti profilů specifických pro IT (např. směrem ke kryptografii, technologickým aspektům nebo řízení bezpečnosti). Studium nad rámec společného základu a specializace je ponecháno na volbě studenta.",
+            "recoCZ": "",
+            "descEN": "Specialization Information Security focuses on areas of security in computer systems and networks, cryptography and its applications. The aim is to prepare such a graduate who will be able to work in a variety of roles critical to ensure security of ICTs – specific profiling (e.g., toward cryptography, technological aspects or security management) beyond a common basis of field of study is left to the choice of the student.",
+            "recoEN": "",
+            "base": [
+                {
+                    "code": "PV181",
+                    "profile": "P"
+                },
+                {
+                    "code": "PV204",
+                    "profile": "P"
+                },
+                {
+                    "code": "PA197"
+                },
+                {
+                    "code": "PA193",
+                    "profile": "P"
+                },
+                {
+                    "code": "PV286",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PA018",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PA168",
+                    "profile": "Z"
+                },
+                {
+                    "code": "IV111"
+                },
+                {
+                    "code": "IA159"
+                },
+                {
+                    "code": "PA211"
+                },
+                {
+                    "choice": "secchoice"
+                },
+                {
+                    "choice": "hwprog"
+                }
+            ]
+        },
+        "net": {
+            "nameCZ": "Počítačové sítě a komunikace",
+            "nameEN": "Computer Networks and Communications",
+            "descCZ": "Specializace Počítačové sítě a komunikace je zaměřená na získání pokročilých znalostí architektur, principů operací a zásad provozu počítačových sítí. Obor je koncipován tak, aby uspokojil jak zájemce o prakticky orientované pokročilé informace a znalosti z oblasti počítačových sítí a jejich aplikací, tak i zájemce o hlubší seznámení s teoretickými základy oboru a studium počítačových sítí jako speciálního případu distribuovaných systémů. Kromě znalostí v oblasti počítačových sítí student získá během studia znalosti o bezpečnosti, principy práce s multimediálními daty, základní znalosti v oblasti paralelních systémů a nezbytné teoretické zázemí.",
+            "recoCZ": "",
+            "descEN": "Computer Networks and Communications specialization focuses on acquiring advanced knowledge of architectures, operation principles, and principles of operation of computer networks. The field is conceived to satisfy both those interested in practically oriented advanced information and knowledge in the field of computer networks and their applications, as well as those interested in deeper acquaintance with the theoretical fundaments of the field and the study of computer networks as a special case of distributed systems. In addition to knowledge of computer networks, the student acquires knowledge of security, principles of working with multimedia data, basic knowledge of parallel systems and necessary theoretical background.",
+            "recoEN": "",
+            "base": [
+                {
+                    "code": "PA053",
+                    "profile": "P"
+                },
+                {
+                    "code": "PA151",
+                    "profile": "P"
+                },
+                {
+                    "code": "PA160",
+                    "profile": "P"
+                },
+                {
+                    "code": "PA197"
+                },
+                {
+                    "code": "PV169",
+                    "profile": "P"
+                },
+                {
+                    "code": "PV188",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PV284",
+                    "profile": "P"
+                },
+                {
+                    "code": "PV301",
+                    "profile": "P"
+                },
+                {
+                    "choice": "compinfra"
+                },
+                {
+                    "choice": "netchoice"
+                },
+                {
+                    "choice": "hwprog"
+                }
+            ]
+        }
+    }
+}

@@ -57,6 +57,8 @@ gradEN: The graduates of this study programme are equipped for the position of a
   a deployment (or DevOps) engineer (in case of the Deployment and operations of software
   systems), including leading roles within software development teams.
 reqs: [TXT_120KR,TXT_MASTER,TXT_ALLCOURSESSPEC,TXT_SPECCHOICE,TXT_NMGRINTERNREQ_OUR]
+specializations: ["dev","ops"]
+
 base:
 - {code: PA015, profile: Z, semester: 1}
 - {code: PA017, profile: P, semester: 3}
@@ -133,7 +135,7 @@ dev:
     - {code: PA179, profile: P}
     - {code: PA187, profile: P}
     refnCZ: Řízení vývoje
-    refnEN: Management of Development}
+    refnEN: Management of Development
 
 - securitydev:
     semester: 2
@@ -142,7 +144,7 @@ dev:
       - {code: PV286, profile: P}
       - {code: PV017, profile: P}
     refnCZ: Bezpečný kód
-    refnEN: Secure Code}
+    refnEN: Secure Code
 
 - ui: 
     semester: 3
@@ -152,7 +154,7 @@ dev:
     - {code: PV252, profile: P}
     - {code: PV182, profile: P}
     refnCZ: Uživatelská rozhraní
-    refnEN: User Interfaces}
+    refnEN: User Interfaces
 
 #---------------
 ops:   

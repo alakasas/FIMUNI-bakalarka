@@ -6,6 +6,9 @@ type: bc
 garantuco: '3366'
 garant: prof. RNDr. Jan Strejček, Ph.D.
 lang: CZ
+name_sablona_kontrolni: B-PVA ProgramovĂˇnĂ­ a vĂ˝voj aplikacĂ­ - 2025/2026
+name_sablona_akreditace: Programování a vývoj aplikací [B0613A140004]
+faculty_code: 1433
 descCZ: Program je určen pro studenty, kteří chtějí získat základní znalosti v informatice
   a seznámit se s principy tvorby a používání informačních technologií. Vyjma základní
   orientace v oboru získají posluchači znalosti a praktické dovednosti, které mohou
@@ -32,202 +35,178 @@ gradEN: Graduates may immediately start working on junior IT positions and will 
   are also ready to continue their studies in any master degree programme related
   to informatics or to opt for some other discipline to get interesting interdisciplinary
   knowledge.
-reqs:
-- TXT_180KR
-- TXT_BACHELOR
-- TXT_VARIANTINF
-- TXT_ALLCOURSESVAR
+reqs: [TXT_180KR, TXT_BACHELOR, TXT_VARIANTINF, TXT_ALLCOURSESVAR]
 base:
-- code: IB000
-  profile: Z
-- code: IB002
-  profile: Z
-- code: IB005
-  profile: Z
-- code: IB015
-  profile: Z
-- code: IB111
-  profile: Z
-- code: MB151
-  profile: P
-- code: MB152
-  profile: P
-- code: MB153
-  profile: P
-- code: MB154
-  profile: P
-- code: PB006
-  profile: Z
-- code: PB016
-  profile: P
-- code: PB111
-  profile: P
-- code: PB151
-  profile: P
-- code: PB152
-  profile: P
-- code: PB152zk
-  profile: P
-- code: PB154
-  profile: Z
-- code: PB156
-  profile: Z
-- code: PV004
-  profile: P
-- code: PV080
-  profile: Z
-- code: VB001
-- code: SBPrip
-- code: SBAPR
-- choice: styl
-- choice: lang
-- choice: core
-- choice: tv
-- code: SOBHA
-- code: SZB
-choices:
-  minorsem:
-    type: '0:15'
-    refnCZ: Minor
-    refnEN: Minor
-  connect:
-    type: '0:3'
-    list:
-    - PV165
-    - IV057
-    - IV109
-    refnCZ: Předmět propojující studijní obory Major a Minor.
-    refnEN: Subject interconnecting study fields of Major and Minor.
-  lang:
-    type: '0:3'
-    list:
-    - VB035
-    - VB036
-    - VV064
-    refnCZ: Angličtina
-    refnEN: English
-  styl:
+- {code: IB000, profile: Z, semester: "uni:1 major:1"}
+- {code: IB002, profile: Z, semester: "uni:2 major:2"}
+- {code: IB005, profile: Z, semester: "uni:4 major:4"}
+- {code: IB015, profile: Z, semester: "uni:1 major:1"}
+- {code: IB111, profile: Z, semester: "uni:1 major:1"}
+- {code: MB151, profile: P, semester: "uni:2 major:2"}
+- {code: MB152, profile: P, semester: "uni:3 major:3"}
+- {code: MB153, profile: P, semester: "uni:4 major:4"}
+- {code: MB154, profile: P, semester: "uni:3 major:3"}
+- {code: PB006, profile: Z, semester: "uni:3 major:3"}
+- {code: PB016, profile: P, semester: "uni:5 major:5 minor:5"}
+- {code: PB111, profile: P, semester: "uni:2 major:2"}
+- {code: PB151, profile: P, semester: "uni:1 major:1"}
+- {code: PB152, profile: P, semester: "uni:2 major:2"}
+- {code: PB152zk, profile: P, semester: "uni:2 major:2"}
+- {code: PB154, profile: Z, semester: "uni:1 major:1"}
+- {code: PB156, profile: Z, semester: "uni:2 major:2 minor:4"}
+- {code: PV004, profile: P, semester: "uni:2 major:2 minor:4"}
+- {code: PV080, profile: Z, semester: "uni:4 major:4"}
+- {code: VB001, semester: "uni:2 major:3"}
+- {code: VB035, semester: "uni:1 major:1"}
+- {code: VB036, semester: "uni:2 major:2"}
+- {code: VB000, semester: "uni:5 major:6"}
+- {code: SBPrip, semester: "uni:6 major:6"}
+- {code: SBAPR, semester: "uni:5,6/5,5 major:5,6/5,5"}
+- {code: SOBHA, semester: "uni:6 major:6"}
+- {code: SZB, semester: "uni:6 major:6 minor:6"}
+- styl:
     type: '1:0'
-    list:
-    - VB000
-    - VB000Eng
+    list: [VB000, VB000Eng]
     refnCZ: Akademické psaní
     refnEN: Academic writing
-  prog:
-    type: '1:0'
-    list:
-    - PB160
-    - PB161
-    - PB162
-    - PB174
-    - PB178
-    refnCZ: Programování
-    refnEN: Programming
-  fviz:
-    type: '0:2'
-    list:
-    - PV160
-    - PV162
-    refnCZ: Volba ve vizuální informatice
-    refnEN: Choice in visual informatics
-  system1:
-    type: '1:0'
-    list:
-    - PB176
-    - PB173
-    refnCZ: Volba v počítačových systémech
-    refnEN: Choice in computer systems
-  robot:
-    type: '1:0'
-    list:
-    - PV191
-    - MA018
-    - IV109
-    refnCZ: Volba v roboticeMinor
-    refnEN: Choice in robotics
-  core:
+- lang:
+    type: '0:3'
+    list: [VB035, VB036, VV064]
+    refnCZ: Angličtina
+    refnEN: English
+- core:
     type: '0:9'
-    list:
-    - code: "*:CORE*"
-      nazevCZ: Předměty s prefixem CORE
-      nazevEN: Courses with prefix CORE
-      credits: 3
+    semester: "uni:4,5,6/3,3,3 major:3,5,6/3,3,3"
+    list: [{code: "*:CORE*", nazevCZ: Předměty s prefixem CORE, nazevEN: Courses with prefix CORE, credits: 3}]
     refnCZ: Společenskovědní a přírodovědní rozhled
     refnEN: Social science, natural sciences, and humanities background
-  tv:
+- tv:
     type: '0:2'
-    list:
-    - code: FSpS:p9*
-      nazevCZ: Předměty povinné tělesné výchovy
-      nazevEN: Courses for compulsory physical education
-      credits: 1
+    semester: "uni:1,2/1,1 major:1,2/1,1"
+    list: [{code: "FSpS:p9*", nazevCZ: Předměty povinné tělesné výchovy, nazevEN: Courses for compulsory physical education, credits: 1}]
     refnCZ: Tělesná výchova
     refnEN: Physical education
-  extmath:
+
+uni:
+- textCZ: Absolvovat povinné předměty programu.
+  textEN: Pass all obligatory courses of the program.
+- {code: IB107, profile: Z, semester: 5}
+- {code: IB031, profile: Z, semester: 6}
+- {code: PB007, semester: 5}
+- prog:
     type: '1:0'
-    list:
-    - PřF:M3150
-    - PřF:M3100
-    refnCZ: Volba v pokročilé matematice
-    refnEN: Choice in advanced mathematics
-  openlist:
+    semester: 4
+    list: [PB160, PB161, PB162, PB174, PB178]
+    refnCZ: Programování
+    refnEN: Programming
+- textCZ: Splnit podmínky alespoň jednoho povinně volitelného zaměření.
+  textEN: Fulfil the conditions of at least one focus group.
+
+major:
+- textCZ: Absolvovat povinné předměty programu.
+  textEN: Pass all obligatory courses of the program.
+- textCZ: Splnit studijní variantu Minor jiného studijního programu.
+  textEN: Fulfill conditions of Minor of another study program.
+- minorsem:
+    type: '0:15'
+    list: []
+    semester: 3
+    refnCZ: Minor
+    refnEN: Minor
+- connect:
+    type: '0:3'
+    list: [PV165, IV057, IV109]
+    refnCZ: Předmět propojující studijní obory Major a Minor.
+    refnEN: Subject interconnecting study fields of Major and Minor.
+
+minor:
+- {code: IB000ext, profile: Z, semester: 3}
+- {code: IB110, profile: Z, semester: 6}
+- {code: IB113, profile: Z, semester: 3}
+- {code: IB114, profile: Z, semester: 4}
+- {code: PB001, profile: Z, semester: 3}
+- {code: PB153, profile: Z, semester: 4}
+- {code: PB168, profile: Z, semester: 5}
+- {code: PV157, profile: Z, semester: 5}
+- {code: IV130, semester: 6}
+- {code: IV109, semester: 6}
+
+open:
+- openlist:
     type: '0:25'
-    list:
-    - MA010
-    - MA018
-    - MV008
-    - IA006
-    - IV029
-    - IV100
-    - IV107
-    - IV119
-    - IV126
-    - PB015
-    - PB050
-    - PB095
-    - PB173
-    - PV005
-    - PV017
-    - PV061
-    - PV065
-    - PV090
-    - PV112
-    - PV119
-    - PV123
-    - PV168
-    - PV169
-    - PV170
-    - PV175
-    - PV197
-    - PV210
-    - PV248
-    - PV251
-    - PV281
-    - PV288
-    - IB016
-    - IB030
-    - IB047
-    - IB109
-    - IV109
-    - IV124
-    - IV128
-    - IV130
-    - PB009
-    - PB051
-    - PB138
-    - PB176
-    - PV003
-    - PV056
-    - PV077
-    - PV291
-    - PV165
-    - PV182
-    - PV211
-    - PV254
-    - PV285
-    - PV287
+    list: [MA010, MA018, MV008, IA006, IV029, IV100, IV107, IV119, IV126, PB015,
+      PB050, PB095, PB173, PV005, PV017, PV061, PV065, PV090, PV112, PV119, PV123,
+      PV168, PV169, PV170, PV175, PV197, PV210, PV248, PV251, PV281, PV288, IB016,
+      IB030, IB047, IB109, IV109, IV124, IV128, IV130, PB009, PB051, PB138, PB176,
+      PV003, PV056, PV077, PV291, PV165, PV182, PV211, PV254, PV285, PV287]
     refnCZ: Volba v otevřené informatice
     refnEN: Choice in open informatics
+
+pssb:
+- {code: PV170}
+- {code: PV065}
+- {code: PB138}
+- {code: PV077}
+- {code: PV005}
+- {code: IB109}
+- system1:
+    type: '1:0'
+    list: [PB176, PB173]
+    refnCZ: Volba v počítačových systémech
+    refnEN: Choice in computer systems
+
+robo:
+- {code: PB120}
+- {code: PV170}
+- {code: PV194}
+- {code: PV198}
+- robot:
+    type: '1:0'
+    list: [PV191, MA018, IV109]
+    refnCZ: Volba v robotice
+    refnEN: Choice in robotics
+
+vizi:
+- {code: PB130}
+- {code: PB009}
+- {code: PV112}
+- {code: PV291}
+- fviz:
+    type: '0:2'
+    list: [PV160, PV162]
+    refnCZ: Volba ve vizuální informatice
+    refnEN: Choice in visual informatics
+
+grad:
+- {code: PB130}
+- {code: PV123}
+- {code: PB009}
+- {code: PV078}
+- {code: VV035}
+- {code: PV066}
+- {code: PV291}
+- {code: PV084}
+
+fnlp:
+- {code: IV161}
+- {code: IB030}
+- {code: IB047}
+- {code: PB095}
+- {code: PB106}
+- {code: PV173}
+
+fundmat:
+- {code: PřF:M1110}
+- {code: PřF:M2110}
+- {code: PřF:M1100}
+- {code: PřF:M2100}
+- {code: PřF:M2150}
+- extmath:
+    type: '1:0'
+    list: [PřF:M3150, PřF:M3100]
+    refnCZ: Volba v pokročilé matematice
+    refnEN: Choice in advanced mathematics
+
 variants:
 - uni
 - major
@@ -240,76 +219,6 @@ spec:
     recoCZ: ''
     descEN: ''
     recoEN: ''
-    base:
-    - textCZ: Absolvovat povinné předměty programu.
-      textEN: Pass all obligatory courses of the program.
-    - code: IB107
-      profile: Z
-    - code: IB031
-      profile: Z
-    - code: PB007
-    - choice: prog
-    - textCZ: Splnit podmínky alespoň jednoho povinně volitelného zaměření.
-      textEN: Fulfil the conditions of at least one focus group.
-    plan:
-      '1':
-      - code: IB000
-      - code: IB111
-      - code: IB015
-      - code: PB151
-      - code: PB154
-      - code: VB035
-      - choice: tv
-        credits: 1
-      '2':
-      - code: MB151
-      - code: PB111
-      - code: PB152
-      - code: PB152zk
-      - code: PB156
-      - code: IB002
-      - code: PV004
-      - code: VB036
-      - code: VB001
-      - choice: tv
-        credits: 1
-      '3':
-      - code: MB152
-      - code: MB154
-      - code: PB006
-      - textCZ: Předměty povinně volitelného zaměření
-        textEN: Courses of selected focus group
-      '4':
-      - code: MB153
-      - code: IB005
-      - code: PV080
-      - choice: prog
-      - choice: core
-        credits: 3
-      - textCZ: Předměty povinně volitelného zaměření
-        textEN: Courses of selected focus group
-      '5':
-      - code: PB007
-      - code: IB107
-      - code: PB016
-      - code: VB000
-      - code: SBAPR
-        credits: 5
-      - choice: core
-        credits: 3
-      - textCZ: Předměty povinně volitelného zaměření
-        textEN: Courses of selected focus group
-      '6':
-      - code: IB031
-      - code: SBPrip
-      - code: SBAPR
-        credits: 5
-      - code: SOBHA
-      - code: SZB
-      - choice: core
-        credits: 3
-      - textCZ: Předměty povinně volitelného zaměření
-        textEN: Courses of selected focus group
     focs:
     - open
     - pssb
@@ -325,62 +234,6 @@ spec:
     recoCZ: ''
     descEN: ''
     recoEN: ''
-    base:
-    - textCZ: Absolvovat povinné předměty programu.
-      textEN: Pass all obligatory courses of the program.
-    - textCZ: Splnit studijní variantu Minor jiného studijního programu.
-      textEN: Fulfill conditions of Minor of another study program.
-    plan:
-      '1':
-      - code: IB000
-      - code: IB111
-      - code: IB015
-      - code: PB151
-      - code: PB154
-      - code: VB035
-      - choice: tv
-        credits: 1
-      '2':
-      - code: MB151
-      - code: PB111
-      - code: PB152
-      - code: PB152zk
-      - code: PB156
-      - code: IB002
-      - code: PV004
-      - code: VB036
-      - choice: tv
-        credits: 1
-      '3':
-      - code: MB152
-      - code: MB154
-      - code: PB006
-      - code: VB001
-      - choice: core
-        credits: 3
-      - choice: minorsem
-      '4':
-      - code: MB153
-      - code: IB005
-      - code: PV080
-      - choice: minorsem
-      '5':
-      - code: SBAPR
-        credits: 5
-      - code: PB016
-      - choice: core
-        credits: 3
-      - choice: minorsem
-      '6':
-      - code: VB000
-      - code: SBPrip
-      - code: SBAPR
-        credits: 5
-      - code: SOBHA
-      - code: SZB
-      - choice: core
-        credits: 3
-      - choice: minorsem
   minor:
     nameCZ: Minor
     nameEN: Minor
@@ -388,58 +241,12 @@ spec:
     recoCZ: ''
     descEN: ''
     recoEN: ''
-    base:
-    - code: IB000ext
-      profile: Z
-    - code: IB110
-      profile: Z
-    - code: IB113
-      profile: Z
-    - code: IB114
-      profile: Z
-    - code: PB001
-      profile: Z
-    - code: PB016
-    - code: PB153
-      profile: Z
-    - code: PB156
-      profile: Z
-    - code: PB168
-      profile: Z
-    - code: PV004
-      profile: Z
-    - code: PV157
-      profile: Z
-    - code: IV130
-    - code: IV109
-    - code: SZB
-    plan:
-      '3':
-      - code: IB000ext
-      - code: IB113
-      - code: PB001
-      '4':
-      - code: PB153
-      - code: PB156
-      - code: IB114
-      - code: PV004
-      '5':
-      - code: PB168
-      - code: PV157
-      - code: PB016
-      '6':
-      - code: IB110
-      - code: IV109
-      - code: IV130
-      - code: SZB
   open:
     nameCZ: Otevřená informatika
     nameEN: Open Informatics
     descCZ: Toto zaměření je doporučeno studentům, kteří se svůj profil chtěji zvolit
       sami.
     descEN: This focus is recommended for students who want to choose their own profile.
-    base:
-    - choice: openlist
   pssb:
     nameCZ: Počítačové systémy, komunikace a bezpečnost
     nameEN: Computer Systems, Communication and Security
@@ -447,14 +254,6 @@ spec:
       magisterský studijní program Počítačové systémy, komunikace a bezpečnost.
     descEN: This focus is recommended to students who intend to continue their studies
       in follow-up Masters' degree program Computer Systems, Communication and Security.
-    base:
-    - code: PV170
-    - code: PV065
-    - code: PB138
-    - code: PV077
-    - code: PV005
-    - code: IB109
-    - choice: system1
   robo:
     nameCZ: Robotika
     nameEN: Robotics
@@ -462,12 +261,6 @@ spec:
       a programování HW systémů.
     descEN: This focus is recommended to students who are interested in the area of
       design and programming of HW systems.
-    base:
-    - code: PB120
-    - code: PV170
-    - code: PV194
-    - code: PV198
-    - choice: robot
   vizi:
     nameCZ: Vizuální informatika
     nameEN: Visual Informatics
@@ -475,12 +268,6 @@ spec:
       magisterský studijní program Vizuální informatika.
     descEN: This focus is recommended to students who intend to continue their studies
       in follow-up Masters' degree program Visual Informatics.
-    base:
-    - code: PB130
-    - code: PB009
-    - code: PV112
-    - code: PV291
-    - choice: fviz
   grad:
     nameCZ: Grafický design
     nameEN: Graphic Design
@@ -489,15 +276,6 @@ spec:
     descEN: This focus is recommended to students who intend to continue their studies
       in follow-up Masters' degree program Visual Informatics specialized in Graphic
       Design.
-    base:
-    - code: PB130
-    - code: PV123
-    - code: PB009
-    - code: PV078
-    - code: VV035
-    - code: PV066
-    - code: PV291
-    - code: PV084
   fnlp:
     nameCZ: Zpracování přirozeného jazyka
     nameEN: Natural Language Processing
@@ -507,13 +285,6 @@ spec:
     descEN: This focus is recommended to students who intend to continue their studies
       in follow-up Masters' degree program Artificial Intelligence and Data Processing
       specialized in Natural Language Processing.
-    base:
-    - code: IV161
-    - code: IB030
-    - code: IB047
-    - code: PB095
-    - code: PB106
-    - code: PV173
   fundmat:
     nameCZ: Fundamenty matematiky
     nameEN: Fundaments of mathematics
@@ -526,10 +297,3 @@ spec:
       continue their studies in follow-up Masters' degree program Theoretical Computer
       Science or follow-up Masters' degree program Artificial Intelligence and Data
       Processing.
-    base:
-    - code: PřF:M1110
-    - code: PřF:M2110
-    - code: PřF:M1100
-    - code: PřF:M2100
-    - code: PřF:M2150
-    - choice: extmath

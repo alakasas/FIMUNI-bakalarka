@@ -1,5 +1,5 @@
 from pathlib import Path
-from pars_semester import pars_semester
+from .pars_semester import pars_semester
 import yaml
 import json
 
@@ -19,28 +19,39 @@ def yaml_to_json(input: Path, output: Path) -> None:
     #add empty key to fill
     json_dict["base"] = []
     json_dict["choices"] = {}
-    json_dict["specializations"] = []
+
+
+    if "focs" in yaml_dict:
+        json_dict["focs"] = yaml_dict["focs"]
+        specialization_list = yaml_dict["focs"]
+    elif "variants" in yaml_dict:
+        json_dict["variants"] = yaml_dict["variants"]
+        specialization_list = yaml_dict["variants"]
+    elif "specializations" in yaml_dict:
+        json_dict["specializations"] = yaml_dict["specializations"]
+        specialization_list = yaml_dict["specializations"]
+    else:
+        specialization_list = ["single"]
+
     json_dict["spec"] = {}
+
 
     #copypasete and prepare specs
     for spec_name, yaml_spec in yaml_dict["spec"].items():
-        if spec_name != "single":
-            json_dict["specializations"].append(spec_name)
         json_spec = {}
-        for key in ["nameCZ","nameEN","descCZ","recoCZ","descEN","recoEN"]:
+        for key in ["nameCZ","nameEN","descCZ","recoCZ","descEN","recoEN", "focs"]:
             try: 
                 json_spec[key] = yaml_spec[key]
             except:
                 continue
         json_spec["base"] = []
-        json_spec["plan"] = {"1":[],"2":[],"3":[],"4":[],"5":[],"6":[]}
-        if yaml_dict["type"] != "bc":
-            json_spec["plan"].pop("5")
-            json_spec["plan"].pop("6")
-        json_dict["spec"][spec_name] = json_spec
+        if spec_name in specialization_list:
 
-    if json_dict["specializations"] == []:
-        json_dict.pop("specializations")
+            json_spec["plan"] = {"1":[],"2":[],"3":[],"4":[],"5":[],"6":[]}
+            if yaml_dict["type"] != "bc":
+                json_spec["plan"].pop("5")
+                json_spec["plan"].pop("6")
+        json_dict["spec"][spec_name] = json_spec
     
     #base and specs
     for spec_name in (["base"] + list(yaml_dict["spec"].keys()) ):
@@ -79,8 +90,9 @@ def yaml_to_json(input: Path, output: Path) -> None:
                                 json_subject_in_spec["credits"] = kredits[i]
                             if spec_name_in_list == "base":
                                 for one_spec_name in yaml_dict["spec"].keys():
-                                    json_dict["spec"][one_spec_name]["plan"][semesters[i]].append(json_subject_in_spec)
-                            else:
+                                    if one_spec_name in specialization_list:
+                                        json_dict["spec"][one_spec_name]["plan"][semesters[i]].append(json_subject_in_spec)
+                            elif spec_name_in_list in specialization_list:
                                 json_dict["spec"][spec_name_in_list]["plan"][semesters[i]].append(json_subject_in_spec)
 
             elif "textCZ" in key:
@@ -128,8 +140,9 @@ def yaml_to_json(input: Path, output: Path) -> None:
                                 json_choice_in_spec["credits"] = kredits[i]
                             if spec_name_in_list == "base":
                                 for one_spec_name in yaml_dict["spec"].keys():
-                                    json_dict["spec"][one_spec_name]["plan"][semesters[i]].append(json_choice_in_spec)
-                            else:
+                                    if one_spec_name in specialization_list:
+                                        json_dict["spec"][one_spec_name]["plan"][semesters[i]].append(json_choice_in_spec)
+                            elif spec_name_in_list in specialization_list:
                                 json_dict["spec"][spec_name_in_list]["plan"][semesters[i]].append(json_choice_in_spec)
         
 

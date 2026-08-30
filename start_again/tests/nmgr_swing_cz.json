@@ -308,6 +308,9 @@
                         "choice": "progbase"
                     },
                     {
+                        "choice": "data"
+                    },
+                    {
                         "choice": "progdev",
                         "credits": "7"
                     },
@@ -349,6 +352,9 @@
                     {
                         "code": "SDIPR",
                         "credits": "15"
+                    },
+                    {
+                        "choice": "quality"
                     }
                 ]
             }
@@ -474,6 +480,9 @@
                     },
                     {
                         "choice": "quality"
+                    },
+                    {
+                        "code": "PA200"
                     }
                 ]
             }
