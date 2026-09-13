@@ -1,0 +1,8 @@
+# vygenerovane vystupy - vyrabaju sa z yamls/ cez main.py
+generated_jsons/
+generated_csv_kontrloni/
+generaded_csv_akreditace/
+
+# python
+__pycache__/
+*.py[cod]
