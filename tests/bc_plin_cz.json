@@ -1,0 +1,61 @@
+{
+    "nameCZ": "FF FBPLINpJ Počítačová lingvistika",
+    "nameEN": "FF FBPLINpJ Computational Linguistics",
+    "trace_status": "pro info",
+    "type": "bc",
+    "garantuco": "11782",
+    "garant": "Mgr. Hana Žižková, Ph.D.",
+    "lang": "CZ",
+    "descCZ": "Jen výpis předmětů dodávaných z FI. Podrobně zde: https://is.muni.cz/auth/plan/24476/pocitacova-lingvistika",
+    "gradCZ": "",
+    "descEN": "",
+    "gradEN": "",
+    "reqs": [
+        "TXT_120KR",
+        "TXT_MASTER",
+        "TXT_ALLCOURSESSPEC"
+    ],
+    "base": [
+        {
+            "code": "IB113"
+        },
+        {
+            "choice": "povin"
+        },
+        {
+            "choice": "inf"
+        }
+    ],
+    "choices": {
+        "povin": {
+            "type": "0:16",
+            "list": [
+                "FF:CJBB105",
+                "FF:CJJ09",
+                "IB030",
+                "IB047",
+                "PB001",
+                "FF:PLIN057"
+            ],
+            "refnCZ": "Povinně volitelné",
+            "refnEN": "choice"
+        },
+        "inf": {
+            "type": "0:30",
+            "list": [
+                "IB114",
+                "PV004",
+                "PV072",
+                "PV123",
+                "IB031",
+                "PB016",
+                "PB095",
+                "PB150",
+                "FF:PLIN080"
+            ],
+            "refnCZ": "Povinně volitelné",
+            "refnEN": "choice"
+        }
+    },
+    "spec": {}
+}

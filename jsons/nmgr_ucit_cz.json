@@ -1,0 +1,137 @@
+{
+    "nameCZ":"Učitelství informatiky pro střední školy",
+    "nameEN":"Informatics for Secondary School Teachers",
+    "trace_status":"ready",
+    "type":"nmgr",
+    "garantuco":"3721",
+    "garant":"doc. RNDr. Vojtěch Řehák, Ph.D.",
+    "lang":"CZ",
+    "descCZ":"Cílem studia tohoto programu je připravit absolventy, kteří mají řadu kompetencí nezbytných pro výkon učitelské profese. Mají znalosti i dovednosti týkající se vzdělávání žáků, řízení třídy i řešení specifických situací spojených s výukou a žáky. Předmětové znalosti, obecně a oborově didaktické kompetence zajišťují vysokou znalost daného oboru přiměřenou očekávaným požadavkům středních škol a schopnost absolventů zprostředkovávat poznatky daného oboru žákům/studentům v souladu se vzdělávacím programem dané školy za využití celé řady didaktických metod. Absolventi jsou také vybaveni schopnostmi a dovednostmi vést pedagogickou komunikaci se žáky/studenty, jejich rodiči, kolegy a jinými subjekty (sociální a komunikační kompetence), výchovně působit a motivovat žáky, řídit třídy, participovat na chodu školy a řešit specifické situace spojené s výukou (pedagogicko-psychologické kompetence). Mimo to jsou absolventi vybaveni také diagnostickými a speciálně pedagogickými kompetencemi, které jim umožňují rozpoznávat individuální vzdělávací a jiné potřeby žáků/studentů, individualizovat nároky na jednotlivé žáky/studenty, spolupracovat s poradenskými specialisty a uplatňovat širokou škálu podpůrných opatření v rámci inkluzivního přístupu. Nad rámec pedgagogického působení připravuje tento studijní program absolventy s aprobací v informatice také působení v pozici školního administrátora informačních systémů a počítačové sítě.",
+    "gradCZ":"Absolventi NMgr. studijního programu učitelství pro střední školy budou prioritně působit jako učitelé příslušných předmětů na středních školách (gymnáziích a středních odborných školách), podle názvu akreditovaných oborů a jejich zaměření. V případě volby studijního plánu Učitel informatiky a správce sítě mohou absolventi působit také na pozicích administrátorů informačních sytémů na středních školách.",
+    "descEN":"The aim of this program is to prepare graduates with a range of competencies necessary for the teaching profession. They have both knowledge and skills regarding pupil education, classroom management, and addressing specific learning situations and pupils. The knowledge of individual subjects and the didactic competence ensure a high level of knowledge of the given discipline, which is in accordance to the expected requirements of the secondary schools and the ability of the graduates to mediate the knowledge of the given discipline using a wide range of didactic methods. Graduates are also equipped with the skills and abilities to lead pedagogical communication with students, their parents, colleagues and other subjects (social and communication competencies), educate and motivate pupils, manage classes, participate in school activities and solve specific situations associated with teaching pedagogical-psychological competencies). In addition, graduates are equipped with diagnostic and special pedagogical competencies that enable them to recognize the individual educational and other needs of students, to prepare individual plans for students, to work with counseling specialists, and to apply a wide range of support measures within an inclusive approach. In addition to pedagogical abilities, this program intends to prepare graduates also for the position of school information system manager and administrator.",
+    "gradEN":"Graduates of this master degree study program will primarily act as teachers of relevant subjects at secondary schools (grammar schools and secondary technical schools) with accordance of the accredited fields and their focus. In the case the IT administration study plan, graduates will be able to operate in positions of IT administrators at secondary schools.",
+    "reqs":[
+	"TXT_120KR",
+	"TXT_MASTER",
+	"TXT_VARIANTUCI",
+	"TXT_ALLCOURSESPROGVAR"
+    ],
+    "base":[
+	{"code":"PB009"},
+	{"code":"PV004","profile":"Z"},
+	{"code":"PV080"},
+	{"code":"PV094","profile":"P"},
+	{"code":"PV175","profile":"P"},
+	{"code":"UA104","profile":"P"},
+	{"code":"UA105","profile":"P"},
+	{"code":"UA442"},
+	{"code":"UA542"},
+	{"code":"UA642"},
+	{"code":"SOBHA"},
+	{"code":"SZMGR"},
+	{"code":"PřF:XS080","profile":"Z"},
+	{"code":"PřF:XS092"},
+	{"code":"PřF:XS093","profile":"P"},
+	{"code":"PřF:XS100"},
+	{"code":"PřF:XS130","profile":"P"},
+	{"code":"PřF:XS150","profile":"Z"},
+	{"code":"PřF:XS021","profile":"P"},
+	{"code":"PřF:XS350"} 
+   ],
+
+    "choices":{
+	"free":{
+	    "type":"0:5",
+	    "list":["Předměty na FI s prefixem I nebo P."],
+	    "refnCZ":"Informatika",
+	    "refnEN":"Informatics"
+	},
+	"psycho_choice":{
+	    "type":"1:0",
+	    "list":["FF:PG2B007", "FF:SPEDB003"],
+            "add_to_kontrolni_sablona":"PřF:XS140",
+	    "refnCZ":"Psychologie",
+	    "refnEN":"Psychology"
+	}
+    },
+
+    "variants":["solo","minor"],
+ 
+    "spec":{
+	"solo":{"nameCZ":"Učitel informatiky a správce sítě",
+		"nameEN":"Teacher of Informatics and IT administrator",
+		"descCZ":"Studijní varianta Učitel informatiky a správce sítě připravuje studenty na odborné působení na pozici správce sítě na střední škole souběžně s nezbytnou pedagogickou průpravou nutnou pro získání středoškolské aprobace v Informatice.",
+		"recoCZ":"",
+		"descEN":"Study option The Informatics Teacher and Network Administrator prepares students for professional positioning as a Network Administrator at a secondary school in parallel with the pedagogical training necessary to obtain secondary school approbation in Informatics.",
+		"recoEN":"",
+		"base":[
+		    {"textCZ":"Absolvovat povinné předměty programu.",
+		     "textEN":"Pass all obligatory courses of the program."},
+		    {"code":"PA191"},
+		    {"code":"UA742"},
+		    {"code":"UA842"},
+		    {"code":"UB101"},
+		    {"code":"UB102"},
+		    {"code":"UB103"},
+		    {"code":"UB104"},
+		    {"code":"PřF:XS020","profile":"P"},
+		    {"code":"PřF:XS050","profile":"P"},
+		    {"code":"PřF:XS060","profile":"P"},
+		    {"code":"PřF:XS090"},
+		    {"code":"PřF:XS220"},
+		    {"choice":"psycho_choice"}
+		],
+		"plan":{
+		    "1":[{"code":"PA191"},{"code":"PV094"},{"code":"UB101"},{"code":"PřF:XS080"},{"code":"PřF:XS020"},{"code":"PřF:XS050"},{"code":"PřF:XS093"},{"code":"PřF:XS092"},{"choice":"psycho_choice"}],
+		    "2":[{"code":"PV080"},{"code":"PV004"},{"code":"UA104"},{"code":"UA442"},{"code":"UB102"},{"code":"PřF:XS130"},{"code":"PřF:XS060"},{"code":"PřF:XS090"},{"code":"PřF:XS220"},{"code":"PřF:XS021"}],
+		    "3":[{"code":"UA105"},{"code":"UA542"},{"code":"UA742"},{"code":"UB103"},{"code":"PV175"},{"code":"PřF:XS100"},{"code":"PřF:XS150"},{"code":"PřF:XS350"},{"code":"SDIPR","credits":5}],
+		    "4":[{"code":"PB009"},{"code":"UA642"},{"code":"UA842"},{"code":"UB104"},{"code":"SDIPR","credits":15},{"code":"SOBHA"},{"code":"SZMGR"}]
+		}
+	       },
+	"major":{"nameCZ":"Major","nameEN":"Major",
+		 "descCZ":"Tato studijní varianta vede studenty ve spolupráci s Přírodovědeckou fakultou Masarykovy univerzity k získání dvou středoškolských aprobací.",
+		 "recoCZ":"",
+		 "descEN":"This study option leads students in cooperation with the Faculty of Science of Masaryk University to obtain two secondary school approbations.",
+		 "recoEN":"",
+		 "base":[
+		     {"textCZ":"Absolvovat povinné předměty programu.",
+		      "textEN":"Pass all obligatory courses of the program."},
+		     {"textCZ":"Získat celkem 22 kreditů z předmětů FI s prefixem I nebo P.",
+		      "textEN":"Collect at least 22 credits from courses taught at FI with prefixes I or P."},
+		     {"textCZ":"Splnit studijní variantu Minor jiného učitelského studijního programu.",
+		      "textEN":"Fulfil the conditions of Minor study variant of another study program focused on Education."}		     
+		 ],
+		 "plan":{
+		     "1":[{"code":"PV094"},{"code":"PřF:XS080"},{"code":"PřF:XS150"},{"code":"PřF:XS093"},{"code":"PřF:XS092"}],
+		     "2":[{"code":"UA104"},{"code":"UA442"},{"code":"PřF:XS130"},{"code":"PřF:XS021"}],
+		     "3":[{"code":"UA105"},{"code":"UA542"},{"code":"PV175"},{"code":"PřF:XS100"},{"code":"PřF:XS350"},{"code":"SDIPR","credits":5}],
+		     "4":[{"code":"PV004"},{"code":"UA642"},{"code":"UA742"},{"code":"SDIPR","credits":15},{"code":"SOBHA"},{"code":"SZMGR"}]
+		 }
+		},
+	"minor":{"nameCZ":"Minor","nameEN":"Minor",
+		 "descCZ":"Tato studijní varianta vede studenty ve spolupráci s Přírodovědeckou fakultou Masarykovy univerzity k získání dvou středoškolských aprobací.",
+		 "recoCZ":"",
+		 "descEN":"This study option leads students in cooperation with the Faculty of Science of Masaryk University to obtain two secondary school approbations.",
+		 "recoEN":"",
+		 "base":[
+		     {"code":"PV004","profile":"Z"},
+		     {"code":"PV175","profile":"P"},
+		     {"code":"PV094","profile":"P"},
+		     {"code":"UA104","profile":"P"},
+		     {"code":"UA105","profile":"P"},
+		     {"code":"UA442"},
+		     {"code":"UA542"},
+		     {"code":"UA642"},
+		     {"code":"SZMGR"},
+		     {"textCZ":"Získat celkem 22 kreditů z předmětů FI s prefixem I nebo P (tj. dalších 9 kreditů).",
+		      "textEN":"Collect at least 22 credits from courses taught at FI with prefixes I or P (i.e., aditional 9 credits).", "credits":9}
+		 ],
+		 "plan":{
+		     "1":[{"code":"PV094"}],
+		     "2":[{"code":"UA104"},{"code":"UA442"}],
+		     "3":[{"code":"UA105"},{"code":"UA542"},{"code":"PV175"}],
+		     "4":[{"code":"PV004"},{"code":"UA642"},{"code":"SZMGR"}]
+		 }
+		}
+    }
+}
