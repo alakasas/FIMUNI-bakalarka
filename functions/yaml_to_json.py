@@ -126,6 +126,8 @@ def yaml_to_json(input: Path, output: Path) -> None:
                     json_list = []
                     for subject in json_choice["list"]:
                         if isinstance(subject, dict):
+                            #ukonceni je udaj len pre kontrolne a akreditacne sablony
+                            subject = {k: v for k, v in subject.items() if k not in ("ukonceni", "min_kredit")}
                             #predmet moze mat vlastny semester - patri do planu, ale nie do zoznamu volby
                             if "semester" in subject:
                                 v_plane = {"code": subject["code"]}

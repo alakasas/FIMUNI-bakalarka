@@ -6,8 +6,7 @@ type: nmgr
 garantuco: '3721'
 garant: doc. RNDr. Vojtěch Řehák, Ph.D.
 lang: CZ
-name_sablona_kontrolni: B-PVA ProgramovĂˇnĂ­ a vĂ˝voj aplikacĂ­ - 2025/2026
-name_sablona_akreditace: Programování a vývoj aplikací [B0613A140004]
+name_sablona_akreditace: "Učitelství informatiky pro střední školy [N0114A300054]"
 faculty_code: 1433
 descCZ: Cílem studia tohoto programu je připravit absolventy, kteří mají řadu kompetencí
   nezbytných pro výkon učitelské profese. Mají znalosti i dovednosti týkající se vzdělávání
@@ -55,27 +54,27 @@ gradEN: Graduates of this master degree study program will primarily act as teac
   IT administrators at secondary schools.
 reqs: [TXT_120KR, TXT_MASTER, TXT_VARIANTUCI, TXT_ALLCOURSESPROGVAR]
 base:
-- {code: PB009, semester: "solo:4"}
-- {code: PV004, profile: Z, semester: "solo:2 major:4 minor:4"}
-- {code: PV080, semester: "solo:2"}
-- {code: PV094, profile: P, semester: 1}
-- {code: PV175, profile: P, semester: 3}
-- {code: UA104, profile: P, semester: 2}
-- {code: UA105, profile: P, semester: 3}
-- {code: UA442, semester: 2}
-- {code: UA542, semester: 3}
-- {code: UA642, semester: 4}
-- {code: SOBHA, semester: "solo:4 major:4"}
-- {code: SZMGR, semester: 4}
-- {code: PřF:XS080, profile: Z, semester: "solo:1 major:1"}
-- {code: PřF:XS092, semester: "solo:1 major:1"}
-- {code: PřF:XS093, profile: P, semester: "solo:1 major:1"}
-- {code: PřF:XS100, semester: "solo:3 major:3"}
-- {code: PřF:XS130, profile: P, semester: "solo:2 major:2"}
-- {code: PřF:XS150, profile: Z, semester: "solo:3 major:1"}
-- {code: PřF:XS021, profile: P, semester: "solo:2 major:2"}
-- {code: PřF:XS350, semester: "solo:3 major:3"}
-- {code: SDIPR, semester: "solo:3,4/5,15 major:3,4/5,15", skip: ["json_base"]}
+- {code: PB009, semester: "solo:4", ukonceni: zk}
+- {code: PV004, profile: Z, semester: "solo:2 major:4 minor:4", ukonceni: zk}
+- {code: PV080, semester: "solo:2", ukonceni: zk}
+- {code: PV094, profile: P, semester: 1, ukonceni: zk}
+- {code: PV175, profile: P, semester: 3, ukonceni: k}
+- {code: UA104, profile: P, semester: 2, ukonceni: k, skip: ["kontrolni"]}
+- {code: UA105, profile: P, semester: 3, ukonceni: zk, skip: ["kontrolni"]}
+- {code: UA442, semester: 2, ukonceni: z, skip: ["kontrolni"]}
+- {code: UA542, semester: 3, ukonceni: z, skip: ["kontrolni"]}
+- {code: UA642, semester: 4, ukonceni: z, skip: ["kontrolni"]}
+- {code: SOBHA, semester: "solo:4 major:4", ukonceni: SZk, skip: ["kontrolni"]}
+- {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
+- {code: PřF:XS080, profile: Z, semester: "solo:1 major:1", ukonceni: z}
+- {code: PřF:XS092, semester: "solo:1 major:1", ukonceni: k}
+- {code: PřF:XS093, profile: P, semester: "solo:1 major:1", ukonceni: k}
+- {code: PřF:XS100, semester: "solo:3 major:3", ukonceni: z}
+- {code: PřF:XS130, profile: P, semester: "solo:2 major:2", ukonceni: z}
+- {code: PřF:XS150, profile: Z, semester: "solo:3 major:1", ukonceni: z}
+- {code: PřF:XS021, profile: P, semester: "solo:2 major:2", ukonceni: z}
+- {code: PřF:XS350, semester: "solo:3 major:3", ukonceni: z}
+- {code: SDIPR, semester: "solo:3,4/5,15 major:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20}
 - free:
     skip: ["json_base"]
     type: '0:5'
@@ -86,22 +85,22 @@ base:
 solo:
 - textCZ: Absolvovat povinné předměty programu.
   textEN: Pass all obligatory courses of the program.
-- {code: PA191, semester: 1}
-- {code: UA742, semester: 3}
-- {code: UA842, semester: 4}
-- {code: UB101, semester: 1}
-- {code: UB102, semester: 2}
-- {code: UB103, semester: 3}
-- {code: UB104, semester: 4}
-- {code: PřF:XS020, profile: P, semester: 1}
-- {code: PřF:XS050, profile: P, semester: 1}
-- {code: PřF:XS060, profile: P, semester: 2}
-- {code: PřF:XS090, semester: 2}
-- {code: PřF:XS220, semester: 2}
+- {code: PA191, semester: 1, ukonceni: zk}
+- {code: UA742, semester: 3, ukonceni: z}
+- {code: UA842, semester: 4, ukonceni: z}
+- {code: UB101, semester: 1, ukonceni: z}
+- {code: UB102, semester: 2, ukonceni: z}
+- {code: UB103, semester: 3, ukonceni: z}
+- {code: UB104, semester: 4, ukonceni: z}
+- {code: PřF:XS020, profile: P, semester: 1, ukonceni: z}
+- {code: PřF:XS050, profile: P, semester: 1, ukonceni: z}
+- {code: PřF:XS060, profile: P, semester: 2, ukonceni: zk}
+- {code: PřF:XS090, semester: 2, ukonceni: z}
+- {code: PřF:XS220, semester: 2, ukonceni: z}
 - psycho_choice:
     type: '1:0'
     semester: 1
-    list: [FF:PG2B007, FF:SPEDB003]
+    list: [{code: "FF:PG2B007", ukonceni: zk}, {code: "FF:SPEDB003", ukonceni: zk}]
     add_to_kontrolni_sablona: PřF:XS140
     refnCZ: Psychologie
     refnEN: Psychology
@@ -113,18 +112,18 @@ major:
   textEN: Collect at least 22 credits from courses taught at FI with prefixes I or P.
 - textCZ: Splnit studijní variantu Minor jiného učitelského studijního programu.
   textEN: Fulfil the conditions of Minor study variant of another study program focused on Education.
-- {code: UA742, semester: 4, skip: ["json_base"]}
+- {code: UA742, semester: 4, skip: ["json_base"], ukonceni: z}
 
 minor:
-- {code: PV004, profile: Z}
-- {code: PV175, profile: P}
-- {code: PV094, profile: P}
-- {code: UA104, profile: P}
-- {code: UA105, profile: P}
-- {code: UA442}
-- {code: UA542}
-- {code: UA642}
-- {code: SZMGR}
+- {code: PV004, profile: Z, ukonceni: zk}
+- {code: PV175, profile: P, ukonceni: k}
+- {code: PV094, profile: P, ukonceni: zk}
+- {code: UA104, profile: P, ukonceni: k, skip: ["kontrolni"]}
+- {code: UA105, profile: P, ukonceni: zk, skip: ["kontrolni"]}
+- {code: UA442, ukonceni: z, skip: ["kontrolni"]}
+- {code: UA542, ukonceni: z, skip: ["kontrolni"]}
+- {code: UA642, ukonceni: z, skip: ["kontrolni"]}
+- {code: SZMGR, ukonceni: SZk, skip: ["kontrolni"]}
 - textCZ: Získat celkem 22 kreditů z předmětů FI s prefixem I nebo P (tj. dalších 9 kreditů).
   textEN: Collect at least 22 credits from courses taught at FI with prefixes I or P (i.e., aditional 9 credits).
   credits: 9
@@ -134,6 +133,9 @@ variants:
 - minor
 spec:
   solo:
+    name_sekce_program: "Povinné předměty programu"
+    name_sekce_specializace: "Povinné předměty a další povinnosti studijní varianty"
+    name_sablona_kontrolni: "N-UCISS Učitelství informatiky pro střední školy/Učitel informatiky a správce sítě - 2026/2027"
     nameCZ: Učitel informatiky a správce sítě
     nameEN: Teacher of Informatics and IT administrator
     descCZ: Studijní varianta Učitel informatiky a správce sítě připravuje studenty
@@ -155,6 +157,8 @@ spec:
       of Masaryk University to obtain two secondary school approbations.
     recoEN: ''
   minor:
+    name_sekce_program: "Povinné předměty a další povinnosti studijní varianty"
+    name_sablona_kontrolni: "N-UCIMIN Učitelství informatiky pro střední školy/Minor - 2026/2027"
     nameCZ: Minor
     nameEN: Minor
     descCZ: Tato studijní varianta vede studenty ve spolupráci s Přírodovědeckou fakultou

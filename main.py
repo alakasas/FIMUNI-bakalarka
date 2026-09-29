@@ -14,13 +14,16 @@ json_path = Path(__file__).resolve().parent / "generated_jsons"
 csv_kontrolni_path = Path(__file__).resolve().parent / "generated_csv_kontrloni"
 csv_akreditace_path = Path(__file__).resolve().parent / "generaded_csv_akreditace"
 
+for vystupny_adresar in [json_path, csv_kontrolni_path, csv_akreditace_path]:
+    vystupny_adresar.mkdir(parents=True, exist_ok=True)
+
 #json
 for yaml_folder_path in [yaml_bc_path, yaml_nmgr_path]:
     for yaml_subor in yaml_folder_path.iterdir():    
         try:
             yaml_to_json(yaml_subor, json_path / yaml_subor.with_suffix(".json").name)
-        except:
-            print("nepodarilo sa vygenerovat json zo suboru ", yaml_subor.name)
+        except Exception as chyba:
+            print("nepodarilo sa vygenerovat json zo suboru ", yaml_subor.name, "--", chyba)
 
 
 
@@ -31,7 +34,9 @@ for yaml_folder_path in [yaml_bc_path, yaml_nmgr_path]:
             with open(yaml_subor, "r", encoding="utf-8") as file:
                 yaml_dict = yaml.safe_load(file)
 
-            specs = yaml_dict["spec"].keys()
+            # specializacia bez name_sablona_kontrolni nema protajsok v referencii
+            specs = [s for s, info in (yaml_dict.get("spec") or {}).items()
+                     if isinstance(info, dict) and info.get("name_sablona_kontrolni")]
             for spec in specs:
                 with open(csv_kontrolni_path / ("Kontrolni-" + spec + "-" + yaml_subor.with_suffix(".csv").name), "w", newline="", encoding="utf-8") as file:
                     writer = csv.writer(file, delimiter=";")
@@ -40,8 +45,8 @@ for yaml_folder_path in [yaml_bc_path, yaml_nmgr_path]:
 
                     writer.writerows(yaml_to_kontrolni_csv(yaml_subor,spec))
 
-        except:
-            print("nepodarilo sa vygenerovat kontrolni zo suboru ", yaml_subor.name)
+        except Exception as chyba:
+            print("nepodarilo sa vygenerovat kontrolni zo suboru ", yaml_subor.name, "--", chyba)
 
 
 #akreditace nmgr

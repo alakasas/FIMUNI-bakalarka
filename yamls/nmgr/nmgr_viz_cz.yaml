@@ -6,8 +6,7 @@ type: nmgr
 garantuco: '3019'
 garant: doc. RNDr. Petr Matula, Ph.D.
 lang: CZ
-name_sablona_kontrolni: B-PVA ProgramovĂˇnĂ­ a vĂ˝voj aplikacĂ­ - 2025/2026
-name_sablona_akreditace: Programování a vývoj aplikací [B0613A140004]
+name_sablona_akreditace: "Vizuální informatika [N0688A140006]"
 faculty_code: 1433
 descCZ: Studijní program vizuální informatika připravuje studenty na práci s obrazovou
   informací a modely prostorových scén, což zahrnuje nebo se dotýká oblastí jako je
@@ -39,86 +38,89 @@ gradEN: The graduate will find application in various fields, such as the develo
 reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC, TXT_SPECCHOICE]
 specializations: ["gra","img","gam","grd"]
 base:
-- {code: IV003, profile: Z, semester: 2}
-- {code: MA018, profile: P, semester: 1}
-- {code: MV013, profile: Z, semester: 2}
-- {code: PA103, profile: P, semester: 3}
-- {code: PA010, profile: Z, semester: 1}
-- {code: PV021, profile: Z, semester: 3}
-- {code: PV182, profile: Z, semester: 2}
-- {code: PV189, profile: Z, semester: 1}
-- {code: VV035, profile: P, semester: "gra:3 img:3 grd:1 gam:1"}
-- {code: SOBHA, semester: 4}
-- {code: SZMGR, semester: 4}
-- {code: SDIPR, semester: "3,4/5,15", skip: ["json_base"]}
+- {code: IV003, profile: Z, semester: 2, ukonceni: zk}
+- {code: MA018, profile: P, semester: 1, ukonceni: zk}
+- {code: MV013, profile: Z, semester: 2, ukonceni: zk}
+- {code: PA103, profile: P, semester: 3, ukonceni: zk}
+- {code: PA010, profile: Z, semester: 1, ukonceni: zk}
+- {code: PV021, profile: Z, semester: 3, ukonceni: zk}
+- {code: PV182, profile: Z, semester: 2, ukonceni: zk}
+- {code: PV189, profile: Z, semester: 1, ukonceni: zk}
+- {code: VV035, profile: P, semester: "gra:3 img:3 grd:1 gam:1", ukonceni: k}
+- {code: SOBHA, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
+- {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
+- {code: SDIPR, semester: "3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20}
 
 gra:
-- {code: PA228, profile: P, semester: 4}
-- {code: MA017, profile: P, semester: 1}
-- {code: PA213, profile: Z, semester: 4}
-- {code: PA093, semester: 1}
-- {code: PA157, semester: 3}
-- {code: PA166, profile: Z, semester: 2}
-- {code: PA214, profile: Z, semester: 2}
-- {code: PV160, semester: 2}
-- {code: PV227, profile: P, semester: 3}
-- {code: PV251, profile: Z, semester: 1}
+- {code: PA228, profile: P, semester: 4, ukonceni: zk}
+- {code: MA017, profile: P, semester: 1, ukonceni: zk}
+- {code: PA213, profile: Z, semester: 4, ukonceni: zk}
+- {code: PA093, semester: 1, ukonceni: z}
+- {code: PA157, semester: 3, ukonceni: k}
+- {code: PA166, profile: Z, semester: 2, ukonceni: zk}
+- {code: PA214, profile: Z, semester: 2, ukonceni: zk}
+- {code: PV160, semester: 2, ukonceni: k}
+- {code: PV227, profile: P, semester: 3, ukonceni: k}
+- {code: PV251, profile: Z, semester: 1, ukonceni: zk}
 
 img:
-- {code: MA017, profile: P, semester: 3}
-- {code: PA093, semester: 3}
-- {code: PA166, profile: Z, semester: 2}
-- {code: PA170, profile: Z, semester: 1}
-- {code: PA229, profile: Z, semester: 1}
-- {code: PA172, profile: Z, semester: 2}
-- {code: PA173, profile: Z, semester: 2}
-- {code: PV187, profile: Z, semester: 4}
-- {code: PV197, profile: P, semester: 3}
-- {code: PA228, profile: P, semester: 4}
+- {code: MA017, profile: P, semester: 3, ukonceni: zk}
+- {code: PA093, semester: 3, ukonceni: z}
+- {code: PA166, profile: Z, semester: 2, ukonceni: zk}
+- {code: PA170, profile: Z, semester: 1, ukonceni: zk}
+- {code: PA229, profile: Z, semester: 1, ukonceni: zk}
+- {code: PA172, profile: Z, semester: 2, ukonceni: zk}
+- {code: PA173, profile: Z, semester: 2, ukonceni: zk}
+- {code: PV187, profile: Z, semester: 4, ukonceni: z}
+- {code: PV197, profile: P, semester: 3, ukonceni: zk}
+- {code: PA228, profile: P, semester: 4, ukonceni: zk}
 
 gam:
-- {code: PA213, profile: Z, semester: 4}
-- {code: PA215, profile: P, semester: 1}
-- {code: PA216, profile: P, semester: 2}
-- {code: PA217, profile: Z, semester: 2}
-- {code: SA300Reg, semester: 2}
-- {code: SA300, semester: 3}
-- {code: PV227, profile: P, semester: 1}
-- {code: PV255, profile: P, semester: 1}
-- {code: PV266, profile: P, semester: 2}
-- {code: VV036, profile: P, semester: 2}
+- {code: PA213, profile: Z, semester: 4, ukonceni: zk}
+- {code: PA215, profile: P, semester: 1, ukonceni: zk}
+- {code: PA216, profile: P, semester: 2, ukonceni: zk}
+- {code: PA217, profile: Z, semester: 2, ukonceni: zk}
+- {code: SA300Reg, semester: 2, ukonceni: z}
+- {code: SA300, semester: 3, ukonceni: z}
+- {code: PV227, profile: P, semester: 1, ukonceni: k}
+- {code: PV255, profile: P, semester: 1, ukonceni: z}
+- {code: PV266, profile: P, semester: 2, ukonceni: k}
+- {code: VV036, profile: P, semester: 2, ukonceni: zk}
 - gdvl:
     type: '1:0'
     credits: 3
     semester: 3
-    list: [PA199, PV283]
+    list: [{code: PA199, ukonceni: zk}, {code: PV283, ukonceni: z}]
     refnCZ: Game Development
     refnEN: Game Development
 
 grd:
-- {code: PV067, profile: P, semester: 1}
-- {code: PV083, profile: P, semester: 1}
-- {code: PV085, profile: P, semester: 2}
-- {code: PV251, profile: Z, semester: 4}
-- {code: PV257, semester: 2}
-- {code: PV259, profile: P, semester: 1}
-- {code: PV268, profile: P, semester: 3}
-- {code: VV051, semester: 4}
+- {code: PV067, profile: P, semester: 1, ukonceni: zk}
+- {code: PV083, profile: P, semester: 1, ukonceni: zk}
+- {code: PV085, profile: P, semester: 2, ukonceni: zk}
+- {code: PV251, profile: Z, semester: 4, ukonceni: zk}
+- {code: PV257, semester: 2, ukonceni: k}
+- {code: PV259, profile: P, semester: 1, ukonceni: k}
+- {code: PV268, profile: P, semester: 3, ukonceni: k}
+- {code: VV051, semester: 4, ukonceni: k}
 - gd1:
     type: '1:0'
     semester: 2
-    list: [PV112, PV239, VV036]
+    list: [{code: PV112, ukonceni: zk}, {code: PV239, ukonceni: k}, {code: VV036, ukonceni: zk}]
     refnCZ: Gr.Design I
     refnEN: Gr.Design I
 - gd2:
     type: '3:0'
     semester: "3,3,4/3,3,3"
-    list: [PV156, VV067, VV050, PV110, PV101, VV034, PV097, PV113]
+    list: [{code: PV156, ukonceni: k}, {code: VV067, ukonceni: k}, {code: VV050, ukonceni: k}, {code: PV110, ukonceni: k}, {code: PV101, ukonceni: k}, {code: VV034, ukonceni: zk}, {code: PV097, ukonceni: zk}, {code: PV113, ukonceni: k}]
     refnCZ: Gr.Design II
     refnEN: Gr.Design II
 
 spec:
   gra:
+    name_sekce_program: "Povinné předměty programu"
+    name_sekce_specializace: "Povinné předměty specializace"
+    name_sablona_kontrolni: "N-VIZ Počítačová grafika a vizualizace - 2026/2027"
     nameCZ: Počítačová grafika a vizualizace
     nameEN: Computer Graphics and Visualization
     descCZ: Specializace Počítačová grafika a vizualizace nabízí řadu kurzů zaměřených
@@ -144,6 +146,9 @@ spec:
       will enrich this knowledge by implementational tasks on selected topics.
     recoEN: ''
   img:
+    name_sekce_program: "Povinné předměty programu"
+    name_sekce_specializace: "Povinné předměty specializace"
+    name_sablona_kontrolni: "N-VIZ Analýza a zpracování obrazu - 2026/2027"
     nameCZ: Analýza a zpracování obrazu
     nameEN: Image Processing and Analysis
     descCZ: Specializace Analýza a zpracování obrazu poskytuje komplexní rozhled v
@@ -163,6 +168,9 @@ spec:
       processing, biometric applications, etc.
     recoEN: ''
   gam:
+    name_sekce_program: "Povinné předměty programu"
+    name_sekce_specializace: "Povinné předměty specializace"
+    name_sablona_kontrolni: "N-VIZ Vývoj počítačových her - 2026/2027"
     nameCZ: Vývoj počítačových her
     nameEN: Computer Game Development
     descCZ: Specializace Vývoj počítačových her dává studentům vhled do multidisciplinární
@@ -188,6 +196,9 @@ spec:
       studies is also an internship in a game studio lasting 480 hours.
     recoEN: ''
   grd:
+    name_sekce_program: "Povinné předměty programu"
+    name_sekce_specializace: "Povinné předměty specializace"
+    name_sablona_kontrolni: "N-VIZ Grafický design - 2026/2027"
     nameCZ: Grafický design
     nameEN: Graphic Design
     descCZ: 'Specializace Grafický design nabízí vzdělání v oboru grafický design

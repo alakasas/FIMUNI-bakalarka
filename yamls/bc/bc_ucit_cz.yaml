@@ -6,8 +6,7 @@ type: bc
 garantuco: '4374'
 garant: Mgr. Tomáš Foltýnek, Ph.D.
 lang: CZ
-name_sablona_kontrolni: B-PVA ProgramovĂˇnĂ­ a vĂ˝voj aplikacĂ­ - 2025/2026
-name_sablona_akreditace: Programování a vývoj aplikací [B0613A140004]
+name_sablona_akreditace: "Informatika ve vzdělávání [B0114A300062]"
 faculty_code: 1433
 descCZ: Cílem tohoto bakalářského studia je vybavit uchazeče nezbytnými odbornými
   znalostmi a nezbytným minimem psychologicko-pedagogických znalostí pro úspěšné působení
@@ -73,29 +72,29 @@ base: []
 #    textEN: Fulfil the conditions of Minor study variant of another study program focused on Education.}
 
 minor:
-- {code: IB000ext, profile: Z, semester: 3}
-- {code: IB110, profile: P, semester: 4}
-- {code: IB113, profile: P, semester: 1}
-- {code: IB114, profile: P, semester: 2}
-- {code: PB112, semester: 4}
-- {code: PB138, profile: P, semester: 6}
-- {code: PB150, profile: Z, semester: 1}
-- {code: PB153, profile: P, semester: 2}
-- {code: PB156, profile: P, semester: 2}
-- {code: PB168, profile: P, semester: 5}
+- {code: IB000ext, profile: Z, semester: 3, ukonceni: zk}
+- {code: IB110, profile: P, semester: 4, ukonceni: zk}
+- {code: IB113, profile: P, semester: 1, ukonceni: zk}
+- {code: IB114, profile: P, semester: 2, ukonceni: zk}
+- {code: PB112, semester: 4, ukonceni: zk}
+- {code: PB138, profile: P, semester: 6, ukonceni: zk}
+- {code: PB150, profile: Z, semester: 1, ukonceni: k}
+- {code: PB153, profile: P, semester: 2, ukonceni: zk}
+- {code: PB156, profile: P, semester: 2, ukonceni: zk}
+- {code: PB168, profile: P, semester: 5, ukonceni: zk}
 - ai_choice:
     type: '1:0'
-    list: [PB015, PB016]
+    list: [{code: PB015, ukonceni: zk}, {code: PB016, ukonceni: zk}]
     refnCZ: Základy umělé inteligence
     refnEN: Basics of artificial intelligence
-- {code: UB101, semester: 1}
-- {code: UB102, semester: 2}
-- {code: UB103, semester: 3}
-- {code: UB104, semester: 4}
-- {code: VB036, semester: 2}
-- {code: CORE024, semester: 4}
-- {code: SBPrip, semester: 6}
-- {code: SZB, semester: 6, skip: ["json_base"]}
+- {code: UB101, semester: 1, ukonceni: z}
+- {code: UB102, semester: 2, ukonceni: z}
+- {code: UB103, semester: 3, ukonceni: z}
+- {code: UB104, semester: 4, ukonceni: z}
+- {code: VB036, semester: 2, ukonceni: z}
+- {code: CORE024, semester: 4, ukonceni: k}
+- {code: SBPrip, semester: 6, ukonceni: z}
+- {code: SZB, semester: 6, skip: ["kontrolni", "json_base"]}
 - free:
     skip: ["json_base"]
     semester: 6
@@ -118,6 +117,8 @@ spec:
   #   recoEN: ''
 
   minor:
+    name_sekce_program: "Povinné předměty a další povinnosti studijní varianty"
+    name_sablona_kontrolni: "B-IVV Informatika ve vzdělávání: studijní varianta Minor - 2026/2027"
     nameCZ: Minor
     nameEN: Minor
     descCZ: ''

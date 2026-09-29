@@ -6,8 +6,7 @@ type: bc
 garantuco: '4085'
 garant: doc. RNDr. Petr Švenda, Ph.D.
 lang: CZ
-name_sablona_kontrolni: B-PVA ProgramovĂˇnĂ­ a vĂ˝voj aplikacĂ­ - 2025/2026
-name_sablona_akreditace: Programování a vývoj aplikací [B0613A140004]
+name_sablona_akreditace: "Programování a vývoj aplikací [B0613A140004]"
 faculty_code: 1433
 descCZ: Bakalářský studijní program Programování a vývoj aplikací je zaměřen na technologii
   návrhu, tvorby, implementace a údržby programového vybavení a v přiměřené míře i
@@ -41,57 +40,57 @@ gradEN: Graduates are able to immediately work as junior programmers, designers 
 reqs: ["TXT_180KR","TXT_BACHELOR","TXT_ALLCOURSES","TXT_BCINTERNREQ"]
 base:
 - {code: IB000, profile: Z, semester: 1, ukonceni: zk}
-- {code: IB002, profile: Z, semester: 2, ukonceni: k}
-- {code: IB015, profile: Z, semester: 1}
-- {code: IB109, profile: Z, semester: 6}
-- {code: IB110, profile: Z, semester: 4, ukonceni: z}
-- {code: IB111, profile: Z, semester: 1}
-- {code: PB006, profile: Z, semester: 3}
-- {code: PB007, profile: P, semester: 3}
-- {code: PB111, semester: 2}
-- {code: PB138, semester: 4}
-- {code: PB151, profile: P, semester: 1}
-- {code: PB152, profile: P, semester: 2}
-- {code: PB154, profile: Z, semester: 1}
-- {code: PB156, profile: Z, semester: 2}
-- {code: PB156cv, semester: 4}
-- {code: PB173, semester: 3}
-- {code: PB175, semester: 4}
-- {code: PB176, semester: 4}
-- {code: PV004, semester: 2}
-- {code: PV080, profile: Z, semester: 6}
-- {code: MB141, profile: P, semester: 2}
-- {code: MB142, profile: P, semester: 3}
-- {code: MB143, profile: P, semester: 4}
+- {code: IB002, profile: Z, semester: 2, ukonceni: zk}
+- {code: IB015, profile: Z, semester: 1, ukonceni: zk}
+- {code: IB109, profile: Z, semester: 6, ukonceni: zk}
+- {code: IB110, profile: Z, semester: 4, ukonceni: zk}
+- {code: IB111, profile: Z, semester: 1, ukonceni: zk}
+- {code: PB006, profile: Z, semester: 3, ukonceni: zk}
+- {code: PB007, profile: P, semester: 3, ukonceni: zk}
+- {code: PB111, semester: 2, ukonceni: zk}
+- {code: PB138, semester: 4, ukonceni: zk}
+- {code: PB151, profile: P, semester: 1, ukonceni: zk}
+- {code: PB152, profile: P, semester: 2, ukonceni: z}
+- {code: PB154, profile: Z, semester: 1, ukonceni: zk}
+- {code: PB156, profile: Z, semester: 2, ukonceni: zk}
+- {code: PB156cv, semester: 4, ukonceni: z}
+- {code: PB173, semester: 3, ukonceni: k}
+- {code: PB175, semester: 4, ukonceni: z}
+- {code: PB176, semester: 4, ukonceni: k}
+- {code: PV004, semester: 2, ukonceni: zk}
+- {code: PV080, profile: Z, semester: 6, ukonceni: zk}
+- {code: MB141, profile: P, semester: 2, ukonceni: zk}
+- {code: MB142, profile: P, semester: 3, ukonceni: zk}
+- {code: MB143, profile: P, semester: 4, ukonceni: zk}
 - styl: 
     semester: 5
     type: "1:0"
-    list: [VB000,VB000Eng]
+    list: [{code: VB000, ukonceni: k},{code: VB000Eng, ukonceni: k}]
     refnCZ: Sazba a akademické psaní
     refnEN: Typesetting and academic writing
     pokiny: sadfasdf
-- {code: VB001, semester: 3}
-- {code: SB100Reg, semester: 4}
-- {code: SB100, semester: 5}
-- {code: SBPrip, semester: 6}
-- {code: SBAPR, semester: "5,6/5,5", min_kredit: 10}
+- {code: VB001, semester: 3, ukonceni: zk}
+- {code: SB100Reg, semester: 4, ukonceni: z}
+- {code: SB100, semester: 5, ukonceni: z, min_kredit: 20}
+- {code: SBPrip, semester: 6, ukonceni: z}
+- {code: SBAPR, semester: "5,6/5,5", min_kredit: 10, ukonceni: z}
 - lowprog:
     type: "1:0"
     semester: 6
-    list: ["PB160","PB161","PV170"]
+    list: [{code: PB160, ukonceni: zk},{code: PB161, ukonceni: zk},{code: PV170, ukonceni: zk}]
     refnCZ: Vývoj nízkoúrovňových systémů
     refnEN: Low-Level System Development
     pokiny: sadfasdf
 - highprog:
     type: "1:0"
     semester: 4
-    list: [PB162,PB178]
+    list: [{code: PB162, ukonceni: zk},{code: PB178, ukonceni: zk}]
     refnCZ: Vysokoúrovňové programování
     refnEN: High-Level Programming
     pokiny: sadfasdf
 - lang:
     type: 0:3
-    list: [{code: VB035, semester: 1}, {code: VB036, semester: 2}, VV064]
+    list: [{code: VB035, semester: 1, ukonceni: z}, {code: VB036, semester: 2, ukonceni: z}, {code: VV064, ukonceni: k}]
     refnCZ: Angličtina
     refnEN: English
     pokiny: sadfasdf
@@ -103,11 +102,13 @@ base:
     refnCZ: Tělesná výchova
     refnEN: Physical education
     pokiny: sadfasdf
-- {code: SOBHA, semester: 6, omit: true}
-- {code: SZB, semester: 6, omit: true}
+- {code: SOBHA, semester: 6, omit: true, ukonceni: SZk, skip: ["kontrolni"]}
+- {code: SZB, semester: 6, omit: true, ukonceni: SZk, skip: ["kontrolni"]}
 
 spec:
   single:
+    name_sekce_program: "Povinné a povinně volitelné předměty"
+    name_sablona_kontrolni: "B-PVA Programování a vývoj aplikací - 2026/2027"
     nameCZ: Jednooborové studium informatiky
     nameEN: Single-field study of Informatics
     descCZ: ""

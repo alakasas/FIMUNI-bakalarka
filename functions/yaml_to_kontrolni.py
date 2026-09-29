@@ -5,7 +5,27 @@ from datetime import datetime
 import itertools
 import yaml
 from .header import header
-from .codes_of_facults import codes_of_facults
+from .codes_of_facults import codes_of_facults, rozloz_kod
+from .pars_semester import pars_semester
+
+
+def semester_do_sablony(polozka, specialization: str, zapisovat: bool) -> str:
+    """Semester polozky pre kontrolnu sablonu.
+
+    Referencne KS26.csv ma stlpec SEMESTR vyplneny **len v bakalarskych** sablonach
+    (v magisterskych je prazdny pri vsetkych 1425 predmetoch), preto `zapisovat`.
+    Ked je polozka vo viacerych semestroch, referencia uvadza ten prvy.
+    """
+    if not zapisovat or not isinstance(polozka, dict) or "semester" not in polozka:
+        return ""
+    text = str(polozka["semester"])
+    if ":" in text:
+        for kus in text.split(" "):
+            meno, cislo = kus.split(":")
+            if meno == specialization:
+                return pars_semester(cislo)[0][0]
+        return ""
+    return pars_semester(text)[0][0]
 
 
 def yaml_to_kontrolni_csv(
@@ -21,11 +41,24 @@ def yaml_to_kontrolni_csv(
 
     choices_to_skip = set()
 
-    print(input_path)
     with open(input_path, "r", encoding="utf-8") as file:
         data = yaml.safe_load(file)
 
-    print("xdxd")
+    nazov_sablony = (data.get("spec") or {}).get(specialization, {}).get("name_sablona_kontrolni")
+    if not nazov_sablony:
+        raise ValueError(
+            f"{Path(input_path).name}: specializacia {specialization!r} nema name_sablona_kontrolni"
+        )
+
+    zapisovat_semester = data.get("type") == "bc"
+    info_specializacie = (data.get("spec") or {}).get(specialization) or {}
+    nazov_sekcie_programu = info_specializacie.get(
+        "name_sekce_program", "Povinné a povinně volitelné předměty"
+    )
+    # ked sablona nema samostatnu sekciu specializacie, predmety specializacie
+    # patria priamo do sekcie programu
+    nazov_sekcie_specializace = info_specializacie.get("name_sekce_specializace")
+
     posledne_id_urovne[uroven_zanoreni] = next(counter)
 
     #prvy riadok
@@ -34,7 +67,7 @@ def yaml_to_kontrolni_csv(
             str(posledne_id_urovne[uroven_zanoreni]),
             str(posledne_id_urovne[uroven_zanoreni - 1]),
             str(uroven_zanoreni),
-            data["name_sablona_kontrolni"],
+            nazov_sablony,
             "",
             data["faculty_code"],
             "a",
@@ -47,7 +80,7 @@ def yaml_to_kontrolni_csv(
             "",
             "",
             "",
-            "a",
+            "",
             "",
             "",
             "",
@@ -64,10 +97,10 @@ def yaml_to_kontrolni_csv(
             str(posledne_id_urovne[uroven_zanoreni]),
             str(posledne_id_urovne[uroven_zanoreni - 1]),
             str(uroven_zanoreni),
-            "Povinné a povinně volitelné předměty",
+            nazov_sekcie_programu,
             "",
             data["faculty_code"],
-            "a",
+            "",
             "",
             "",
             "",
@@ -77,7 +110,7 @@ def yaml_to_kontrolni_csv(
             "",
             "",
             "",
-            "a",
+            "",
             "",
             "",
             "",
@@ -93,7 +126,8 @@ def yaml_to_kontrolni_csv(
     #vsetky povynne predmety a choices
     for dict in List_of_subjects:
         posledne_id_urovne[uroven_zanoreni] = next(counter)
-        if "code" in dict and ("omit" not in dict or dict["omit"] is False):
+        if "code" in dict and ("omit" not in dict or dict["omit"] is False) \
+                and "kontrolni" not in dict.get("skip", []):
             code_of_subject = dict["code"]
 
             if ":" in code_of_subject:
@@ -119,7 +153,7 @@ def yaml_to_kontrolni_csv(
                     "" if "min_kredit" not in dict else dict["min_kredit"],
                     "",
                     "" if "ukonceni" not in dict else dict["ukonceni"],
-                    "",
+                    semester_do_sablony(dict, specialization, zapisovat_semester),
                     "",
                     "",
                     "",
@@ -139,7 +173,6 @@ def yaml_to_kontrolni_csv(
             else:
                 min_count = parts[0]
                 min_credits = ""
-            print(input_path)
             result.append(
                 [
                     str(posledne_id_urovne[uroven_zanoreni]),
@@ -182,14 +215,16 @@ def yaml_to_kontrolni_csv(
                             "",
                             data["faculty_code"],
                             "",
-                            code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
-                            data["faculty_code"],
+                            rozloz_kod(code_of_subject, data["faculty_code"])[0],
+                            rozloz_kod(code_of_subject, data["faculty_code"])[1],
                             "",
                             "1",
                             "",
                             "",
-                            "",
-                            "",
+                            # kontrolna sablona neuvadza ukoncenie tam, kde je poziadavka na kredity
+                            "" if min_credits or type(code_of_subject) == str
+                            else code_of_subject.get("ukonceni", ""),
+                            semester_do_sablony(code_of_subject, specialization, zapisovat_semester),
                             "",
                             "",
                             "",
@@ -255,14 +290,16 @@ def yaml_to_kontrolni_csv(
                                 "",
                                 data["faculty_code"],
                                 "",
-                                code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
-                                data["faculty_code"],
+                                rozloz_kod(code_of_subject, data["faculty_code"])[0],
+                                rozloz_kod(code_of_subject, data["faculty_code"])[1],
                                 "",
                                 "1",
                                 "",
                                 "",
-                                "",
-                                "",
+                                # kontrolna sablona neuvadza ukoncenie tam, kde je poziadavka na kredity
+                                "" if min_credits or type(code_of_subject) == str
+                                else code_of_subject.get("ukonceni", ""),
+                                semester_do_sablony(code_of_subject, specialization, zapisovat_semester),
                                 "",
                                 "",
                                 "",
@@ -278,41 +315,43 @@ def yaml_to_kontrolni_csv(
 
     if specialization != "" and specialization != "single":
         uroven_zanoreni = 2
-        posledne_id_urovne[uroven_zanoreni] = next(counter)
-        #prvy riadok specializacie
-        result.append(
-            [
-                str(posledne_id_urovne[uroven_zanoreni]),
-                str(posledne_id_urovne[uroven_zanoreni - 1]),
-                str(uroven_zanoreni),
-                "Povinné a povinně volitelné zamerania",
-                "",
-                data["faculty_code"],
-                "a",
-                "",
-                "",
-                "",
-                "vše",
-                "",
-                "",
-                "",
-                "",
-                "",
-                "a",
-                "",
-                "",
-                "",
-                today.strftime("%d. %m. %Y %H.%M.%S"),
-                "lukas",
-            ]
-        )
+        if nazov_sekcie_specializace:
+            posledne_id_urovne[uroven_zanoreni] = next(counter)
+            #prvy riadok specializacie
+            result.append(
+                [
+                    str(posledne_id_urovne[uroven_zanoreni]),
+                    str(posledne_id_urovne[uroven_zanoreni - 1]),
+                    str(uroven_zanoreni),
+                    nazov_sekcie_specializace,
+                    "",
+                    data["faculty_code"],
+                    "",
+                    "",
+                    "",
+                    "",
+                    "vše",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    "",
+                    today.strftime("%d. %m. %Y %H.%M.%S"),
+                    "lukas",
+                ]
+            )
         uroven_zanoreni += 1
 
         List_of_spec_subjects: List[Dict[str, str]] = data[specialization]
         #povinne predmety a zamerania specializacie
         for dict in List_of_spec_subjects:
             posledne_id_urovne[uroven_zanoreni] = next(counter)
-            if "code" in dict and ("omit" not in dict or dict["omit"] is False):
+            if "code" in dict and ("omit" not in dict or dict["omit"] is False) \
+                and "kontrolni" not in dict.get("skip", []):
                 code_of_subject = dict["code"]
 
                 if ":" in code_of_subject:
@@ -335,10 +374,10 @@ def yaml_to_kontrolni_csv(
                         code_of_subject_faculty,
                         "",
                         "1",
-                        "" if code_of_subject != "SBAPR" else "10",
+                        "" if "min_kredit" not in dict else dict["min_kredit"],
                         "",
                         "" if "ukonceni" not in dict else dict["ukonceni"],
-                        "",
+                        semester_do_sablony(dict, specialization, zapisovat_semester),
                         "",
                         "",
                         "",
@@ -392,7 +431,6 @@ def yaml_to_kontrolni_csv(
                 uroven_zanoreni += 1
                 posledne_id_urovne[uroven_zanoreni] = next(counter)
                 for code_of_subject in info["list"]:
-                    print(code_of_subject)
                     posledne_id_urovne[uroven_zanoreni] = next(counter)
                     result.append(
                         [
@@ -403,14 +441,16 @@ def yaml_to_kontrolni_csv(
                             "",
                             data["faculty_code"],
                             "",
-                            code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
-                            data["faculty_code"],
+                            rozloz_kod(code_of_subject, data["faculty_code"])[0],
+                            rozloz_kod(code_of_subject, data["faculty_code"])[1],
                             "",
                             "1",
                             "",
                             "",
-                            "",
-                            "",
+                            # kontrolna sablona neuvadza ukoncenie tam, kde je poziadavka na kredity
+                            "" if min_credits or type(code_of_subject) == str
+                            else code_of_subject.get("ukonceni", ""),
+                            semester_do_sablony(code_of_subject, specialization, zapisovat_semester),
                             "",
                             "",
                             "",

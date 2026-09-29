@@ -6,8 +6,7 @@ type: bc
 garantuco: '98724'
 garant: doc. RNDr. Jan Vykopal, Ph.D.
 lang: CZ
-name_sablona_kontrolni: asdasdB-PVA ProgramovĂˇnĂ­ a vĂ˝voj aplikacĂ­ - 2025/2026
-name_sablona_akreditace: aaaaaaaProgramování a vývoj aplikací [B0613A140004]
+name_sablona_akreditace: "Kyberbezpečnost [KB1111]"
 faculty_code: 1433
 descCZ: Program reaguje na rostoucí zájem ze strany jak absolventů středních škol,
   tak již zaměstnaných uchazečů bez formálního vzdělání v oboru, kteří vykonávají
@@ -24,52 +23,52 @@ gradEN: Graduates will be prepared for work roles of operators of security opera
   IT system administrators, security engineers, or cybersecurity educators.
 reqs: [TXT_180KR,TXT_BACHELOR,TXT_ALLCOURSES,TXT_BCINTERNREQ]
 base:
-- {code: FSS:BSSb1203, profile: Z, semester: 1}
-- {code: FSS:BSSb1103, profile: Z, semester: 4}
-- {code: PrF:BVV14K, semester: 3}
-- {code: PrF:BI201K, semester: 4}
-- {code: PrF:BI301K, profile: P, semester: 5}
-- {code: PrF:BVV03K, profile: Z, semester: 6}
-- {code: PV080, profile: Z, semester: 2}
-- {code: PV017, profile: P, semester: 3}
-- {code: PB177, profile: P, semester: 3}
-- {code: PV210, profile: P, semester: 3}
-- {code: PV157, profile: P, semester: 5}
+- {code: FSS:BSSb1203, profile: Z, semester: 1, ukonceni: zk}
+- {code: FSS:BSSb1103, profile: Z, semester: 4, ukonceni: zk}
+- {code: PrF:BVV14K, semester: 3, ukonceni: zk}
+- {code: PrF:BI201K, semester: 4, ukonceni: k}
+- {code: PrF:BI301K, profile: P, semester: 5, ukonceni: k}
+- {code: PrF:BVV03K, profile: Z, semester: 6, ukonceni: k}
+- {code: PV080, profile: Z, semester: 2, ukonceni: zk}
+- {code: PV017, profile: P, semester: 3, ukonceni: zk}
+- {code: PB177, profile: P, semester: 3, ukonceni: zk}
+- {code: PV210, profile: P, semester: 3, ukonceni: k}
+- {code: PV157, profile: P, semester: 5, ukonceni: zk}
 - profil: 
     type: "1:0"
     semester: 4
-    list: [PV302,PV280,PV297,PA211,PV301,PV300]
+    list: [{code: PV302, ukonceni: zk},{code: PV280, ukonceni: zk},{code: PV297, ukonceni: k},{code: PA211, ukonceni: zk},{code: PV301, ukonceni: k},{code: PV300, ukonceni: k}]
     refnCZ: Profilace
     refnEN: Focus Area
-- {code: IB000, semester: 1}
-- {code: IB002, completion: k, credits: 5, semester: 2}
-- {code: IB110, semester: 4}
-- {code: IB111, semester: 1}
-- {code: PB007, profile: P, semester: 3}
-- {code: PB015, semester: 4}
-- {code: PB111, semester: 2}
-- {code: PB112, completion: z, credits: 3, semester: 2}
-- {code: PB151, profile: Z, semester: 1}
-- {code: PB152, profile: Z, semester: 2}
-- {code: PB156, profile: Z, semester: 2}
-- {code: PB156cv, profile: P, semester: 2}
-- {code: PB168, profile: Z, semester: 1}
-- {code: PV004, profile: P, semester: 2}
-- {code: PV028, profile: P, semester: 5}
-- {code: PV175, profile: P, semester: 3}
+- {code: IB000, semester: 1, ukonceni: zk}
+- {code: IB002, completion: k, credits: 5, semester: 2, ukonceni: k}
+- {code: IB110, semester: 4, ukonceni: zk}
+- {code: IB111, semester: 1, ukonceni: zk}
+- {code: PB007, profile: P, semester: 3, ukonceni: zk}
+- {code: PB015, semester: 4, ukonceni: zk}
+- {code: PB111, semester: 2, ukonceni: zk}
+- {code: PB112, completion: z, credits: 3, semester: 2, ukonceni: z}
+- {code: PB151, profile: Z, semester: 1, ukonceni: zk}
+- {code: PB152, profile: Z, semester: 2, ukonceni: z}
+- {code: PB156, profile: Z, semester: 2, ukonceni: zk}
+- {code: PB156cv, profile: P, semester: 2, ukonceni: z}
+- {code: PB168, profile: Z, semester: 1, ukonceni: zk}
+- {code: PV004, profile: P, semester: 2, ukonceni: zk}
+- {code: PV028, profile: P, semester: 5, ukonceni: k}
+- {code: PV175, profile: P, semester: 3, ukonceni: k}
 - styl:
     type: "1:0"
     semester: 5
-    list: [VB000,VB000Eng]
+    list: [{code: VB000, ukonceni: k},{code: VB000Eng, ukonceni: k}]
     refnCZ: Sazba a akademické psaní
     refnEN: Typesetting and Academic writing
-- {code: VB001, semester: 3}
-- {code: SB200Reg, semester: 4}
-- {code: SB200, semester: "5,6/14,6"}
-- {code: SBAPR, semester: "5,6/2,8"}
+- {code: VB001, semester: 3, ukonceni: zk}
+- {code: SB200Reg, semester: 4, ukonceni: z}
+- {code: SB200, semester: "5,6/14,6", ukonceni: z, min_kredit: 20}
+- {code: SBAPR, semester: "5,6/2,8", ukonceni: z, min_kredit: 10}
 - lang:
     type: 0:3
-    list: [{code: VB035, semester: 1}, {code: VB036, semester: 2}, VV064]
+    list: [{code: VB035, semester: 1, ukonceni: z}, {code: VB036, semester: 2, ukonceni: z}, {code: VV064, ukonceni: k}]
     refnCZ: Angličtina
     refnEN: English
 - tv:
@@ -82,14 +81,16 @@ base:
     type: 0:0
     credits: 0
     semester: "5,6/0,0"
-    list: ["FSS:BSSb1152","PrF:MVV57911K","PA232","PV285","IV130","MB141","PB161"]
+    list: [{code: "FSS:BSSb1152", ukonceni: zk},{code: "PrF:MVV57911K", ukonceni: k},{code: PA232, ukonceni: zk},{code: PV285, ukonceni: k},"IV130",{code: MB141, ukonceni: zk},"PB161"]
     refnCZ: "Relevantní nepovinné kurzy"
     refnEN: "Relevant Voluntary Courses"
-- {code: SOBHA, semester: 6}
-- {code: SZB, semester: 6}
+- {code: SOBHA, semester: 6, ukonceni: SZk, skip: ["kontrolni"]}
+- {code: SZB, semester: 6, ukonceni: SZk, skip: ["kontrolni"]}
 
 spec:
   single:
+    name_sekce_program: "Povinné a povinně volitelné předměty"
+    name_sablona_kontrolni: "B-CS Kyberbezpečnost - 2026/2027"
     nameCZ: Jednooborové studium kyberbezpečnosti
     nameEN: Single-field study of Cybersecurity
     descCZ: ""

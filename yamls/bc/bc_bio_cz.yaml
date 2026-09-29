@@ -6,8 +6,7 @@ type: bc
 garantuco: '3159'
 garant: doc. RNDr. David Šafránek, Ph.D.
 lang: CZ
-name_sablona_kontrolni: B-BIO Bioinformatika - 2025/2026
-name_sablona_akreditace: aaaaaaaProgramování a vývoj aplikací [B0613A140004]
+name_sablona_akreditace: "Bioinformatika [B0688A150001]"
 faculty_code: 1433
 descCZ: Program je určen studentům, kteří chtějí získat pevné základy v oblasti bioinformatiky
   – dynamického a rychle se rozvíjejícího oboru na pomezí informatiky, biologie a
@@ -49,63 +48,63 @@ gradEN: After completing the programme, graduates are well-prepared to enter the
 reqs: [TXT_180KR, TXT_BACHELOR,TXT_ALLCOURSESZAM]
 focs: ["apl","vyvoj"]
 base:
-- {code: IB000ext, semester: 1}
-- {code: IB113, profile: Z, semester: 1}
-- {code: IV107, profile: Z, semester: 3}
+- {code: IB000ext, semester: 1, ukonceni: zk}
+- {code: IB113, profile: Z, semester: 1, ukonceni: zk}
+- {code: IV107, profile: Z, semester: 3, ukonceni: zk}
 - {code: IV109, semester: 4}
-- {code: IV114, semester: 4}
-- {code: MB141, profile: Z, semester: 2}
-- {code: MB142, profile: Z, semester: 3}
+- {code: IV114, semester: 4, ukonceni: k}
+- {code: MB141, profile: Z, semester: 2, ukonceni: zk}
+- {code: MB142, profile: Z, semester: 3, ukonceni: zk}
 - stat:
     type: '1:0'
     list: 
-    - {code: MB143, profile: Z}
-    - {code: PřF:C1170, profile: Z, semester: 4}
+    - {code: MB143, profile: Z, ukonceni: zk}
+    - {code: PřF:C1170, profile: Z, semester: 4, ukonceni: zk}
     refnCZ: Statistika
     refnEN: Statistics
-- {code: PA052, profile: P, semester: 1}
-- {code: PA055, profile: P, semester: 3}
-- {code: PB001, profile: Z, semester: 1}
-- {code: PB007, profile: P, semester: 5}
+- {code: PA052, profile: P, semester: 1, ukonceni: zk}
+- {code: PA055, profile: P, semester: 3, ukonceni: zk}
+- {code: PB001, profile: Z, semester: 1, ukonceni: zk}
+- {code: PB007, profile: P, semester: 5, ukonceni: zk}
 - {code: PB050, profile: P, semester: 5}
-- {code: PB051, profile: P, semester: 2}
-- {code: PB153, semester: 4}
-- {code: PB168, profile: P, semester: 3}
-- {code: PB176, semester: 4}
-- {code: PV225, semester: 3}
-- {code: PřF:C2110, semester: 1}
-- {code: PřF:C2115, semester: 4}
-- {code: PřF:C7119, profile: P, semester: 4}
-- {code: PřF:C2131, profile: Z, semester: 2}
-- {code: PřF:C2132, semester: 2}
-- {code: PřF:C2133, profile: P, semester: 3}
-- {code: PřF:C2144, semester: 2}
-- {code: PřF:C7019, semester: 1}
-- {code: PřF:C3210, profile: P, semester: 5}
-- {code: VB001, semester: 2}
+- {code: PB051, profile: P, semester: 2, ukonceni: zk}
+- {code: PB153, semester: 4, ukonceni: zk}
+- {code: PB168, profile: P, semester: 3, ukonceni: zk}
+- {code: PB176, semester: 4, ukonceni: k}
+- {code: PV225, semester: 3, ukonceni: k}
+- {code: PřF:C2110, semester: 1, ukonceni: k}
+- {code: PřF:C2115, semester: 4, ukonceni: k}
+- {code: PřF:C7119, profile: P, semester: 4, ukonceni: zk}
+- {code: PřF:C2131, profile: Z, semester: 2, ukonceni: zk}
+- {code: PřF:C2132, semester: 2, ukonceni: z}
+- {code: PřF:C2133, profile: P, semester: 3, ukonceni: zk}
+- {code: PřF:C2144, semester: 2, ukonceni: k}
+- {code: PřF:C7019, semester: 1, ukonceni: zk}
+- {code: PřF:C3210, profile: P, semester: 5, ukonceni: zk}
+- {code: VB001, semester: 2, ukonceni: zk, min_kredit: 1}
 - naval:
     type: '1:0'
-    list: [{code: IB114, semester: "vyvoj:2"}, {choice: naval_bio}]
+    list: [{code: IB114, semester: "vyvoj:2", ukonceni: zk}, {choice: naval_bio}]
     refnCZ: Návrh algoritmů
     refnEN: Design of algorithms
 - naval_bio:
     type: '2:0'
-    list: [{code: PřF:C2142, semester: "apl:2"}, {code: PřF:C2143, semester: "apl:2"}]
+    list: [{code: PřF:C2142, semester: "apl:2"}, {code: PřF:C2143, semester: "apl:2", ukonceni: z}]
     refnCZ: Návrh algoritmů na PřF
     refnEN: Design of algorithms at Sci
     skip: ["json_base"]
 - styl:
     type: "1:0"
     semester: 5
-    list: [VB000,VB000Eng]
+    list: [{code: VB000, ukonceni: k},{code: VB000Eng, ukonceni: k}]
     refnCZ: Sazba a akademické psaní
     refnEN: Typesetting and academic writing
 - lang:
     type: "0:3"
     list:
-    - {code: VB035, semester: 1}
-    - {code: VB036, semester: 2}
-    - {code: VV064}
+    - {code: VB035, semester: 1, ukonceni: z}
+    - {code: VB036, semester: 2, ukonceni: z, min_kredit: 2}
+    - {code: VV064, ukonceni: zk, min_kredit: 4}
     refnCZ: Angličtina
     refnEN: English
 - core:
@@ -120,21 +119,21 @@ base:
     list: [{code: FSpS:p9*,nazevCZ: Předměty povinné tělesné výchovy,nazevEN: Courses for compulsory physical education,credits: 1}]
     refnCZ: Tělesná výchova
     refnEN: Physical education
-- {code: SBPrip, semester: 6}
-- {code: SBAPR, semester: "5,6/5,5"}
-- {code: SOBHA, semester: 6}
-- {code: SZB, semester: 6}
+- {code: SBPrip, semester: 6, ukonceni: z}
+- {code: SBAPR, semester: "5,6/5,5", ukonceni: z, min_kredit: 10}
+- {code: SOBHA, semester: 6, ukonceni: SZk, skip: ["kontrolni"]}
+- {code: SZB, semester: 6, ukonceni: SZk, skip: ["kontrolni"]}
 
 apl:
-- {code: PřF:C9530, semester: 5}
-- {code: PřF:C2135, semester: 6}
-- {code: PřF:C2150, semester: 6}
-- {code: PřF:C2145, semester: 5}
-- {code: PřF:C7170, semester: 3}  
+- {code: PřF:C9530, semester: 5, ukonceni: zk}
+- {code: PřF:C2135, semester: 6, ukonceni: k}
+- {code: PřF:C2150, semester: 6, ukonceni: k}
+- {code: PřF:C2145, semester: 5, ukonceni: k}
+- {code: PřF:C7170, semester: 3, ukonceni: zk}  
 - {code: PřF:C9088, semester: 6}
 
 vyvoj:
-- {code: PV004, semester: 2}
+- {code: PV004, semester: 2, ukonceni: zk}
 - {code: PB112, semester: 4}
 - {code: PB138, semester: 6}
 - vypmet:
@@ -142,15 +141,15 @@ vyvoj:
     list:
     - {code: IB031, semester: 6}
     - {code: PB016, semester: 5}
-    - {code: MA018}
+    - {code: MA018, ukonceni: zk}
     refnCZ: Výpočetní metody
     refnEN: Computational methods
 - poctech:
     type: '2:0'
     list:
     - {code: PV003, completion: k, credits: 4, semester: 6}
-    - {code: PV005, semester: 3}
-    - {code: PA039}
+    - {code: PV005, semester: 3, ukonceni: z}
+    - {code: PA039, ukonceni: zk}
     refnCZ: Počítačové technologie
     refnEN: Computational technologies
 

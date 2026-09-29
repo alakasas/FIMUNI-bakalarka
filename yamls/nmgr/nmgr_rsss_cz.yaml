@@ -8,8 +8,7 @@ type: nmgr
 garantuco: '2952'
 garant: doc. RNDr. Vlastislav Dohnal, Ph.D.
 lang: CZ
-name_sablona_kontrolni: B-PVA ProgramovĂˇnĂ­ a vĂ˝voj aplikacĂ­ - 2025/2026
-name_sablona_akreditace: Programování a vývoj aplikací [B0613A140004]
+name_sablona_akreditace: "Řízení softwarových systémů a služeb [N0613A140006]"
 faculty_code: 1433
 descCZ: Studijní program rozvíjí unikátní kompetenční profil studenta založený na
   průniku znalostí z více okruhů (tzv. T-shaped profile), které jsou relevantní při
@@ -89,75 +88,78 @@ gradEN: Graduates find employment in companies and organizations of various type
 reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC, TXT_SPECCHOICE, TXT_NMGRINTERNREQ_OUR]
 specializations: ["smsd","kyb"]
 base:
-- {code: PA017, profile: P, semester: 1}
-- {code: PV206, profile: Z, semester: 1}
-- {code: MV013, profile: Z, semester: 2}
-- {code: PA152, profile: Z, semester: 2}
-- {code: PA179, profile: P, semester: 2}
-- {code: PV215, profile: P, semester: 2}
-- {code: SOBHA, semester: 4}
-- {code: SZMGR, semester: 4}
-- {code: SA100Reg, semester: 2}
-- {code: SA100, semester: 3}
-- {code: SDIPR, semester: "3,4/10,10", skip: ["json_base"]}
+- {code: PA017, profile: P, semester: 1, ukonceni: zk}
+- {code: PV206, profile: Z, semester: 1, ukonceni: zk}
+- {code: MV013, profile: Z, semester: 2, ukonceni: zk}
+- {code: PA152, profile: Z, semester: 2, ukonceni: zk}
+- {code: PA179, profile: P, semester: 2, ukonceni: zk}
+- {code: PV215, profile: P, semester: 2, ukonceni: zk}
+- {code: SOBHA, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
+- {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
+- {code: SA100Reg, semester: 2, ukonceni: z}
+- {code: SA100, semester: 3, ukonceni: k}
+- {code: SDIPR, semester: "3,4/10,10", skip: ["json_base"], ukonceni: z, min_kredit: 20}
 - sec:
     type: '1:0'
     semester: "smsd:4"
-    list: [{code: PV079, profile: P}, {code: PV080, profile: P}]
+    list: [{code: PV079, profile: P, ukonceni: zk}, {code: PV080, profile: P, ukonceni: zk}]
     refnCZ: Bezpečnost
     refnEN: Security
 - mng:
     type: '1:0'
     semester: 4
-    list: [{code: PA182, profile: P}, {code: PV214, profile: P}, {code: PV237, profile: P}, {code: PV271, profile: P}, {code: PV203, profile: P}]
+    list: [{code: PA182, profile: P, ukonceni: k}, {code: PV214, profile: P, ukonceni: zk}, {code: PV237, profile: P, ukonceni: k}, {code: PV271, profile: P, ukonceni: zk}, {code: PV203, profile: P, ukonceni: zk}]
     refnCZ: Management
     refnEN: Management
 
 smsd:
-- {code: IV124, profile: P, semester: 2}
-- {code: PA015, profile: Z, semester: 1}
-- {code: PA116, profile: P, semester: 1}
-- {code: PA194, profile: P, semester: 1}
-- {code: PA181, profile: P, semester: 2}
-- {code: PV207, profile: P, semester: 2}
+- {code: IV124, profile: P, semester: 2, ukonceni: k}
+- {code: PA015, profile: Z, semester: 1, ukonceni: zk}
+- {code: PA116, profile: P, semester: 1, ukonceni: zk}
+- {code: PA194, profile: P, semester: 1, ukonceni: zk}
+- {code: PA181, profile: P, semester: 2, ukonceni: k}
+- {code: PV207, profile: P, semester: 2, ukonceni: zk}
 - inov:
     type: '2:0'
     semester: 1
-    list: [PV241, PV242, PV298, PV299]
+    list: [{code: PV241, ukonceni: zk}, {code: PV242, ukonceni: k}, {code: PV298, ukonceni: k}, {code: PV299, ukonceni: zk}]
     refnCZ: Inovační myšlení
     refnEN: Innovation thinking
 - profskil:
     type: '1:0'
     semester: 4
-    list: [ESF:MPV_RKMD, ESF:MPV_COMA, PV236, PV209, PV263]
+    list: [{code: "ESF:MPV_RKMD", ukonceni: z}, {code: "ESF:MPV_COMA", ukonceni: z}, {code: PV236, ukonceni: k}, {code: PV209, ukonceni: k}, {code: PV263, ukonceni: k}]
     refnCZ: Profesní dovednosti
     refnEN: Professional Skills
 - digskil:
     type: '1:0'
     semester: 3
-    list: [ESF:MPP_CEIT, PA212, PA231, PA232]
+    list: [{code: "ESF:MPP_CEIT", ukonceni: k}, {code: PA212, ukonceni: zk}, {code: PA231, ukonceni: k}, {code: PA232, ukonceni: zk}]
     refnCZ: Analytika a digitální služby
     refnEN: Digital Services and Analytics
 - mark:
     type: '1:0'
     semester: 4
-    list: [{code: PV216, profile: P}, {code: PV240, profile: P}]
+    list: [{code: PV216, profile: P, ukonceni: zk}, {code: PV240, profile: P, ukonceni: k}]
     refnCZ: Marketing
     refnEN: Marketing
 
 kyb:
-- {code: PrF:BVV14K, profile: P, semester: 1}
-- {code: IA174, semester: 1}
-- {code: PrF:BI301K, profile: P, semester: 1}
-- {code: PA197, semester: 4}
-- {code: PA211, profile: P, semester: 2}
-- {code: PV079, profile: P, semester: 1}
-- {code: PA018, semester: 3}
-- {code: PrF:BVV03K, profile: P, semester: 4}
-- {code: IV128, semester: 4}
+- {code: PrF:BVV14K, profile: P, semester: 1, ukonceni: zk}
+- {code: IA174, semester: 1, ukonceni: zk}
+- {code: PrF:BI301K, profile: P, semester: 1, ukonceni: k}
+- {code: PA197, semester: 4, ukonceni: zk}
+- {code: PA211, profile: P, semester: 2, ukonceni: zk}
+- {code: PV079, profile: P, semester: 1, ukonceni: zk}
+- {code: PA018, semester: 3, ukonceni: zk}
+- {code: PrF:BVV03K, profile: P, semester: 4, ukonceni: k}
+- {code: IV128, semester: 4, ukonceni: z}
 
 spec:
   smsd:
+    name_sekce_program: "Povinné předměty programu"
+    name_sekce_specializace: "Povinné předměty specializace"
+    name_sablona_kontrolni: "N-ŘSSS Smart Service Design a Systems Thinking - 2026/2027"
     nameCZ: Smart Service Design a Systems Thinking
     nameEN: Smart Service Design and Systems Thinking
     descCZ: Specializace Smart Service Design a Systems Thinking (volně lze překládat
@@ -191,6 +193,9 @@ spec:
       a broad range of organizations, including municipalities and public sector institutions.'
     recoEN: ''
   kyb:
+    name_sekce_program: "Povinné předměty programu"
+    name_sekce_specializace: "Povinné předměty specializace"
+    name_sablona_kontrolni: "N-ŘSSS Řízení kyberbezpečnosti - 2026/2027"
     nameCZ: Řízení kyberbezpečnosti
     nameEN: Cybersecurity Management
     descCZ: Specializace Řízení kyberbezpečnosti zohledňuje aspekty přesahu počítačového

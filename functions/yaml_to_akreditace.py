@@ -4,7 +4,7 @@ from datetime import datetime
 import itertools
 import yaml
 from .header import header
-from .codes_of_facults import codes_of_facults
+from .codes_of_facults import codes_of_facults, rozloz_kod
 
 
 def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
@@ -18,11 +18,9 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
 
     choices_to_skip = set()
 
-    print(input_path)
     with open(input_path, "r", encoding="utf-8") as file:
         data = yaml.safe_load(file)
 
-    print("xdxd")
     posledne_id_urovne[uroven_zanoreni] = next(counter)
 
     #prvy riadok
@@ -38,12 +36,12 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
             "",
             "",
             "",
-            "vše",
-            "",
-            "a",
             "",
             "",
-            "P",
+            "",
+            "",
+            "",
+            "",
             "a",
             "",
             "",
@@ -212,8 +210,8 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
                                 "",
                                 data["faculty_code"],
                                 "",
-                                code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
-                                data["faculty_code"],
+                                rozloz_kod(code_of_subject, data["faculty_code"])[0],
+                                rozloz_kod(code_of_subject, data["faculty_code"])[1],
                                 "" if "profile" not in dict else dict["profile"],
                                 "1",
                                 "",
@@ -285,8 +283,8 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
                                     "",
                                     data["faculty_code"],
                                     "",
-                                    code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
-                                    data["faculty_code"],
+                                    rozloz_kod(code_of_subject, data["faculty_code"])[0],
+                                    rozloz_kod(code_of_subject, data["faculty_code"])[1],
                                     "",
                                     "1",
                                     "",
@@ -335,7 +333,7 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
                         code_of_subject_faculty,
                         "" if "profile" not in dict else dict["profile"],
                         "1",
-                        "" if code_of_subject != "SBAPR" else "10",
+                        "" if "min_kredit" not in dict else dict["min_kredit"],
                         "",
                         "" if "ukonceni" not in dict else dict["ukonceni"],
                         "",
@@ -354,7 +352,6 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
             
             elif "code" not in dict:
                 name_of_choice, info = next(iter(dict.items()))
-                print(name_of_choice)
                 parts = info["type"].split(":")
                 if parts[0] == "0":
                     min_count = ""
@@ -401,8 +398,8 @@ def yaml_to_akreditace(input_path: Path) -> List[List[str]]:
                             "",
                             data["faculty_code"],
                             "",
-                            code_of_subject if type(code_of_subject) == str else code_of_subject["code"],
-                            data["faculty_code"],
+                            rozloz_kod(code_of_subject, data["faculty_code"])[0],
+                            rozloz_kod(code_of_subject, data["faculty_code"])[1],
                             "" if "profile" not in dict else dict["profile"],
                             "1",
                             "",
