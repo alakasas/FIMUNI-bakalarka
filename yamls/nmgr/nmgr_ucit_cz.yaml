@@ -59,11 +59,11 @@ base:
 - {code: PV080, semester: "solo:2", ukonceni: zk}
 - {code: PV094, profile: P, semester: 1, ukonceni: zk}
 - {code: PV175, profile: P, semester: 3, ukonceni: k}
-- {code: UA104, profile: P, semester: 2, ukonceni: k, skip: ["kontrolni"]}
-- {code: UA105, profile: P, semester: 3, ukonceni: zk, skip: ["kontrolni"]}
-- {code: UA442, semester: 2, ukonceni: z, skip: ["kontrolni"]}
-- {code: UA542, semester: 3, ukonceni: z, skip: ["kontrolni"]}
-- {code: UA642, semester: 4, ukonceni: z, skip: ["kontrolni"]}
+- {code: UA104, profile: P, semester: 2, ukonceni: k}
+- {code: UA105, profile: P, semester: 3, ukonceni: zk}
+- {code: UA442, semester: 2, ukonceni: z}
+- {code: UA542, semester: 3, ukonceni: z}
+- {code: UA642, semester: 4, ukonceni: z}
 - {code: SOBHA, semester: "solo:4 major:4", ukonceni: SZk, skip: ["kontrolni"]}
 - {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
 - {code: PřF:XS080, profile: Z, semester: "solo:1 major:1", ukonceni: z}
@@ -74,7 +74,7 @@ base:
 - {code: PřF:XS150, profile: Z, semester: "solo:3 major:1", ukonceni: z}
 - {code: PřF:XS021, profile: P, semester: "solo:2 major:2", ukonceni: z}
 - {code: PřF:XS350, semester: "solo:3 major:3", ukonceni: z}
-- {code: SDIPR, semester: "solo:3,4/5,15 major:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20}
+- {code: SDIPR, semester: "solo:3,4/5,15 major:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20, uzel_akreditace: "Diplomová práce"}
 - free:
     skip: ["json_base"]
     type: '0:5'
@@ -101,7 +101,6 @@ solo:
     type: '1:0'
     semester: 1
     list: [{code: "FF:PG2B007", ukonceni: zk}, {code: "FF:SPEDB003", ukonceni: zk}]
-    add_to_kontrolni_sablona: PřF:XS140
     refnCZ: Psychologie
     refnEN: Psychology
 
@@ -147,6 +146,8 @@ spec:
       school in parallel with the pedagogical training necessary to obtain secondary
       school approbation in Informatics.
     recoEN: ''
+    akreditCZ: Učitel informatiky a správce sítě [25294]
+    akreditEN: Teacher of Informatics and IT administrator [25294]
   major:
     nameCZ: Major
     nameEN: Major

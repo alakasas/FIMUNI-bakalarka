@@ -53,7 +53,7 @@ base:
 - {code: PV027,  profile: P, semester: 2, ukonceni: zk}
 - {code: SOBHA, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
 - {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SDIPR, semester: "fai:3,4/5,15 dam:3,4/10,10 faps:3,4/10,10 ppj:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20}
+- {code: SDIPR, semester: "fai:3,4/5,15 dam:3,4/10,10 faps:3,4/10,10 ppj:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20, uzel_akreditace: "Diplomová práce"}
 
 dam:
 - {code: IA101, profile: Z, semester: 3, ukonceni: zk}
@@ -63,7 +63,7 @@ dam:
 - advmath:
     semester: "1,2,2,3/4,5,5,5"
     type: '4:0'
-    list: [{code: MA017, ukonceni: zk},{code: PV021, ukonceni: zk},{code: IA008, ukonceni: zk},{code: IA066, ukonceni: zk},{code: IA085, ukonceni: zk},{code: IA174, ukonceni: zk},PřF:M8170,PřF:M8190,{code: MA009, ukonceni: zk},{code: MA026, ukonceni: zk}]
+    list: [{code: MA017, ukonceni: zk},{code: PV021, ukonceni: zk},{code: IA008, ukonceni: zk},{code: IA066, ukonceni: zk},{code: IA085, ukonceni: zk},{code: IA174, ukonceni: zk},{code: PřF:M8170, ukonceni: zk},{code: PřF:M8190, ukonceni: zk},{code: MA009, ukonceni: zk},{code: MA026, ukonceni: zk}]
     refnCZ: Pokročilá matematika a algoritmy
     refnEN: Advanced mathematics and algorithms
 - sem6:
@@ -152,6 +152,8 @@ spec:
       will have basic experience with scientific work similar to doctoral studies.
     recoEN: ''
 
+    akreditCZ: Diskrétní algoritmy a modely [26735]
+    akreditEN: Discrete algorithms and models [26735]
   fai:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -182,6 +184,8 @@ spec:
       but also actively develop contemporary AI technologies.
     recoEN: ''
 
+    akreditCZ: Fundamenty umělé inteligence [28474]
+    akreditEN: Fundamentals of Artificial Inteligence [28474]
   faps:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -204,6 +208,8 @@ spec:
       the software products (quality assurance teams).
     recoEN: ''
 
+    akreditCZ: Formální analýza počítačových systémů [22988]
+    akreditEN: Formal analysis of computer systems [22988]
   ppj:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -220,3 +226,5 @@ spec:
       compilers. Graduates can choose the optimal programming tools for a given application
       type and can quickly acquire new programming languages.
     recoEN: ''
+    akreditCZ: Principy programovacích jazyků [22989]
+    akreditEN: Principles of programming languages [22989]

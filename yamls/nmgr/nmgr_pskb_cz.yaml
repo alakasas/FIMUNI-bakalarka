@@ -60,7 +60,7 @@ base:
 - {code: MV013, semester: 2, skip: ["kontrolni", "json_base"], ukonceni: zk}
 - {code: SOBHA, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
 - {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SDIPR, semester: "hw:3,4/5,15 sw:3,4/10,10 net:3,4/5,15 sec:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20}
+- {code: SDIPR, semester: "hw:3,4/5,15 sw:3,4/10,10 net:3,4/5,15 sec:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20, uzel_akreditace: "Diplomová práce"}
 - stat:
     type: '1:0'
     list: [{code: MV013, profile: Z, ukonceni: zk}, {code: MA012, profile: Z, ukonceni: zk}]
@@ -86,7 +86,6 @@ base:
     refnEN: Hardware Systems
 
 hw:
-- "-base"
 - {code: PB170, profile: P, semester: 1, ukonceni: k}
 - {code: PB171, profile: P, semester: 2, ukonceni: k}
 - {code: PA121, semester: 4, ukonceni: k}
@@ -131,12 +130,11 @@ sw:
     refnEN: Programming
 
 sec:
-
 - {code: PV181, profile: P, semester: 1, ukonceni: k}
 - {code: PV204, profile: P, semester: 2, ukonceni: zk}
 - {code: PA197, semester: 2, ukonceni: zk}
 - {code: PA193, profile: P, semester: 2, ukonceni: z}
-- {code: PV286, profile: Z, semester: 2, ukonceni: zk, skip: ["kontrolni"]}
+- {code: PV286, profile: Z, semester: 2, ukonceni: zk}
 - {code: PA018, profile: Z, semester: 3, ukonceni: zk}
 - {code: PA168, profile: Z, semester: 4, ukonceni: k}
 - {code: IV111, semester: 1, skip: ["kontrolni", "json_base"], ukonceni: zk}
@@ -210,6 +208,8 @@ spec:
       of practical problems arising from research and development activities of the
       faculty.
     recoEN: ''
+    akreditCZ: Ekosystémy vývoje čipů [28404]
+    akreditEN: Chip Development Ecosystems [28404]
   sw:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -226,6 +226,8 @@ spec:
       systems, especially information systems. Emphasis is set on knowledge necessary
       at the design and development of systems with on deployed modern software technologies.
     recoEN: ''
+    akreditCZ: Softwarové systémy [22984]
+    akreditEN: Software systems [22984]
   sec:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -246,6 +248,8 @@ spec:
       aspects or security management) beyond a common basis of field of study is left
       to the choice of the student.
     recoEN: ''
+    akreditCZ: Informační bezpečnost [22986]
+    akreditEN: Information security [22986]
   net:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -273,3 +277,5 @@ spec:
       principles of working with multimedia data, basic knowledge of parallel systems
       and necessary theoretical background.
     recoEN: ''
+    akreditCZ: Počítačové sítě a komunikace [22985]
+    akreditEN: Computer Networks and Communications [22985]

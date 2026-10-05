@@ -22,8 +22,18 @@ def main() -> int:
     beh = subprocess.run([sys.executable, str(ZAKLAD / "main.py")],
                          capture_output=True, text=True, encoding="utf-8", errors="replace")
     zlyhania = [r for r in beh.stdout.splitlines() if r.startswith("nepodarilo")]
+    # Ked main.py spadne, vystupne subory sa neprepisu a na disku zostane stary
+    # vystup — porovnanie by potom merlo neco, co generator uz negeneruje.
+    # Preto netreba len hladat "nepodarilo", ale aj navratovy kod a traceback.
+    if beh.returncode != 0:
+        zlyhania.append(f"main.py spadol (navratovy kod {beh.returncode}) — "
+                        f"vystupne subory su STARE")
+        print("   ", zlyhania[-1])
+        for riadok in beh.stderr.strip().splitlines()[-12:]:
+            print("     ", riadok)
     for riadok in zlyhania:
-        print("   ", riadok)
+        if not riadok.startswith("main.py spadol"):
+            print("   ", riadok)
     if not zlyhania:
         print("    vsetky subory sa vygenerovali")
 

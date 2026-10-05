@@ -142,9 +142,30 @@ def pocet_poduzlov(uzol: Dict[str, Any]) -> int:
     return sum(1 + pocet_poduzlov(dieta) for dieta in uzol["deti"])
 
 
+# Sekcie akreditacnej sablony, ktore maju tu istu ulohu, len ine meno.
+# Referencia pise kazdemu programu trochu ine (dvojjazycne v N-PSKB, `Povinne`
+# miesto `Povinné` v N-SWE a N-ŘSSS, `Volitelné předměty` v bakalarskych),
+# generator pouziva jeden kanonicky tvar — ten najcastejsi. Nazov sekcie je
+# popis, nie udaj o programe; parovat podla neho by znamenalo nevidet, ci
+# v sekcii sedia predmety, o ktore ide.
+ROVNAKE_SEKCIE: Dict[str, str] = {
+    "Obligatory courses of the programme / Povinné předměty studijního programu":
+        "Povinné předměty studijního programu",
+    "Povinné předměty": "Povinné předměty studijního programu",
+    "Obligatory courses for specialization / Povinné předměty specializace":
+        "Povinné předměty specializace",
+    "Povinne předměty specializace": "Povinné předměty specializace",
+    "Free credits / Volné kredity": "Volitelné kredity",
+    "Volitelné předměty": "Volitelné kredity",
+}
+
+
 def kluc_uzla(uzol: Dict[str, Any]) -> str:
     udaje = uzol["udaje"]
-    return udaje.get("KOD_PREDMETU") or udaje.get("NAZEV") or ""
+    if udaje.get("KOD_PREDMETU"):
+        return udaje["KOD_PREDMETU"]
+    nazov = (udaje.get("NAZEV") or "").strip()
+    return ROVNAKE_SEKCIE.get(nazov, nazov)
 
 
 def rozdiely_stromov(referencia: Dict[str, Any], vygenerovane: Dict[str, Any], cesta: str = "") -> List[str]:

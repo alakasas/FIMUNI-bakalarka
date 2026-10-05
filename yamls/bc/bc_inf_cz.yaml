@@ -35,6 +35,9 @@ gradEN: Graduates may immediately start working on junior IT positions and will 
   to informatics or to opt for some other discipline to get interesting interdisciplinary
   knowledge.
 reqs: [TXT_180KR, TXT_BACHELOR, TXT_VARIANTINF, TXT_ALLCOURSESVAR]
+
+variants: [uni ,major ,minor]
+
 base:
 - {code: IB000, profile: Z, semester: "uni:1 major:1", ukonceni: zk}
 - {code: IB002, profile: Z, semester: "uni:2 major:2", ukonceni: zk}
@@ -46,14 +49,14 @@ base:
 - {code: MB153, profile: P, semester: "uni:4 major:4", ukonceni: zk}
 - {code: MB154, profile: P, semester: "uni:3 major:3", ukonceni: zk}
 - {code: PB006, profile: Z, semester: "uni:3 major:3", ukonceni: zk}
-- {code: PB016, profile: P, semester: "uni:5 major:5 minor:5", ukonceni: zk, skip: ["kontrolni"]}
+- {code: PB016, profile: P, semester: "uni:5 major:5 minor:5", ukonceni: zk}
 - {code: PB111, profile: P, semester: "uni:2 major:2", ukonceni: zk}
 - {code: PB151, profile: P, semester: "uni:1 major:1", ukonceni: zk}
 - {code: PB152, profile: P, semester: "uni:2 major:2", ukonceni: z}
 - {code: PB152zk, profile: P, semester: "uni:2 major:2", ukonceni: zk}
 - {code: PB154, profile: Z, semester: "uni:1 major:1", ukonceni: zk}
-- {code: PB156, profile: Z, semester: "uni:2 major:2 minor:4", ukonceni: zk, skip: ["kontrolni"]}
-- {code: PV004, profile: P, semester: "uni:2 major:2 minor:4", ukonceni: zk, skip: ["kontrolni"]}
+- {code: PB156, profile: Z, semester: "uni:2 major:2 minor:4", ukonceni: zk}
+- {code: PV004, profile: P, semester: "uni:2 major:2 minor:4", ukonceni: zk}
 - {code: PV080, profile: Z, semester: "uni:4 major:4", ukonceni: zk}
 - {code: VB001, semester: "uni:2 major:3", ukonceni: zk}
 - {code: SBPrip, semester: "uni:6 major:6", ukonceni: z}
@@ -115,7 +118,8 @@ major:
     refnCZ: Minor
     refnEN: Minor
 - connect:
-    skip: ["json_base"]
+    # referencna sablona B-INF Major tento uzol nema (KS26 ho nema vobec)
+    skip: ["json_base", "kontrolni"]
     type: '0:3'
     list: [PV165, IV057, {code: IV109, ukonceni: zk}]
     refnCZ: Předmět propojující studijní obory Major a Minor.
@@ -213,10 +217,7 @@ fundmat:
     refnCZ: Volba v pokročilé matematice
     refnEN: Choice in advanced mathematics
 
-variants:
-- uni
-- major
-- minor
+
 spec:
   uni:
     name_sekce_program: "Povinné a povinně volitelné předměty programu"

@@ -49,7 +49,7 @@ base:
 - {code: VV035, profile: P, semester: "gra:3 img:3 grd:1 gam:1", ukonceni: k}
 - {code: SOBHA, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
 - {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SDIPR, semester: "3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20}
+- {code: SDIPR, semester: "3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20, uzel_akreditace: "Diplomová práce"}
 
 gra:
 - {code: PA228, profile: P, semester: 4, ukonceni: zk}
@@ -145,6 +145,8 @@ spec:
       design of complex multidimensional datasets. In seminars and projects, students
       will enrich this knowledge by implementational tasks on selected topics.
     recoEN: ''
+    akreditCZ: Počítačová grafika a vizualizace [22992]
+    akreditEN: Computer graphics and visualization [22992]
   img:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -167,6 +169,8 @@ spec:
       of fields, for example in medicine, biology, meteorological and geographic data
       processing, biometric applications, etc.
     recoEN: ''
+    akreditCZ: Analýza a zpracování obrazu [22995]
+    akreditEN: Image Processing and Analysis [22995]
   gam:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -195,6 +199,8 @@ spec:
       development and expand their professional portfolio. A mandatory part of the
       studies is also an internship in a game studio lasting 480 hours.
     recoEN: ''
+    akreditCZ: Vývoj počítačových her [22993]
+    akreditEN: Computer Games Development [22993]
   grd:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -225,3 +231,6 @@ spec:
       video, 3D digital modeling and 3D printing, e-publishing, web-design, font creation,
       and more.
     recoEN: ''
+
+    akreditCZ: Grafický design [22994]
+    akreditEN: Graphic design [22994]

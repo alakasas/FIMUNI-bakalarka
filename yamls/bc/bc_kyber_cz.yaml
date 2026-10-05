@@ -65,7 +65,7 @@ base:
 - {code: VB001, semester: 3, ukonceni: zk}
 - {code: SB200Reg, semester: 4, ukonceni: z}
 - {code: SB200, semester: "5,6/14,6", ukonceni: z, min_kredit: 20}
-- {code: SBAPR, semester: "5,6/2,8", ukonceni: z, min_kredit: 10}
+- {code: SBAPR, semester: "5,6/2,8", ukonceni: z, min_kredit: 10, uzel_akreditace: "Bakalářská práce"}
 - lang:
     type: 0:3
     list: [{code: VB035, semester: 1, ukonceni: z}, {code: VB036, semester: 2, ukonceni: z}, {code: VV064, ukonceni: k}]
@@ -74,9 +74,10 @@ base:
 - tv:
     type: 0:2
     semester: "1,4/1,1"
-    list: [{code: FSpS:p9*,nazevCZ: Předměty povinné tělesné výchovy,nazevEN: Courses for compulsory physical education,credits: 1}]
+    list: [{code: FSpS:p9*,nazevCZ: Předměty povinné tělesné výchovy, nazevEN: Courses for compulsory physical education, credits: 1}]
     refnCZ: Tělesná výchova
     refnEN: Physical Education
+    skip: ["kontrolni"]
 - voluntary:
     type: 0:0
     credits: 0
@@ -84,6 +85,7 @@ base:
     list: [{code: "FSS:BSSb1152", ukonceni: zk},{code: "PrF:MVV57911K", ukonceni: k},{code: PA232, ukonceni: zk},{code: PV285, ukonceni: k},"IV130",{code: MB141, ukonceni: zk},"PB161"]
     refnCZ: "Relevantní nepovinné kurzy"
     refnEN: "Relevant Voluntary Courses"
+    skip: ["kontrolni"]
 - {code: SOBHA, semester: 6, ukonceni: SZk, skip: ["kontrolni"]}
 - {code: SZB, semester: 6, ukonceni: SZk, skip: ["kontrolni"]}
 

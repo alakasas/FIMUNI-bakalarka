@@ -82,7 +82,7 @@ base:
 - {code: PV251, profile: Z, semester: 1, ukonceni: zk}
 - {code: SOBHA, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
 - {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SDIPR, semester: "mal:3,4/10,10 dat:3,4/10,10 nlp:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20}
+- {code: SDIPR, semester: "mal:3,4/10,10 dat:3,4/10,10 nlp:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20, uzel_akreditace: "Diplomová práce"}
 
 mal:
 - {code: IV111, profile: P, semester: 1, ukonceni: zk}
@@ -164,6 +164,8 @@ spec:
       to gain in-depth knowledge of machine learning and artificial intelligence techniques
       and to gain experience with their practical application.
     recoEN: ''
+    akreditCZ: Strojové učení a umělá inteligence [23002]
+    akreditEN: Machine learning and artificial intelligence [23002]
   dat:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -181,6 +183,8 @@ spec:
       of insights applicable to decision-making in technical, analytical, and managerial
       contexts.
     recoEN: ''
+    akreditCZ: Zpracování a analýza rozsáhlých dat [23001]
+    akreditEN: Processing and analysis of large-scale data [23001]
   nlp:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -195,3 +199,6 @@ spec:
       with natural languages (eg. Czech, English) in written and spoken form from
       the perspective of computer science.
     recoEN: ''
+
+    akreditCZ: Zpracování přirozeného jazyka [23003]
+    akreditEN: Natural language processing [23003]

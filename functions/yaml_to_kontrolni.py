@@ -3,29 +3,28 @@ from pathlib import Path
 from typing import *
 from datetime import datetime
 import itertools
+import collections
 import yaml
 from .header import header
-from .codes_of_facults import codes_of_facults, rozloz_kod
-from .pars_semester import pars_semester
+from .nazvy_v_sablonach import nazov_v_sablone
+from .codes_of_facults import codes_of_facults, rozloz_kod, je_zastupny
+from .pars_semester import semester_polozky
+from .vnorene_volby import vnorene_volby, rozbal_volbu
+from .cores import rozbal_core
 
 
-def semester_do_sablony(polozka, specialization: str, zapisovat: bool) -> str:
+def semester_do_sablony(polozka, specialization: str, zapisovat: bool,
+                       nahradny=None) -> str:
     """Semester polozky pre kontrolnu sablonu.
 
     Referencne KS26.csv ma stlpec SEMESTR vyplneny **len v bakalarskych** sablonach
     (v magisterskych je prazdny pri vsetkych 1425 predmetoch), preto `zapisovat`.
-    Ked je polozka vo viacerych semestroch, referencia uvadza ten prvy.
+    Akreditacne sablony ho maju vzdy, preto je samo citanie `semester:`
+    v `pars_semester` a tu zostava len ten prepinac.
     """
-    if not zapisovat or not isinstance(polozka, dict) or "semester" not in polozka:
+    if not zapisovat:
         return ""
-    text = str(polozka["semester"])
-    if ":" in text:
-        for kus in text.split(" "):
-            meno, cislo = kus.split(":")
-            if meno == specialization:
-                return pars_semester(cislo)[0][0]
-        return ""
-    return pars_semester(text)[0][0]
+    return semester_polozky(polozka, specialization, nahradny)
 
 
 def yaml_to_kontrolni_csv(
@@ -39,10 +38,16 @@ def yaml_to_kontrolni_csv(
     posledne_id_urovne = {0: 0, -1: -1}
     result = []
 
-    choices_to_skip = set()
-
     with open(input_path, "r", encoding="utf-8") as file:
         data = yaml.safe_load(file)
+
+    # volby rozbalene do inej volby sa samostatnym uzlom uz negeneruju
+    volby_vnorene_inde = vnorene_volby(data["base"])
+
+    # ten isty predmet dvakrat pod jednym uzlom nedava zmysel — blok
+    # specializacie casto opakuje to, co uz je v `base`, a ked sablona nema
+    # samostatnu sekciu specializacie, obidve kopie skoncia pod tym istym uzlom
+    uz_pod_uzlom: Dict[str, Set[str]] = collections.defaultdict(set)
 
     nazov_sablony = (data.get("spec") or {}).get(specialization, {}).get("name_sablona_kontrolni")
     if not nazov_sablony:
@@ -137,6 +142,11 @@ def yaml_to_kontrolni_csv(
             else:
                 code_of_subject_faculty = data["faculty_code"]
 
+            rodic = str(posledne_id_urovne[uroven_zanoreni - 1])
+            if code_of_subject in uz_pod_uzlom[rodic]:
+                continue
+            uz_pod_uzlom[rodic].add(code_of_subject)
+
             result.append(
                 [
                     str(posledne_id_urovne[uroven_zanoreni]),
@@ -166,6 +176,18 @@ def yaml_to_kontrolni_csv(
         elif "code" not in dict:
             name_of_choice, info = next(iter(dict.items()))
 
+            if name_of_choice in volby_vnorene_inde:
+                continue
+
+            if isinstance(info, Dict) and "kontrolni" in (info.get("skip") or []):
+                continue
+
+            polozky_volby = [p for p in rozbal_core(rozbal_volbu(info, data["base"]), nazov_sablony)
+                             if not je_zastupny(p)]
+            # volba bez jedineho skutocneho predmetu v referencii neexistuje
+            if not polozky_volby:
+                continue
+
             parts = info["type"].split(":")
             if parts[0] == "0":
                 min_count = ""
@@ -178,7 +200,7 @@ def yaml_to_kontrolni_csv(
                     str(posledne_id_urovne[uroven_zanoreni]),
                     str(posledne_id_urovne[uroven_zanoreni - 1]),
                     str(uroven_zanoreni),
-                    info["refnCZ"],
+                    nazov_v_sablone(info["refnCZ"]),
                     "",
                     data["faculty_code"],
                     "",
@@ -202,114 +224,39 @@ def yaml_to_kontrolni_csv(
             uroven_zanoreni += 1
             posledne_id_urovne[uroven_zanoreni] = next(counter)
             
-            for code_of_subject in info["list"]:
-                if "choice" not in code_of_subject:
-
-                    posledne_id_urovne[uroven_zanoreni] = next(counter)
-                    result.append(
-                        [
-                            str(posledne_id_urovne[uroven_zanoreni]),
-                            str(posledne_id_urovne[uroven_zanoreni - 1]),
-                            str(uroven_zanoreni),
-                            "",
-                            "",
-                            data["faculty_code"],
-                            "",
-                            rozloz_kod(code_of_subject, data["faculty_code"])[0],
-                            rozloz_kod(code_of_subject, data["faculty_code"])[1],
-                            "",
-                            "1",
-                            "",
-                            "",
-                            # kontrolna sablona neuvadza ukoncenie tam, kde je poziadavka na kredity
-                            "" if min_credits or type(code_of_subject) == str
-                            else code_of_subject.get("ukonceni", ""),
-                            semester_do_sablony(code_of_subject, specialization, zapisovat_semester),
-                            "",
-                            "",
-                            "",
-                            "",
-                            "",
-                            today.strftime("%d. %m. %Y %H.%M.%S"),
-                            "lukas",
-                        ]
-                    )
-
-                else:
-                    name_of_sub_choice, sub_info = next(iter(next((d for d in data["base"] if code_of_subject["choice"] in d), None).items()))
-
-                    choices_to_skip.add(name_of_sub_choice)
-
-                    parts = sub_info["type"].split(":")
-                    if parts[0] == "0":
-                        min_count = ""
-                        min_credits = parts[1]
-                    else:
-                        min_count = parts[0]
-                        min_credits = ""
-
-                    posledne_id_urovne[uroven_zanoreni] = next(counter)
-                    result.append(
-                        [
-                            str(posledne_id_urovne[uroven_zanoreni]),
-                            str(posledne_id_urovne[uroven_zanoreni - 1]),
-                            str(uroven_zanoreni),
-                            sub_info["refnCZ"],
-                            "",
-                            data["faculty_code"],
-                            "",
-                            "",
-                            "",
-                            "",
-                            min_count,
-                            min_credits,
-                            "",
-                            "",
-                            "",
-                            "",
-                            "",
-                            "",
-                            "",
-                            "",
-                            today.strftime("%d. %m. %Y %H.%M.%S"),
-                            "lukas",
-                        ]
-                    )
-                    uroven_zanoreni += 1
-                    posledne_id_urovne[uroven_zanoreni] = next(counter)
-                    
-                    for code_of_subject in sub_info["list"]:
-                       
-                        posledne_id_urovne[uroven_zanoreni] = next(counter)
-                        result.append(
-                            [
-                                str(posledne_id_urovne[uroven_zanoreni]),
-                                str(posledne_id_urovne[uroven_zanoreni - 1]),
-                                str(uroven_zanoreni),
-                                "",
-                                "",
-                                data["faculty_code"],
-                                "",
-                                rozloz_kod(code_of_subject, data["faculty_code"])[0],
-                                rozloz_kod(code_of_subject, data["faculty_code"])[1],
-                                "",
-                                "1",
-                                "",
-                                "",
-                                # kontrolna sablona neuvadza ukoncenie tam, kde je poziadavka na kredity
-                                "" if min_credits or type(code_of_subject) == str
-                                else code_of_subject.get("ukonceni", ""),
-                                semester_do_sablony(code_of_subject, specialization, zapisovat_semester),
-                                "",
-                                "",
-                                "",
-                                "",
-                                "",
-                                today.strftime("%d. %m. %Y %H.%M.%S"),
-                                "lukas",
-                            ]
-                        )
-                    uroven_zanoreni -= 1
+            for code_of_subject in polozky_volby:
+                posledne_id_urovne[uroven_zanoreni] = next(counter)
+                result.append(
+                    [
+                        str(posledne_id_urovne[uroven_zanoreni]),
+                        str(posledne_id_urovne[uroven_zanoreni - 1]),
+                        str(uroven_zanoreni),
+                        "",
+                        "",
+                        data["faculty_code"],
+                        "",
+                        rozloz_kod(code_of_subject, data["faculty_code"])[0],
+                        rozloz_kod(code_of_subject, data["faculty_code"])[1],
+                        "",
+                        "1",
+                        "",
+                        "",
+                        # kontrolna sablona neuvadza ukoncenie tam, kde je poziadavka na kredity
+                        "" if min_credits or type(code_of_subject) == str
+                        else code_of_subject.get("ukonceni", ""),
+                        # pri kreditovej volbe referencia semester neuvadza
+                        # (15 z 930 predmetov) — rovnako ako ukoncenie
+                        semester_do_sablony(code_of_subject, specialization, zapisovat_semester,
+                                            None if min_credits else info.get("semester")),
+                        "",
+                        "",
+                        "",
+                        "",
+                        "",
+                        today.strftime("%d. %m. %Y %H.%M.%S"),
+                        "lukas",
+                    ]
+                )
 
             uroven_zanoreni -= 1
 
@@ -361,6 +308,11 @@ def yaml_to_kontrolni_csv(
                 else:
                     code_of_subject_faculty = data["faculty_code"]
 
+                rodic = str(posledne_id_urovne[uroven_zanoreni - 1])
+                if code_of_subject in uz_pod_uzlom[rodic]:
+                    continue
+                uz_pod_uzlom[rodic].add(code_of_subject)
+
                 result.append(
                     [
                         str(posledne_id_urovne[uroven_zanoreni]),
@@ -393,7 +345,15 @@ def yaml_to_kontrolni_csv(
 
             elif "code" not in dict:
                 name_of_choice, info = next(iter(dict.items()))
-                
+
+                if isinstance(info, Dict) and "kontrolni" in (info.get("skip") or []):
+                    continue
+
+                polozky_volby = [p for p in rozbal_core(rozbal_volbu(info, data["base"]), nazov_sablony)
+                                 if not je_zastupny(p)]
+                # volba bez jedineho skutocneho predmetu v referencii neexistuje
+                if not polozky_volby:
+                    continue
 
                 parts = info["type"].split(":")
                 if parts[0] == "0":
@@ -407,7 +367,7 @@ def yaml_to_kontrolni_csv(
                         str(posledne_id_urovne[uroven_zanoreni]),
                         str(posledne_id_urovne[uroven_zanoreni - 1]),
                         str(uroven_zanoreni),
-                        info["refnCZ"],
+                        nazov_v_sablone(info["refnCZ"]),
                         "",
                         data["faculty_code"],
                         "",
@@ -430,7 +390,7 @@ def yaml_to_kontrolni_csv(
                 )
                 uroven_zanoreni += 1
                 posledne_id_urovne[uroven_zanoreni] = next(counter)
-                for code_of_subject in info["list"]:
+                for code_of_subject in polozky_volby:
                     posledne_id_urovne[uroven_zanoreni] = next(counter)
                     result.append(
                         [
@@ -450,7 +410,10 @@ def yaml_to_kontrolni_csv(
                             # kontrolna sablona neuvadza ukoncenie tam, kde je poziadavka na kredity
                             "" if min_credits or type(code_of_subject) == str
                             else code_of_subject.get("ukonceni", ""),
-                            semester_do_sablony(code_of_subject, specialization, zapisovat_semester),
+                            # pri kreditovej volbe referencia semester neuvadza
+                        # (15 z 930 predmetov) — rovnako ako ukoncenie
+                        semester_do_sablony(code_of_subject, specialization, zapisovat_semester,
+                                            None if min_credits else info.get("semester")),
                             "",
                             "",
                             "",

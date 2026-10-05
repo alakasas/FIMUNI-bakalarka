@@ -68,7 +68,7 @@ base:
 - {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
 - {code: SA200Reg, semester: 2, ukonceni: z}
 - {code: SA200, semester: 3, ukonceni: z, min_kredit: 16}
-- {code: SDIPR, semester: "3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20}
+- {code: SDIPR, semester: "3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20, uzel_akreditace: "Diplomová práce"}
 - progbase:
     semester: "dev:2 ops:1"
     type: '1:0'
@@ -194,6 +194,8 @@ spec:
       design, secure coding principles, data analytics).
     recoEN: ''
 
+    akreditCZ: Návrh a vývoj softwarových systémů [26471]
+    akreditEN: Design and development of software systems [26471]
   ops:
     name_sekce_program: "Povinné předměty programu"
     name_sekce_specializace: "Povinné předměty specializace"
@@ -211,3 +213,5 @@ spec:
       with its deployment and operation (including topics like secure infrastructure
       design, computer networks, cloud computing, UNIX administration).
     recoEN: ''
+    akreditCZ: Nasazení a provoz softwarových systémů [26472]
+    akreditEN: Deployment and operations of software systems [26472]

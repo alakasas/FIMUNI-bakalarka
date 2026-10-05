@@ -45,8 +45,9 @@ gradEN: After completing the programme, graduates are well-prepared to enter the
   the Faculty of Informatics, which offers specialisations in structural modelling,
   systems modelling, or sequence analysis. Alternatively, graduates may pursue other
   relevant Master's degrees offered by either faculty.
-reqs: [TXT_180KR, TXT_BACHELOR,TXT_ALLCOURSESZAM]
+reqs: [TXT_180KR, TXT_BACHELOR, TXT_ALLCOURSESZAM]
 focs: ["apl","vyvoj"]
+
 base:
 - {code: IB000ext, semester: 1, ukonceni: zk}
 - {code: IB113, profile: Z, semester: 1, ukonceni: zk}

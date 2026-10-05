@@ -68,42 +68,36 @@ base:
     list: [{code: VB000, ukonceni: k},{code: VB000Eng, ukonceni: k}]
     refnCZ: Sazba a akademické psaní
     refnEN: Typesetting and academic writing
-    pokiny: sadfasdf
 - {code: VB001, semester: 3, ukonceni: zk}
 - {code: SB100Reg, semester: 4, ukonceni: z}
 - {code: SB100, semester: 5, ukonceni: z, min_kredit: 20}
 - {code: SBPrip, semester: 6, ukonceni: z}
-- {code: SBAPR, semester: "5,6/5,5", min_kredit: 10, ukonceni: z}
+- {code: SBAPR, semester: "5,6/5,5", min_kredit: 10, ukonceni: z, uzel_akreditace: "Bakalářská práce"}
 - lowprog:
     type: "1:0"
     semester: 6
     list: [{code: PB160, ukonceni: zk},{code: PB161, ukonceni: zk},{code: PV170, ukonceni: zk}]
     refnCZ: Vývoj nízkoúrovňových systémů
     refnEN: Low-Level System Development
-    pokiny: sadfasdf
 - highprog:
     type: "1:0"
     semester: 4
     list: [{code: PB162, ukonceni: zk},{code: PB178, ukonceni: zk}]
     refnCZ: Vysokoúrovňové programování
     refnEN: High-Level Programming
-    pokiny: sadfasdf
 - lang:
     type: 0:3
     list: [{code: VB035, semester: 1, ukonceni: z}, {code: VB036, semester: 2, ukonceni: z}, {code: VV064, ukonceni: k}]
     refnCZ: Angličtina
     refnEN: English
-    pokiny: sadfasdf
 - tv:
     type: 0:2
     semester: "2,3/1,1"
-    omit: true
     list: [{code: FSpS:p9*,nazevCZ: Předměty povinné tělesné výchovy, nazevEN: Courses for compulsory physical education,credits: 1}]
     refnCZ: Tělesná výchova
     refnEN: Physical education
-    pokiny: sadfasdf
-- {code: SOBHA, semester: 6, omit: true, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SZB, semester: 6, omit: true, ukonceni: SZk, skip: ["kontrolni"]}
+- {code: SOBHA, semester: 6, ukonceni: SZk, skip: ["kontrolni"]}
+- {code: SZB, semester: 6, ukonceni: SZk, skip: ["kontrolni"]}
 
 spec:
   single:

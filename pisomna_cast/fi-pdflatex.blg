@@ -1,0 +1,15 @@
+[0] Config.pm:329> INFO - This is Biber 2.22
+[0] Config.pm:332> INFO - Logfile is 'fi-pdflatex.blg'
+[228] biber-MSWIN64:342> INFO - === 
+[295] Biber.pm:421> INFO - Reading 'fi-pdflatex.bcf'
+[520] Biber.pm:1002> INFO - Found 4 citekeys in bib section 0
+[544] Biber.pm:4487> INFO - Processing section 0
+[565] Biber.pm:4680> INFO - Looking for bibtex file 'example.bib' for section 0
+[665] bibtex.pm:1713> INFO - LaTeX decoding ...
+[701] bibtex.pm:1519> INFO - Found BibTeX data source 'example.bib'
+[874] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[874] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[874] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[874] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[897] bbl.pm:676> INFO - Writing 'fi-pdflatex.bbl' with encoding 'UTF-8'
+[903] bbl.pm:779> INFO - Output to fi-pdflatex.bbl
