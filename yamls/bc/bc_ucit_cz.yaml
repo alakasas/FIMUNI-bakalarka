@@ -6,8 +6,6 @@ type: bc
 garantuco: '4374'
 garant: Mgr. Tomáš Foltýnek, Ph.D.
 lang: CZ
-name_sablona_akreditace: "Informatika ve vzdělávání [B0114A300062]"
-faculty_code: 1433
 descCZ: Cílem tohoto bakalářského studia je vybavit uchazeče nezbytnými odbornými
   znalostmi a nezbytným minimem psychologicko-pedagogických znalostí pro úspěšné působení
   ve vzdělávání v odborné oblasti informatiky. Studijní program je zároveň programem,
@@ -37,67 +35,67 @@ variants: ["minor"]
 base: []
 
 # major:
-# - {code: IB000, profile: Z}
-# - {code: IB110, profile: P}
-# - {code: IB113, profile: P}
-# - {code: IB114, profile: P}
-# - {code: PB007, profile: Z}
-# - {code: PB112}
-# - {code: PB138, profile: P}
-# - {code: PB168, profile: P}
-# - {code: PB151}
-# - {code: PB153, profile: P}
-# - {code: PB156, profile: P}
-# - {code: PV157, profile: Z}
-# - {code: UB101}
-# - {code: UB102}
-# - {code: UB103}
-# - {code: UB104}
-# - {code: VB000}
-# - {code: VB001}
-# - {code: VB035}
-# - {code: VB036}
-# - {code: "PřF:XS020", profile: P}
-# - {code: "PřF:XS050", profile: P}
-# - {code: "PřF:XS060", profile: P}
-# - {code: "PřF:XS090"}
-# - {code: "PřF:XS140", profile: P}
-# - {code: "PřF:XS220"}
-# - {code: SBPrip}
-# - {code: SOBHA}
-# - {code: SZB}
+# - IB000: {p: Z}
+# - IB110: {p: P}
+# - IB113: {p: P}
+# - IB114: {p: P}
+# - PB007: {p: Z}
+# - PB112
+# - PB138: {p: P}
+# - PB168: {p: P}
+# - PB151
+# - PB153: {p: P}
+# - PB156: {p: P}
+# - PV157: {p: Z}
+# - UB101
+# - UB102
+# - UB103
+# - UB104
+# - VB000
+# - VB001
+# - VB035
+# - VB036
+# - "PřF:XS020": {p: P}
+# - "PřF:XS050": {p: P}
+# - "PřF:XS060": {p: P}
+# - "PřF:XS090"
+# - "PřF:XS140": {p: P}
+# - "PřF:XS220"
+# - SBPrip
+# - SOBHA
+# - SZB
 # - {textCZ: Získat celkem 66 kreditů z předmětů FI s prefixem I nebo P.,
 #    textEN: Collect at least 66 credits from courses taught at FI with prefixes I or P.}
 # - {textCZ: Splnit studijní variantu Minor jiného studijního programu zaměřenéhona vzdělávání.,
 #    textEN: Fulfil the conditions of Minor study variant of another study program focused on Education.}
 
 minor:
-- {code: IB000ext, profile: Z, semester: 3, ukonceni: zk}
-- {code: IB110, profile: P, semester: 4, ukonceni: zk}
-- {code: IB113, profile: P, semester: 1, ukonceni: zk}
-- {code: IB114, profile: P, semester: 2, ukonceni: zk}
-- {code: PB112, semester: 4, ukonceni: zk}
-- {code: PB138, profile: P, semester: 6, ukonceni: zk}
-- {code: PB150, profile: Z, semester: 1, ukonceni: k}
-- {code: PB153, profile: P, semester: 2, ukonceni: zk}
-- {code: PB156, profile: P, semester: 2, ukonceni: zk}
-- {code: PB168, profile: P, semester: 5, ukonceni: zk}
+- IB000ext: {p: Z, sem: 3}
+- IB110: {p: P, sem: 4}
+- IB113: {p: P, sem: 1}
+- IB114: {p: P, sem: 2}
+- PB112: {sem: 4}
+- PB138: {p: P, sem: 6}
+- PB150: {p: Z, sem: 1}
+- PB153: {p: P, sem: 2}
+- PB156: {p: P, sem: 2}
+- PB168: {p: P, sem: 5}
 - ai_choice:
     type: '1:0'
-    list: [{code: PB015, ukonceni: zk}, {code: PB016, ukonceni: zk}]
+    list: [PB015, PB016]
     refnCZ: Základy umělé inteligence
     refnEN: Basics of artificial intelligence
-- {code: UB101, semester: 1, ukonceni: z}
-- {code: UB102, semester: 2, ukonceni: z}
-- {code: UB103, semester: 3, ukonceni: z}
-- {code: UB104, semester: 4, ukonceni: z}
-- {code: VB036, semester: 2, ukonceni: z}
-- {code: CORE024, semester: 4, ukonceni: k}
-- {code: SBPrip, semester: 6, ukonceni: z}
-- {code: SZB, semester: 6, skip: ["kontrolni", "json_base"]}
+- UB101: {sem: 1}
+- UB102: {sem: 2}
+- UB103: {sem: 3}
+- UB104: {sem: 4}
+- VB036: {sem: 2}
+- CORE024: {sem: 4}
+- SBPrip: {sem: 6}
+- SZB: {sem: 6, nobase: true}
 - free:
-    skip: ["json_base"]
-    semester: 6
+    nobase: true
+    sem: 6
     list: []
     type: '0:14'
     refnCZ: předměty FI s prefixem I nebo P
@@ -117,8 +115,6 @@ spec:
   #   recoEN: ''
 
   minor:
-    name_sekce_program: "Povinné předměty a další povinnosti studijní varianty"
-    name_sablona_kontrolni: "B-IVV Informatika ve vzdělávání: studijní varianta Minor - 2026/2027"
     nameCZ: Minor
     nameEN: Minor
     descCZ: ''

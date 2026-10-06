@@ -1,97 +1,194 @@
-from pathlib import Path
+import sys
 import yaml
-import csv
-from typing import List
+from pathlib import Path
+import logging
+import tkinter as tk
+from tkinter import filedialog
+import streamlit as st
+from streamlit.web import cli
+import io
+from contextlib import redirect_stdout
+from datetime import datetime
+
 from functions.yaml_to_json import yaml_to_json
-from functions.yaml_to_kontrolni import yaml_to_kontrolni_csv
-from functions.yaml_to_akreditace import yaml_to_akreditace
-from functions.header import header
 
+logging.getLogger("streamlit.runtime.scriptrunner_utils.script_run_context").setLevel(logging.ERROR)
 
-yaml_bc_path = Path(__file__).resolve().parent / "yamls" / "bc"
-yaml_nmgr_path = Path(__file__).resolve().parent / "yamls" / "nmgr"
+RIADKY, STLPCE = 3, 3
+yaml_path = Path(__file__).resolve().parent / "yamls"
 json_path = Path(__file__).resolve().parent / "generated_jsons"
-csv_kontrolni_path = Path(__file__).resolve().parent / "generated_csv_kontrloni"
-csv_akreditace_path = Path(__file__).resolve().parent / "generaded_csv_akreditace"
 
-for vystupny_adresar in [json_path, csv_kontrolni_path, csv_akreditace_path]:
-    vystupny_adresar.mkdir(parents=True, exist_ok=True)
+json_path.mkdir(parents=True, exist_ok=True)
 
-#json
-for yaml_folder_path in [yaml_bc_path, yaml_nmgr_path]:
-    for yaml_subor in yaml_folder_path.iterdir():    
-        try:
-            yaml_to_json(yaml_subor, json_path / yaml_subor.with_suffix(".json").name)
-        except Exception as chyba:
-            print("nepodarilo sa vygenerovat json zo suboru ", yaml_subor.name, "--", chyba)
+def find_subject():
+
+    subject = str(st.session_state["subject_find"]).strip().lower()
+    result = []
+    #(nameCZ, nameZameranieCZ, volba, type)
 
 
+    yaml_dir = Path(__file__).resolve().parent / "yamls"
+    # yaml_dir = Path(st.session_state["yaml_path_pole"])
+    for yaml_subor in yaml_dir.rglob("*"):
+        if yaml_subor.is_file() and yaml_subor.suffix.lower() in {".yaml", ".yml"}:
+            with open(yaml_subor, "r", encoding="utf-8") as file:
+                yaml_dict = yaml.safe_load(file)
 
-# individual kontrloni csv
-with open(csv_kontrolni_path / "Kontrolni-general.csv" , "w", newline="", encoding="utf-8") as file:
-    writer = csv.writer(file, delimiter=";")
+            for line in yaml_dict["base"]:
+                if isinstance(line, str): # po normalizaci odstranit
+                    if line == subject:
+                        result.append((yaml_dict["nameCZ"], "", "", ""))
 
-    writer.writerow(header)
-
-    for yaml_folder_path in [yaml_bc_path, yaml_nmgr_path]:
-        for yaml_subor in yaml_folder_path.iterdir():    
-            try:
-                with open(yaml_subor, "r", encoding="utf-8") as yaml_file:
-                    yaml_dict = yaml.safe_load(yaml_file)
-
-                # specializacia bez name_sablona_kontrolni nema protajsok v referencii
-                specs = [s for s, info in (yaml_dict.get("spec") or {}).items()
-                        if isinstance(info, dict) and info.get("name_sablona_kontrolni")]
-                # for spec in specs:
-                #     with open(csv_kontrolni_path / ("Kontrolni-" + spec + "-" + yaml_subor.with_suffix(".csv").name), "w", newline="", encoding="utf-8") as file:
-                #         writer = csv.writer(file, delimiter=";")
-
-                #         writer.writerow(header)
-
-                #         writer.writerows(yaml_to_kontrolni_csv(yaml_subor,spec))
-                
-
-                for spec in specs:
-
-                    writer.writerows(yaml_to_kontrolni_csv(yaml_subor,spec))
-
-            except Exception as chyba:
-                print("nepodarilo sa vygenerovat kontrolni zo suboru ", yaml_subor.name, "--", chyba)
+                else:        
+                    for key, value in line.items():
+                        if key == subject:
+                            result.append((yaml_dict["nameCZ"], "", "", ""))
+                        if key[0].islower() and isinstance(value, dict) and subject in value["list"]:
+                            result.append((yaml_dict["nameCZ"], "", value["list"], value["type"]))
 
 
-#akreditace
-# Vynimku chytame pri kazdom subore zvlast, ako pri jsonoch a kontrolnych
-# sablonach. Inak by jeden pokazeny YAML zhodil cely krok, subor by sa
-# neprepisal a na disku by zostal **stary** vystup z predchadzajuceho behu —
-# testy by potom merali neco, co generator uz negeneruje.
-for stupen, yaml_folder_path in [("nmgr", yaml_nmgr_path), ("bc", yaml_bc_path)]:
-    lines: List[List[str]] = []
+            specializations = []
 
-    for yaml_subor in yaml_folder_path.iterdir():
-        try:
-            lines.extend(yaml_to_akreditace(yaml_subor))
-        except Exception as chyba:
-            print("nepodarilo sa vygenerovat akreditaci zo suboru ", yaml_subor.name, "--", chyba)
+            if "specializations" in yaml_dict:
+                specializations = specializations + yaml_dict["specializations"]
 
-    with open(csv_akreditace_path / f"akreditace_{stupen}.csv", "w", newline="",
-              encoding="utf-8") as file:
+            if "focs" in yaml_dict:
+                specializations = specializations + yaml_dict["focs"]
 
-        writer = csv.writer(file, delimiter=";")
-        writer.writerow(header)
-        writer.writerows(lines)
+            if "variants" in yaml_dict:
+                specializations = specializations + yaml_dict["variants"]
 
 
-    # except:
-    #     print("nepodarilo sa vygenerovat kontrolni zo suboru ", yaml_subor.name)
+            for info in yaml_dict["spec"].values():
+                if "focs" in info:
+                    specializations = specializations + info["focs"]
+
+            for specialization in specializations:
+                for line in yaml_dict[specialization]:
+                    if isinstance(line, str): # po normalizaci odstranit
+                        if line == subject:
+                            result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], "", ""))
+
+                    else:
+                        for key, value in line.items():
+                            if key == subject:
+                                result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], "", ""))
+                            if key[0].islower() and isinstance(value, dict) and subject in value["list"]:
+                                result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], value["list"], value["type"]))
 
 
 
+    #vypis
+    if result == []:
+        print(f"Predmet {subject} sa nenasiel v ziadnom zamerani")
+    else:
+        print(f"Predmet {subject} je v zameraniach:")
+        for nameCZ, nameZameranieCZ, volba, type in result:
+            if nameZameranieCZ == "" and volba == "" and type == "":
+                print(f"povinny v {nameCZ}")
+            elif volba == "" and type == "":
+                print(f"povinny v {nameCZ} - {nameZameranieCZ}")
+            elif volba != "" and type != "":
+                nazvy = []
+                for prvok in volba:
+                    if isinstance(prvok, dict):
+                        nazvy.extend(prvok.keys())
+                    else:
+                        nazvy.append(prvok)
 
-# BASE_DIR = Path(__file__).resolve().parent.parent
-# OUTPUT_PATH = BASE_DIR / "tests" / "test_prog.csv"
-# INPUT_PATH = BASE_DIR / "yamls" / "nmgr_swing_cz.yaml"
+                type_split = type.split(":",1)
+                if type_split[0] != "0":
+                    vyber_str = f"povinne {type_split[0]} predmetov zo zoznamu"
+                else:
+                    vyber_str = f"povinne {type_split[1]} kreditov zo zoznamu"
 
-# specialization = "dev"
+                if nameZameranieCZ == "":
+                    print(f"volitelny v {nameCZ}, na vyber z {nazvy}, {vyber_str}")
+                else:
+                    print(f"volitelny v {nameCZ} - {nameZameranieCZ}, na vyber z {nazvy}, {vyber_str}")
 
 
 
+def convert():
+    yaml_dir = Path(st.session_state["yaml_path_pole"])
+    json_dir = Path(st.session_state["json_path_pole"])
+    json_dir.mkdir(parents=True, exist_ok=True)
+    
+    for yaml_subor in yaml_dir.rglob("*"):
+        if yaml_subor.is_file() and yaml_subor.suffix.lower() in {".yaml", ".yml"}:
+            ciel = json_dir / yaml_subor.with_suffix(".json").name
+            if not ciel.exists() or st.session_state["prepisat"]:
+                try:
+                    yaml_to_json(yaml_subor, ciel)
+                except Exception as chyba:
+                    st.toast(f"Chyba pri {yaml_subor.name}: {chyba}")
+
+
+def vyber_priecinok(kluc):
+    root = tk.Tk()
+    root.withdraw()
+    root.wm_attributes("-topmost", 1)
+    cesta = filedialog.askdirectory(master=root, initialdir=st.session_state[kluc])
+    root.destroy()
+    if cesta:
+        st.session_state[kluc] = cesta
+
+def log(text):
+    cas = datetime.now().strftime("%H:%M:%S")
+    st.session_state.vypis.append(f"[{cas}] {text}")
+
+def spusti(funkcia, *args):
+    buffer = io.StringIO()
+    try:
+        with redirect_stdout(buffer):
+            funkcia(*args)
+    except Exception as e:
+        print(f"CHYBA: {e}", file=buffer)
+    log(f"{funkcia.__name__}\n{buffer.getvalue().strip()}")
+
+def main():
+    st.set_page_config(layout="wide")
+    st.session_state.setdefault("yaml_path_pole", str(yaml_path))
+    st.session_state.setdefault("json_path_pole", str(json_path))
+    st.session_state.setdefault("subject_find", "")
+    st.session_state.setdefault("vypis", [])
+
+    pole, tlacidlo = st.columns([5, 1], vertical_alignment="bottom")
+    pole.text_input("Cesta k yaml suborom", key="yaml_path_pole")
+    tlacidlo.button("Zmeniť", key="change_yaml", on_click=spusti,
+                    args=(vyber_priecinok, "yaml_path_pole"), use_container_width=True)
+
+    pole, tlacidlo = st.columns([5, 1], vertical_alignment="bottom")
+    pole.text_input("Cesta k json suborom", key="json_path_pole")
+    tlacidlo.button("Zmeniť", key="change_json", on_click=spusti,
+                    args=(vyber_priecinok,"json_path_pole"), use_container_width=True)
+
+    tick_box, _ = st.columns([1, 5], vertical_alignment="bottom")   
+    tick_box.checkbox("Prepísať existujúce JSON súbory", value=False, key="prepisat")
+
+    tlacidlo, _ = st.columns([1, 5], vertical_alignment="bottom")
+    tlacidlo.button("CONVERT", key="convert_to_json", on_click=spusti, args=(convert,), use_container_width=True)
+
+    pole, _ = st.columns([1, 10], vertical_alignment="bottom")
+    pole.text_input("subor na vyhladanie", key="subject_find", on_change=spusti, args=(find_subject,))
+
+    hlavicka, vymaz = st.columns([3, 1], vertical_alignment="bottom")
+    hlavicka.subheader("Výpis")
+    if vymaz.button("Vymazať", use_container_width=True):
+        st.session_state.vypis = []
+    with st.container(border=True, height=600):
+        for riadok in reversed(st.session_state.vypis):
+            st.text(riadok)
+
+
+    for r in range(RIADKY):
+        for bunka in st.columns(STLPCE):
+            bunka.container(border=True, height=150)
+
+
+if st.runtime.exists():
+    
+    main()
+else:
+    sys.argv = ["streamlit", "run", sys.argv[0], "--server.headless=false"]
+    sys.exit(cli.main())

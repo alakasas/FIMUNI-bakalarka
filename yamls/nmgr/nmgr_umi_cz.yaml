@@ -6,8 +6,6 @@ type: nmgr
 garantuco: '4074'
 garant: doc. RNDr. Tomáš Brázdil, Ph.D.
 lang: CZ
-name_sablona_akreditace: "Umělá inteligence a zpracování dat [N0612A140001]"
-faculty_code: 1433
 descCZ: Studijní program Umělá inteligence a zpracování dat připravuje studenty na
   práci v oblasti návrhu a vývoje inteligentních systémů a analytiky rozsáhlých dat.
   Jde o oblasti informatiky, které se dnes velmi rychle vyvíjejí a nabývají stále
@@ -72,88 +70,85 @@ gradEN: 'Due to the dynamic development of the area, the graduates have a wide r
 reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC, TXT_SPECCHOICE]
 specializations: ["mal","dat","nlp"]
 base:
-- {code: MA012, profile: P, semester: 1, ukonceni: zk}
-- {code: IV126, profile: Z, semester: 1, ukonceni: zk}
-- {code: PA234, profile: P, semester: 2, ukonceni: zk}
-- {code: PA152, profile: Z, semester: 2, ukonceni: zk}
-- {code: PV021, profile: Z, semester: "mal:1 dat:3 nlp:3", ukonceni: zk}
-- {code: PV026, profile: Z, semester: 2, ukonceni: zk}
-- {code: PV056, profile: Z, semester: 2, ukonceni: zk}
-- {code: PV251, profile: Z, semester: 1, ukonceni: zk}
-- {code: SOBHA, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SDIPR, semester: "mal:3,4/10,10 dat:3,4/10,10 nlp:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20, uzel_akreditace: "Diplomová práce"}
+- MA012: {p: P, sem: 1}
+- IV126: {p: Z, sem: 1}
+- PA234: {p: P, sem: 2}
+- PA152: {p: Z, sem: 2}
+- PV021: {p: Z, sem: "mal:1 dat:3 nlp:3"}
+- PV026: {p: Z, sem: 2}
+- PV056: {p: Z, sem: 2}
+- PV251: {p: Z, sem: 1}
+- SOBHA: {sem: 4}
+- SZMGR: {sem: 4}
+- SDIPR: {sem: "mal:3,4/10,10 dat:3,4/10,10 nlp:3,4/5,15", nobase: true}
 
 mal:
-- {code: IV111, profile: P, semester: 1, ukonceni: zk}
-- {code: PA153, profile: P, semester: 3, ukonceni: zk}
-- {code: PA163, profile: P, semester: 1, ukonceni: zk}
-- {code: PA228, profile: P, semester: 4, ukonceni: zk}
-- {code: PA230, semester: 3, ukonceni: zk}
+- IV111: {p: P, sem: 1}
+- PA153: {p: P, sem: 3}
+- PA163: {p: P, sem: 1}
+- PA228: {p: P, sem: 4}
+- PA230: {sem: 3}
 - suui-prof:
     type: '3:0'
-    semester: "2,3,4/3,4,4"
-    list: [{code: PV027, ukonceni: zk}, {code: MA018, ukonceni: zk}, {code: IA008, ukonceni: zk}, {code: IA267, ukonceni: zk}, {code: PA212, ukonceni: zk}, {code: PA128, ukonceni: zk}, {code: PV254, ukonceni: k}, {code: PA164, ukonceni: zk}, {code: IA168, ukonceni: zk}]
+    sem: "2,3,4/3,4,4"
+    list: [PV027, MA018, IA008, IA267, PA212, PA128, PV254, PA164, IA168]
     refnCZ: Rozšiřující předměty specializace
     refnEN: Advanced courses of specialization
 - mllab:
     type: '0:6'
     credits: 6
-    semester: "3,4/3,3"
-    list: [{code: PA026, ukonceni: k}, {code: IV125, ukonceni: k}, {code: IV127, ukonceni: k}, {code: PV253, ukonceni: k}, {code: PV212, ukonceni: k}]
+    sem: "3,4/3,3"
+    list: [PA026, IV125, IV127, PV253, PV212]
     refnCZ: Projekty a Laboratoř
     refnEN: Projects and Laboratory
 
 dat:
-- {code: MA018, semester: 3, ukonceni: zk}
-- {code: PA017, profile: P, semester: 1, ukonceni: zk}
-- {code: PA128, profile: P, semester: 2, ukonceni: zk}
-- {code: PA195, profile: P, semester: 3, ukonceni: k}
-- {code: PA200, profile: P, semester: 4, ukonceni: k}
-- {code: PA212, profile: P, semester: 2, ukonceni: zk}
-- {code: PA220, profile: Z, semester: 1, ukonceni: zk}
-- {code: PV206, semester: 4, ukonceni: zk}
+- MA018: {sem: 3}
+- PA017: {p: P, sem: 1}
+- PA128: {p: P, sem: 2}
+- PA195: {p: P, sem: 3}
+- PA200: {p: P, sem: 4}
+- PA212: {p: P, sem: 2}
+- PA220: {p: Z, sem: 1}
+- PV206: {sem: 4}
 - datalg:
     type: '0:4'
     credits: 4
-    semester: 1
-    list: [{code: PA228, ukonceni: zk}, {code: PV079, ukonceni: zk}, {code: IA267, ukonceni: zk}, {code: PV254, ukonceni: k}, {code: MA015, ukonceni: zk}]
+    sem: 1
+    list: [PA228, PV079, IA267, PV254, MA015]
     refnCZ: Datové algoritmy
     refnEN: Data Algorithms
 - datlab:
     type: '0:4'
     credits: 4
-    semester: "1,2/2,2"
-    list: [{code: PV253, ukonceni: k}, {code: PV229, ukonceni: z}, {code: PA036, ukonceni: z}, {code: PV212, ukonceni: k}, {code: PA026, ukonceni: k}]
+    sem: "1,2/2,2"
+    list: [PV253, PV229, PA036, PV212, PA026]
     refnCZ: Projekty a Laboratoř
     refnEN: Projects and Laboratory
 
 nlp:
-- {code: IV161, profile: Z, semester: 3, ukonceni: k}
-- {code: IV111, profile: P, semester: 1, ukonceni: zk}
-- {code: PA153, profile: Z, semester: 1, ukonceni: zk}
-- {code: PA154, profile: P, semester: 2, ukonceni: zk}
-- {code: PA164, semester: 1, ukonceni: zk}
-- {code: PV061, semester: 3, ukonceni: zk}
+- IV161: {p: Z, sem: 3}
+- IV111: {p: P, sem: 1}
+- PA153: {p: Z, sem: 1}
+- PA154: {p: P, sem: 2}
+- PA164: {sem: 1}
+- PV061: {sem: 3}
 - nlpadv:
     type: '3:0'
-    semester: 3
-    list: [{code: MA007, ukonceni: zk}, {code: MA010, ukonceni: zk}, {code: MA015, ukonceni: zk}, {code: MV008, ukonceni: zk}, {code: MA018, ukonceni: zk}, {code: IA008, ukonceni: zk}, {code: IV029, ukonceni: zk}]
+    sem: 3
+    list: [MA007, MA010, MA015, MV008, MA018, IA008, IV029]
     refnCZ: Rozšiřující teoretické předměty
     refnEN: Advanced Theoretical Courses
 - nlpsem:
     type: '0:4'
     credits: 4
-    semester: "3,4/2,2"
-    list: [{code: PV173, ukonceni: k}, {code: PV277, ukonceni: k}, {code: PB106, ukonceni: z}, {code: PA107, ukonceni: z}]
+    sem: "3,4/2,2"
+    list: [PV173, PV277, PB106, PA107]
     refnCZ: Seminář nebo projekt
     refnEN: Seminar or Project
 
 spec:
   mal:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-UIZD Strojové učení a umělá inteligence - 2026/2027"
     nameCZ: Strojové učení a umělá inteligence
     nameEN: Machine Learning and Artificial Intelligence
     descCZ: Specializace Strojové učení a umělá inteligence vede absolventy k získání
@@ -164,12 +159,7 @@ spec:
       to gain in-depth knowledge of machine learning and artificial intelligence techniques
       and to gain experience with their practical application.
     recoEN: ''
-    akreditCZ: Strojové učení a umělá inteligence [23002]
-    akreditEN: Machine learning and artificial intelligence [23002]
   dat:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-UIZD Zpracování a analýza rozsáhlých dat - 2026/2027"
     nameCZ: Zpracování a analýza rozsáhlých dat
     nameEN: Processing and Analysis of Large-scale Data
     descCZ: Specializace Analýza a zpracování rozsáhlých dat propojuje datovou analytiku,
@@ -183,12 +173,7 @@ spec:
       of insights applicable to decision-making in technical, analytical, and managerial
       contexts.
     recoEN: ''
-    akreditCZ: Zpracování a analýza rozsáhlých dat [23001]
-    akreditEN: Processing and analysis of large-scale data [23001]
   nlp:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-UIZD Zpracování přirozeného jazyka - 2026/2027"
     nameCZ: Zpracování přirozeného jazyka
     nameEN: Natural Language Processing
     descCZ: Specializace Zpracování přirozeného jazyka připravuje absolventy na práci
@@ -199,6 +184,3 @@ spec:
       with natural languages (eg. Czech, English) in written and spoken form from
       the perspective of computer science.
     recoEN: ''
-
-    akreditCZ: Zpracování přirozeného jazyka [23003]
-    akreditEN: Natural language processing [23003]

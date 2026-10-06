@@ -6,8 +6,6 @@ type: nmgr
 garantuco: '3019'
 garant: doc. RNDr. Petr Matula, Ph.D.
 lang: CZ
-name_sablona_akreditace: "Vizuální informatika [N0688A140006]"
-faculty_code: 1433
 descCZ: Studijní program vizuální informatika připravuje studenty na práci s obrazovou
   informací a modely prostorových scén, což zahrnuje nebo se dotýká oblastí jako je
   počítačová grafika, zpracování obrazu, vizualizace, počítačové vidění, virtuální
@@ -38,89 +36,86 @@ gradEN: The graduate will find application in various fields, such as the develo
 reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC, TXT_SPECCHOICE]
 specializations: ["gra","img","gam","grd"]
 base:
-- {code: IV003, profile: Z, semester: 2, ukonceni: zk}
-- {code: MA018, profile: P, semester: 1, ukonceni: zk}
-- {code: MV013, profile: Z, semester: 2, ukonceni: zk}
-- {code: PA103, profile: P, semester: 3, ukonceni: zk}
-- {code: PA010, profile: Z, semester: 1, ukonceni: zk}
-- {code: PV021, profile: Z, semester: 3, ukonceni: zk}
-- {code: PV182, profile: Z, semester: 2, ukonceni: zk}
-- {code: PV189, profile: Z, semester: 1, ukonceni: zk}
-- {code: VV035, profile: P, semester: "gra:3 img:3 grd:1 gam:1", ukonceni: k}
-- {code: SOBHA, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SDIPR, semester: "3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20, uzel_akreditace: "Diplomová práce"}
+- IV003: {p: Z, sem: 2}
+- MA018: {p: P, sem: 1}
+- MV013: {p: Z, sem: 2}
+- PA103: {p: P, sem: 3}
+- PA010: {p: Z, sem: 1}
+- PV021: {p: Z, sem: 3}
+- PV182: {p: Z, sem: 2}
+- PV189: {p: Z, sem: 1}
+- VV035: {p: P, sem: "gra:3 img:3 grd:1 gam:1"}
+- SOBHA: {sem: 4}
+- SZMGR: {sem: 4}
+- SDIPR: {sem: "3,4/5,15", nobase: true}
 
 gra:
-- {code: PA228, profile: P, semester: 4, ukonceni: zk}
-- {code: MA017, profile: P, semester: 1, ukonceni: zk}
-- {code: PA213, profile: Z, semester: 4, ukonceni: zk}
-- {code: PA093, semester: 1, ukonceni: z}
-- {code: PA157, semester: 3, ukonceni: k}
-- {code: PA166, profile: Z, semester: 2, ukonceni: zk}
-- {code: PA214, profile: Z, semester: 2, ukonceni: zk}
-- {code: PV160, semester: 2, ukonceni: k}
-- {code: PV227, profile: P, semester: 3, ukonceni: k}
-- {code: PV251, profile: Z, semester: 1, ukonceni: zk}
+- PA228: {p: P, sem: 4}
+- MA017: {p: P, sem: 1}
+- PA213: {p: Z, sem: 4}
+- PA093: {sem: 1}
+- PA157: {sem: 3}
+- PA166: {p: Z, sem: 2}
+- PA214: {p: Z, sem: 2}
+- PV160: {sem: 2}
+- PV227: {p: P, sem: 3}
+- PV251: {p: Z, sem: 1}
 
 img:
-- {code: MA017, profile: P, semester: 3, ukonceni: zk}
-- {code: PA093, semester: 3, ukonceni: z}
-- {code: PA166, profile: Z, semester: 2, ukonceni: zk}
-- {code: PA170, profile: Z, semester: 1, ukonceni: zk}
-- {code: PA229, profile: Z, semester: 1, ukonceni: zk}
-- {code: PA172, profile: Z, semester: 2, ukonceni: zk}
-- {code: PA173, profile: Z, semester: 2, ukonceni: zk}
-- {code: PV187, profile: Z, semester: 4, ukonceni: z}
-- {code: PV197, profile: P, semester: 3, ukonceni: zk}
-- {code: PA228, profile: P, semester: 4, ukonceni: zk}
+- MA017: {p: P, sem: 3}
+- PA093: {sem: 3}
+- PA166: {p: Z, sem: 2}
+- PA170: {p: Z, sem: 1}
+- PA229: {p: Z, sem: 1}
+- PA172: {p: Z, sem: 2}
+- PA173: {p: Z, sem: 2}
+- PV187: {p: Z, sem: 4}
+- PV197: {p: P, sem: 3}
+- PA228: {p: P, sem: 4}
 
 gam:
-- {code: PA213, profile: Z, semester: 4, ukonceni: zk}
-- {code: PA215, profile: P, semester: 1, ukonceni: zk}
-- {code: PA216, profile: P, semester: 2, ukonceni: zk}
-- {code: PA217, profile: Z, semester: 2, ukonceni: zk}
-- {code: SA300Reg, semester: 2, ukonceni: z}
-- {code: SA300, semester: 3, ukonceni: z}
-- {code: PV227, profile: P, semester: 1, ukonceni: k}
-- {code: PV255, profile: P, semester: 1, ukonceni: z}
-- {code: PV266, profile: P, semester: 2, ukonceni: k}
-- {code: VV036, profile: P, semester: 2, ukonceni: zk}
+- PA213: {p: Z, sem: 4}
+- PA215: {p: P, sem: 1}
+- PA216: {p: P, sem: 2}
+- PA217: {p: Z, sem: 2}
+- SA300Reg: {sem: 2}
+- SA300: {sem: 3}
+- PV227: {p: P, sem: 1}
+- PV255: {p: P, sem: 1}
+- PV266: {p: P, sem: 2}
+- VV036: {p: P, sem: 2}
 - gdvl:
     type: '1:0'
     credits: 3
-    semester: 3
-    list: [{code: PA199, ukonceni: zk}, {code: PV283, ukonceni: z}]
+    sem: 3
+    list: [PA199, PV283]
     refnCZ: Game Development
     refnEN: Game Development
 
 grd:
-- {code: PV067, profile: P, semester: 1, ukonceni: zk}
-- {code: PV083, profile: P, semester: 1, ukonceni: zk}
-- {code: PV085, profile: P, semester: 2, ukonceni: zk}
-- {code: PV251, profile: Z, semester: 4, ukonceni: zk}
-- {code: PV257, semester: 2, ukonceni: k}
-- {code: PV259, profile: P, semester: 1, ukonceni: k}
-- {code: PV268, profile: P, semester: 3, ukonceni: k}
-- {code: VV051, semester: 4, ukonceni: k}
+- PV067: {p: P, sem: 1}
+- PV083: {p: P, sem: 1}
+- PV085: {p: P, sem: 2}
+- PV251: {p: Z, sem: 4}
+- PV257: {sem: 2}
+- PV259: {p: P, sem: 1}
+- PV268: {p: P, sem: 3}
+- VV051: {sem: 4}
 - gd1:
     type: '1:0'
-    semester: 2
-    list: [{code: PV112, ukonceni: zk}, {code: PV239, ukonceni: k}, {code: VV036, ukonceni: zk}]
+    sem: 2
+    list: [PV112, PV239, VV036]
     refnCZ: Gr.Design I
     refnEN: Gr.Design I
 - gd2:
     type: '3:0'
-    semester: "3,3,4/3,3,3"
-    list: [{code: PV156, ukonceni: k}, {code: VV067, ukonceni: k}, {code: VV050, ukonceni: k}, {code: PV110, ukonceni: k}, {code: PV101, ukonceni: k}, {code: VV034, ukonceni: zk}, {code: PV097, ukonceni: zk}, {code: PV113, ukonceni: k}]
+    sem: "3,3,4/3,3,3"
+    list: [PV156, VV067, VV050, PV110, PV101, VV034, PV097, PV113]
     refnCZ: Gr.Design II
     refnEN: Gr.Design II
 
 spec:
   gra:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-VIZ Počítačová grafika a vizualizace - 2026/2027"
     nameCZ: Počítačová grafika a vizualizace
     nameEN: Computer Graphics and Visualization
     descCZ: Specializace Počítačová grafika a vizualizace nabízí řadu kurzů zaměřených
@@ -145,12 +140,7 @@ spec:
       design of complex multidimensional datasets. In seminars and projects, students
       will enrich this knowledge by implementational tasks on selected topics.
     recoEN: ''
-    akreditCZ: Počítačová grafika a vizualizace [22992]
-    akreditEN: Computer graphics and visualization [22992]
   img:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-VIZ Analýza a zpracování obrazu - 2026/2027"
     nameCZ: Analýza a zpracování obrazu
     nameEN: Image Processing and Analysis
     descCZ: Specializace Analýza a zpracování obrazu poskytuje komplexní rozhled v
@@ -169,12 +159,7 @@ spec:
       of fields, for example in medicine, biology, meteorological and geographic data
       processing, biometric applications, etc.
     recoEN: ''
-    akreditCZ: Analýza a zpracování obrazu [22995]
-    akreditEN: Image Processing and Analysis [22995]
   gam:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-VIZ Vývoj počítačových her - 2026/2027"
     nameCZ: Vývoj počítačových her
     nameEN: Computer Game Development
     descCZ: Specializace Vývoj počítačových her dává studentům vhled do multidisciplinární
@@ -199,12 +184,7 @@ spec:
       development and expand their professional portfolio. A mandatory part of the
       studies is also an internship in a game studio lasting 480 hours.
     recoEN: ''
-    akreditCZ: Vývoj počítačových her [22993]
-    akreditEN: Computer Games Development [22993]
   grd:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-VIZ Grafický design - 2026/2027"
     nameCZ: Grafický design
     nameEN: Graphic Design
     descCZ: 'Specializace Grafický design nabízí vzdělání v oboru grafický design
@@ -231,6 +211,3 @@ spec:
       video, 3D digital modeling and 3D printing, e-publishing, web-design, font creation,
       and more.
     recoEN: ''
-
-    akreditCZ: Grafický design [22994]
-    akreditEN: Graphic design [22994]

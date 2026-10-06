@@ -6,8 +6,6 @@ type: nmgr
 garantuco: '2508'
 garant: prof. RNDr. Antonín Kučera, Ph.D.
 lang: CZ
-name_sablona_akreditace: "Teoretická informatika [N0613A140003]"
-faculty_code: 1433
 descCZ: Studium teoretické informatiky je zaměřeno na hlubší pochopení základních
   principů, ze kterých vycházejí soudobé informační technologie, včetně neklasických
   výpočetních systémů jako jsou neuronové sítě nebo kvantové počítače. Mimo aktivního
@@ -43,100 +41,97 @@ gradEN: After successfully completing the study programme, the students are qual
 reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC, TXT_SPECCHOICE]
 specializations: ["dam","faps","ppj","fai"]
 base:
-- {code: IA006,  profile: Z, semester: 1, ukonceni: zk}
-- {code: IA011,  profile: Z, semester: "fai:2 dam:4 faps:4 ppj:4", ukonceni: zk}
-- {code: IA012,  profile: Z, semester: "fai:1 dam:3 faps:3 ppj:3", ukonceni: zk}
-- {code: IV003,  profile: Z, semester: 2, ukonceni: zk}
-- {code: IV111,  profile: P, semester: 1, ukonceni: zk}
-- {code: MA007,  profile: Z, semester: 1, ukonceni: zk}
-- {code: MA012,  profile: P, semester: 1, ukonceni: zk}
-- {code: PV027,  profile: P, semester: 2, ukonceni: zk}
-- {code: SOBHA, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SDIPR, semester: "fai:3,4/5,15 dam:3,4/10,10 faps:3,4/10,10 ppj:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20, uzel_akreditace: "Diplomová práce"}
+- IA006: {p: Z, sem: 1}
+- IA011: {p: Z, sem: "fai:2 dam:4 faps:4 ppj:4"}
+- IA012: {p: Z, sem: "fai:1 dam:3 faps:3 ppj:3"}
+- IV003: {p: Z, sem: 2}
+- IV111: {p: P, sem: 1}
+- MA007: {p: Z, sem: 1}
+- MA012: {p: P, sem: 1}
+- PV027: {p: P, sem: 2}
+- SOBHA: {sem: 4}
+- SZMGR: {sem: 4}
+- SDIPR: {sem: "fai:3,4/5,15 dam:3,4/10,10 faps:3,4/10,10 ppj:3,4/5,15", nobase: true}
 
 dam:
-- {code: IA101, profile: Z, semester: 3, ukonceni: zk}
-- {code: IA168, profile: Z, semester: 1, ukonceni: zk}
-- {code: MA010, profile: P, semester: 1, ukonceni: zk}
-- {code: MA015, profile: P, semester: 3, ukonceni: zk}
+- IA101: {p: Z, sem: 3}
+- IA168: {p: Z, sem: 1}
+- MA010: {p: P, sem: 1}
+- MA015: {p: P, sem: 3}
 - advmath:
-    semester: "1,2,2,3/4,5,5,5"
+    sem: "1,2,2,3/4,5,5,5"
     type: '4:0'
-    list: [{code: MA017, ukonceni: zk},{code: PV021, ukonceni: zk},{code: IA008, ukonceni: zk},{code: IA066, ukonceni: zk},{code: IA085, ukonceni: zk},{code: IA174, ukonceni: zk},{code: PřF:M8170, ukonceni: zk},{code: PřF:M8190, ukonceni: zk},{code: MA009, ukonceni: zk},{code: MA026, ukonceni: zk}]
+    list: [MA017, PV021, IA008, IA066, IA085, IA174, "PřF:M8170", "PřF:M8190", MA009, MA026]
     refnCZ: Pokročilá matematika a algoritmy
     refnEN: Advanced mathematics and algorithms
 - sem6:
-    semester: "3,4/3,3"
+    sem: "3,4/3,3"
     type: '0:6'
-    list: [{code: IA072, ukonceni: k},{code: IV115, ukonceni: k},{code: IV131, ukonceni: k},{code: IV132, ukonceni: k},{code: IV125, ukonceni: k}]
+    list: [IA072, IV115, IV131, IV132, IV125]
     refnCZ: Volba Semináře
     refnEN: Choice of Seminar
 
 faps:
-- {code: IA023, profile: Z, semester: 2, ukonceni: zk}
-- {code: IA085, profile: P, semester: 2, ukonceni: zk}
-- {code: IA159, profile: Z, semester: 1, ukonceni: zk}
-- {code: IA168, profile: Z, semester: 1, ukonceni: zk}
-- {code: IA169, profile: Z, semester: 2, ukonceni: zk}
-- {code: IA175, profile: Z, semester: 3, ukonceni: zk}
-- {code: IV120, semester: 3, ukonceni: zk}
-- {code: PA013, semester: 2, ukonceni: zk}
+- IA023: {p: Z, sem: 2}
+- IA085: {p: P, sem: 2}
+- IA159: {p: Z, sem: 1}
+- IA168: {p: Z, sem: 1}
+- IA169: {p: Z, sem: 2}
+- IA175: {p: Z, sem: 3}
+- IV120: {sem: 3}
+- PA013: {sem: 2}
 - sem3:
-    semester: 4
+    sem: 4
     type: '0:3'
-    list: [{code: IA072, ukonceni: k}, {code: IV115, ukonceni: k}, {code: IV131, ukonceni: k}, {code: IV132, ukonceni: k}, {code: IV125, ukonceni: k}]
+    list: [IA072, IV115, IV131, IV132, IV125]
     refnCZ: Volba Semináře
     refnEN: Choice of Seminar
 
 ppj:
-- {code: IA008, profile: Z, semester: 2, ukonceni: zk}
-- {code: IA010, profile: Z, semester: 1, ukonceni: zk}
-- {code: IA014, profile: Z, semester: 2, ukonceni: zk}
+- IA008: {p: Z, sem: 2}
+- IA010: {p: Z, sem: 1}
+- IA014: {p: Z, sem: 2}
 - typ:
-    semester: 2
+    sem: 2
     type: '1:0'
     list:
-    - {code: IA038, profile: Z, ukonceni: zk}
-    - {code: IA081, profile: Z, ukonceni: zk}
+    - IA038: {p: Z}
+    - IA081: {p: Z}
     refnCZ: Pokročilé typování
     refnEN: Advanced Types
-- {code: IA159, todo-profile: Z, semester: 3, ukonceni: zk}
-- {code: IA174, todo-profile-je-ve-statnicich: Z, semester: 3, ukonceni: zk}
-- {code: PA008, profile: P, semester: 2, ukonceni: zk}
-- {code: PA037, semester: 3, ukonceni: z}    
+- IA159: {sem: 3, todo-profile: Z}
+- IA174: {sem: 3, todo-profile-je-ve-statnicich: Z}
+- PA008: {p: P, sem: 2}
+- PA037: {sem: 3}    
 - sem6:
-    semester: "3,4/3,3"
+    sem: "3,4/3,3"
     type: '0:6'
-    list: [{code: IA072, ukonceni: k}, {code: IV115, ukonceni: k}, {code: IV131, ukonceni: k}, {code: IV132, ukonceni: k}, {code: IV125, ukonceni: k}]
+    list: [IA072, IV115, IV131, IV132, IV125]
     refnCZ: Volba Semináře
     refnEN: Choice of Seminar
 
 fai:
-- {code: IA168, profile: P, semester: 3, ukonceni: zk}
-- {code: IA176, profile: Z, semester: 3, ukonceni: zk}
-- {code: IA177, profile: P, semester: 4, ukonceni: zk}
-- {code: IA178, profile: P, semester: 3, ukonceni: zk}
-- {code: PA230, profile: P, semester: 3, ukonceni: zk}
-- {code: PV021, profile: Z, semester: 3, ukonceni: zk}
+- IA168: {p: P, sem: 3}
+- IA176: {p: Z, sem: 3}
+- IA177: {p: P, sem: 4}
+- IA178: {p: P, sem: 3}
+- PA230: {p: P, sem: 3}
+- PV021: {p: Z, sem: 3}
 - reasonver:
-    semester: 2
+    sem: 2
     type: '1:0'
-    list: [{code: IA085, ukonceni: zk},{code: IA175, ukonceni: zk}]
+    list: [IA085, IA175]
     refnCZ: 'Automatické odvozování a verifikace '
     refnEN: Automated Reasoning and Verification
 - faisem6:
-    semester: "3,4/3,3"
+    sem: "3,4/3,3"
     type: '0:6'
-    list: [{code: IV115, ukonceni: k},{code: IV125, ukonceni: k},{code: IV132, ukonceni: k}]
+    list: [IV115, IV125, IV132]
     refnCZ: Volba Semináře
     refnEN: Choice of Seminar
 
 spec:
   dam:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-TEI Diskrétní algoritmy a modely - 2026/2027"
     nameCZ: Diskrétní algoritmy a modely
     nameEN: Discrete algorithms and models
     descCZ: Studenti specializace Diskrétní algoritmy a modely získají pokročilé znalosti
@@ -152,12 +147,7 @@ spec:
       will have basic experience with scientific work similar to doctoral studies.
     recoEN: ''
 
-    akreditCZ: Diskrétní algoritmy a modely [26735]
-    akreditEN: Discrete algorithms and models [26735]
   fai:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-TEI Fundamenty umělé inteligence - 2026/2027"
     nameCZ: Fundamenty umělé inteligence
     nameEN: Fungaments of Artificial Intelligence
     descCZ: Specializace je orientována na fundamenty umělé inteligence se zvláštním
@@ -184,12 +174,7 @@ spec:
       but also actively develop contemporary AI technologies.
     recoEN: ''
 
-    akreditCZ: Fundamenty umělé inteligence [28474]
-    akreditEN: Fundamentals of Artificial Inteligence [28474]
   faps:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-TEI Formální analýza počítačových systémů - 2026/2027"
     nameCZ: Formální analýza počítačových systémů
     nameEN: Formal Analysis of Computer Systems
     descCZ: Specializace Formální analýza počítačových systémů je zaměřena na formální
@@ -208,12 +193,7 @@ spec:
       the software products (quality assurance teams).
     recoEN: ''
 
-    akreditCZ: Formální analýza počítačových systémů [22988]
-    akreditEN: Formal analysis of computer systems [22988]
   ppj:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-TEI Principy programovacích jazyků - 2026/2027"
     nameCZ: Principy programovacích jazyků
     nameEN: Principles of Programming Languages
     descCZ: Specializace Principy programovacích jazyků poskytuje hlubší vhled do
@@ -226,5 +206,3 @@ spec:
       compilers. Graduates can choose the optimal programming tools for a given application
       type and can quickly acquire new programming languages.
     recoEN: ''
-    akreditCZ: Principy programovacích jazyků [22989]
-    akreditEN: Principles of programming languages [22989]

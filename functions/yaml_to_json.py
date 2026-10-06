@@ -3,56 +3,97 @@ from .pars_semester import pars_semester
 import yaml
 import json
 
+# hlavicka programu - kopiruje sa do katalogu v tomto poradi
+HLAVICKA = ["nameCZ", "nameEN", "trace_status", "type", "garantuco", "garant",
+            "lang", "descCZ", "gradCZ", "descEN", "gradEN", "reqs"]
+# popis specializacie - kopiruje sa do katalogu v tomto poradi
+POPIS_SPEC = ["nameCZ", "nameEN", "descCZ", "recoCZ", "descEN", "recoEN", "focs"]
+# udaje volby - kopiruju sa do katalogu v tomto poradi
+UDAJE_VOLBY = ["type", "credits", "list", "refnCZ", "refnEN",
+               "add_to_kontrolni_sablona"]
+# kratky kluc v YAMLe -> kluc v katalogu; poradie je poradie v referencnych
+# katalogoch ({"code","completion","credits","profile"} pri predmete,
+# {"code","nazevCZ","nazevEN","credits"} pri zastupnom kode)
+UDAJE_PREDMETU = {"completion": "completion", "nazevCZ": "nazevCZ",
+                  "nazevEN": "nazevEN", "credits": "credits", "p": "profile"}
+# polozka zoznamu je volba, nie predmet, ked ma niektory z tychto klucov
+ZNAKY_VOLBY = ("list", "type", "refnCZ", "refnEN", "add_to_kontrolni_sablona")
+
+
+def rozober(polozka):
+    """Polozka zoznamu v YAMLe -> (druh, nazov, udaje).
+
+    Druh je "predmet" (`IB002: {p: Z, sem: 1}` alebo holy `IB002`),
+    "volba" (`lang: {list: [...], ...}`), "text" (`textCZ:` + `textEN:`)
+    alebo "odkaz" na inu volbu (`{choice: naval_bio}`).
+    """
+    if not isinstance(polozka, dict):
+        return "predmet", polozka, {}
+    if "textCZ" in polozka:
+        return "text", None, polozka
+    if list(polozka) == ["choice"]:
+        return "odkaz", polozka["choice"], {}
+
+    nazov, udaje = next(iter(polozka.items()))
+    udaje = udaje or {}
+    if any(znak in udaje for znak in ZNAKY_VOLBY):
+        return "volba", nazov, udaje
+    return "predmet", nazov, udaje
+
+
+def predmet_do_katalogu(kod, udaje: dict) -> dict:
+    """`IB002: {p: Z, sem: 1}` -> `{"code": "IB002", "profile": "Z"}`.
+
+    `sem:` a `nobase:` su pokyny pre generator, do katalogu nepatria. Rovnako
+    sa prehliadnu aj kluce, ktore katalog nepozna (poznamky typu `todo-profile`).
+    """
+    json_predmet = {"code": kod}
+    for kluc, kluc_v_katalogu in UDAJE_PREDMETU.items():
+        if kluc in udaje:
+            json_predmet[kluc_v_katalogu] = udaje[kluc]
+    return json_predmet
+
+
 def yaml_to_json(input: Path, output: Path) -> None:
     json_dict = {}
 
     with open(input, "r", encoding="utf-8") as file:
         yaml_dict = yaml.safe_load(file)
 
-    #copypaste start
-    for key in ["nameCZ","nameEN","trace_status","type","garantuco","garant","lang","descCZ","gradCZ","descEN","gradEN","reqs"]:
-        try:
+    for key in HLAVICKA:
+        if key in yaml_dict:
             json_dict[key] = yaml_dict[key]
-        except:
-            continue
 
     #add empty key to fill
     json_dict["base"] = []
     json_dict["choices"] = {}
 
-
-    if "focs" in yaml_dict:
-        json_dict["focs"] = yaml_dict["focs"]
-        specialization_list = yaml_dict["focs"]
-    elif "variants" in yaml_dict:
-        json_dict["variants"] = yaml_dict["variants"]
-        specialization_list = yaml_dict["variants"]
-    elif "specializations" in yaml_dict:
-        json_dict["specializations"] = yaml_dict["specializations"]
-        specialization_list = yaml_dict["specializations"]
+    # focs / variants / specializations su tri nazvy pre to iste
+    for key in ["focs", "variants", "specializations"]:
+        if key in yaml_dict:
+            json_dict[key] = yaml_dict[key]
+            specialization_list = yaml_dict[key]
+            break
     else:
         specialization_list = ["single"]
 
     json_dict["spec"] = {}
 
-
     #copypasete and prepare specs
     for spec_name, yaml_spec in yaml_dict["spec"].items():
         json_spec = {}
-        for key in ["nameCZ","nameEN","descCZ","recoCZ","descEN","recoEN", "focs"]:
-            try: 
+        for key in POPIS_SPEC:
+            if key in yaml_spec:
                 json_spec[key] = yaml_spec[key]
-            except:
-                continue
         json_spec["base"] = []
         if spec_name in specialization_list:
 
-            json_spec["plan"] = {"1":[],"2":[],"3":[],"4":[],"5":[],"6":[]}
+            json_spec["plan"] = {"1": [], "2": [], "3": [], "4": [], "5": [], "6": []}
             if yaml_dict["type"] != "bc":
                 json_spec["plan"].pop("5")
                 json_spec["plan"].pop("6")
         json_dict["spec"][spec_name] = json_spec
-    
+
     def add_to_plan(entry, semester, spec_name):
         #semester je bud "1,2/5,3" (semestre/kredity), alebo "dev:2 ops:1" (iny semester pre kazdu specializaciu)
         semester = str(semester)
@@ -80,75 +121,67 @@ def yaml_to_json(input: Path, output: Path) -> None:
                     json_dict["spec"][one_spec_name]["plan"][semesters[i]].append(entry_in_spec)
 
     #base and specs
-    for spec_name in (["base"] + list(yaml_dict["spec"].keys()) ):
+    for spec_name in (["base"] + list(yaml_dict["spec"].keys())):
         if spec_name == "single":
             continue
         subjects_and_choices = json_dict["base"] if spec_name == "base" else json_dict["spec"][spec_name]["base"]
 
-        for key in yaml_dict[spec_name]:
-            if "code" in key:
-                json_subject = {}
-                json_subject["code"] = key["code"]
-                for extra in ["completion", "credits", "profile"]:
-                    if extra in key:
-                        json_subject[extra] = key[extra]
-                if "skip" not in key or "json_base" not in key["skip"]:
-                    subjects_and_choices.append(json_subject)
+        for polozka in (yaml_dict.get(spec_name) or []):
+            druh, nazov, udaje = rozober(polozka)
+
+            if druh == "predmet":
+                if not udaje.get("nobase"):
+                    subjects_and_choices.append(predmet_do_katalogu(nazov, udaje))
 
                 #plan in specs
-                if "semester" in key:
-                    add_to_plan({"code": key["code"]}, key["semester"], spec_name)
+                if "sem" in udaje:
+                    add_to_plan({"code": nazov}, udaje["sem"], spec_name)
 
-            elif "textCZ" in key:
-                json_text = {k: v for k, v in key.items() if k not in ["semester", "skip"]}
-                if "skip" not in key or "json_base" not in key["skip"]:
+            elif druh == "text":
+                json_text = {k: v for k, v in udaje.items() if k not in ["sem", "nobase"]}
+                if not udaje.get("nobase"):
                     subjects_and_choices.append(json_text)
 
                 #plan in specs
-                if "semester" in key:
-                    add_to_plan(json_text, key["semester"], spec_name)
+                if "sem" in udaje:
+                    add_to_plan(json_text, udaje["sem"], spec_name)
 
-            else: 
-                choice, yaml_choice = next(iter(key.items()))
-
-                if "skip" not in yaml_choice or "json_base" not in yaml_choice["skip"]:
-                    subjects_and_choices.append({"choice": choice})
+            elif druh == "volba":
+                if not udaje.get("nobase"):
+                    subjects_and_choices.append({"choice": nazov})
 
                 #choices
                 json_choice = {}
-                for name in ["type","credits","list","refnCZ","refnEN","add_to_kontrolni_sablona"]:
-                    try:
-                        json_choice[name] = yaml_choice[name]
-                    except:
-                        continue
+                for kluc in UDAJE_VOLBY:
+                    if kluc in udaje:
+                        json_choice[kluc] = udaje[kluc]
 
                 if "list" in json_choice:
                     json_list = []
-                    for subject in json_choice["list"]:
-                        if isinstance(subject, dict):
-                            #ukonceni je udaj len pre kontrolne a akreditacne sablony
-                            subject = {k: v for k, v in subject.items() if k not in ("ukonceni", "min_kredit")}
-                            #predmet moze mat vlastny semester - patri do planu, ale nie do zoznamu volby
-                            if "semester" in subject:
-                                v_plane = {"code": subject["code"]}
-                                for extra in ["completion", "credits"]:
-                                    if extra in subject:
-                                        v_plane[extra] = subject[extra]
-                                add_to_plan(v_plane, subject.pop("semester"), spec_name)
-                            #{code: X} bez dalsich udajov sa zapisuje len ako "X"
-                            if list(subject) == ["code"]:
-                                subject = subject["code"]
-                        json_list.append(subject)
+                    for v_zozname in json_choice["list"]:
+                        druh_p, nazov_p, udaje_p = rozober(v_zozname)
+                        if druh_p == "odkaz":
+                            json_list.append({"choice": nazov_p})
+                            continue
+
+                        #predmet moze mat vlastny semester - patri do planu, ale nie do zoznamu volby
+                        if "sem" in udaje_p:
+                            v_plane = {"code": nazov_p}
+                            for udaj in ["completion", "credits"]:
+                                if udaj in udaje_p:
+                                    v_plane[udaj] = udaje_p[udaj]
+                            add_to_plan(v_plane, udaje_p["sem"], spec_name)
+
+                        json_predmet = predmet_do_katalogu(nazov_p, udaje_p)
+                        #predmet bez dalsich udajov sa zapisuje len ako "X"
+                        json_list.append(json_predmet if len(json_predmet) > 1 else nazov_p)
                     json_choice["list"] = json_list
 
-                json_dict["choices"][choice] = json_choice
+                json_dict["choices"][nazov] = json_choice
 
                 #plan in specs
-                if "semester" in yaml_choice:
-                    add_to_plan({"choice": choice}, yaml_choice["semester"], spec_name)
-
+                if "sem" in udaje:
+                    add_to_plan({"choice": nazov}, udaje["sem"], spec_name)
 
     with open(output, "w", encoding="utf-8") as file:
         json.dump(json_dict, file, indent=4, ensure_ascii=False)
-        
-    

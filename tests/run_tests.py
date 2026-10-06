@@ -1,4 +1,4 @@
-"""Spusti main.py a porovna vsetky vygenerovane subory s referencnymi.
+"""Spusti main.py a porovna vygenerovane katalogy s referencnymi.
 
     python tests/run_tests.py            # suhrn
     python tests/run_tests.py -v         # aj zoznam jednotlivych rozdielov
@@ -9,7 +9,6 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_csv import porovnaj_csv
 from test_jsons import porovnaj_jsony
 
 ZAKLAD = Path(__file__).resolve().parent.parent
@@ -39,13 +38,11 @@ def main() -> int:
 
     print("\n=== katalogy (jsons) ===")
     v_jsonoch = porovnaj_jsony(podrobne)
-    v_csv = porovnaj_csv(podrobne)
 
     print(f"\n{'=' * 40}")
     print(f"nevygenerovane subory: {len(zlyhania)}")
     print(f"rozdiely v katalogoch: {v_jsonoch}")
-    print(f"rozdiely v sablonach:  {v_csv}")
-    return len(zlyhania) + v_jsonoch + v_csv
+    return len(zlyhania) + v_jsonoch
 
 
 if __name__ == "__main__":

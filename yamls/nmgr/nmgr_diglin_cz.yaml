@@ -6,8 +6,6 @@ type: nmgr
 garantuco: '1648'
 garant: doc. RNDr. Aleš Horák, Ph.D.
 lang: CZ
-name_sablona_akreditace: "Digitální lingvistika [DL1111]"
-faculty_code: 1433
 descCZ: V magisterském programu Digitální lingvistika získají studenti vysokou kvalifikaci
   v kombinaci oborů počítačová věda, informatika a lingvistika. Absolventi získají
   kompetence v širokém spektru dovedností aplikovaných informačních technologií. Budou
@@ -42,70 +40,70 @@ gradEN: Graduates of the program will find employment, for example, in the desig
   and improve existing language technologies using programming tools.
 reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC, TXT_DIGILIN23SEM]
 base:
-- {code: MV013, profile: P, semester: "local:2", ukonceni: zk}
-- {code: PA153, profile: P, semester: "local:1", ukonceni: zk}
-- {code: SA400, semester: "local:3", ukonceni: z}
-- {code: FF:CJBB105, profile: P, semester: "local:2", ukonceni: zk}
-- {code: FF:CJJ60, semester: "local:2", ukonceni: z}
+- MV013: {p: P, sem: "local:2"}
+- PA153: {p: P, sem: "local:1"}
+- SA400: {sem: "local:3"}
+- "FF:CJBB105": {p: P, sem: "local:2"}
+- "FF:CJJ60": {sem: "local:2"}
 - foundations:
     type: '2:0'
-    semester: "local:1,1/4,4"
-    list: [{code: IB000, ukonceni: zk}, {code: IV029, ukonceni: zk}, {code: "FF:CJJ14", ukonceni: k}, {code: "FF:PLIN041", ukonceni: k}]
+    sem: "local:1,1/4,4"
+    list: [IB000, IV029, "FF:CJJ14", "FF:PLIN041"]
     refnCZ: Základy
     refnEN: Foundations
 - prog:
     type: '1:0'
-    semester: "local:1"
-    list: [{code: IB111, ukonceni: zk}, {code: IB113, ukonceni: zk}]
+    sem: "local:1"
+    list: [IB111, IB113]
     refnCZ: Úvod do programování
     refnEN: Introduction to programming
 - apps1:
     type: '1:0'
-    semester: "local:1"
-    list: [{code: PV061, ukonceni: zk}, {code: PV251, ukonceni: zk}, {code: "FF:PLIN025", ukonceni: z}, {code: "FF:PLIN055", ukonceni: z}, {code: "FF:CJJ63", ukonceni: k}]
+    sem: "local:1"
+    list: [PV061, PV251, "FF:PLIN025", "FF:PLIN055", "FF:CJJ63"]
     refnCZ: Aplikačně orientované volby I
     refnEN: Application Oriented Electives I
 - apps2:
     type: '1:0'
-    semester: "local:2"
-    list: [{code: PA107, ukonceni: z}, {code: PB138, ukonceni: zk}, {code: PV211, ukonceni: zk}, {code: "FF:CJBB66", ukonceni: z}]
+    sem: "local:2"
+    list: [PA107, PB138, PV211, "FF:CJBB66"]
     refnCZ: Aplikačně orientované volby II
     refnEN: Application Oriented Electives II
 - methods1:
     type: '1:0'
-    semester: "local:1"
-    list: [{code: IB047, ukonceni: zk}, {code: PB095, ukonceni: zk}, {code: IV161, ukonceni: k}, {code: "FF:CJBB184", ukonceni: z}, {code: "FF:PLIN082", ukonceni: z}]
+    sem: "local:1"
+    list: [IB047, PB095, IV161, "FF:CJBB184", "FF:PLIN082"]
     refnCZ: Metody a nástroje I
     refnEN: Methods and Tools I
 - methods2:
     type: '2:0'
-    semester: "local:2,2/4,4"
-    list: [{code: PV004, ukonceni: zk}, {code: PV026, ukonceni: zk}, {code: PV056, ukonceni: zk}, {code: PV080, ukonceni: zk}, {code: PA152, ukonceni: zk}, {code: "FF:PLIN037", ukonceni: z}, {code: "FF:PLIN077", ukonceni: z}]
+    sem: "local:2,2/4,4"
+    list: [PV004, PV026, PV056, PV080, PA152, "FF:PLIN037", "FF:PLIN077"]
     refnCZ: Metody a nástroje II
     refnEN: Methods and Tools II
 - advanced:
     type: '2:0'
-    semester: "local:4,4"
-    list: [{code: IV003, ukonceni: zk}, {code: PA128, ukonceni: zk}, {code: PA154, ukonceni: zk}, {code: PA212, ukonceni: zk}, {code: "FF:CJJ45", ukonceni: z}, {code: "FF:PLIN065", ukonceni: z}, {code: "FF:PLIN068", ukonceni: k}, {code: "FF:PLIN069", ukonceni: zk}]
+    sem: "local:4,4"
+    list: [IV003, PA128, PA154, PA212, "FF:CJJ45", "FF:PLIN065", "FF:PLIN068", "FF:PLIN069"]
     refnCZ: Pokročilá témata
     refnEN: Advanced Topics
-- {code: SDIPR, semester: "local:2,4/5,15", ukonceni: z, min_kredit: 20}
-- {code: SOBHA, semester: "local:4", ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SZMGR, semester: "local:4", ukonceni: SZk, skip: ["kontrolni"]}
+- SDIPR: {sem: "local:2,4/5,15"}
+- SOBHA: {sem: "local:4"}
+- SZMGR: {sem: "local:4"}
 
 visitors:
-- {code: IV161, semester: 3, ukonceni: k, skip: ["kontrolni"]}
-- {code: FF:PLIN055, semester: 3, ukonceni: z}
+- IV161: {sem: 3}
+- "FF:PLIN055": {sem: 3}
 - foreignspecial:
     type: '3:0'
-    semester: "3,3,3"
-    list: [{code: PA164, ukonceni: zk}, {code: PA220, ukonceni: zk}, {code: PV021, ukonceni: zk}, {code: PV061, ukonceni: zk}, {code: PV251, ukonceni: zk}, {code: IV029, ukonceni: zk}, {code: IV111, ukonceni: zk}, {code: "FF:CJJ63", ukonceni: k}, {code: "FF:CJBB184", ukonceni: z}, {code: "FF:PLIN035", ukonceni: z}, {code: "FF:PLIN064", ukonceni: z}]
+    sem: "3,3,3"
+    list: [PA164, PA220, PV021, PV061, PV251, IV029, IV111, "FF:CJJ63", "FF:CJBB184", "FF:PLIN035", "FF:PLIN064"]
     refnCZ: Vybraná témata v digitální linguistice
     refnEN: Selected Topics in Digital Linguistics
 - foreignprojects:
     type: '0:4'
-    semester: 3
-    list: [{code: PB106, ukonceni: z}, {code: PV277, ukonceni: k}, {code: "FF:PLIN075", ukonceni: k}, {code: "FF:PLIN081", ukonceni: k}]
+    sem: 3
+    list: [PB106, PV277, "FF:PLIN075", "FF:PLIN081"]
     refnCZ: Projekty
     refnEN: Projects
 
@@ -114,16 +112,14 @@ local:
   textEN: Internshipe abroad equal to 30 credits is expected in the third term.
 - textCZ: Zahraniční stáž
   textEN: Internship abroad
-  semester: 3
-  skip: ["json_base"]
+  sem: 3
+  nobase: true
 
 variants:
 - local
 - visitors
 spec:
   local:
-    name_sekce_program: "Povinné předměty programu"
-    name_sablona_kontrolni: "N-DL Digitální lingvistika - 2026/2027"
     nameCZ: Studijní plán pro místní studenty
     nameEN: Study plan for local students
     descCZ: ''
@@ -131,8 +127,6 @@ spec:
     descEN: ''
     recoEN: ''
   visitors:
-    name_sekce_program: "Compulsory courses and other obligations of the study option"
-    name_sablona_kontrolni: "N-DL Digital Linguistics foreign students - 2026/2027"
     nameCZ: Studijní plán pro zahraniční studenty
     nameEN: Study plan for students from abroad
     descCZ: Předpokládá se semestrální studium v rozsahu 30 kreditů.

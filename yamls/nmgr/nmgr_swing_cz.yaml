@@ -6,8 +6,6 @@ type: nmgr
 garantuco: '3636'
 garant: doc. RNDr. Radek Ošlejšek, Ph.D.
 lang: CZ
-name_sablona_akreditace: "Softwarové inženýrství [SW1111]"
-faculty_code: 1433
 descCZ: Softwarové systémy ve vzrůstající míře stojí na pozadí většiny aktivit lidské
   činnosti, čímž roste i důraz na kvalitu jejich návrhu, vývoje, testování, nasazení
   a provozu. Softwarové inženýrství sdružuje dovednosti, techniky a nástroje pro systematickou
@@ -59,128 +57,125 @@ reqs: [TXT_120KR,TXT_MASTER,TXT_ALLCOURSESSPEC,TXT_SPECCHOICE,TXT_NMGRINTERNREQ_
 specializations: ["dev","ops"]
 
 base:
-- {code: PA015, profile: Z, semester: 1, ukonceni: zk}
-- {code: PA017, profile: P, semester: 3, ukonceni: zk}
-- {code: PV157, profile: Z, semester: 1, ukonceni: zk}
-- {code: PA053, profile: P, semester: 4, ukonceni: zk}
-- {code: PA191, profile: Z, semester: 1, ukonceni: zk}
-- {code: SOBHA, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SA200Reg, semester: 2, ukonceni: z}
-- {code: SA200, semester: 3, ukonceni: z, min_kredit: 16}
-- {code: SDIPR, semester: "3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20, uzel_akreditace: "Diplomová práce"}
+- PA015: {p: Z, sem: 1}
+- PA017: {p: P, sem: 3}
+- PV157: {p: Z, sem: 1}
+- PA053: {p: P, sem: 4}
+- PA191: {p: Z, sem: 1}
+- SOBHA: {sem: 4}
+- SZMGR: {sem: 4}
+- SA200Reg: {sem: 2}
+- SA200: {sem: 3}
+- SDIPR: {sem: "3,4/5,15", nobase: true}
 - progbase:
-    semester: "dev:2 ops:1"
+    sem: "dev:2 ops:1"
     type: '1:0'
     list: 
-      - {code: PA165, profile: P, ukonceni: zk}
-      - {code: PV179, profile: P, ukonceni: k}
+      - PA165: {p: P}
+      - PV179: {p: P}
     refnCZ: Programování
     refnEN: Programing
 
 - data:
-    semester: 2
+    sem: 2
     type: '1:0'
     list:
-    - {code: PV003, profile: P, ukonceni: zk}
-    - {code: PA152, profile: P, ukonceni: zk}
+    - PV003: {p: P}
+    - PA152: {p: P}
     refnCZ: Ukládání dat
     refnEN: Data Storage
 
 - quality:
-    semester: 4
+    sem: 4
     type: '1:0'
     list:
-    - {code: PA013, profile: P, ukonceni: zk}
-    - {code: PV260, profile: P, ukonceni: k}
+    - PA013: {p: P}
+    - PV260: {p: P}
     refnCZ: Zajištění kvality
     refnEN: Quality assuarance 
 
 #---------------
 dev:
-- {code: PA103, profile: P, semester: 1, ukonceni: zk}
-- {code: PA036, profile: P, semester: 4, ukonceni: z}
+- PA103: {p: P, sem: 1}
+- PA036: {p: P, sem: 4}
 - progdev:
-    semester: "1,2/10,7"
+    sem: "1,2/10,7"
     type: '0:17'
-    list: [{code: IA014, ukonceni: zk}, {code: IB016, ukonceni: z}, {code: PA165, ukonceni: zk}, {code: PA200, ukonceni: k}, {code: PV179, ukonceni: k}, {code: PV168, ukonceni: k}, {code: PV264, ukonceni: k}, {code: PV294, ukonceni: z}, {code: PV255, ukonceni: z}, {code: PV197, ukonceni: zk}, {code: PV198, ukonceni: zk}, {code: PV239, ukonceni: k}, {code: PV281, ukonceni: k}, {code: PV292, ukonceni: k}]
+    list: [IA014, IB016, PA165, PA200, PV179, PV168, PV264, PV294, PV255, PV197, PV198, PV239, PV281, PV292]
     refnCZ: Rozšířené Programování
     refnEN: Extended Programing
 
 - danal:
-    semester: 3
+    sem: 3
     type: '1:0'
     list: 
-    - {code: PA220, profile: Z, ukonceni: zk}
-    - {code: PA212, profile: P, ukonceni: zk}
-    - {code: PA231, profile: P, ukonceni: k}
+    - PA220: {p: Z}
+    - PA212: {p: P}
+    - PA231: {p: P}
     refnCZ: Datová analytika
     refnEN: Data Analysis
 
 - ananas: 
-    semester: 1
+    sem: 1
     type: '1:0'
     list:
-    - {code: PV167, profile: P, ukonceni: k}
-    - {code: PV258, profile: P, ukonceni: zk}
-    - {code: PV293, profile: P, ukonceni: k}
+    - PV167: {p: P}
+    - PV258: {p: P}
+    - PV293: {p: P}
     refnCZ: Analýza a návrh
     refnEN: Design and Analysis
 
 - mngdev:
-    semester: 2
+    sem: 2
     type: '1:0'
     list:
-    - {code: PA179, profile: P, ukonceni: zk}
-    - {code: PA187, profile: P, ukonceni: z}
+    - PA179: {p: P}
+    - PA187: {p: P}
     refnCZ: Řízení vývoje
     refnEN: Management of Development
 
 - securitydev:
-    semester: 2
+    sem: 2
     type: '1:0'
     list:
-      - {code: PV286, profile: P, ukonceni: zk}
-      - {code: PV017, profile: P, ukonceni: zk}
+      - PV286: {p: P}
+      - PV017: {p: P}
     refnCZ: Bezpečný kód
     refnEN: Secure Code
 
 - ui: 
-    semester: 3
+    sem: 3
     type: '1:0'
     list: 
-    - {code: PV247, profile: P, ukonceni: z}
-    - {code: PV252, profile: P, ukonceni: k}
-    - {code: PV182, profile: P, ukonceni: zk}
+    - PV247: {p: P}
+    - PV252: {p: P}
+    - PV182: {p: P}
     refnCZ: Uživatelská rozhraní
     refnEN: User Interfaces
 
 #---------------
 ops:   
-- {code: PA195, profile: Z, semester: 1, ukonceni: k}
-- {code: PV301, profile: P, semester: 3, ukonceni: k}
-- {code: PA234, profile: P, semester: 2, ukonceni: zk}
-- {code: PV175, profile: P, semester: 1, ukonceni: k}
-- {code: PV065, profile: P, semester: 1, ukonceni: zk}
-- {code: PV077, profile: P, semester: 2, ukonceni: zk}
-- {code: PA200, profile: P, semester: 4, ukonceni: k}
+- PA195: {p: Z, sem: 1}
+- PV301: {p: P, sem: 3}
+- PA234: {p: P, sem: 2}
+- PV175: {p: P, sem: 1}
+- PV065: {p: P, sem: 1}
+- PV077: {p: P, sem: 2}
+- PA200: {p: P, sem: 4}
 - securityops:
-    semester: "1,2,3/5,5,5"
+    sem: "1,2,3/5,5,5"
     type: '3:0'
     list:
-    - {code: PA018, profile: Z, ukonceni: zk}
-    - {code: PA211, profile: P, ukonceni: zk}
-    - {code: PA232, profile: P, ukonceni: zk}
-    - {code: PB177, profile: P, ukonceni: zk}
+    - PA018: {p: Z}
+    - PA211: {p: P}
+    - PA232: {p: P}
+    - PB177: {p: P}
     refnCZ: Bezpečná infrastruktura
     refnEN: Secure Infrastructure
 
 
 spec:
   dev:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-SWE Návrh a vývoj softwarových systémů - 2026/2027"
     nameCZ: Návrh a vývoj softwarových systémů
     nameEN: Design and Development of Software Systems
     descCZ: V rámci specializace Návrh a vývoj softwarových systémů je důraz kladen
@@ -194,12 +189,7 @@ spec:
       design, secure coding principles, data analytics).
     recoEN: ''
 
-    akreditCZ: Návrh a vývoj softwarových systémů [26471]
-    akreditEN: Design and development of software systems [26471]
   ops:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-SWE Nasazení a provoz softwarových systémů - 2026/2027"
     nameCZ: Nasazení a provoz softwarových systémů
     nameEN: Deployment and Operations of Software Systems
     descCZ: V rámci specializace Nasazení a provoz softwarových systémů je důraz kladen
@@ -213,5 +203,3 @@ spec:
       with its deployment and operation (including topics like secure infrastructure
       design, computer networks, cloud computing, UNIX administration).
     recoEN: ''
-    akreditCZ: Nasazení a provoz softwarových systémů [26472]
-    akreditEN: Deployment and operations of software systems [26472]

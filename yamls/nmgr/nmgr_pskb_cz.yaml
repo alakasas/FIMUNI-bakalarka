@@ -6,8 +6,6 @@ type: nmgr
 garantuco: '344'
 garant: prof. RNDr. Václav Matyáš, M.Sc., Ph.D.
 lang: CZ
-name_sablona_akreditace: "Počítačové systémy, komunikace a bezpečnost [N0612A140002]"
-faculty_code: 1433
 descCZ: Program Počítačové systémy, komunikace a bezpečnost umožní dobře pochopit
   architektury, principy, metody navrhování a provozu bezpečných počítačových systémů
   se zohledněním hardwarových i softwarových aspektů, včetně síťové komunikace. Absolvent
@@ -54,137 +52,134 @@ gradEN: Program graduate will be prepared to design and maintain operations of s
 reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC, TXT_SPECCHOICE]
 specializations: ["hw","sw","sec","net"]
 base:
-- {code: IA174, profile: Z, semester: "hw:3 sw:3 sec:1 net:3", ukonceni: zk}
-- {code: PA191, profile: P, semester: 1, ukonceni: zk}
-- {code: PV079, profile: P, semester: "hw:3 net:3 sec:1 sw:3", ukonceni: zk}
-- {code: MV013, semester: 2, skip: ["kontrolni", "json_base"], ukonceni: zk}
-- {code: SOBHA, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SZMGR, semester: 4, ukonceni: SZk, skip: ["kontrolni"]}
-- {code: SDIPR, semester: "hw:3,4/5,15 sw:3,4/10,10 net:3,4/5,15 sec:3,4/5,15", skip: ["json_base"], ukonceni: z, min_kredit: 20, uzel_akreditace: "Diplomová práce"}
+- IA174: {p: Z, sem: "hw:3 sw:3 sec:1 net:3"}
+- PA191: {p: P, sem: 1}
+- PV079: {p: P, sem: "hw:3 net:3 sec:1 sw:3"}
+- MV013: {sem: 2, nobase: true}
+- SOBHA: {sem: 4}
+- SZMGR: {sem: 4}
+- SDIPR: {sem: "hw:3,4/5,15 sw:3,4/10,10 net:3,4/5,15 sec:3,4/5,15", nobase: true}
 - stat:
     type: '1:0'
-    list: [{code: MV013, profile: Z, ukonceni: zk}, {code: MA012, profile: Z, ukonceni: zk}]
+    list: [MV013: {p: Z}, MA012: {p: Z}]
     refnCZ: Statistika
     refnEN: Statistics
 - mat:
     type: '2:0'
-    semester: "sw:1,1/5,5 net:1,1/5,5 sec:3/5"
-    list: [{code: IV111, profile: P, ukonceni: zk}, {code: MA007, ukonceni: zk}, {code: MA010, profile: P, ukonceni: zk}, {code: MA015, ukonceni: zk}, {code: MA018, ukonceni: zk}, {code: MA026, ukonceni: zk}]
+    sem: "sw:1,1/5,5 net:1,1/5,5 sec:3/5"
+    list: [IV111: {p: P}, MA007, MA010: {p: P}, MA015, MA018, MA026]
     refnCZ: Matematika
     refnEN: Math
 - inf:
     type: '1:0'
-    semester: "hw:1 net:1"
-    list: [{code: IA008, ukonceni: zk}, {code: IA066, ukonceni: zk}, {code: IA101, ukonceni: zk}, {code: IA159, ukonceni: zk}, {code: IA169, ukonceni: zk}, {code: IA267, ukonceni: zk}, {code: IV003, ukonceni: zk}, {code: PV021, ukonceni: zk}]
+    sem: "hw:1 net:1"
+    list: [IA008, IA066, IA101, IA159, IA169, IA267, IV003, PV021]
     refnCZ: Teorie Informatiky
     refnEN: Theory of Informatics
 - hws:
     type: '2:0'
-    semester: "sw:1,2/5,5 net:1/5 sec:1,2/5,5"
-    list: [{code: PA192, ukonceni: zk}, {code: PV198, ukonceni: zk}, {code: PV286, ukonceni: zk}]
+    sem: "sw:1,2/5,5 net:1/5 sec:1,2/5,5"
+    list: [PA192, PV198, PV286]
     refnCZ: Hardwarové systémy
     refnEN: Hardware Systems
 
 hw:
-- {code: PB170, profile: P, semester: 1, ukonceni: k}
-- {code: PB171, profile: P, semester: 2, ukonceni: k}
-- {code: PA121, semester: 4, ukonceni: k}
-- {code: PA122, semester: 3, ukonceni: k}
-- {code: PA174, profile: P, semester: 1, ukonceni: zk}
-- {code: PA176, profile: P, semester: 2, ukonceni: zk}
-- {code: PV200, semester: 1, ukonceni: k}
-- {code: PA221, semester: 2, ukonceni: k}
-- {code: PV191, profile: P, semester: 2, ukonceni: k}
-- {code: PřF:F8118, semester: 2, ukonceni: zk}
-- {code: MA018, semester: 1, skip: ["kontrolni", "json_base"], ukonceni: zk}
-- {code: IV111, semester: 1, skip: ["kontrolni", "json_base"], ukonceni: zk}
-- {code: PV286, semester: 2, skip: ["kontrolni", "json_base"], ukonceni: zk}
-- {code: PV198, semester: 3, skip: ["kontrolni", "json_base"], ukonceni: zk}
+- PB170: {p: P, sem: 1}
+- PB171: {p: P, sem: 2}
+- PA121: {sem: 4}
+- PA122: {sem: 3}
+- PA174: {p: P, sem: 1}
+- PA176: {p: P, sem: 2}
+- PV200: {sem: 1}
+- PA221: {sem: 2}
+- PV191: {p: P, sem: 2}
+- "PřF:F8118": {sem: 2}
+- MA018: {sem: 1, nobase: true}
+- IV111: {sem: 1, nobase: true}
+- PV286: {sem: 2, nobase: true}
+- PV198: {sem: 3, nobase: true}
 - chipchoice:
     type: '1:0'
-    semester: 4
-    list: [{code: PA175, ukonceni: zk}, {code: PA190, ukonceni: zk}]
+    sem: 4
+    list: [PA175, PA190]
     refnCZ: Digitální systémy
     refnEN: Digital Systems
 
 sw:
-- {code: PA017, profile: P, semester: 1, ukonceni: zk}
-- {code: PA103, profile: P, semester: 3, ukonceni: zk}
-- {code: PA152, profile: Z, semester: 4, ukonceni: zk}
-- {code: PA160, profile: Z, semester: 4, ukonceni: zk}
-- {code: PV217, profile: P, semester: 3, ukonceni: k}
-- {code: PV258, profile: P, semester: 2, ukonceni: zk}
-- {code: PV260, semester: 4, ukonceni: k}
-- {code: IV003, semester: 2, skip: ["kontrolni", "json_base"], ukonceni: zk}
-- {code: PA165, semester: 2, skip: ["kontrolni", "json_base"], ukonceni: zk}
+- PA017: {p: P, sem: 1}
+- PA103: {p: P, sem: 3}
+- PA152: {p: Z, sem: 4}
+- PA160: {p: Z, sem: 4}
+- PV217: {p: P, sem: 3}
+- PV258: {p: P, sem: 2}
+- PV260: {sem: 4}
+- IV003: {sem: 2, nobase: true}
+- PA165: {sem: 2, nobase: true}
 - swchoice:
     type: '2:0'
-    semester: 2
-    list: [{code: PA039, ukonceni: zk}, {code: PA200, ukonceni: k}, {code: PA234, ukonceni: zk}, {code: PV293, ukonceni: k}]
+    sem: 2
+    list: [PA039, PA200, PA234, PV293]
     refnCZ: Výpočetní infrastruktury
     refnEN: Computational Infrastructures
 - swprog:
     type: '1:0'
-    list: [{code: PA165, ukonceni: zk}, {code: PV179, ukonceni: k}, {code: PV281, ukonceni: k}]
+    list: [PA165, PV179, PV281]
     refnCZ: Programování
     refnEN: Programming
 
 sec:
-- {code: PV181, profile: P, semester: 1, ukonceni: k}
-- {code: PV204, profile: P, semester: 2, ukonceni: zk}
-- {code: PA197, semester: 2, ukonceni: zk}
-- {code: PA193, profile: P, semester: 2, ukonceni: z}
-- {code: PV286, profile: Z, semester: 2, ukonceni: zk}
-- {code: PA018, profile: Z, semester: 3, ukonceni: zk}
-- {code: PA168, profile: Z, semester: 4, ukonceni: k}
-- {code: IV111, semester: 1, skip: ["kontrolni", "json_base"], ukonceni: zk}
-- {code: IA159, semester: 3, skip: ["kontrolni", "json_base"], ukonceni: zk}
-- {code: PA211, semester: 4, skip: ["kontrolni", "json_base"], ukonceni: zk}
+- PV181: {p: P, sem: 1}
+- PV204: {p: P, sem: 2}
+- PA197: {sem: 2}
+- PA193: {p: P, sem: 2}
+- PV286: {p: Z, sem: 2}
+- PA018: {p: Z, sem: 3}
+- PA168: {p: Z, sem: 4}
+- IV111: {sem: 1, nobase: true}
+- IA159: {sem: 3, nobase: true}
+- PA211: {sem: 4, nobase: true}
 - secchoice:
     type: '1:0'
-    list: [{code: PA211, ukonceni: zk}, {code: PA192, ukonceni: zk}, {code: PV285, ukonceni: k}]
+    list: [PA211, PA192, PV285]
     refnCZ: Bezpečnost
     refnEN: Security
 - hwprog:
     type: '0:4'
-    semester: 3
-    list: [{code: PA164, ukonceni: zk}, {code: PA165, ukonceni: zk}, {code: PA228, ukonceni: zk}, {code: PV179, ukonceni: k}, {code: PV197, ukonceni: zk}, {code: PV260, ukonceni: k}]
+    sem: 3
+    list: [PA164, PA165, PA228, PV179, PV197, PV260]
     refnCZ: Programování
     refnEN: Programming
 
 net:
-- {code: PA053, profile: P, semester: 2, ukonceni: zk}
-- {code: PA151, profile: P, semester: 2, ukonceni: zk}
-- {code: PA160, profile: P, semester: 2, ukonceni: zk}
-- {code: PA197, semester: 2, ukonceni: zk}
-- {code: PV169, profile: P, semester: 1, ukonceni: zk}
-- {code: PV188, profile: Z, semester: 3, ukonceni: zk}
-- {code: PV284, profile: P, semester: 3, ukonceni: k}
-- {code: PV301, profile: P, semester: 3, ukonceni: k}
+- PA053: {p: P, sem: 2}
+- PA151: {p: P, sem: 2}
+- PA160: {p: P, sem: 2}
+- PA197: {sem: 2}
+- PV169: {p: P, sem: 1}
+- PV188: {p: Z, sem: 3}
+- PV284: {p: P, sem: 3}
+- PV301: {p: P, sem: 3}
 - compinfra:
     type: '1:0'
-    semester: 4
-    list: [{code: PA039, ukonceni: zk}, {code: PA234, ukonceni: zk}]
+    sem: 4
+    list: [PA039, PA234]
     refnCZ: Výpočetní infrastruktury
     refnEN: Computational Infrastructures
 - netchoice:
     type: '1:0'
-    semester: 4
-    list: [{code: PV285, ukonceni: k}, {code: PA232, ukonceni: zk}, {code: PV280, ukonceni: zk}]
+    sem: 4
+    list: [PV285, PA232, PV280]
     refnCZ: Bezpečnost pro sítě
     refnEN: Security for networks
 - hwprog:
     type: '0:4'
-    semester: 3
-    list: [{code: PA164, ukonceni: zk}, {code: PA165, ukonceni: zk}, {code: PA228, ukonceni: zk}, {code: PV179, ukonceni: k}, {code: PV197, ukonceni: zk}, {code: PV260, ukonceni: k}]
+    sem: 3
+    list: [PA164, PA165, PA228, PV179, PV197, PV260]
     refnCZ: Programování
     refnEN: Programming
 
 spec:
   hw:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-PSKB Ekosystémy vývoje čipů - 2026/2027"
     nameCZ: Ekosystémy vývoje čipů
     nameEN: Chip Development Ecosystems
     descCZ: Specializace Ekosystémy vývoje čipů poskytuje specifické znalosti pro
@@ -208,12 +203,7 @@ spec:
       of practical problems arising from research and development activities of the
       faculty.
     recoEN: ''
-    akreditCZ: Ekosystémy vývoje čipů [28404]
-    akreditEN: Chip Development Ecosystems [28404]
   sw:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-PSKB Softwarové systémy - 2026/2027"
     nameCZ: Softwarové systémy
     nameEN: Software Systems
     descCZ: Specializace Softwarové systémy orientuje absolventa na znalosti a dovednosti
@@ -226,12 +216,7 @@ spec:
       systems, especially information systems. Emphasis is set on knowledge necessary
       at the design and development of systems with on deployed modern software technologies.
     recoEN: ''
-    akreditCZ: Softwarové systémy [22984]
-    akreditEN: Software systems [22984]
   sec:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-PSKB Informační bezpečnost - 2026/2027"
     nameCZ: Informační bezpečnost
     nameEN: Information Security
     descCZ: Specializace Informační bezpečnost se zaměřuje na oblasti bezpečnosti
@@ -248,12 +233,7 @@ spec:
       aspects or security management) beyond a common basis of field of study is left
       to the choice of the student.
     recoEN: ''
-    akreditCZ: Informační bezpečnost [22986]
-    akreditEN: Information security [22986]
   net:
-    name_sekce_program: "Povinné předměty programu"
-    name_sekce_specializace: "Povinné předměty specializace"
-    name_sablona_kontrolni: "N-PSKB Počítačové sítě a komunikace - 2026/2027"
     nameCZ: Počítačové sítě a komunikace
     nameEN: Computer Networks and Communications
     descCZ: Specializace Počítačové sítě a komunikace je zaměřená na získání pokročilých
@@ -277,5 +257,3 @@ spec:
       principles of working with multimedia data, basic knowledge of parallel systems
       and necessary theoretical background.
     recoEN: ''
-    akreditCZ: Počítačové sítě a komunikace [22985]
-    akreditEN: Computer Networks and Communications [22985]
