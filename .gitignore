@@ -6,3 +6,30 @@ generaded_csv_akreditace/
 # python
 __pycache__/
 *.py[cod]
+
+# tex - pomocne subory kompilacie (pdf sa zamerne trackuje)
+pisomna_cast/*.aux
+pisomna_cast/*.bbl
+pisomna_cast/*.bbl-SAVE-ERROR
+pisomna_cast/*.bcf
+pisomna_cast/*.bcf-SAVE-ERROR
+pisomna_cast/*.blg
+pisomna_cast/*.fdb_latexmk
+pisomna_cast/*.fls
+pisomna_cast/*.idx
+pisomna_cast/*.ilg
+pisomna_cast/*.ind
+pisomna_cast/*.lof
+pisomna_cast/*.log
+pisomna_cast/*.lot
+pisomna_cast/*.out
+pisomna_cast/*.run.xml
+pisomna_cast/*.synctex.gz
+pisomna_cast/*.toc
+pisomna_cast/*.markdown.in
+pisomna_cast/*.markdown.lua
+pisomna_cast/*.luabridge.lua
+pisomna_cast/_markdown_*/
+
+# vystup tex kompilacie (LaTeX Workshop outDir)
+pisomna_cast/build/

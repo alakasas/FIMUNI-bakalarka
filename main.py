@@ -20,9 +20,12 @@ json_path = Path(__file__).resolve().parent / "generated_jsons"
 
 json_path.mkdir(parents=True, exist_ok=True)
 
+def obsahuje(zoznam, string):
+    return any(x == string or (isinstance(x, dict) and string in x) for x in zoznam)
+
 def find_subject():
 
-    subject = str(st.session_state["subject_find"]).strip().lower()
+    subject = str(st.session_state["subject_find"]).strip()
     result = []
     #(nameCZ, nameZameranieCZ, volba, type)
 
@@ -43,7 +46,7 @@ def find_subject():
                     for key, value in line.items():
                         if key == subject:
                             result.append((yaml_dict["nameCZ"], "", "", ""))
-                        if key[0].islower() and isinstance(value, dict) and subject in value["list"]:
+                        if key[0].islower() and isinstance(value, dict) and obsahuje(value["list"], subject):
                             result.append((yaml_dict["nameCZ"], "", value["list"], value["type"]))
 
 
@@ -73,7 +76,7 @@ def find_subject():
                         for key, value in line.items():
                             if key == subject:
                                 result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], "", ""))
-                            if key[0].islower() and isinstance(value, dict) and subject in value["list"]:
+                            if key[0].islower() and isinstance(value, dict) and obsahuje(value["list"], subject):
                                 result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], value["list"], value["type"]))
 
 

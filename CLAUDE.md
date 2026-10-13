@@ -18,14 +18,18 @@ sekciu „Čo zostalo po CSV šablónach“ na konci.
 ## Príkazy
 
 ```bash
-python main.py             # vygeneruje generated_jsons/ z yamls/
+python main.py             # spusti Streamlit GUI (konvertovanie yamls/ -> generated_jsons/, vyhladavanie predmetu)
 python tests/run_tests.py  # spusti main.py a porovna katalogy s referenciami
 python tests/run_tests.py -v   # + vypis jednotlivych rozdielov
 python tests/test_jsons.py     # len porovnanie, bez generovania
 ```
 
-Bez virtuálneho prostredia a bez `requirements.txt`. Jediná závislosť je **PyYAML**
-(`python -m pip install pyyaml`). Testy nie sú pytest, sú to obyčajné skripty —
+Bez virtuálneho prostredia a bez `requirements.txt`. Závislosti: **PyYAML** a **streamlit**
+(`python -m pip install pyyaml streamlit`). `main.py` je teraz Streamlit appka — pri spustení
+bez bežiaceho streamlit runtime sa reštartuje sám cez `streamlit.web.cli` a otvorí GUI
+v prehliadači. Tlačidlo „CONVERT“ v GUI zavolá `yaml_to_json()` pre každý súbor v zadanom
+priečinku; pole „subor na vyhladanie“ vypíše, v ktorých programoch/zameraniach sa daný
+predmet (kód) nachádza (`find_subject()`). Testy nie sú pytest, sú to obyčajné skripty —
 návratový kód 0 znamená úplnú zhodu s referenciami.
 
 ## Tok dát
@@ -34,10 +38,11 @@ návratový kód 0 znamená úplnú zhodu s referenciami.
 yamls/{bc,nmgr}/*.yaml  ── yaml_to_json() ──→  generated_jsons/<program>.json
 ```
 
-Jeden YAML = jeden program = jeden JSON katalóg. `main.py` je len orchestrátor: prejde oba
-adresáre a pri každom súbore zavolá `yaml_to_json()`. Výnimku chytá pri každom súbore
-zvlášť (vypíše jej text, nie traceback), aby jeden pokazený YAML nezhodil celý beh — keď
-niečo záhadne chýba, zavolaj generátor priamo.
+Jeden YAML = jeden program = jeden JSON katalóg. `main.py` je Streamlit GUI okolo
+orchestrácie: po kliknutí na „CONVERT“ prejde oba adresáre a pri každom súbore zavolá
+`yaml_to_json()`. Výnimku chytá pri každom súbore zvlášť (vypíše jej text cez `st.toast`,
+nie traceback), aby jeden pokazený YAML nezhodil celý beh — keď niečo záhadne chýba,
+zavolaj generátor priamo.
 
 ## Formát YAML
 

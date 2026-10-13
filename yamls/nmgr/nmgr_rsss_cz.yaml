@@ -96,7 +96,7 @@ base:
 - SZMGR: {sem: 4}
 - SA100Reg: {sem: 2}
 - SA100: {sem: 3}
-- SDIPR: {sem: "3,4/10,10", nobase: true}
+- SDIPR: {sem: "3,4/10,10"}
 - sec:
     type: '1:0'
     sem: "smsd:4"

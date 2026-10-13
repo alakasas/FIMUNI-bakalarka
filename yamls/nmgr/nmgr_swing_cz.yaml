@@ -71,7 +71,7 @@ base:
     sem: "dev:2 ops:1"
     type: '1:0'
     list: 
-      - PA165: {p: P}
+      - PA165: {p: P, prefered, }
       - PV179: {p: P}
     refnCZ: Programování
     refnEN: Programing
@@ -99,9 +99,9 @@ dev:
 - PA103: {p: P, sem: 1}
 - PA036: {p: P, sem: 4}
 - progdev:
-    sem: "1,2/10,7"
+    # sem: "1,2/10,7"
     type: '0:17'
-    list: [IA014, IB016, PA165, PA200, PV179, PV168, PV264, PV294, PV255, PV197, PV198, PV239, PV281, PV292]
+    list: [IA014: {sem: 1}, IB016: {sem: 2}, PA165, PA200, PV179, PV168, PV264, PV294, PV255, PV197, PV198, PV239, PV281, PV292]
     refnCZ: Rozšířené Programování
     refnEN: Extended Programing
 

@@ -1,3 +1,14 @@
+  citationNbsps,
+  citations,
+  definitionLists,
+  fencedCode,
+  hashEnumerators,
+  inlineNotes,
+  notes,
+  pipeTables,
+  rawAttribute,
+  tableCaptions,
+]
 
 If you decide that `\LaTeX`{=tex} is too wordy for some parts of your
 document, there are [packages](https://www.ctan.org/pkg/markdown
@@ -136,6 +147,7 @@ fac() {
     echo 1
   else
     echo $(("$1" * fac $(("$1" - 1))))
+~~~~~~ ruby
   fi
 }
 ``````````````

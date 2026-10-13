@@ -1,0 +1,124 @@
+---
+nameCZ: Počítačové systémy a komunikace
+nameEN: 
+trace_status: ready
+type: nmgr
+garantuco: 
+garant: doc. RNDr. Zdeněk Matěj, Ph.D.
+lang: CZ
+descCZ: 
+gradCZ: 
+descEN: 
+gradEN: 
+reqs: [TXT_120KR,TXT_MASTER,TXT_ALLCOURSESSPEC,TXT_SPECCHOICE,TXT_NMGRINTERNREQ_OUR]
+specializations: ["sw","cipi", "site"]
+
+base:
+- PAxxx: {sem: 2}
+- PA191: {sem: "cipi:1 sws:3 site:1"}
+- PV198: {sem: 1}
+- PA015: {sem: "cipi:3 sws:1 site:1"}
+# - SA200Reg: {sem: 2}
+# - SA200: {sem: 3}
+# - SDIPR: {sem: "3,4/5,15", nobase: true}
+- security:
+    sem: "cipi:3,3 sw:1,2 site:1,3"
+    type: '2:0'
+    list: [IA174,PA192,PV286,PV079]
+    refnCZ: bezpecnost
+    refnEN: security
+
+- umela_inteligence:
+    sem: "cipi:1 sw:3 site:3"
+    type: '1:0'
+    list: [PV021, PA230]
+    refnCZ: ai
+    refnEN: ai
+
+- pocitacove_sys:
+    sem: "cipi:3 sw:3 site:1"
+    type: '1:0'
+    list: [PV284, PV197]
+    refnCZ: sys
+    refnEN: sys
+
+- mat_zak:
+    sem: "2,3"
+    type: '2:0'
+    list: [MA007,IA008,IA085,MA010,MA015,MA018,MV013,MA012,IV111,IA159,IA169,IA267,PA163]
+    refnCZ: mat
+    refnEN: mat
+
+
+#---------------
+sw:
+- IV003: {p: Z, sem: 2}
+- IA010: {p: Z, sem: 1}
+- PA037: {p: P, sem: 2}
+- PA236: {p: P, sem: 3}
+- PV065: {p: Z, sem: 1}
+- PV258: {p: Z, sem: 4}
+- PA013: {p: P, sem: 2}
+- programovanie:
+    sem: "1"
+    type: '1:0'
+    list: [PV281, {choice: cpp}]
+    refnCZ: prog
+    refnEN: prog
+- cpp:
+    type: '2:0'
+    list: [PV264, PV294]
+    refnCZ: cpp
+    refnEN: cpp
+- databazy:
+    sem: "3"
+    type: '1:0'
+    list: [PA195, PA152]
+    refnCZ: prog
+    refnEN: prog   
+
+
+#---------------
+cipi:   
+- PB170: {p: Z}
+- PB171: {p: Z}
+- PA121
+- PA122
+- PA174: {p: Z}
+- PA176: {p: Z}
+- PV200: {p: P}
+- PA221:
+- PV191: {p: P}
+- "PřF:F8118"
+- digital_systems:
+    type: '1:0'
+    list: [PA175,PA190]
+    refnCZ: dig
+    refnEN: dig
+
+site:
+
+spec:
+  sw:
+    nameCZ: 
+    nameEN: 
+    descCZ: 
+    recoCZ: 
+    descEN: 
+    recoEN: 
+
+  cipi:
+    nameCZ: 
+    nameEN: 
+    descCZ: 
+    recoCZ: 
+    descEN: 
+    recoEN:
+  
+  site:
+    nameCZ: 
+    nameEN: 
+    descCZ: 
+    recoCZ: 
+    descEN: 
+    recoEN:

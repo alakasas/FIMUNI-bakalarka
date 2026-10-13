@@ -60,14 +60,14 @@
       <file>iso-fullcite.cbx</file>
       <file>iso-numeric.cbx</file>
       <file>biblatex.cfg</file>
-      <file>english.lbx</file>
-      <file>english-iso.lbx</file>
       <file>slovak.lbx</file>
       <file>slovak-iso.lbx</file>
       <file>czech.lbx</file>
       <file>czech-iso.lbx</file>
       <file>german.lbx</file>
       <file>german-iso.lbx</file>
+      <file>english.lbx</file>
+      <file>english-iso.lbx</file>
     </requires>
   </internal>
   <external package="biblatex" priority="5" active="0">
@@ -89,7 +89,7 @@
       <file>fi-pdflatex.bcf</file>
     </requires>
     <requires type="editable">
-      <file>example.bib</file>
+      <file>literatura.bib</file>
     </requires>
   </external>
 </requests>
