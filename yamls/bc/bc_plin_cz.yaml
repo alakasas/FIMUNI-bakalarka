@@ -20,8 +20,9 @@ base:
     refnEN: choice
 - inf:
     type: '0:30'
-    list: [IB114, PV004, PV072, PV123, IB031, PB016, PB095, PB150, "FF:PLIN080"]
+    list  : [IB114, PV004, PV072, PV123, IB031, PB016, PB095, PB150, "FF:PLIN080"]
     refnCZ: Povinně volitelné
     refnEN: choice
 
 spec: {}
+{
