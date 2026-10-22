@@ -1,4 +1,4 @@
-image: python:latest
+image: python:3.12
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
@@ -7,9 +7,37 @@ cache:
   paths:
     - .cache/pip
 
+stages:
+  - validate
+  # - build
+
 yaml-validation-check:
+  stage: validate
   script:
     - pip install pyyaml
     - python pipeline_tests/viable_yaml.py
   tags:
     - shared-fi
+  artifacts:
+    expire_in: 10 minutes
+
+xml-validation-check:
+  stage: validate
+  script:
+    - python pipeline_tests/viable_xml.py
+  tags:
+    - shared-fi
+  artifacts:
+    expire_in: 10 minutes
+
+# generate-jsons:
+#   stage: build
+#   script:
+#     - pip install pyyaml streamlit
+#     - python tests/run_tests.py
+#   tags:
+#     - shared-fi
+#   artifacts:
+#     paths:
+#       - generated_jsons/
+#     expire_in: 10 minutes
