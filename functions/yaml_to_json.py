@@ -18,6 +18,14 @@ UDAJE_PREDMETU = {"completion": "completion", "nazevCZ": "nazevCZ",
                   "nazevEN": "nazevEN", "credits": "credits", "p": "profile"}
 # polozka zoznamu je volba, nie predmet, ked ma niektory z tychto klucov
 ZNAKY_VOLBY = ("list", "type", "refnCZ", "refnEN", "add_to_kontrolni_sablona")
+# ak je prva polozka bloku specializacie tento retazec, specializacia
+# do planu nedostane polozky z `base:` (znacka sama nie je predmet)
+SKIPBASE = "SKIPBASE"
+
+
+def preskakuje_base(yaml_dict, spec_name) -> bool:
+    blok = yaml_dict.get(spec_name)
+    return isinstance(blok, list) and bool(blok) and blok[0] == SKIPBASE
 
 
 def rozober(polozka):
@@ -94,7 +102,9 @@ def yaml_to_json(input: Path, output: Path) -> None:
                 json_spec["plan"].pop("6")
         json_dict["spec"][spec_name] = json_spec
 
-    def add_to_plan(entry, semester, spec_name):
+    skipbase_specs = {name for name in yaml_dict["spec"] if preskakuje_base(yaml_dict, name)}
+
+    def add_to_plan(entry, semester, spec_name, z_base=False):
         #semester je bud "1,2/5,3" (semestre/kredity), alebo "dev:2 ops:1" (iny semester pre kazdu specializaciu)
         semester = str(semester)
         if ":" in semester:
@@ -113,6 +123,9 @@ def yaml_to_json(input: Path, output: Path) -> None:
             else:
                 continue
 
+            if z_base:
+                target_specs = [name for name in target_specs if name not in skipbase_specs]
+
             for i in range(len(semesters)):
                 for one_spec_name in target_specs:
                     entry_in_spec = dict(entry)
@@ -126,7 +139,10 @@ def yaml_to_json(input: Path, output: Path) -> None:
             continue
         subjects_and_choices = json_dict["base"] if spec_name == "base" else json_dict["spec"][spec_name]["base"]
 
+        z_base = spec_name == "base"
         for polozka in (yaml_dict.get(spec_name) or []):
+            if polozka == SKIPBASE:
+                continue
             druh, nazov, udaje = rozober(polozka)
 
             if druh == "predmet":
@@ -135,7 +151,7 @@ def yaml_to_json(input: Path, output: Path) -> None:
 
                 #plan in specs
                 if "sem" in udaje:
-                    add_to_plan({"code": nazov}, udaje["sem"], spec_name)
+                    add_to_plan({"code": nazov}, udaje["sem"], spec_name, z_base)
 
             elif druh == "text":
                 json_text = {k: v for k, v in udaje.items() if k not in ["sem", "nobase"]}
@@ -144,7 +160,7 @@ def yaml_to_json(input: Path, output: Path) -> None:
 
                 #plan in specs
                 if "sem" in udaje:
-                    add_to_plan(json_text, udaje["sem"], spec_name)
+                    add_to_plan(json_text, udaje["sem"], spec_name, z_base)
 
             elif druh == "volba":
                 if not udaje.get("nobase"):
@@ -170,7 +186,7 @@ def yaml_to_json(input: Path, output: Path) -> None:
                             for udaj in ["completion", "credits"]:
                                 if udaj in udaje_p:
                                     v_plane[udaj] = udaje_p[udaj]
-                            add_to_plan(v_plane, udaje_p["sem"], spec_name)
+                            add_to_plan(v_plane, udaje_p["sem"], spec_name, z_base)
 
                         json_predmet = predmet_do_katalogu(nazov_p, udaje_p)
                         #predmet bez dalsich udajov sa zapisuje len ako "X"
@@ -181,7 +197,7 @@ def yaml_to_json(input: Path, output: Path) -> None:
 
                 #plan in specs
                 if "sem" in udaje:
-                    add_to_plan({"choice": nazov}, udaje["sem"], spec_name)
+                    add_to_plan({"choice": nazov}, udaje["sem"], spec_name, z_base)
 
     with open(output, "w", encoding="utf-8") as file:
         json.dump(json_dict, file, indent=4, ensure_ascii=False)

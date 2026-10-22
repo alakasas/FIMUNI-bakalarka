@@ -1,5 +1,5 @@
 \babel@toc {slovak}{}\relax 
-\contentsline {chapter}{Declaracia}{1}{chapter*.8}%
+\contentsline {chapter}{Deklarácia}{1}{chapter*.8}%
 \contentsline {chapter}{Úvod}{2}{chapter*.9}%
 \contentsline {chapter}{\numberline {1}\bfseries Súčasný stav a možnosti riešenia}{3}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Prehľad a kontext}{3}{section.1.1}%

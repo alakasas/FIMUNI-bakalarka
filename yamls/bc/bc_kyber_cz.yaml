@@ -38,7 +38,7 @@ base:
     list: [PV302, PV280, PV297, PA211, PV301, PV300]
     refnCZ: Profilace
     refnEN: Focus Area
-- IB000: { {sem: 1}
+- IB000: {sem: 1}
 - IB002: {sem: 2, credits: 5, completion: k}
 - IB110: {sem: 4}
 - IB111: {sem: 1}

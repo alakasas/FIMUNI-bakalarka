@@ -97,16 +97,16 @@
 \usepackage[babel]{csquotes} %% Context-sensitive quotation marks
 \begin{document}
 %% The \chapter* command can be used to produce unnumbered chapters:
-\chapter*{Declaracia}
-\markright{\textsc{Declaracia}}
-\addcontentsline{toc}{chapter}{Declaracia}
+\chapter*{Deklarácia}
+\markright{\textsc{Deklarácia}}
+\addcontentsline{toc}{chapter}{Deklarácia}
 
 
-Tymto prehlasujem, že táto bakalárska práca je moje vlastné dielo na ktorom som pracoval ja sám. Vsetka literatura a zdroje ktore som pri vytvarani tejto prace pouzival su dokladne citovane 
+Týmto prehlasujem, že táto bakalárska práca je moje vlastné dielo, na ktorom som pracoval samostatne. Všetka literatúra a~zdroje, ktoré som pri jej vytváraní použil, sú dôkladne citované.
 
-Prehlasujem že som pouzil lingea korektor gramatiky a pravopisu pri priprave tejto prace na kontrolu gramatiky. Berem plnu zodpovednost za tuto skutocnost
+Prehlasujem, že som pri príprave tejto práce použil korektor gramatiky a~pravopisu Lingea na kontrolu gramatiky. Za túto skutočnosť preberám plnú zodpovednosť.
 
-Prehlasujem že som pouzil Claude pri priprave tejto prace zhrnovanie a jednoduchsie prehladavanie dostupnych informaci a na kontrolu kvality mojho kodu. Berem plnu zodpovednost za tuto skutocnost
+Prehlasujem, že som pri príprave tejto práce použil nástroj Claude na zhrňovanie a~jednoduchšie vyhľadávanie dostupných informácií a~na kontrolu kvality môjho kódu. Za túto skutočnosť preberám plnú zodpovednosť.
 
 \chapter*{Úvod}
 \markright{\textsc{Úvod}}
@@ -119,6 +119,8 @@ Prehlasujem že som pouzil Claude pri priprave tejto prace zhrnovanie a jednoduc
 \section{Prehľad a kontext}
 Fakulta informatiky ponúka množstvo študijných odborov a~zameraní. Správnosť údajov o~nich je kľúčová, pretože sa podľa nich študenti rozhodujú a~zapisujú predmety. Pri vytváraní alebo úprave študijného odboru však ľahko dôjde k~chybe, napríklad k~preklepu v~kóde predmetu alebo k~zaradeniu predmetu do iného semestra, než v~ktorom sa vyučuje. Takéto chyby sú nenápadné a~ľahko sa prehliadnu, no ich oprava si môže vyžiadať niekoľko hodín práce. V~najhoršom prípade môžu spôsobiť kolíziu alebo nesúlad, ktorý si vyžiada zmenu samotného študijného plánu. Preto je potrebné, aby sa podobné problémy odhalili čo najskôr.
 
+Študijné programy spravujú predovšetkým študijné oddelenie a~garanti jednotlivých programov. Nové programy vznikajú len zriedka, no menšie úpravy a~návrhy zmien, napríklad presun predmetu do iného semestra alebo zmena povinných predmetov, sa robia prakticky každý rok. Systém sme preto navrhovali pre ľudí, ktorí nie sú programátori a~ktorí údaje upravujú opakovane, nie jednorazovo.
+
 Kľúčové informácie o~študijných programoch sa v~čase vzniku práce ukladali na viacerých miestach a~v~rôznych formátoch. Každý z~nich bol určený predovšetkým na strojové spracovanie, a~preto sa v~ňom človek zle orientoval a~ťažko ho mohol ručne prehľadávať či upravovať. Hlavné boli dva druhy:
 
 \begin{itemize}
@@ -128,9 +130,9 @@ Kľúčové informácie o~študijných programoch sa v~čase vzniku práce uklad
 
 Z~týchto dvoch druhov sme sa zamerali na katalógy, pretože sú prehľadnejšie a~obsahujú najdôležitejšie informácie. Ich nevýhodou bolo, že ručná úprava súborov JSON je neprehľadná a~náchylná na chyby. Taktiež katalógy obsahujú duplicitné informácie, ktorých sme sa chceli zbaviť.
 
-Cieľom našej práce preto bolo vytvoriť pre človeka prehľadné miesto, na ktorom sa dajú študijné odbory upravovať a~kontrolovať. Systém sme navrhli tak, aby bol prvým miestom, kam človek príde, keď chce zmeniť alebo vytvoriť študijný program. Umožnuje prehľadne zapísať údaje a~overiť si, čo už daný odbor obsahuje. Po dokončení zápisu nasleduje systémová kontrola, ktorá chyby podchytí už v~tejto fáze.
+Cieľom našej práce preto bolo vytvoriť prehľadné miesto, na ktorom sa so študijnými odbormi dá jednoducho pracovať. Toto miesto sme chceli urobiť prvým krokom pri každej zmene alebo tvorbe študijného programu. Používateľ by si na ňom overil, či nová verzia dáva zmysel a~či neobsahuje chyby, a~až potom by pokračoval v~úpravách na ostatných miestach.
 
-Na dosiahnutie tohto cieľa sme k~systému pridali aj ďalšiu funkcionalitu. K~hlavným častiam patril prevod do existujúcich katalógov, systémová kontrola preklepov a~rýchle vyhľadávanie predmetov medzi rôznymi zameraniami.
+Kvôli týmto požiadavkám nestačilo navrhnúť iba nový systém. Museli sme vytvoriť aj viacero funkcií, automatizáciu a~pomocnú aplikáciu vďaka ktorým sme zvýšili jeho efektivitu. Systém sme preto navrhli tak, aby bol dobre zrozumiteľný a~dostupný ľuďom aj programom.
 
 % Informácie o~programoch sme preto začali ukladať vo formáte YAML \parencite{yaml122}, ktorý je určený aj na ručné písanie a~čítanie človekom. Súbory sme spracovávali knižnicou PyYAML \parencite{pyyaml} a~grafické rozhranie sme vytvorili vo frameworku Streamlit \parencite{streamlit}.
 

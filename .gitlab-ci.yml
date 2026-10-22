@@ -11,3 +11,5 @@ yaml-validation-check:
   script:
     - pip install pyyaml
     - python pipeline_tests/viable_yaml.py
+  tags:
+    - shared-fi

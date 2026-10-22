@@ -10,11 +10,11 @@ import io
 from contextlib import redirect_stdout
 from datetime import datetime
 
-from functions.yaml_to_json import yaml_to_json
+from functions.porovnanie import nacitaj_studia, popis_studia, porovnaj as porovnaj_studia
+from functions.yaml_to_json import yaml_to_json, preskakuje_base, SKIPBASE
 
 logging.getLogger("streamlit.runtime.scriptrunner_utils.script_run_context").setLevel(logging.ERROR)
 
-RIADKY, STLPCE = 3, 3
 yaml_path = Path(__file__).resolve().parent / "yamls"
 json_path = Path(__file__).resolve().parent / "generated_jsons"
 
@@ -27,7 +27,7 @@ def find_subject():
 
     subject = str(st.session_state["subject_find"]).strip()
     result = []
-    #(nameCZ, nameZameranieCZ, volba, type)
+    #(nameCZ, nameZameranieCZ, volba, type, SKIPBASE, bc/nmgr)
 
 
     yaml_dir = Path(__file__).resolve().parent / "yamls"
@@ -37,17 +37,22 @@ def find_subject():
             with open(yaml_subor, "r", encoding="utf-8") as file:
                 yaml_dict = yaml.safe_load(file)
 
+            # zamerania so SKIPBASE nepocitaju base - predmety z base v nich neplatia
+            bez_base = [yaml_dict["spec"][nazov]["nameCZ"] for nazov in yaml_dict["spec"]
+                        if preskakuje_base(yaml_dict, nazov)]
+            okrem = ", ".join(bez_base)
+
             for line in yaml_dict["base"]:
                 if isinstance(line, str): # po normalizaci odstranit
                     if line == subject:
-                        result.append((yaml_dict["nameCZ"], "", "", ""))
+                        result.append((yaml_dict["nameCZ"], "", "", "", okrem, yaml_dict["type"]))
 
                 else:        
                     for key, value in line.items():
                         if key == subject:
-                            result.append((yaml_dict["nameCZ"], "", "", ""))
+                            result.append((yaml_dict["nameCZ"], "", "", "", okrem, yaml_dict["type"]))
                         if key[0].islower() and isinstance(value, dict) and obsahuje(value["list"], subject):
-                            result.append((yaml_dict["nameCZ"], "", value["list"], value["type"]))
+                            result.append((yaml_dict["nameCZ"], "", value["list"], value["type"], okrem, yaml_dict["type"]))
 
 
             specializations = []
@@ -67,17 +72,19 @@ def find_subject():
                     specializations = specializations + info["focs"]
 
             for specialization in specializations:
-                for line in yaml_dict[specialization]:
+                for line in (yaml_dict.get(specialization) or []):
+                    if line == SKIPBASE:
+                        continue
                     if isinstance(line, str): # po normalizaci odstranit
                         if line == subject:
-                            result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], "", ""))
+                            result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], "", "", "", yaml_dict["type"]))
 
                     else:
                         for key, value in line.items():
                             if key == subject:
-                                result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], "", ""))
+                                result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], "", "", "", yaml_dict["type"]))
                             if key[0].islower() and isinstance(value, dict) and obsahuje(value["list"], subject):
-                                result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], value["list"], value["type"]))
+                                result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], value["list"], value["type"], "", yaml_dict["type"]))
 
 
 
@@ -86,11 +93,13 @@ def find_subject():
         print(f"Predmet {subject} sa nenasiel v ziadnom zamerani")
     else:
         print(f"Predmet {subject} je v zameraniach:")
-        for nameCZ, nameZameranieCZ, volba, type in result:
+        for nameCZ, nameZameranieCZ, volba, type, okrem, bc_or_nmgr in result:
+            if okrem:
+                nameCZ = f"{nameCZ} (okrem {okrem}, ktore base nepocita)"
             if nameZameranieCZ == "" and volba == "" and type == "":
-                print(f"povinny v {nameCZ}")
+                print(f"({bc_or_nmgr}) povinny v {nameCZ} ")
             elif volba == "" and type == "":
-                print(f"povinny v {nameCZ} - {nameZameranieCZ}")
+                print(f"({bc_or_nmgr}) povinny v {nameCZ} - {nameZameranieCZ}")
             elif volba != "" and type != "":
                 nazvy = []
                 for prvok in volba:
@@ -106,10 +115,19 @@ def find_subject():
                     vyber_str = f"povinne {type_split[1]} kreditov zo zoznamu"
 
                 if nameZameranieCZ == "":
-                    print(f"volitelny v {nameCZ}, na vyber z {nazvy}, {vyber_str}")
+                    print(f"({bc_or_nmgr}) volitelny v {nameCZ}, na vyber z {nazvy}, {vyber_str}")
                 else:
-                    print(f"volitelny v {nameCZ} - {nameZameranieCZ}, na vyber z {nazvy}, {vyber_str}")
+                    print(f"({bc_or_nmgr}) volitelny v {nameCZ} - {nameZameranieCZ}, na vyber z {nazvy}, {vyber_str}")
 
+
+
+def porovnaj():
+    studia = {popis_studia(s): s for s in nacitaj_studia(Path(st.session_state["yaml_path_pole"]))}
+    a, b = st.session_state.get("studium_a"), st.session_state.get("studium_b")
+    if not a or not b or a == b:
+        print("Vyber dve rozne studia")
+        return
+    print("\n".join(porovnaj_studia(studia[a], studia[b])))
 
 
 def convert():
@@ -140,14 +158,23 @@ def log(text):
     cas = datetime.now().strftime("%H:%M:%S")
     st.session_state.vypis.append(f"[{cas}] {text}")
 
-def spusti(funkcia, *args):
+def spusti(kluc, funkcia, *args):
+    """Zavola funkciu, jej vystup ulozi pod `kluc` (zobrazi ho zalozka) a do historie."""
     buffer = io.StringIO()
     try:
         with redirect_stdout(buffer):
             funkcia(*args)
     except Exception as e:
         print(f"CHYBA: {e}", file=buffer)
-    log(f"{funkcia.__name__}\n{buffer.getvalue().strip()}")
+    vystup = buffer.getvalue().strip()
+    if kluc:
+        st.session_state[kluc] = vystup
+    log(f"{funkcia.__name__}\n{vystup}")
+
+def zobraz_vystup(kluc):
+    vystup = st.session_state.get(kluc)
+    if vystup:
+        st.code(vystup, language=None)
 
 def main():
     st.set_page_config(layout="wide")
@@ -156,37 +183,46 @@ def main():
     st.session_state.setdefault("subject_find", "")
     st.session_state.setdefault("vypis", [])
 
-    pole, tlacidlo = st.columns([5, 1], vertical_alignment="bottom")
-    pole.text_input("Cesta k yaml suborom", key="yaml_path_pole")
-    tlacidlo.button("Zmeniť", key="change_yaml", on_click=spusti,
-                    args=(vyber_priecinok, "yaml_path_pole"), use_container_width=True)
+    with st.sidebar:
+        st.header("Nastavenia")
+        st.text_input("Cesta k yaml suborom", key="yaml_path_pole")
+        st.button("Zmeniť", key="change_yaml", on_click=spusti,
+                  args=(None, vyber_priecinok, "yaml_path_pole"), use_container_width=True)
+        st.text_input("Cesta k json suborom", key="json_path_pole")
+        st.button("Zmeniť", key="change_json", on_click=spusti,
+                  args=(None, vyber_priecinok, "json_path_pole"), use_container_width=True)
+        st.checkbox("Prepísať existujúce JSON súbory", value=False, key="prepisat")
 
-    pole, tlacidlo = st.columns([5, 1], vertical_alignment="bottom")
-    pole.text_input("Cesta k json suborom", key="json_path_pole")
-    tlacidlo.button("Zmeniť", key="change_json", on_click=spusti,
-                    args=(vyber_priecinok,"json_path_pole"), use_container_width=True)
+    zalozka_convert, zalozka_hladanie, zalozka_porovnanie = st.tabs(
+        ["Konverzia", "Hľadanie predmetu", "Porovnanie štúdií"])
 
-    tick_box, _ = st.columns([1, 5], vertical_alignment="bottom")   
-    tick_box.checkbox("Prepísať existujúce JSON súbory", value=False, key="prepisat")
+    with zalozka_convert:
+        st.button("CONVERT", key="convert_to_json", on_click=spusti,
+                  args=("vystup_convert", convert))
 
-    tlacidlo, _ = st.columns([1, 5], vertical_alignment="bottom")
-    tlacidlo.button("CONVERT", key="convert_to_json", on_click=spusti, args=(convert,), use_container_width=True)
+    with zalozka_hladanie:
+        st.text_input("subor na vyhladanie", key="subject_find", on_change=spusti,
+                      args=("vystup_hladanie", find_subject))
 
-    pole, _ = st.columns([1, 10], vertical_alignment="bottom")
-    pole.text_input("subor na vyhladanie", key="subject_find", on_change=spusti, args=(find_subject,))
+    with zalozka_porovnanie:
+        studia = nacitaj_studia(Path(st.session_state["yaml_path_pole"]))
+        nazvy = [popis_studia(s) for s in studia]
+        sa, sb, tlacidlo = st.columns([3, 3, 1], vertical_alignment="bottom")
+        sa.selectbox("Štúdium 1", nazvy, index=None, key="studium_a")
+        sb.selectbox("Štúdium 2", nazvy, index=None, key="studium_b")
+        tlacidlo.button("POROVNAJ", key="porovnaj_studia", on_click=spusti,
+                        args=("vystup_porovnanie", porovnaj), use_container_width=True)
+        with st.expander("Zoznam všetkých štúdií"):
+            st.dataframe([{"program": s["program"], "zameranie": s["zameranie"], "subor": s["subor"]}
+                          for s in studia], use_container_width=True, height=250)
 
     hlavicka, vymaz = st.columns([3, 1], vertical_alignment="bottom")
     hlavicka.subheader("Výpis")
-    if vymaz.button("Vymazať", use_container_width=True):
+    if vymaz.button("Vymazať", key="vymaz_historiu", use_container_width=True):
         st.session_state.vypis = []
-    with st.container(border=True, height=600):
+    with st.container(border=True, height=500):
         for riadok in reversed(st.session_state.vypis):
             st.text(riadok)
-
-
-    for r in range(RIADKY):
-        for bunka in st.columns(STLPCE):
-            bunka.container(border=True, height=150)
 
 
 if st.runtime.exists():

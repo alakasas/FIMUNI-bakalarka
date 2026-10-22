@@ -37,30 +37,30 @@ reqs: [TXT_180KR, TXT_BACHELOR, TXT_VARIANTINF, TXT_ALLCOURSESVAR]
 variants: [uni ,major ,minor]
 
 base:
-- IB000: {p: Z, sem: "uni:1 major:1"}
-- IB002: {p: Z, sem: "uni:2 major:2"}
-- IB005: {p: Z, sem: "uni:4 major:4"}
-- IB015: {p: Z, sem: "uni:1 major:1"}
-- IB111: {p: Z, sem: "uni:1 major:1"}
-- MB151: {p: P, sem: "uni:2 major:2"}
-- MB152: {p: P, sem: "uni:3 major:3"}
-- MB153: {p: P, sem: "uni:4 major:4"}
-- MB154: {p: P, sem: "uni:3 major:3"}
-- PB006: {p: Z, sem: "uni:3 major:3"}
-- PB016: {p: P, sem: "uni:5 major:5 minor:5"}
-- PB111: {p: P, sem: "uni:2 major:2"}
-- PB151: {p: P, sem: "uni:1 major:1"}
-- PB152: {p: P, sem: "uni:2 major:2"}
-- PB152zk: {p: P, sem: "uni:2 major:2"}
-- PB154: {p: Z, sem: "uni:1 major:1"}
-- PB156: {p: Z, sem: "uni:2 major:2 minor:4"}
-- PV004: {p: P, sem: "uni:2 major:2 minor:4"}
-- PV080: {p: Z, sem: "uni:4 major:4"}
+- IB000: {p: Z, sem: "1"}
+- IB002: {p: Z, sem: "1"}
+- IB005: {p: Z, sem: "1"}
+- IB015: {p: Z, sem: "1"}
+- IB111: {p: Z, sem: "1"}
+- MB151: {p: P, sem: "1"}
+- MB152: {p: P, sem: "1"}
+- MB153: {p: P, sem: "1"}
+- MB154: {p: P, sem: "1"}
+- PB006: {p: Z, sem: "1"}
+- PB016: {p: P, sem: "5"}
+- PB111: {p: P, sem: "2"}
+- PB151: {p: P, sem: "1"}
+- PB152: {p: P, sem: "2"}
+- PB152zk: {p: P, sem: "2"}
+- PB154: {p: Z, sem: "1"}
+- PB156: {p: Z, sem: "2"}
+- PV004: {p: P, sem: "2"}
+- PV080: {p: Z, sem: "4"}
 - VB001: {sem: "uni:2 major:3"}
-- SBPrip: {sem: "uni:6 major:6"}
-- SBAPR: {sem: "uni:5,6/5,5 major:5,6/5,5"}
-- SOBHA: {sem: "uni:6 major:6"}
-- SZB: {sem: "uni:6 major:6 minor:6"}
+- SBPrip: {sem: "6"}
+- SBAPR: {sem: "5,6/5,5"}
+- SOBHA: {sem: "6"}
+- SZB: {sem: "6"}
 - styl:
     type: '1:0'
     list: [VB000: {sem: "uni:5 major:6"}, VB000Eng]
@@ -68,7 +68,7 @@ base:
     refnEN: Academic writing
 - lang:
     type: '0:3'
-    list: [VB035: {sem: "uni:1 major:1"}, VB036: {sem: "uni:2 major:2"}, VV064]
+    list: [VB035: {sem: 2}, VB036: {sem: 2}, VV064]
     refnCZ: Angličtina
     refnEN: English
 - core:
@@ -79,7 +79,7 @@ base:
     refnEN: Social science, natural sciences, and humanities background
 - tv:
     type: '0:2'
-    sem: "uni:1,2/1,1 major:1,2/1,1"
+    sem: "1,2/1,1"
     list: ["FSpS:p9*": {credits: 1, nazevCZ: Předměty povinné tělesné výchovy, nazevEN: Courses for compulsory physical education}]
     refnCZ: Tělesná výchova
     refnEN: Physical education
@@ -124,20 +124,22 @@ major:
     refnEN: Subject interconnecting study fields of Major and Minor.
 
 minor:
+- SKIPBASE
 - IB000ext: {p: Z, sem: 3}
 - IB110: {p: Z, sem: 6}
 - IB113: {p: Z, sem: 3}
 - IB114: {p: Z, sem: 4}
 - PB001: {p: Z, sem: 3}
-- PB016
+- PB016: {sem: 5}
+- PV080
 - PB153: {p: Z, sem: 4}
-- PB156: {p: Z}
+- PB156: {p: Z, sem: 4}
 - PB168: {p: Z, sem: 5}
-- PV004: {p: Z}
+- PV004: {p: Z, sem: 4}
 - PV157: {p: Z, sem: 5}
 - IV130: {sem: 6}
 - IV109: {sem: 6}
-- SZB
+- SZB: {sem: 6}
 
 open:
 - openlist:
