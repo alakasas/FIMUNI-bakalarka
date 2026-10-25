@@ -158,3 +158,145 @@ def porovnaj(a: dict, b: dict) -> list[str]:
 
     return (["Spolocne:"] + (spolocne or ["  (nic)"]) + [""]
             + samostatne(oa, popis_studia(a)) + [""] + samostatne(ob, popis_studia(b)))
+
+
+# --- najpodobnejsi priechod ---
+
+def _kredity_z_xml(kod: str, slovniky: dict):
+    prefix, _, cislo = kod.rpartition(":")
+    kr = (slovniky.get((prefix or "fi").lower()) or {}).get(cislo, {}).get("kr")
+    return int(kr) if str(kr or "").isdigit() else None
+
+
+def _stav_studia(obsah: dict, volby: list) -> dict:
+    """Co este treba splnit: povinne predmety a volby so zostavajucou poziadavkou."""
+    stav = {"predmety": dict(obsah["predmety"]), "volby": {}}
+    for kluc in volby:
+        volba = obsah["volby"][kluc]
+        pocet, kredity = ((volba["type"] or "0:0").split(":") + ["0"])[:2]
+        pocet, kredity = int(pocet or 0), int(kredity or 0)
+        stav["volby"][kluc] = dict(volba, predmety=dict(volba["predmety"]), pocet=pocet,
+                                   kredity=kredity, povodne=(pocet, kredity), poznamky=[])
+    return stav
+
+
+def _treba(volba: dict) -> int:
+    return volba["pocet"] if volba["pocet"] > 0 else volba["kredity"]
+
+
+def _otvorene(stav: dict, kod: str) -> list:
+    """Kluce volieb, ktore `kod` obsahuju a este nie su splnene; najprv tie s najmensim vyberom."""
+    return sorted((k for k, v in stav["volby"].items() if kod in v["predmety"] and _treba(v) > 0),
+                  key=lambda k: len(stav["volby"][k]["predmety"]))
+
+
+def _zober(stav: dict, kod: str, slovniky: dict) -> str:
+    """Zapocita predmet do studia -> popis, za co sa zapocital."""
+    if kod in stav["predmety"]:
+        del stav["predmety"][kod]
+        popis = "povinny"
+    else:
+        volba = stav["volby"][_otvorene(stav, kod)[0]]
+        popis = f"volba {volba['nazov']}"
+        if volba["pocet"] > 0:
+            volba["pocet"] -= 1
+        else:
+            kredity = volba["predmety"][kod] or _kredity_z_xml(kod, slovniky)
+            if kredity:
+                volba["kredity"] -= kredity
+            else:
+                volba["poznamky"].append(f"kredity za {kod} nie su v YAMLe ani v XML")
+                volba["predmety"].pop(kod)  # bez kreditov by sa zastupny kod bral donekonecna
+    if "*" not in kod:  # konkretny predmet sa neda zapisat dvakrat, zastupny kod (`*:CORE*`) ano
+        for volba in stav["volby"].values():
+            volba["predmety"].pop(kod, None)
+    return popis
+
+
+def najpodobnejsi_priechod(a: dict, b: dict, slovniky: dict | None = None) -> list[str]:
+    """Porovna dve studia tak, aby mali co najviac spolocnych predmetov.
+
+    Predmet, ktory je v oboch studiach povinny alebo vo volbe, ktora este nie je
+    splnena, sa vyberie do spolocneho priechodu a vo volbach sa zapocita (pocet
+    predmetov alebo jeho kredity). Splnena volba z individualneho priechodu zmizne,
+    nesplnena sa vypise bez spolocnych predmetov a so zostavajucou poziadavkou.
+    Poradie: povinny v oboch, povinny v jednom a vo volbe v druhom, vo volbe v oboch.
+    Rovnake volby (typ aj zoznam, kluc moze byt iny) su spolocne cele.
+    """
+    if slovniky is None:
+        try:
+            from .kontroly import nacitaj_xml
+            slovniky = nacitaj_xml()
+        except Exception:
+            slovniky = {}
+    oa, ob = obsah_studia(a), obsah_studia(b)
+
+    def podpis(v):
+        return v["type"], frozenset(v["predmety"]), tuple(sorted(v["odkazy"]))
+
+    spolocne_volby, volne_b = [], dict(ob["volby"])
+    for kluc, volba in oa["volby"].items():
+        rovnaka = next((k for k, v in volne_b.items() if podpis(v) == podpis(volba)), None)
+        if rovnaka is not None:
+            spolocne_volby.append((kluc, rovnaka))
+            del volne_b[rovnaka]
+    sa = _stav_studia(oa, [k for k in oa["volby"] if k not in {x for x, _ in spolocne_volby}])
+    sb = _stav_studia(ob, list(volne_b))
+
+    def kandidati():
+        kody = list(oa["predmety"]) + [k for v in oa["volby"].values() for k in v["predmety"]]
+        return list(dict.fromkeys(kody))
+
+    def povinny(stav, kod):
+        return kod in stav["predmety"]
+
+    def vo_volbe(stav, kod):
+        return bool(_otvorene(stav, kod))
+
+    def vyber(stav, kod):
+        # mensi vyber vo volbe = menej inych moznosti, ako ju splnit
+        return 0 if povinny(stav, kod) else len(stav["volby"][_otvorene(stav, kod)[0]]["predmety"])
+
+    vybrane = []  # (kod, popis v 1, popis v 2)
+    for je_a, je_b in ((povinny, povinny), (povinny, vo_volbe), (vo_volbe, povinny), (vo_volbe, vo_volbe)):
+        while True:
+            mozne = [k for k in kandidati() if je_a(sa, k) and je_b(sb, k)]
+            if not mozne:
+                break
+            kod = min(mozne, key=lambda k: vyber(sa, k) + vyber(sb, k))
+            vybrane.append((kod, _zober(sa, kod, slovniky), _zober(sb, kod, slovniky)))
+
+    spolocne_texty = set(oa["texty"]) & set(ob["texty"])
+    spolocne = []
+    povinne_oboje = [k for k, x, y in vybrane if x == y == "povinny"]
+    if povinne_oboje:
+        spolocne.append("  predmety: " + ", ".join(sorted(povinne_oboje)))
+    for kod, x, y in vybrane:
+        if not x == y == "povinny":
+            spolocne.append(f"  {kod} (1: {x}, 2: {y})")
+    spolocne += [f"  [text] {t}" for t in sorted(spolocne_texty)]
+    for ka, kb in spolocne_volby:
+        v = oa["volby"][ka]
+        kluce = ka if ka == kb else f"{ka} / {kb}"
+        spolocne.append(f"  volba {v['nazov']} [{kluce}, {v['type']}]: "
+                        f"{', '.join(list(v['predmety']) + [f'volba {x}' for x in v['odkazy']])}")
+
+    def samostatne(o, stav, nazov):
+        riadky = []
+        if stav["predmety"]:
+            riadky.append("  predmety: " + ", ".join(stav["predmety"]))
+        riadky += [f"  [text] {t}" for t in o["texty"] if t not in spolocne_texty]
+        for kluc, volba in stav["volby"].items():
+            if _treba(volba) <= 0 and volba["povodne"] != (0, 0):
+                continue
+            zoznam = list(volba["predmety"]) + [f"volba {x}" for x in volba["odkazy"]]
+            riadky.append(f"  volba {volba['nazov']} [{kluc}, {volba['type']}]: {', '.join(zoznam)}")
+            pocet, kredity = volba["povodne"]
+            if (volba["pocet"], volba["kredity"]) != volba["povodne"]:
+                riadky.append(f"    -> este treba {volba['pocet']} z {pocet} predmetov" if pocet > 0
+                              else f"    -> este treba {volba['kredity']} z {kredity} kreditov")
+            riadky += [f"    -> {p}" for p in volba["poznamky"]]
+        return [f"Samostatne v {nazov}:"] + (riadky or ["  (nic)"])
+
+    return (["Spolocne:"] + (spolocne or ["  (nic)"]) + [""]
+            + samostatne(oa, sa, popis_studia(a)) + [""] + samostatne(ob, sb, popis_studia(b)))

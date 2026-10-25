@@ -38,21 +38,21 @@ variants: [uni ,major ,minor]
 
 base:
 - IB000: {p: Z, sem: "1"}
-- IB002: {p: Z, sem: "1"}
-- IB005: {p: Z, sem: "1"}
+- IB002: {p: Z, sem: "2"}
+- IB005: {p: Z, sem: "4"}
 - IB015: {p: Z, sem: "1"}
 - IB111: {p: Z, sem: "1"}
-- MB151: {p: P, sem: "1"}
-- MB152: {p: P, sem: "1"}
-- MB153: {p: P, sem: "1"}
-- MB154: {p: P, sem: "1"}
-- PB006: {p: Z, sem: "1"}
+- MB151: {p: P, sem: "2"}
+- MB152: {p: P, sem: "3"}
+- MB153: {p: P, sem: "4"}
+- MB154: {p: P, sem: "3"}
+- PB006: {p: Z, sem: "3"}
 - PB016: {p: P, sem: "5"}
 - PB111: {p: P, sem: "2"}
 - PB151: {p: P, sem: "1"}
 - PB152: {p: P, sem: "2"}
 - PB152zk: {p: P, sem: "2"}
-- PB154: {p: Z, sem: "1"}
+- PB154: {p: Z, sem: "3"}
 - PB156: {p: Z, sem: "2"}
 - PV004: {p: P, sem: "2"}
 - PV080: {p: Z, sem: "4"}
@@ -67,8 +67,11 @@ base:
     refnCZ: Akademické psaní
     refnEN: Academic writing
 - lang:
-    type: '0:3'
-    list: [VB035: {sem: 2}, VB036: {sem: 2}, VV064]
+    type: "0:3"
+    list:
+    - VB035: {sem: "1"}
+    - VB036: {sem: 2}
+    - VV064
     refnCZ: Angličtina
     refnEN: English
 - core:

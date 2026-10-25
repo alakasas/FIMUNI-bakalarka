@@ -9,6 +9,7 @@ cache:
 
 stages:
   - validate
+  - content
   # - build
 
 yaml-validation-check:
@@ -21,10 +22,31 @@ yaml-validation-check:
   artifacts:
     expire_in: 10 minutes
 
+yaml-templates-check:
+  stage: validate
+  script:
+    - pip install pyyaml
+    - python pipeline_tests/viable_sablony.py
+  tags:
+    - shared-fi
+  artifacts:
+    expire_in: 10 minutes
+
 xml-validation-check:
   stage: validate
   script:
+    - pip install pyyaml
     - python pipeline_tests/viable_xml.py
+  tags:
+    - shared-fi
+  artifacts:
+    expire_in: 10 minutes
+
+subjects-exist-check:
+  stage: content
+  script:
+    - pip install pyyaml
+    - python pipeline_tests/subjects_exist.py
   tags:
     - shared-fi
   artifacts:

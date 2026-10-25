@@ -37,7 +37,7 @@ gradEN: Graduates are able to immediately work as junior programmers, designers 
   and career growth.
 reqs: ["TXT_180KR","TXT_BACHELOR","TXT_ALLCOURSES","TXT_BCINTERNREQ"]
 base:
-- IB000: {p: Z, sem: 1}
+- IB000: {p: Z, sem: 1, credits: 4, completion: z}
 - IB002: {p: Z, sem: 2}
 - IB015: {p: Z, sem: 1}
 - IB109: {p: Z, sem: 6}
@@ -74,7 +74,11 @@ base:
 - lowprog:
     type: "1:0"
     sem: 6
-    list: [PB160, PB161, PV170]
+    list:
+    - PB160
+    - PB161
+    - PV170
+    - {choice: highprog}
     refnCZ: Vývoj nízkoúrovňových systémů
     refnEN: Low-Level System Development
 - highprog:

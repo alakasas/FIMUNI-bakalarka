@@ -24,8 +24,8 @@ python tests/run_tests.py -v   # + vypis jednotlivych rozdielov
 python tests/test_jsons.py     # len porovnanie, bez generovania
 ```
 
-Bez virtuálneho prostredia a bez `requirements.txt`. Závislosti: **PyYAML** a **streamlit**
-(`python -m pip install pyyaml streamlit`). `main.py` je teraz Streamlit appka — pri spustení
+Závislosti sú v `requirements.txt` (**PyYAML**, **streamlit**, **pandas**) —
+`python -m pip install -r requirements.txt`. `main.py` je teraz Streamlit appka — pri spustení
 bez bežiaceho streamlit runtime sa reštartuje sám cez `streamlit.web.cli` a otvorí GUI
 v prehliadači. Tlačidlo „CONVERT“ v GUI zavolá `yaml_to_json()` pre každý súbor v zadanom
 priečinku; pole „subor na vyhladanie“ vypíše, v ktorých programoch/zameraniach sa daný
@@ -130,6 +130,23 @@ v `bc_bio`). Prejde do katalógu ako je.
 
 **Prefix fakulty** v kóde predmetu (`FSS:BSSb1203`, `PřF:C1170`) je v katalógoch súčasťou
 kódu, takže sa nikde neodrezáva — len treba kód dať do uvodzoviek, keď je kľúčom mapy.
+
+## Editor YAML (záložka v GUI)
+
+`functions/editor_yaml.py` (UI), `editor_predmety.py` (tabuľka predmetov ↔ zoznam v YAMLe),
+`ulozenie.py` (zápis). Upravujú sa zatiaľ **predmety priamo v zozname** `base:` / bloku
+špecializácie, **voľby** (aj ich zoznam predmetov), **texty**, **odkazy** na voľbu, hlavička a
+**špecializácie** (`functions/editor_spec.py`): popisy v `spec:`, `focs:`, členstvo v zozname,
+premenovanie, pridanie a zmazanie. Premenovanie zmení kľúč bloku aj v `spec:` na mieste a tiež
+zoznamy, `focs:` a predpony v `sem: "dev:2 ops:1"`; zmazanie odstráni aj tieto predpony. Poradie položiek sa mení prepísaním pozície (stĺpec `#` v tabuľke predmetov, číslo `#` pri voľbe/texte/odkaze; jedno číslovanie pre celý zoznam bloku, resp. zoznam voľby) — `presun()` v `editor_predmety.py`. Zmenená položka sa v súbore prepíše celá. Ukladanie **neprepisuje celý
+súbor** — v pôvodnom texte nahradí iba zmenené položky zoznamov (komentáre a zalomenie
+ostanú), výsledok overí `safe_load == upravený program`. Kontroly pri ukladaní sú v
+`functions/kontroly.py` (tie isté volá CI): najprv štruktúra (aj `kontrola_volieb` a `kontrola_specializacii` — každá špecializácia zo zoznamu a z `focs:` má popis v `spec:`, `focs:` netvoria kruh), potom obsah (existencia predmetov a `kontrola_semestrov` — `sem` predmetu musí sedieť s `pravidelnost`/`semester` z XML: raz za rok = nepárny semester v podzim, párny v jaro); chyby vzniknuté úpravou sa
+vypisujú oddelene od tých, čo v súbore boli už predtým, no obe skupiny zastavia uloženie
+a človek potvrdí „Uložiť aj tak“.
+
+Záložka „Vytvor nový“ (`functions/zalozka_novy.py`) vezme šablónu zo `sablony_yaml/`, nechá zadať
+priečinok a názov súboru a vytvorí jej kópiu; potom prepne do Editora YAML s týmto súborom. Šablóny kontroluje CI (`pipeline_tests/viable_sablony.py`, job `yaml-templates-check`).
 
 ## Testy
 

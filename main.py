@@ -2,21 +2,23 @@ import sys
 import yaml
 from pathlib import Path
 import logging
-import tkinter as tk
-from tkinter import filedialog
 import streamlit as st
 from streamlit.web import cli
 import io
 from contextlib import redirect_stdout
 from datetime import datetime
 
-from functions.porovnanie import nacitaj_studia, popis_studia, porovnaj as porovnaj_studia
+from functions.editor_yaml import zalozka_editor, moznosti_vyberu
+from functions.zalozka_kontrola import zalozka_kontrola
+from functions.zalozka_novy import zalozka_novy, prepni_na_editor, ZALOZKY, KLUC_ZALOZIEK
+from functions.porovnanie import nacitaj_studia, popis_studia, porovnaj as porovnaj_studia, najpodobnejsi_priechod
 from functions.yaml_to_json import yaml_to_json, preskakuje_base, SKIPBASE
 
 logging.getLogger("streamlit.runtime.scriptrunner_utils.script_run_context").setLevel(logging.ERROR)
 
 yaml_path = Path(__file__).resolve().parent / "yamls"
 json_path = Path(__file__).resolve().parent / "generated_jsons"
+sablony_path = Path(__file__).resolve().parent / "sablony_yaml"
 
 json_path.mkdir(parents=True, exist_ok=True)
 
@@ -25,13 +27,15 @@ def obsahuje(zoznam, string):
 
 def find_subject():
 
+    if not st.session_state.get("subject_find"):
+        return
     subject = str(st.session_state["subject_find"]).strip()
     result = []
     #(nameCZ, nameZameranieCZ, volba, type, SKIPBASE, bc/nmgr)
 
 
     yaml_dir = Path(__file__).resolve().parent / "yamls"
-    # yaml_dir = Path(st.session_state["yaml_path_pole"])
+    # yaml_dir = yaml_path
     for yaml_subor in yaml_dir.rglob("*"):
         if yaml_subor.is_file() and yaml_subor.suffix.lower() in {".yaml", ".yml"}:
             with open(yaml_subor, "r", encoding="utf-8") as file:
@@ -121,38 +125,51 @@ def find_subject():
 
 
 
+NAJPODOBNEJSI = "Najpodobnejší priechod"
+
+
 def porovnaj():
-    studia = {popis_studia(s): s for s in nacitaj_studia(Path(st.session_state["yaml_path_pole"]))}
+    studia = {popis_studia(s): s for s in nacitaj_studia(yaml_path)}
     a, b = st.session_state.get("studium_a"), st.session_state.get("studium_b")
     if not a or not b or a == b:
         print("Vyber dve rozne studia")
         return
-    print("\n".join(porovnaj_studia(studia[a], studia[b])))
+    if st.session_state.get("sposob_porovnania") == NAJPODOBNEJSI:
+        print("\n".join(najpodobnejsi_priechod(studia[a], studia[b])))
+    else:
+        print("\n".join(porovnaj_studia(studia[a], studia[b])))
 
 
 def convert():
-    yaml_dir = Path(st.session_state["yaml_path_pole"])
-    json_dir = Path(st.session_state["json_path_pole"])
-    json_dir.mkdir(parents=True, exist_ok=True)
-    
-    for yaml_subor in yaml_dir.rglob("*"):
+    yaml_dir = yaml_path
+    json_dir = json_path
+    prepisat = st.session_state["prepisat"]
+
+    zmenene = []
+    for yaml_subor in sorted(yaml_dir.rglob("*")):
         if yaml_subor.is_file() and yaml_subor.suffix.lower() in {".yaml", ".yml"}:
             ciel = json_dir / yaml_subor.with_suffix(".json").name
-            if not ciel.exists() or st.session_state["prepisat"]:
-                try:
-                    yaml_to_json(yaml_subor, ciel)
-                except Exception as chyba:
-                    st.toast(f"Chyba pri {yaml_subor.name}: {chyba}")
+            if ciel.exists() and not prepisat:
+                continue
+            predtym = ciel.read_bytes() if ciel.exists() else None
+            try:
+                yaml_to_json(yaml_subor, ciel)
+            except Exception as chyba:
+                st.toast(f"Chyba pri {yaml_subor.name}: {chyba}")
+                print(f"CHYBA pri {yaml_subor.name}: {chyba}")
+                continue
+            if ciel.read_bytes() != predtym:
+                zmenene.append(ciel.name)
 
+    if zmenene:
+        st.session_state["convert_warning"] = None
+        print("Zmenene alebo nove JSONy: " + ", ".join(zmenene))
+    else:
+        varovanie = "WARNING: ziadny JSON sa nezmenil" + (
+            "" if prepisat else " (existujuce JSONy sa neprepisuju - zaskrtni Prepisat)")
+        st.session_state["convert_warning"] = varovanie
+        print(varovanie)
 
-def vyber_priecinok(kluc):
-    root = tk.Tk()
-    root.withdraw()
-    root.wm_attributes("-topmost", 1)
-    cesta = filedialog.askdirectory(master=root, initialdir=st.session_state[kluc])
-    root.destroy()
-    if cesta:
-        st.session_state[kluc] = cesta
 
 def log(text):
     cas = datetime.now().strftime("%H:%M:%S")
@@ -171,6 +188,16 @@ def spusti(kluc, funkcia, *args):
         st.session_state[kluc] = vystup
     log(f"{funkcia.__name__}\n{vystup}")
 
+def zobraz_historiu(zalozka):
+    """Historia vystupov; zobrazuje sa len v zalozkach, ktore do nej pisu."""
+    hlavicka, vymaz = st.columns([3, 1], vertical_alignment="bottom")
+    hlavicka.subheader("Výpis")
+    if vymaz.button("Vymazať", key=f"vymaz_historiu::{zalozka}", use_container_width=True):
+        st.session_state.vypis = []
+    with st.container(border=True, height=500):
+        for riadok in reversed(st.session_state.vypis):
+            st.text(riadok)
+
 def zobraz_vystup(kluc):
     vystup = st.session_state.get(kluc)
     if vystup:
@@ -178,51 +205,52 @@ def zobraz_vystup(kluc):
 
 def main():
     st.set_page_config(layout="wide")
-    st.session_state.setdefault("yaml_path_pole", str(yaml_path))
-    st.session_state.setdefault("json_path_pole", str(json_path))
-    st.session_state.setdefault("subject_find", "")
     st.session_state.setdefault("vypis", [])
 
-    with st.sidebar:
-        st.header("Nastavenia")
-        st.text_input("Cesta k yaml suborom", key="yaml_path_pole")
-        st.button("Zmeniť", key="change_yaml", on_click=spusti,
-                  args=(None, vyber_priecinok, "yaml_path_pole"), use_container_width=True)
-        st.text_input("Cesta k json suborom", key="json_path_pole")
-        st.button("Zmeniť", key="change_json", on_click=spusti,
-                  args=(None, vyber_priecinok, "json_path_pole"), use_container_width=True)
-        st.checkbox("Prepísať existujúce JSON súbory", value=False, key="prepisat")
-
-    zalozka_convert, zalozka_hladanie, zalozka_porovnanie = st.tabs(
-        ["Konverzia", "Hľadanie predmetu", "Porovnanie štúdií"])
+    prepni_na_editor()
+    zalozka_convert, zalozka_hladanie, zalozka_porovnanie, zalozka_editor_yaml, zalozka_kontrolna, zalozka_novy_yaml = st.tabs(
+        ZALOZKY, key=KLUC_ZALOZIEK)
 
     with zalozka_convert:
+        st.checkbox("Prepísať existujúce JSON súbory", value=False, key="prepisat")
         st.button("CONVERT", key="convert_to_json", on_click=spusti,
                   args=("vystup_convert", convert))
+        if st.session_state.get("convert_warning"):
+            st.warning(st.session_state["convert_warning"])
+        zobraz_historiu("convert")
 
     with zalozka_hladanie:
-        st.text_input("subor na vyhladanie", key="subject_find", on_change=spusti,
-                      args=("vystup_hladanie", find_subject))
+        moznosti = moznosti_vyberu()
+        # rovnaky vyber ako pri pridavani predmetu v editore YAML
+        st.selectbox("Predmet na vyhľadanie (kód alebo názov)", list(moznosti), index=None, key="subject_find",
+                     accept_new_options=True, format_func=lambda k: moznosti.get(k, k),
+                     on_change=spusti, args=("vystup_hladanie", find_subject))
+        zobraz_historiu("hladanie")
 
     with zalozka_porovnanie:
-        studia = nacitaj_studia(Path(st.session_state["yaml_path_pole"]))
+        studia = nacitaj_studia(yaml_path)
         nazvy = [popis_studia(s) for s in studia]
         sa, sb, tlacidlo = st.columns([3, 3, 1], vertical_alignment="bottom")
         sa.selectbox("Štúdium 1", nazvy, index=None, key="studium_a")
         sb.selectbox("Štúdium 2", nazvy, index=None, key="studium_b")
+        st.radio("Spôsob porovnania", ["Spoločné a samostatné", NAJPODOBNEJSI], key="sposob_porovnania",
+                 horizontal=True, help="Najpodobnejší priechod vyberá z volieb predmety, ktoré sa dajú "
+                 "zapísať v oboch štúdiách, do spoločného zoznamu a voľby o ne zníži.")
         tlacidlo.button("POROVNAJ", key="porovnaj_studia", on_click=spusti,
                         args=("vystup_porovnanie", porovnaj), use_container_width=True)
         with st.expander("Zoznam všetkých štúdií"):
             st.dataframe([{"program": s["program"], "zameranie": s["zameranie"], "subor": s["subor"]}
                           for s in studia], use_container_width=True, height=250)
+        zobraz_historiu("porovnanie")
 
-    hlavicka, vymaz = st.columns([3, 1], vertical_alignment="bottom")
-    hlavicka.subheader("Výpis")
-    if vymaz.button("Vymazať", key="vymaz_historiu", use_container_width=True):
-        st.session_state.vypis = []
-    with st.container(border=True, height=500):
-        for riadok in reversed(st.session_state.vypis):
-            st.text(riadok)
+    with zalozka_editor_yaml:
+        zalozka_editor(yaml_path)
+
+    with zalozka_kontrolna:
+        zalozka_kontrola(yaml_path)
+
+    with zalozka_novy_yaml:
+        zalozka_novy(sablony_path, yaml_path)
 
 
 if st.runtime.exists():
