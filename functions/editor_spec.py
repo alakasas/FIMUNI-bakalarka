@@ -110,6 +110,8 @@ def zmaz(yaml_dict: dict, nazov: str) -> None:
     for popis in (yaml_dict.get("spec") or {}).values():
         if popis and nazov in (popis.get("focs") or []):
             popis["focs"] = [n for n in popis["focs"] if n != nazov]
+            if not popis["focs"]:
+                del popis["focs"]  # `focs: []` by v subore pribudol, hoci tam predtym nebol
 
 
 def pridaj(yaml_dict: dict, nazov: str, rodic: str | None = None, novy_kluc: str = "specializations") -> dict:

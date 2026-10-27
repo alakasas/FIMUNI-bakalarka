@@ -34,8 +34,9 @@ fakulta: {
 	"<F_PREDM_KOD/>": {<BR/>
         "nazev": "<F_PREDM_NAZEV/>",<BR/>
         "kr": "<F_PREDM_KREDITY/>",<BR/>
-        "semester": "<F_PREDM_OBDOBI TYP="2"/>",<BR/>
+        "semester": "<F_PREDM_OBDOBI TYP="0"/>",<BR/>
         "pravidelnost": "<F_PREDM_VYPISUJESE FORMAT="X"/>",<BR/>
+        "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
         "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
@@ -56,8 +57,9 @@ fakulta: {
 	"<F_PREDM_KOD/>": {<BR/>
         "nazev": "<F_PREDM_NAZEV/>",<BR/>
         "kr": "<F_PREDM_KREDITY/>",<BR/>
-        "semester": "<F_PREDM_OBDOBI TYP="2"/>",<BR/>
+        "semester": "<F_PREDM_OBDOBI TYP="0"/>",<BR/>
         "pravidelnost": "<F_PREDM_VYPISUJESE FORMAT="X"/>",<BR/>
+        "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
         "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
@@ -78,8 +80,9 @@ fakulta: {
 	"<F_PREDM_KOD/>": {<BR/>
         "nazev": "<F_PREDM_NAZEV/>",<BR/>
         "kr": "<F_PREDM_KREDITY/>",<BR/>
-        "semester": "<F_PREDM_OBDOBI TYP="2"/>",<BR/>
+        "semester": "<F_PREDM_OBDOBI TYP="0"/>",<BR/>
         "pravidelnost": "<F_PREDM_VYPISUJESE FORMAT="X"/>",<BR/>
+        "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
         "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
@@ -100,8 +103,9 @@ fakulta: {
 	"<F_PREDM_KOD/>": {<BR/>
         "nazev": "<F_PREDM_NAZEV/>",<BR/>
         "kr": "<F_PREDM_KREDITY/>",<BR/>
-        "semester": "<F_PREDM_OBDOBI TYP="2"/>",<BR/>
+        "semester": "<F_PREDM_OBDOBI TYP="0"/>",<BR/>
         "pravidelnost": "<F_PREDM_VYPISUJESE FORMAT="X"/>",<BR/>
+        "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
         "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
@@ -122,8 +126,9 @@ fakulta: {
 	"<F_PREDM_KOD/>": {<BR/>
         "nazev": "<F_PREDM_NAZEV/>",<BR/>
         "kr": "<F_PREDM_KREDITY/>",<BR/>
-        "semester": "<F_PREDM_OBDOBI TYP="2"/>",<BR/>
+        "semester": "<F_PREDM_OBDOBI TYP="0"/>",<BR/>
         "pravidelnost": "<F_PREDM_VYPISUJESE FORMAT="X"/>",<BR/>
+        "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
         "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
@@ -144,8 +149,9 @@ fakulta: {
 	"<F_PREDM_KOD/>": {<BR/>
         "nazev": "<F_PREDM_NAZEV/>",<BR/>
         "kr": "<F_PREDM_KREDITY/>",<BR/>
-        "semester": "<F_PREDM_OBDOBI TYP="2"/>",<BR/>
+        "semester": "<F_PREDM_OBDOBI TYP="0"/>",<BR/>
         "pravidelnost": "<F_PREDM_VYPISUJESE FORMAT="X"/>",<BR/>
+        "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
         "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
@@ -166,8 +172,9 @@ fakulta: {
 	"<F_PREDM_KOD/>": {<BR/>
         "nazev": "<F_PREDM_NAZEV/>",<BR/>
         "kr": "<F_PREDM_KREDITY/>",<BR/>
-        "semester": "<F_PREDM_OBDOBI TYP="2"/>",<BR/>
+        "semester": "<F_PREDM_OBDOBI TYP="0"/>",<BR/>
         "pravidelnost": "<F_PREDM_VYPISUJESE FORMAT="X"/>",<BR/>
+        "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
         "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
@@ -188,8 +195,9 @@ fakulta: {
 	"<F_PREDM_KOD/>": {<BR/>
         "nazev": "<F_PREDM_NAZEV/>",<BR/>
         "kr": "<F_PREDM_KREDITY/>",<BR/>
-        "semester": "<F_PREDM_OBDOBI TYP="2"/>",<BR/>
+        "semester": "<F_PREDM_OBDOBI TYP="0"/>",<BR/>
         "pravidelnost": "<F_PREDM_VYPISUJESE FORMAT="X"/>",<BR/>
+        "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
         "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
@@ -210,8 +218,9 @@ fakulta: {
 	"<F_PREDM_KOD/>": {<BR/>
         "nazev": "<F_PREDM_NAZEV/>",<BR/>
         "kr": "<F_PREDM_KREDITY/>",<BR/>
-        "semester": "<F_PREDM_OBDOBI TYP="2"/>",<BR/>
+        "semester": "<F_PREDM_OBDOBI TYP="0"/>",<BR/>
         "pravidelnost": "<F_PREDM_VYPISUJESE FORMAT="X"/>",<BR/>
+        "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
         "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
@@ -232,8 +241,9 @@ fakulta: {
 	"<F_PREDM_KOD/>": {<BR/>
         "nazev": "<F_PREDM_NAZEV/>",<BR/>
         "kr": "<F_PREDM_KREDITY/>",<BR/>
-        "semester": "<F_PREDM_OBDOBI TYP="2"/>",<BR/>
+        "semester": "<F_PREDM_OBDOBI TYP="0"/>",<BR/>
         "pravidelnost": "<F_PREDM_VYPISUJESE FORMAT="X"/>",<BR/>
+        "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
         "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
@@ -254,8 +264,9 @@ fakulta: {
 	"<F_PREDM_KOD/>": {<BR/>
         "nazev": "<F_PREDM_NAZEV/>",<BR/>
         "kr": "<F_PREDM_KREDITY/>",<BR/>
-        "semester": "<F_PREDM_OBDOBI TYP="2"/>",<BR/>
+        "semester": "<F_PREDM_OBDOBI TYP="0"/>",<BR/>
         "pravidelnost": "<F_PREDM_VYPISUJESE FORMAT="X"/>",<BR/>
+        "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
         "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 

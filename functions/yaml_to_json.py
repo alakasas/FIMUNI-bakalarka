@@ -135,8 +135,6 @@ def yaml_to_json(input: Path, output: Path) -> None:
 
     #base and specs
     for spec_name in (["base"] + list(yaml_dict["spec"].keys())):
-        if spec_name == "single":
-            continue
         subjects_and_choices = json_dict["base"] if spec_name == "base" else json_dict["spec"][spec_name]["base"]
 
         z_base = spec_name == "base"
@@ -161,6 +159,10 @@ def yaml_to_json(input: Path, output: Path) -> None:
                 #plan in specs
                 if "sem" in udaje:
                     add_to_plan(json_text, udaje["sem"], spec_name, z_base)
+
+            elif druh == "odkaz":
+                # `{choice: X}` priamo v bloku: volba X (definovana inde) patri aj do tohto bloku
+                subjects_and_choices.append({"choice": nazov})
 
             elif druh == "volba":
                 if not udaje.get("nobase"):

@@ -2,7 +2,7 @@
 nameCZ:
 nameEN:
 trace_status:
-type:
+type: nmgr
 garantuco:
 garant:
 lang:
@@ -14,5 +14,4 @@ reqs: []
 
 base:
 
-
-spec:
+spec: {}

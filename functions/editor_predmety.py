@@ -6,7 +6,7 @@ priamo v zozname - volby, texty, odkazy a SKIPBASE zostavaju, kde su.
 import copy
 import re
 
-from .yaml_to_json import rozober, SKIPBASE
+from .yaml_to_json import rozober, SKIPBASE, UDAJE_VOLBY
 
 # stlpce tabulky; vsetko okrem `kod` su kluce udajov predmetu v YAMLe
 STLPCE = ["kod", "p", "sem", "credits", "completion", "nobase"]
@@ -81,7 +81,7 @@ def z_riadku(riadok: dict, povodna=None):
     if udaje:
         return {kod: udaje}
     # `PA221:` bez udajov (hodnota None) ostane v povodnom zapise, nech sa YAML zbytocne nemeni
-    if isinstance(povodna, dict) and list(povodna) == [kod]:
+    if isinstance(povodna, dict) and list(povodna) == [kod] and povodna[kod] is None:
         return povodna
     return kod
 
@@ -90,33 +90,35 @@ def zloz_blok(zoznam, nove: list[tuple[int | None, dict]]) -> list:
     """Zoznam bloku s predmetmi nahradenymi tabulkou.
 
     `nove` su (poradie povodneho predmetu medzi predmetmi bloku | None, riadok).
-    Nepredmetove polozky ostavaju na svojich miestach, predmety navyse sa
-    vlozia za posledny predmet.
+    Kazdy predmet ostava na svojom mieste (aj voci volbam a textom), zmazany
+    zmizne bez posunu ostatnych; predmety navyse sa vlozia za posledny predmet.
     """
     zoznam = list(zoznam or [])
-    sloty = [i for i, _ in predmety_bloku(zoznam)]
+    sloty = {i: poradie for poradie, (i, _) in enumerate(predmety_bloku(zoznam))}
     povodne = [zoznam[i] for i in sloty]
 
-    polozky = []
+    na_mieste, pridane = {}, []
     for poradie, riadok in nove:
         povodna = povodne[poradie] if poradie is not None and 0 <= poradie < len(povodne) else None
         polozka = z_riadku(riadok, povodna)
-        if polozka is not None:
-            polozky.append(polozka)
+        if polozka is None:
+            continue
+        if povodna is None:
+            pridane.append(polozka)
+        else:
+            na_mieste[poradie] = polozka
 
-    vysledok, zostava = [], iter(polozky)
+    vysledok = []
+    posledny_slot = max(sloty, default=None)
     for i, polozka in enumerate(zoznam):
         if i not in sloty:
             vysledok.append(polozka)
-            continue
-        if i == sloty[-1]:
-            vysledok.extend(zostava)  # posledny slot: sem aj vsetky pridane
-        else:
-            nasledujuca = next(zostava, None)
-            if nasledujuca is not None:
-                vysledok.append(nasledujuca)
-    if not sloty:
-        vysledok.extend(zostava)
+        elif sloty[i] in na_mieste:
+            vysledok.append(na_mieste[sloty[i]])
+        if i == posledny_slot:
+            vysledok.extend(pridane)
+    if posledny_slot is None:
+        vysledok.extend(pridane)
     return vysledok
 
 
@@ -165,6 +167,8 @@ def z_xml(kod: str, slovniky: dict) -> tuple[str, str, str]:
     semester = str(udaje.get("semester") or "")
     if pravidelnost and semester and pravidelnost != "každý semestr":
         pravidelnost += f" ({semester})"  # predmet sa nevypisuje kazdy semester - povedz, ktory
+    elif not pravidelnost:
+        pravidelnost = semester  # pravidelnost v xml chyba - aspon semester, ked ho pozname
     return kr, ukoncenie, pravidelnost
 
 
@@ -214,3 +218,58 @@ def nova_polozka(druh: str, existujuce: set[str]):
     return {"volba": lambda: nova_volba(existujuce),
             "text": lambda: {"textCZ": "", "textEN": ""},
             "odkaz": lambda: {"choice": ""}}[druh]()
+
+
+# --- rovnomenne volby (`hwprog` v nmgr_pskb je v blokoch `sec` aj `net`) ---
+
+def _obsah_volby(udaje: dict) -> dict:
+    """Cast volby, ktora ide do katalogu - ta musi byt pri rovnomennych volbach rovnaka (`sem` nie)."""
+    return {k: copy.deepcopy(udaje[k]) for k in UDAJE_VOLBY if k in udaje}
+
+
+def _volby_v_blokoch(yaml_dict: dict) -> dict[str, list[tuple[str, int]]]:
+    """{nazov volby: [(blok, pozicia)]} pre volby priamo v blokoch."""
+    vyskyty = {}
+    for blok in ["base"] + list(yaml_dict.get("spec") or {}):
+        for pozicia, polozka in nepredmety(yaml_dict.get(blok)):
+            if polozka != SKIPBASE and rozober(polozka)[0] == "volba":
+                vyskyty.setdefault(rozober(polozka)[1], []).append((blok, pozicia))
+    return vyskyty
+
+
+def bloky_s_volbou(yaml_dict: dict, nazov: str) -> list[str]:
+    return [blok for blok, _ in _volby_v_blokoch(yaml_dict).get(nazov, [])]
+
+
+def obsahy_volieb(yaml_dict: dict) -> dict:
+    """{nazov: obsah} rovnomennych volieb - porovnava sa s nim, ktora kopia sa zmenila."""
+    return {nazov: _obsah_volby(rozober(yaml_dict[b][i])[2])
+            for nazov, vyskyty in _volby_v_blokoch(yaml_dict).items() if len(vyskyty) > 1
+            for b, i in vyskyty[:1]}
+
+
+def zjednot_volby(yaml_dict: dict, predtym: dict) -> set[str]:
+    """Zmenu obsahu jednej kopie rovnomennej volby prenesie do ostatnych kopii.
+
+    `predtym` je {nazov: obsah} z posledneho zjednotenia (aktualizuje sa). Vrati bloky,
+    v ktorych sa kopia prepisala. Ked sa zmenilo viac kopii roznymi sposobmi, nerobi
+    nic - to nahlasi kontrola_volieb.
+    """
+    prepisane = set()
+    for nazov, vyskyty in _volby_v_blokoch(yaml_dict).items():
+        if len(vyskyty) < 2:
+            continue
+        obsahy = [_obsah_volby(rozober(yaml_dict[b][i])[2]) for b, i in vyskyty]
+        nove = [o for o in obsahy if o != predtym.get(nazov)]
+        if nove and all(o == nove[0] for o in nove):
+            for (blok, pozicia), obsah in zip(vyskyty, obsahy):
+                if obsah != nove[0]:
+                    udaje = rozober(yaml_dict[blok][pozicia])[2]
+                    # poradie klucov kopie ostane, nech sa v subore zbytocne nepresuvaju
+                    nove_udaje = {k: (copy.deepcopy(nove[0][k]) if k in UDAJE_VOLBY else v)
+                                  for k, v in udaje.items() if k not in UDAJE_VOLBY or k in nove[0]}
+                    nove_udaje.update({k: copy.deepcopy(v) for k, v in nove[0].items() if k not in nove_udaje})
+                    yaml_dict[blok][pozicia] = {nazov: nove_udaje}
+                    prepisane.add(blok)
+            predtym[nazov] = copy.deepcopy(nove[0])
+    return prepisane

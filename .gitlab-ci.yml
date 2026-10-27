@@ -7,20 +7,21 @@ cache:
   paths:
     - .cache/pip
 
+# validate - veci, ktore rozbiju funkcionalitu (neplatny YAML / XML, struktura, z ktorej sa neda
+#            vygenerovat katalog); ked zlyha, content sa nespusti - nad pokazenou strukturou nema zmysel
+# content  - jeden job pre kazdy druh chyby obsahu; bezia nezavisle, kazdy vypise vsetky najdene problemy
 stages:
   - validate
   - content
   # - build
 
-yaml-validation-check:
+yaml-structure-check:
   stage: validate
   script:
     - pip install pyyaml
     - python pipeline_tests/viable_yaml.py
   tags:
     - shared-fi
-  artifacts:
-    expire_in: 10 minutes
 
 yaml-templates-check:
   stage: validate
@@ -29,8 +30,6 @@ yaml-templates-check:
     - python pipeline_tests/viable_sablony.py
   tags:
     - shared-fi
-  artifacts:
-    expire_in: 10 minutes
 
 xml-validation-check:
   stage: validate
@@ -39,18 +38,18 @@ xml-validation-check:
     - python pipeline_tests/viable_xml.py
   tags:
     - shared-fi
-  artifacts:
-    expire_in: 10 minutes
 
-subjects-exist-check:
+# DRUH = kluce `DRUHY_OBSAHU` vo functions/kontroly.py (pri novom druhu ho treba pridat aj sem)
+content-check:
   stage: content
+  parallel:
+    matrix:
+      - DRUH: [slovnik, neexistuje, nevypisuje, semester, rozvrh]
   script:
     - pip install pyyaml
-    - python pipeline_tests/subjects_exist.py
+    - python pipeline_tests/obsah.py "$DRUH"
   tags:
     - shared-fi
-  artifacts:
-    expire_in: 10 minutes
 
 # generate-jsons:
 #   stage: build

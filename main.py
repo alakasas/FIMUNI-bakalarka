@@ -8,8 +8,8 @@ import io
 from contextlib import redirect_stdout
 from datetime import datetime
 
-from functions.editor_yaml import zalozka_editor, moznosti_vyberu
-from functions.zalozka_kontrola import zalozka_kontrola
+from functions.editor_yaml import zalozka_editor, moznosti_vyberu, novy_beh
+from functions.zalozka_kontrola import zalozka_kontrola, KLUC_DRUHU
 from functions.zalozka_novy import zalozka_novy, prepni_na_editor, ZALOZKY, KLUC_ZALOZIEK
 from functions.porovnanie import nacitaj_studia, popis_studia, porovnaj as porovnaj_studia, najpodobnejsi_priechod
 from functions.yaml_to_json import yaml_to_json, preskakuje_base, SKIPBASE
@@ -203,54 +203,75 @@ def zobraz_vystup(kluc):
     if vystup:
         st.code(vystup, language=None)
 
+# vyber vo widgetoch; widgety skrytej zalozky sa nevykresluju a Streamlit by ich hodnoty zahodil
+ZACHOVANE = {"prepisat", "subject_find", "studium_a", "studium_b", "sposob_porovnania", "editor_subor",
+             "kontrola_subory", "novy_sablona"}
+
+
+def zachovaj_vyber():
+    """Priradenie do session prevezme hodnotu widgetu ako vlastnu - prezije beh, v ktorom sa widget nevykreslil."""
+    for kluc in list(st.session_state):
+        if kluc in ZACHOVANE or str(kluc).startswith(("expander::", KLUC_DRUHU)):
+            st.session_state[kluc] = st.session_state[kluc]
+
+
 def main():
     st.set_page_config(layout="wide")
     st.session_state.setdefault("vypis", [])
+    novy_beh()
 
     prepni_na_editor()
+    zachovaj_vyber()
+    # vykresli sa len otvorena zalozka (on_change="rerun" -> `.open`); inak by kazdy beh kreslil vsetky
     zalozka_convert, zalozka_hladanie, zalozka_porovnanie, zalozka_editor_yaml, zalozka_kontrolna, zalozka_novy_yaml = st.tabs(
-        ZALOZKY, key=KLUC_ZALOZIEK)
+        ZALOZKY, key=KLUC_ZALOZIEK, on_change="rerun")
 
-    with zalozka_convert:
-        st.checkbox("Prepísať existujúce JSON súbory", value=False, key="prepisat")
-        st.button("CONVERT", key="convert_to_json", on_click=spusti,
-                  args=("vystup_convert", convert))
-        if st.session_state.get("convert_warning"):
-            st.warning(st.session_state["convert_warning"])
-        zobraz_historiu("convert")
+    if zalozka_convert.open:
+        with zalozka_convert:
+            st.checkbox("Prepísať existujúce JSON súbory", value=False, key="prepisat")
+            st.button("CONVERT", key="convert_to_json", on_click=spusti,
+                      args=("vystup_convert", convert))
+            if st.session_state.get("convert_warning"):
+                st.warning(st.session_state["convert_warning"])
+            zobraz_historiu("convert")
 
-    with zalozka_hladanie:
-        moznosti = moznosti_vyberu()
-        # rovnaky vyber ako pri pridavani predmetu v editore YAML
-        st.selectbox("Predmet na vyhľadanie (kód alebo názov)", list(moznosti), index=None, key="subject_find",
-                     accept_new_options=True, format_func=lambda k: moznosti.get(k, k),
-                     on_change=spusti, args=("vystup_hladanie", find_subject))
-        zobraz_historiu("hladanie")
+    if zalozka_hladanie.open:
+        with zalozka_hladanie:
+            moznosti = moznosti_vyberu()
+            # rovnaky vyber ako pri pridavani predmetu v editore YAML
+            st.selectbox("Predmet na vyhľadanie (kód alebo názov)", list(moznosti), index=None, key="subject_find",
+                         accept_new_options=True, format_func=lambda k: moznosti.get(k, k),
+                         on_change=spusti, args=("vystup_hladanie", find_subject))
+            zobraz_historiu("hladanie")
 
-    with zalozka_porovnanie:
-        studia = nacitaj_studia(yaml_path)
-        nazvy = [popis_studia(s) for s in studia]
-        sa, sb, tlacidlo = st.columns([3, 3, 1], vertical_alignment="bottom")
-        sa.selectbox("Štúdium 1", nazvy, index=None, key="studium_a")
-        sb.selectbox("Štúdium 2", nazvy, index=None, key="studium_b")
-        st.radio("Spôsob porovnania", ["Spoločné a samostatné", NAJPODOBNEJSI], key="sposob_porovnania",
-                 horizontal=True, help="Najpodobnejší priechod vyberá z volieb predmety, ktoré sa dajú "
-                 "zapísať v oboch štúdiách, do spoločného zoznamu a voľby o ne zníži.")
-        tlacidlo.button("POROVNAJ", key="porovnaj_studia", on_click=spusti,
-                        args=("vystup_porovnanie", porovnaj), use_container_width=True)
-        with st.expander("Zoznam všetkých štúdií"):
-            st.dataframe([{"program": s["program"], "zameranie": s["zameranie"], "subor": s["subor"]}
-                          for s in studia], use_container_width=True, height=250)
-        zobraz_historiu("porovnanie")
+    if zalozka_porovnanie.open:
+        with zalozka_porovnanie:
+            studia = nacitaj_studia(yaml_path)
+            nazvy = [popis_studia(s) for s in studia]
+            sa, sb, tlacidlo = st.columns([3, 3, 1], vertical_alignment="bottom")
+            sa.selectbox("Štúdium 1", nazvy, index=None, key="studium_a")
+            sb.selectbox("Štúdium 2", nazvy, index=None, key="studium_b")
+            st.radio("Spôsob porovnania", ["Spoločné a samostatné", NAJPODOBNEJSI], key="sposob_porovnania",
+                     horizontal=True, help="Najpodobnejší priechod vyberá z volieb predmety, ktoré sa dajú "
+                     "zapísať v oboch štúdiách, do spoločného zoznamu a voľby o ne zníži.")
+            tlacidlo.button("POROVNAJ", key="porovnaj_studia", on_click=spusti,
+                            args=("vystup_porovnanie", porovnaj), use_container_width=True)
+            with st.expander("Zoznam všetkých štúdií"):
+                st.dataframe([{"program": s["program"], "zameranie": s["zameranie"], "subor": s["subor"]}
+                              for s in studia], use_container_width=True, height=250)
+            zobraz_historiu("porovnanie")
 
-    with zalozka_editor_yaml:
-        zalozka_editor(yaml_path)
+    if zalozka_editor_yaml.open:
+        with zalozka_editor_yaml:
+            zalozka_editor(yaml_path)
 
-    with zalozka_kontrolna:
-        zalozka_kontrola(yaml_path)
+    if zalozka_kontrolna.open:
+        with zalozka_kontrolna:
+            zalozka_kontrola(yaml_path)
 
-    with zalozka_novy_yaml:
-        zalozka_novy(sablony_path, yaml_path)
+    if zalozka_novy_yaml.open:
+        with zalozka_novy_yaml:
+            zalozka_novy(sablony_path, yaml_path)
 
 
 if st.runtime.exists():

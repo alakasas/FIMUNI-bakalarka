@@ -1,21 +1,31 @@
+"""Struktura vsetkych YAMLov (to iste, co pri ulozeni v editore zastavi ulozenie uplne).
+
+Pokazena struktura rozbije generovanie katalogu, preto je to v stage `validate` - kontroly
+obsahu nad takym YAMLom nemaju zmysel. Vypise vsetky chyby vo vsetkych suboroch naraz.
+"""
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from functions.kontroly import YAML_DIR, kontrola_yaml, yaml_subory
+from functions.kontroly import YAML_DIR, kontrola_struktury, yaml_subory
+
+sys.stdout.reconfigure(encoding="utf-8")
 
 if not YAML_DIR.is_dir():
     sys.exit(f"Priečinok {YAML_DIR} neexistuje")
 
+subory = yaml_subory()
 errors = []
 problem_files = []
 
-for yaml_subor in yaml_subory():
-    for chyba in kontrola_yaml(yaml_subor):
-        errors.append(chyba)
+for yaml_subor in subory:
+    chyby_suboru = kontrola_struktury(yaml_subor.read_text(encoding="utf-8"))
+    if chyby_suboru:
+        errors.append(f"{yaml_subor.relative_to(YAML_DIR)}:\n" + "\n".join(f"  {c}" for c in chyby_suboru))
         problem_files.append(yaml_subor.name)
 
 if len(errors) > 0:
     print("\n\n".join(errors))
-    print("problemove subory:", ", ".join(problem_files))
+    print(f"\nproblemove subory ({len(problem_files)}/{len(subory)}):", ", ".join(problem_files))
     sys.exit(1)
+print(f"struktura v poriadku: {len(subory)} suborov")

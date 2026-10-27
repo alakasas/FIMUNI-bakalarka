@@ -17,6 +17,9 @@ from .yaml_to_json import rozober, SKIPBASE
 
 # stlpce len na citanie, plnene z xml
 XML_STLPCE = ["pravidelnosť (XML)"]
+# `nobase` v YAMLe - v editore sa ukazuje ako "len do rozvrhu"
+POPIS_NOBASE = ("Vkladať len do rozvrhu (v YAMLe `nobase`): položka nebude v zozname povinných predmetov, "
+                "iba v pláne podľa rozvrhu `sem` — bez neho by v katalógu nebola nikde.")
 # pozicia predmetu v celom zozname (od 1) - prepisanim sa predmet presunie
 PORADIE = "#"
 
@@ -63,7 +66,7 @@ def _problemy_semestrov(riadky, kontrola_sem):
         st.markdown("\n".join([":red[**Semester nesedí s pravidelnosťou:**]", *problemy]))
 
 
-def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_sem=None):
+def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_sem=None, kl_vyberu=None):
     """Tabulka predmetov zoznamu + vyber predmetu na pridanie; vrati upraveny zoznam.
 
     Polozky, ktore nie su predmety (volby, texty, odkazy), v nom ostavaju, kde su.
@@ -71,6 +74,9 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_sem=None):
     ukazu v prazdnych bunkach `credits` / `completion` (da sa prepisat; nezmenene sa nezapisu),
     pravidelnost je stlpec len na citanie. `kontrola_sem(kod, sem)` dava text problemu, ked `sem`
     nesedi s pravidelnostou predmetu (cerveny zoznam pod tabulkou).
+    `kl_vyberu` je kluc vyberu predmetu na pridanie, ktory sa pri strukturalnej zmene bloku nemeni
+    (bez neho `kl`): vyber nesie vsetky predmety z xml (~1 MB) a s novym klucom by ho Streamlit
+    poslal a prehliadac vykreslil znova - pri kazdom pridani volby ci textu za kazdy zoznam v bloku.
     """
     stav = st.session_state.setdefault(f"ez::{kl}", {"zaklad": copy.deepcopy(list(zaklad or [])), "ver": 0})
     zaklad = stav["zaklad"]
@@ -98,7 +104,7 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_sem=None):
                                                    format="%d", help="Pozícia v zozname; prepíš ju a predmet sa presunie"),
             "kod": st.column_config.TextColumn("kód", required=True),
             "p": st.column_config.SelectboxColumn("p", options=["Z", "P"]),
-            "nobase": st.column_config.CheckboxColumn("nobase"),
+            "nobase": st.column_config.CheckboxColumn("len do rozvrhu", help=POPIS_NOBASE),
         })
     riadky = upravene.to_dict("records")
     for i, riadok in zip(upravene.index, riadky):
@@ -128,7 +134,8 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_sem=None):
         stav["ver"] += 1
         st.rerun()
 
-    kluc_vyberu = f"pridaj::{kl}"
+    kluc_vyberu = f"pridaj::{kl_vyberu or kl}"
+    stav["kluc_vyberu"] = kluc_vyberu
     vyber, tlacidlo = st.columns([5, 1], vertical_alignment="bottom")
     vyber.selectbox("Pridať predmet (kód alebo názov)", list(moznosti), index=None, key=kluc_vyberu,
                     accept_new_options=True, format_func=lambda k: moznosti.get(k, k))
@@ -166,8 +173,8 @@ def _odkazy_v_zozname(kl, zoznam):
               on_click=_zmen_zoznam, args=(kl, lambda z: z.append({"choice": ""})))
 
 
-def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_sem=None):
-    """Editor jednej polozky, ktora nie je predmet; vrati jej upravenu podobu."""
+def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_sem=None, kl_vyberu=None):
+    """Editor jednej polozky, ktora nie je predmet; vrati jej upravenu podobu (`kl_vyberu` ako v `edituj_zoznam`)."""
     if polozka == SKIPBASE:
         st.markdown("**SKIPBASE** — špecializácia nepoužíva predmety z `base`")
         return polozka
@@ -187,7 +194,8 @@ def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_sem=None):
 
     # volba
     st.markdown("**Voľba**")
-    c1, c2, c3, c4, c5, c6, c7 = st.columns([3, 2, 1, 1, 3, 3, 1], vertical_alignment="bottom")
+    # nazov a type su kratke (`lang`, `0:3`), sem byva dlhy (`4,5,6/3,3,3`, `dev:2 ops:1`)
+    c1, c2, c3, c4, c5, c6, c7 = st.columns([2, 1.5, 3, 1, 3, 3, 1], vertical_alignment="bottom")
     novy_nazov = c1.text_input("názov", value=_text(nazov), key=f"{kl}::nazov").strip() or nazov
     hodnoty = {
         "type": c2.text_input("type (počet:kredity)", value=_text(udaje.get("type")), key=f"{kl}::type"),
@@ -195,9 +203,11 @@ def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_sem=None):
         "credits": c4.text_input("credits", value=_text(udaje.get("credits")), key=f"{kl}::credits"),
         "refnCZ": c5.text_input("refnCZ", value=_text(udaje.get("refnCZ")), key=f"{kl}::refncz"),
         "refnEN": c6.text_input("refnEN", value=_text(udaje.get("refnEN")), key=f"{kl}::refnen"),
-        "nobase": c7.checkbox("nobase", value=bool(udaje.get("nobase")), key=f"{kl}::nobase"),
+        "nobase": c7.checkbox("len do rozvrhu", value=bool(udaje.get("nobase")), key=f"{kl}::nobase",
+                              help=POPIS_NOBASE),
     }
 
-    zoznam = edituj_zoznam(f"{kl}::list", udaje.get("list"), moznosti, z_xml, kontrola_sem)
+    zoznam = edituj_zoznam(f"{kl}::list", udaje.get("list"), moznosti, z_xml, kontrola_sem,
+                           f"{kl_vyberu}::list" if kl_vyberu else None)
     _odkazy_v_zozname(f"{kl}::list", zoznam)
     return volba_do_polozky(novy_nazov, udaje, hodnoty, zoznam)

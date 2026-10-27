@@ -1,0 +1,792 @@
+"""Klikanie v editore YAML (Streamlit AppTest) a overenie, ze ulozeny subor aj katalog presne zodpovedaju.
+
+    python tests/test_editor_gui.py          # vsetky scenare
+    python tests/test_editor_gui.py presuny  # len scenare, ktorych nazov obsahuje "presuny"
+    python tests/test_editor_gui.py nahodne -n40 -s3   # 40 nahodnych kombinacii, seed 3
+
+Bezi na kopii projektu v docasnom priecinku - yamls/ sa nemenia. Kazdy scenar:
+  - otvori YAML v editore a robi kroky cez widgety (bunky tabulky, `#`, polia volby, tlacidla),
+  - po kazdom kroku porovna stav editora s ocakavanym programom, ktory si test sam upravi
+    priamo v slovniku (nie funkciami editora),
+  - ulozi a overi: subor sa nacita na ocakavany program, zmenili sa len riadky upravenych
+    poloziek a katalog z tlacidla CONVERT sa rovna `ocakavany_katalog`.
+"""
+import copy
+import difflib
+import json
+import shutil
+import sys
+import tempfile
+import traceback
+from pathlib import Path
+
+import yaml
+from streamlit.testing.v1 import AppTest
+
+ZAKLAD = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ZAKLAD))
+sys.path.insert(0, str(ZAKLAD / "tests"))
+from test_yaml_to_json import ocakavany_katalog, vygeneruj, rozdiel  # noqa: E402
+
+
+class Scenar:
+    def __init__(self, koren: Path, relativny: str):
+        self.koren = koren
+        self.subor = koren / "yamls" / relativny
+        self.text = self.subor.read_text(encoding="utf-8")
+        self.ocak = yaml.safe_load(self.text)
+        self.upravy_tabuliek = {}
+        self.zatvorene = set()  # bloky editora, ktorych expander je zatvoreny
+        self.at = AppTest.from_file(str(koren / "main.py"), default_timeout=120)
+        self._spusti()
+        self.at.selectbox(key="editor_subor").set_value(self.subor)
+        self._spusti()
+        self._spusti()  # az teraz su otvorene vsetky bloky (pred prvym behom so suborom nebol stav editora)
+        self._chyby_behu()
+
+    # --- pomocne ---
+
+    def _chyby_behu(self):
+        if self.at.exception:
+            raise AssertionError(f"vynimka v aplikacii: {self.at.exception[0].value}")
+
+    @property
+    def stav(self):
+        return self.at.session_state[f"editor_stav::{self.subor}"]
+
+    def kl(self, blok):
+        stav = self.stav
+        return f"{self.subor}::{stav['gen']}::{blok}::{stav['ver'].get(blok, 0)}"
+
+    def kl_polozky(self, blok, poradie):
+        return f"{self.kl(blok)}::{poradie}"
+
+    def poradie_polozky(self, blok, nazov):
+        """Poradie volby / textu medzi nepredmetovymi polozkami bloku (tak ich cisluje editor)."""
+        from functions.editor_predmety import nepredmety
+        from functions.yaml_to_json import rozober
+        for poradie, (_, polozka) in enumerate(nepredmety(self.stav["dict"][blok])):
+            if polozka != "SKIPBASE" and (rozober(polozka)[1] == nazov or polozka == nazov):
+                return poradie
+        raise KeyError(nazov)
+
+    def over(self, krok):
+        self._chyby_behu()
+        if self.stav["dict"] != self.ocak:
+            r = rozdiel(self.ocak, self.stav["dict"])
+            if "-v" in sys.argv:
+                for blok in self.ocak:
+                    if self.ocak.get(blok) != self.stav["dict"].get(blok):
+                        print("OCAK ", blok, self.ocak.get(blok))
+                        print("STAV ", blok, self.stav["dict"].get(blok))
+            raise AssertionError(f"po kroku '{krok}' sa stav editora nerovna ocakavanemu: {r}")
+
+    # --- akcie cez widgety ---
+
+    def _spusti(self, zalozka="Editor YAML"):
+        """Beh aplikacie. Prehliadac posiela stav tabuliek (data_editor), otvorenu zalozku a otvorene
+        expandery pri kazdom behu, AppTest ich nepozna - bez toho by sa upravy buniek pri dalsom kliknuti
+        stratili a zalozka / expandery by sa vratili na predvolene, co v prehliadaci nenastane.
+        V editore su otvorene vsetky bloky okrem `self.zatvorene`."""
+        for kluc, upravy in self.upravy_tabuliek.items():
+            self.at.session_state[kluc] = {"edited_rows": copy.deepcopy(upravy), "added_rows": [], "deleted_rows": []}
+        self.at.session_state["hlavne_zalozky"] = zalozka
+        if f"editor_stav::{self.subor}" in self.at.session_state:
+            for blok in ["base", *(self.stav["dict"].get("spec") or {}), "hlavicka", "nova_spec"]:
+                self.at.session_state[f"expander::{self.subor}::{blok}"] = blok not in self.zatvorene
+        self.at.run()
+
+    def zatvor(self, bloky=(), zalozka="Editor YAML"):
+        """Jeden beh so zatvorenymi `bloky` (alebo inou zalozkou), potom znova vsetko otvorene.
+        Prehliadac zabudne stav tabuliek, ktore sa nevykreslili - test ho prestane posielat."""
+        gen = self.stav["gen"]
+        if zalozka != "Editor YAML":
+            self.upravy_tabuliek.clear()
+        for blok in bloky:
+            predpona = f"tabulka::{self.subor}::{gen}::{blok}::"
+            self.upravy_tabuliek = {k: v for k, v in self.upravy_tabuliek.items() if not k.startswith(predpona)}
+        self.zatvorene = set(bloky)
+        self._spusti(zalozka)
+        self.zatvorene = set()
+        self._spusti()
+
+    def bunka(self, kl_zoznamu, riadok, stlpec, hodnota):
+        """Prepise bunku tabulky predmetov (`kl_zoznamu` = kl bloku + `::predmety`, alebo polozky + `::list`)."""
+        ver = self.at.session_state[f"ez::{kl_zoznamu}"]["ver"]
+        kluc = f"tabulka::{kl_zoznamu}::{ver}"
+        upravy = self.upravy_tabuliek.setdefault(kluc, {})
+        upravy.setdefault(riadok, {})[stlpec] = hodnota  # tabulka si pamata vsetky upravy od nacitania
+        self._spusti()
+
+    def zmaz_riadok(self, kl_zoznamu, riadok):
+        ver = self.at.session_state[f"ez::{kl_zoznamu}"]["ver"]
+        kluc = f"tabulka::{kl_zoznamu}::{ver}"
+        upravy = self.upravy_tabuliek.pop(kluc, {})
+        self.at.session_state[kluc] = {"edited_rows": upravy, "added_rows": [], "deleted_rows": [riadok]}
+        self._spusti()
+
+    def pridaj_predmet(self, kl_zoznamu, kod):
+        self.at.selectbox(key=self.at.session_state[f"ez::{kl_zoznamu}"]["kluc_vyberu"]).set_value(kod)
+        self._spusti()
+        self.at.button(key=f"tlacidlo::{kl_zoznamu}").click()
+        self._spusti()
+
+    def pole(self, kluc, hodnota):
+        self.at.text_input(key=kluc).input(hodnota)
+        self._spusti()
+
+    def textove_pole(self, kluc, hodnota):
+        self.at.text_area(key=kluc).input(hodnota)
+        self._spusti()
+
+    def poradie(self, blok, poradie, nova_pozicia):
+        predpona = f"poradie::{self.kl(blok)}::{poradie}::"
+        next(n for n in self.at.number_input if (n.key or "").startswith(predpona)).set_value(nova_pozicia)
+        self._spusti()
+
+    def tlacidlo(self, kluc):
+        self.at.button(key=kluc).click()
+        self._spusti()
+
+    # --- ulozenie ---
+
+    def uloz(self, ma_prejst=True):
+        self.at.button(key=f"uloz::{self.subor}").click()
+        self._spusti()
+        self._chyby_behu()
+        kluc_stavu = f"editor_stav::{self.subor}"
+        if kluc_stavu in self.at.session_state and self.stav["cakajuce"]:
+            cakajuce = self.stav["cakajuce"]
+            if cakajuce["struktura"]:
+                if ma_prejst:
+                    raise AssertionError(f"ulozenie zastavila struktura: {cakajuce['struktura']}")
+                if any(b.key == f"uloz_aj_tak::{self.subor}" for b in self.at.button):
+                    raise AssertionError("pri chybe struktury sa da ulozit aj tak")
+                if self.subor.read_text(encoding="utf-8") != self.text:
+                    raise AssertionError("subor sa zmenil, hoci struktura nepresla")
+                return cakajuce["struktura"]
+            # problemy obsahu (predmet nie je v xml ...) - clovek potvrdi
+            self.at.button(key=f"uloz_aj_tak::{self.subor}").click()
+            self._spusti()
+            self._chyby_behu()
+        if not ma_prejst:
+            raise AssertionError("zla hodnota sa ulozila")
+        novy_text = self.subor.read_text(encoding="utf-8")
+        nacitany = yaml.safe_load(novy_text)
+        if nacitany != self.ocak:
+            raise AssertionError(f"ulozeny subor sa nerovna ocakavanemu: {rozdiel(self.ocak, nacitany)}")
+        # katalog cez tlacidlo CONVERT v aplikacii (s prepisanim existujucich JSONov)
+        self._spusti("Konverzia")
+        self.at.checkbox(key="prepisat").check()
+        self._spusti("Konverzia")
+        self.at.button(key="convert_to_json").click()
+        self._spusti("Konverzia")
+        vystup = self.koren / "generated_jsons" / self.subor.with_suffix(".json").name
+        katalog = json.loads(vystup.read_text(encoding="utf-8"))
+        r = rozdiel(ocakavany_katalog(self.ocak), katalog)
+        if r:
+            raise AssertionError(f"katalog z CONVERT nesedi: {r}")
+        if rozdiel(vygeneruj(nacitany), katalog):
+            raise AssertionError("CONVERT dal iny katalog ako generator")
+        self.zmenene_riadky = [r for r in difflib.unified_diff(self.text.splitlines(), novy_text.splitlines(),
+                                                                lineterm="", n=0)
+                               if r[:1] in "+-" and not r.startswith(("+++", "---"))]
+        return None
+
+
+# --- pomocne na ocakavany program ---
+
+def najdi(zoznam, nazov):
+    """Index polozky s nazvom (kod predmetu / nazov volby) v zozname YAMLu."""
+    for i, polozka in enumerate(zoznam):
+        if polozka == nazov or (isinstance(polozka, dict) and nazov in polozka):
+            return i
+    raise KeyError(nazov)
+
+
+def presun(zoznam, odkial, kam):
+    zoznam.insert(kam, zoznam.pop(odkial))
+
+
+# --- scenare ---
+
+def s_bunky_a_presuny(koren):
+    """bc_prog: bunky predmetov, presun predmetu cez `#`, presun volby, zmazanie riadku."""
+    s = Scenar(koren, "bc/bc_prog_cz.yaml")
+    base = s.ocak["base"]
+    tab = f"{s.kl('base')}::predmety"
+
+    from functions.editor_predmety import predmety_bloku
+
+    def riadok(kod):
+        return [i for i, (_, p) in enumerate(predmety_bloku(s.stav["dict"]["base"])) if p == kod or kod in p][0]
+
+    # PB111 nema `p` ani kredity: zmena `p` nesmie zapisat doporucene kredity/ukoncenie z xml
+    s.bunka(tab, riadok("PB111"), "p", "P")
+    base[najdi(base, "PB111")] = {"PB111": {"sem": 2, "p": "P"}}
+    s.over("p = P pri PB111")
+
+    s.bunka(tab, 1, "sem", "5,6/3,3")  # IB002
+    base[1]["IB002"]["sem"] = "5,6/3,3"
+    s.over("sem IB002")
+
+    # IB015 ma v xml doporucene kredity 4+2 = 6 - bunka ich ukazuje; napisat 6 = nic nemenit
+    s.bunka(tab, 2, "credits", "6")
+    s.over("credits IB015 = doporucenych 6 (nezapise sa)")
+    s.bunka(tab, 2, "credits", "7")
+    base[2]["IB015"]["credits"] = 7
+    s.over("credits IB015 = 7")
+
+    # IB000 (pozicia 1) na poziciu 5 - presun zachova aj rozpracovane upravy
+    s.bunka(tab, 0, "#", 5)
+    presun(base, 0, 4)
+    s.over("IB000 na poziciu 5")
+
+    # volba `styl` na zaciatok bloku
+    s.poradie("base", s.poradie_polozky("base", "styl"), 1)
+    presun(base, najdi(base, "styl"), 0)
+    s.over("styl na poziciu 1")
+
+    # posledny predmet bloku pred prvu volbu ... a spat cez stlpec `#` (cislovanie spolocne s volbami)
+    tab = f"{s.kl('base')}::predmety"
+    posledny = len(predmety_bloku(s.stav["dict"]["base"])) - 1
+    kod = next(iter(predmety_bloku(s.stav["dict"]["base"])[posledny][1]))
+    s.bunka(tab, posledny, "#", 2)
+    presun(base, najdi(base, kod), 1)
+    s.over(f"{kod} na poziciu 2")
+
+    # zmazanie riadku (PB156cv)
+    tab = f"{s.kl('base')}::predmety"
+    s.zmaz_riadok(tab, riadok("PB156cv"))
+    del base[najdi(base, "PB156cv")]
+    s.over("zmaz PB156cv")
+
+    s.uloz()
+    return s
+
+
+def s_volby(koren):
+    """bc_prog: polia volby, predmety v zozname volby (bunka, `#`, pridanie), nova volba, text, odkaz."""
+    s = Scenar(koren, "bc/bc_prog_cz.yaml")
+    base = s.ocak["base"]
+
+    p = s.poradie_polozky("base", "lowprog")
+    kl = s.kl_polozky("base", p)
+    s.pole(f"{kl}::type", "2:0")
+    base[najdi(base, "lowprog")]["lowprog"]["type"] = "2:0"
+    s.over("lowprog type")
+
+    s.pole(f"{kl}::refncz", "Nízkoúrovňové: programování")
+    base[najdi(base, "lowprog")]["lowprog"]["refnCZ"] = "Nízkoúrovňové: programování"
+    s.over("lowprog refnCZ s dvojbodkou")
+
+    s.pole(f"{kl}::sem", "5,6/3,3")
+    base[najdi(base, "lowprog")]["lowprog"]["sem"] = "5,6/3,3"
+    s.over("lowprog sem")
+
+    # predmety v zozname volby: PB161 (pozicia 2) na poziciu 1, bunka, pridanie
+    zoznam = base[najdi(base, "lowprog")]["lowprog"]["list"]
+    s.bunka(f"{kl}::list", 1, "#", 1)
+    presun(zoznam, 1, 0)
+    s.over("PB161 na zaciatok zoznamu volby")
+
+    s.bunka(f"{kl}::list", 2, "sem", "4")  # PV170
+    zoznam[2] = {"PV170": {"sem": "4"}}
+    s.over("sem PV170 vo volbe")
+
+    s.pridaj_predmet(f"{kl}::list", "PB173")
+    # novy predmet ide za posledny predmet zoznamu (pred odkaz `{choice: highprog}`)
+    zoznam.insert(3, "PB173")
+    s.over("pridaj PB173 do volby")
+
+    # nova volba, text a odkaz na koniec bloku
+    s.tlacidlo(f"nova::volba::{s.kl('base')}")
+    base.append({"nova_volba": {"type": "0:3", "list": []}})
+    s.over("nova volba")
+    p = s.poradie_polozky("base", "nova_volba")
+    kl = s.kl_polozky("base", p)
+    s.pole(f"{kl}::nazov", "extra")
+    s.pole(f"{kl}::type", "1:0")
+    s.pole(f"{kl}::refncz", "Extra")
+    s.pridaj_predmet(f"{kl}::list", "PV080")
+    base[-1] = {"extra": {"type": "1:0", "list": ["PV080"], "refnCZ": "Extra"}}
+    s.over("vyplnena nova volba")
+
+    s.tlacidlo(f"nova::text::{s.kl('base')}")
+    base.append({"textCZ": "", "textEN": ""})
+    s.over("novy text")
+    from functions.editor_predmety import nepredmety
+    p = len(nepredmety(s.stav["dict"]["base"])) - 1
+    kl = s.kl_polozky("base", p)
+    s.textove_pole(f"{kl}::cz", "Splnit: všechno # hned")
+    s.textove_pole(f"{kl}::en", "yes")
+    base[-1] = {"textCZ": "Splnit: všechno # hned", "textEN": "yes"}
+    s.over("vyplneny text (dvojbodka, #, yes)")
+
+    s.tlacidlo(f"nova::odkaz::{s.kl('base')}")
+    base.append({"choice": ""})
+    p = len(nepredmety(s.stav["dict"]["base"])) - 1
+    s.pole(f"{s.kl_polozky('base', p)}::odkaz", "extra")
+    base[-1] = {"choice": "extra"}
+    s.over("odkaz na extra")
+
+    s.uloz()
+    katalog = vygeneruj(s.ocak)
+    assert {"choice": "extra"} in katalog["base"], "odkaz v bloku nie je v katalogu"
+    return s
+
+
+def s_hlavicka_a_zmazanie(koren):
+    """nmgr_swing: hlavicka (nazov, zoznam reqs, dlhy text), zmazanie volby, presun textu."""
+    s = Scenar(koren, "nmgr/nmgr_swing_cz.yaml")
+    gen = s.stav["gen"]
+    s.pole(f"hl::{s.subor}::{gen}::nameCZ", "Softwarové inženýrství: nově")
+    s.ocak["nameCZ"] = "Softwarové inženýrství: nově"
+    s.over("nameCZ")
+    s.pole(f"hl::{s.subor}::{gen}::reqs", "TXT_A, TXT_B")
+    s.ocak["reqs"] = ["TXT_A", "TXT_B"]
+    s.over("reqs")
+    s.textove_pole(f"hl::{s.subor}::{gen}::descCZ", "Řádek 1\nŘádek 2: s dvojtečkou")
+    s.ocak["descCZ"] = "Řádek 1\nŘádek 2: s dvojtečkou"
+    s.over("descCZ viacriadkovy")
+
+    blok = "dev"
+    from functions.editor_predmety import nepredmety
+    from functions.yaml_to_json import rozober
+    volby = [(i, rozober(p)[1]) for i, (_, p) in enumerate(nepredmety(s.ocak[blok])) if rozober(p)[0] == "volba"]
+    poradie, nazov = volby[0]
+    s.tlacidlo(f"zmaz::{s.kl(blok)}::{poradie}")
+    del s.ocak[blok][najdi(s.ocak[blok], nazov)]
+    s.over(f"zmaz volbu {nazov} z {blok}")
+    s.uloz()
+    return s
+
+
+def s_zatvorenie(koren):
+    """bc_prog: upravy v zatvorenom bloku, v inej zalozke a po navrate k suboru ostanu a daju sa dalej upravovat."""
+    s = Scenar(koren, "bc/bc_prog_cz.yaml")
+    base = s.ocak["base"]
+    s.bunka(f"{s.kl('base')}::predmety", 1, "sem", "4")  # IB002
+    base[1]["IB002"]["sem"] = "4"
+    s.over("sem IB002")
+    s.zatvor(["base"])
+    s.over("po zatvoreni a otvoreni base")
+    s.bunka(f"{s.kl('base')}::predmety", 2, "p", "P")  # IB015 - nova tabulka po otvoreni
+    base[2]["IB015"]["p"] = "P"
+    s.over("p IB015 po otvoreni")
+
+    kl = s.kl_polozky("base", s.poradie_polozky("base", "styl"))
+    s.pole(f"{kl}::refnen", "Style")
+    base[najdi(base, "styl")]["styl"]["refnEN"] = "Style"
+    s.over("refnEN styl")
+    s.bunka(f"{kl}::list", 0, "sem", "5")
+    zoznam = base[najdi(base, "styl")]["styl"]["list"]
+    kod = _kod(zoznam[0])
+    zoznam[0] = _s_udajmi(zoznam[0], {**_udaje(zoznam[0]), "sem": "5"})
+    s.over(f"sem {kod} vo volbe styl")
+    s.zatvor(zalozka="Kontrola")
+    s.over("po navrate z inej zalozky")
+
+    gen = s.stav["gen"]
+    s.pole(f"hl::{s.subor}::{gen}::nameCZ", "Programování: nově")
+    s.ocak["nameCZ"] = "Programování: nově"
+    s.zatvor(["hlavicka"])
+    s.over("hlavicka po zatvoreni")
+    s.uloz()
+    return s
+
+
+def s_rovnomenne_volby(koren):
+    """nmgr_tei: uprava volby `sem6` v `ppj` sa prenesie do `dam` (okrem `sem`)."""
+    s = Scenar(koren, "nmgr/nmgr_tei_cz.yaml")
+    kl = s.kl_polozky("ppj", s.poradie_polozky("ppj", "sem6"))
+    s.pole(f"{kl}::type", "0:9")
+    s.pole(f"{kl}::sem", "3")
+    for blok in ("ppj", "dam"):
+        s.ocak[blok][najdi(s.ocak[blok], "sem6")]["sem6"]["type"] = "0:9"
+    s.ocak["ppj"][najdi(s.ocak["ppj"], "sem6")]["sem6"]["sem"] = "3"
+    s.over("sem6 v ppj (type sa prenesie do dam, sem nie)")
+    # dalsia uprava v `dam` po prenose - widgety `dam` sa nacitali s novym obsahom
+    kl = s.kl_polozky("dam", s.poradie_polozky("dam", "sem6"))
+    s.pole(f"{kl}::refnen", "Seminars")
+    for blok in ("ppj", "dam"):
+        s.ocak[blok][najdi(s.ocak[blok], "sem6")]["sem6"]["refnEN"] = "Seminars"
+    s.over("sem6 refnEN v dam (prenesie sa do ppj)")
+    s.uloz()
+    return s
+
+
+def s_single(koren):
+    """bc_kyber: program len so `single` - predmet pridany do bloku `single` musi byt v katalogu."""
+    s = Scenar(koren, "bc/bc_kyber_cz.yaml")
+    s.pridaj_predmet(f"{s.kl('single')}::predmety", "PV080")
+    s.ocak["single"] = ["PV080"]
+    s.over("PV080 do single")
+    s.bunka(f"{s.kl('single')}::predmety", 0, "sem", "3")
+    s.ocak["single"] = [{"PV080": {"sem": "3"}}]
+    s.over("sem PV080 v single")
+    s.uloz()
+    katalog = vygeneruj(s.ocak)
+    assert {"code": "PV080"} in katalog["spec"]["single"]["base"], "predmet zo single chyba v katalogu"
+    assert {"code": "PV080"} in katalog["spec"]["single"]["plan"]["3"], "predmet zo single chyba v plane"
+    return s
+
+
+def s_specializacie(koren):
+    """bc_inf: premenovanie specializacie (aj predpony v `sem`), SKIPBASE, presun v bloku specializacie."""
+    s = Scenar(koren, "bc/bc_inf_cz.yaml")
+    kl = f"spec::{s.subor}::{s.stav['gen']}::major"
+    s.pole(f"{kl}::kluc", "hlavny")
+    s.tlacidlo(f"{kl}::premenuj")
+    import functions.editor_spec as editor_spec
+    s.ocak = editor_spec.premenuj(s.ocak, "major", "hlavny")  # premenovanie je jedna z funkcii editora
+    # nezavisla kontrola: ziadny `sem` uz nesmie mat predponu `major:`
+    assert "major:" not in yaml.safe_dump(s.ocak, allow_unicode=True), "predpona major: ostala"
+    s.over("premenuj major -> hlavny")
+
+    s.tlacidlo(f"nova::SKIPBASE::{s.kl('robo')}")
+    s.ocak["robo"].insert(0, "SKIPBASE")
+    s.over("SKIPBASE do robo")
+
+    s.bunka(f"{s.kl('robo')}::predmety", 0, "#", 4)
+    presun(s.ocak["robo"], 1, 3)
+    s.over("presun v robo")
+    s.uloz()
+    return s
+
+
+def s_specializacie_sprava(koren):
+    """bc_bio: pridanie specializacie (formular), popis, predmet do noveho bloku, clenstvo v zozname, focs, zmazanie."""
+    s = Scenar(koren, "bc/bc_bio_cz.yaml")
+    POPIS = ["nameCZ", "nameEN", "descCZ", "recoCZ", "descEN", "recoEN"]
+
+    kl = f"nova_spec::{s.subor}::{s.stav['gen']}"
+    s.pole(f"{kl}::nazov", "nova")
+    s.tlacidlo(f"{kl}::pridaj")
+    s.ocak["spec"]["nova"] = {k: "" for k in POPIS}
+    s.ocak["focs"] = s.ocak["focs"] + ["nova"]
+    s.over("pridaj specializaciu nova")
+
+    s.pole(f"spec::{s.subor}::{s.stav['gen']}::nova::nameCZ", "Nová: specializace")
+    s.ocak["spec"]["nova"]["nameCZ"] = "Nová: specializace"
+    s.over("nameCZ novej")
+
+    s.pridaj_predmet(f"{s.kl('nova')}::predmety", "PV080")
+    s.ocak["nova"] = ["PV080"]
+    s.over("predmet do bloku nova")
+    s.bunka(f"{s.kl('nova')}::predmety", 0, "sem", "nova:3")
+    s.ocak["nova"] = [{"PV080": {"sem": "nova:3"}}]
+    s.over("sem s predponou novej specializacie")
+
+    s.at.checkbox(key=f"spec::{s.subor}::{s.stav['gen']}::apl::v_zozname").uncheck()
+    s._spusti()
+    s.ocak["focs"] = [n for n in s.ocak["focs"] if n != "apl"]
+    s.over("apl zo zoznamu")
+
+    s.at.multiselect(key=f"spec::{s.subor}::{s.stav['gen']}::vyvoj::focs").select("nova")
+    s._spusti()
+    s.ocak["spec"]["vyvoj"]["focs"] = ["nova"]
+    s.over("focs vyvoj = [nova]")
+
+    s.uloz()
+    katalog = vygeneruj(s.ocak)
+    assert "plan" not in katalog["spec"]["apl"], "apl mimo zoznamu nema mat plan"
+    assert {"code": "PV080"} in katalog["spec"]["nova"]["plan"]["3"], "PV080 chyba v plane novej"
+    zmeny_pridania = s.zmenene_riadky
+
+    # zmazanie novej specializacie vrati vsetko, co sa jej tykalo (aj focs vo vyvoj)
+    s2 = Scenar(koren, "bc/bc_bio_cz.yaml")
+    s2.tlacidlo(f"spec::{s2.subor}::{s2.stav['gen']}::nova::zmaz")
+    del s2.ocak["spec"]["nova"], s2.ocak["nova"]
+    s2.ocak["focs"] = [n for n in s2.ocak["focs"] if n != "nova"]
+    del s2.ocak["spec"]["vyvoj"]["focs"]  # bol tam len kvoli novej
+    s2.over("zmaz specializaciu nova")
+    s2.uloz()
+    s2.zmenene_riadky = zmeny_pridania + ["--- po zmazani ---"] + s2.zmenene_riadky
+    return s2
+
+
+def s_zle_hodnoty(koren):
+    """bc_prog: `sem` mimo planu, zly `type` a kredity sa nesmu ulozit."""
+    vysledky = []
+    for popis, akcia in [
+        ("sem 7 v bc", lambda s: s.bunka(f"{s.kl('base')}::predmety", 0, "sem", "7")),
+        ("sem bez kreditov", lambda s: s.bunka(f"{s.kl('base')}::predmety", 0, "sem", "5,6/14")),
+        ("sem s neznamou specializaciou", lambda s: s.bunka(f"{s.kl('base')}::predmety", 0, "sem", "nikto:2")),
+        ("kredity text", lambda s: s.bunka(f"{s.kl('base')}::predmety", 0, "credits", "styri")),
+        ("type volby", lambda s: s.pole(f"{s.kl_polozky('base', s.poradie_polozky('base', 'lowprog'))}::type", "jeden")),
+        ("odkaz na neexistujucu volbu", lambda s: (s.tlacidlo(f"nova::odkaz::{s.kl('base')}"))),
+    ]:
+        s = Scenar(koren, "bc/bc_prog_cz.yaml")
+        akcia(s)
+        chyby = s.uloz(ma_prejst=False)
+        vysledky.append(f"zastavene - {popis}: {chyby[0][:90]}")
+    return vysledky
+
+
+# --- nahodne kombinacie ---
+
+def _udaje(polozka):
+    """Udaje predmetu / volby (`{kod: {...}}`); text a odkaz ich nemaju."""
+    if isinstance(polozka, dict) and len(polozka) == 1 and "choice" not in polozka:
+        hodnota = next(iter(polozka.values()))
+        return dict(hodnota) if isinstance(hodnota, dict) else {}
+    return {}
+
+
+def _kod(polozka):
+    return polozka if isinstance(polozka, str) else next(iter(polozka))
+
+
+def _je_predmet(polozka):
+    if polozka == "SKIPBASE" or (isinstance(polozka, dict) and ("textCZ" in polozka or list(polozka) == ["choice"])):
+        return False
+    return not ({"list", "type", "refnCZ", "refnEN", "add_to_kontrolni_sablona"} & set(_udaje(polozka)))
+
+
+def _s_udajmi(polozka, udaje):
+    """Predmet s novymi udajmi; bez udajov ostane holy kod (ako ho zapisuje editor)."""
+    kod = _kod(polozka)
+    if udaje:
+        return {kod: udaje}
+    if isinstance(polozka, dict) and list(polozka) == [kod] and polozka[kod] is None:
+        return polozka  # `PA221:` bez hodnoty sa neprepisuje
+    return kod
+
+
+class NahodnyScenar:
+    """Nahodne akcie cez widgety; ocakavany program sa pocita priamo v slovniku podla toho, co akcia znamena."""
+
+    def __init__(self, s: Scenar, rnd):
+        self.s, self.rnd = s, rnd
+        from functions.editor_yaml import _slovniky
+        from functions.editor_predmety import z_xml
+        slovniky = _slovniky()
+        self.doporucene = lambda kod: z_xml(kod, slovniky)[:2] if slovniky else ("", "")
+        self.kroky = []
+
+    def _bloky(self):
+        return ["base"] + list(self.s.ocak.get("spec") or {})
+
+    def _semestre(self):
+        n = 6 if self.s.ocak["type"] == "bc" else 4
+        r = self.rnd
+        return [str(r.randint(1, n)), f"{r.randint(1, n)},{r.randint(1, n)}",
+                f"{r.randint(1, n)},{r.randint(1, n)}/{r.randint(1, 9)},{r.randint(1, 9)}"]
+
+    def _zoznam(self):
+        """Nahodny zoznam predmetov: (popis, zoznam v ocakavanom programe, kl zoznamu pre widgety)."""
+        s, r = self.s, self.rnd
+        blok = r.choice(self._bloky())
+        zoznam = s.ocak.get(blok)
+        def rovnomenna(nazov):  # zmenu v nej editor prenesie aj do inych blokov - skusa s_rovnomenne_volby
+            return sum(1 for b in self._bloky() for p in s.ocak.get(b) or [] if isinstance(p, dict) and nazov in p) > 1
+        volby = [(i, p) for i, p in enumerate(zoznam or []) if not _je_predmet(p) and isinstance(p, dict)
+                 and "list" in _udaje(p) and not rovnomenna(_kod(p))]
+        if volby and r.random() < 0.35:
+            from functions.editor_predmety import nepredmety
+            i, polozka = r.choice(volby)
+            poradie = [j for j, _ in nepredmety(zoznam)].index(i)
+            nazov = _kod(polozka)
+            return f"{blok}/{nazov}", polozka[nazov]["list"], f"{s.kl_polozky(blok, poradie)}::list", blok
+        if zoznam is None:
+            return None
+        return blok, zoznam, f"{s.kl(blok)}::predmety", blok
+
+    def akcia(self):
+        r = self.rnd
+        moznosti = [self.bunka, self.bunka, self.presun_predmetu, self.presun_polozky, self.zmaz_riadok,
+                    self.pridaj, self.pole_volby, self.zatvor]
+        for _ in range(20):
+            popis = r.choice(moznosti)()
+            if popis:
+                self.kroky.append(popis)
+                self.s.over(popis)
+                return
+
+    def zatvor(self):
+        """Zatvori nahodne bloky alebo prepne na inu zalozku a spat - upravy sa nesmu stratit."""
+        if self.rnd.random() < 0.3:
+            self.s.zatvor(zalozka=self.rnd.choice(["Konverzia", "Kontrola"]))
+            return "ina zalozka a spat"
+        bloky = self.rnd.sample(self._bloky(), self.rnd.randint(1, len(self._bloky())))
+        self.s.zatvor(bloky)
+        return f"zatvor {', '.join(bloky)}"
+
+    def bunka(self):
+        vyber = self._zoznam()
+        if not vyber:
+            return None
+        popis, zoznam, kl, _ = vyber
+        predmety = [i for i, p in enumerate(zoznam) if _je_predmet(p)]
+        if not predmety:
+            return None
+        riadok = self.rnd.randrange(len(predmety))
+        i = predmety[riadok]
+        kod = _kod(zoznam[i])
+        if kod == "SKIPBASE":
+            return None
+        stlpec = self.rnd.choice(["p", "sem", "credits", "completion", "nobase"])
+        udaje = _udaje(zoznam[i])
+        doporucene = dict(zip(("credits", "completion"), self.doporucene(kod)))
+        hodnota = {"p": self.rnd.choice(["Z", "P", None]), "sem": self.rnd.choice(self._semestre() + [""]),
+                   "credits": self.rnd.choice(["1", "5", "11", ""]), "completion": self.rnd.choice(["zk", "k", "z", ""]),
+                   "nobase": self.rnd.choice([True, False])}[stlpec]
+        if stlpec in doporucene and not udaje.get(stlpec) and hodnota == doporucene[stlpec]:
+            hodnota = ""  # doporucena hodnota z xml sa (zamerne) nezapisuje - v tabulke ju clovek uz vidi
+        if stlpec in doporucene and not udaje.get(stlpec) and hodnota == "" and doporucene[stlpec]:
+            return None  # zmazat doporucenu hodnotu = zostava prazdna bunka, nic sa nemeni
+        self.s.bunka(kl, riadok, stlpec, hodnota)
+        if stlpec == "nobase":
+            if hodnota:
+                udaje["nobase"] = True
+            else:
+                udaje.pop("nobase", None)
+        elif hodnota in ("", None):
+            udaje.pop(stlpec, None)
+        elif stlpec in udaje and str(udaje[stlpec]) == str(hodnota):
+            pass  # rovnaky text - povodna hodnota aj typ ostanu
+        else:
+            udaje[stlpec] = int(hodnota) if stlpec == "credits" else hodnota
+        zoznam[i] = _s_udajmi(zoznam[i], udaje)
+        return f"{popis}: {kod}.{stlpec} = {hodnota!r}"
+
+    def presun_predmetu(self):
+        vyber = self._zoznam()
+        if not vyber:
+            return None
+        popis, zoznam, kl, _ = vyber
+        predmety = [i for i, p in enumerate(zoznam) if _je_predmet(p)]
+        if not predmety or len(zoznam) < 2:
+            return None
+        riadok = self.rnd.randrange(len(predmety))
+        i, kam = predmety[riadok], self.rnd.randrange(len(zoznam))
+        if i == kam:
+            return None
+        self.s.bunka(kl, riadok, "#", kam + 1)
+        zoznam.insert(kam, zoznam.pop(i))
+        return f"{popis}: predmet z {i + 1} na {kam + 1}"
+
+    def presun_polozky(self):
+        blok = self.rnd.choice(self._bloky())
+        zoznam = self.s.ocak.get(blok) or []
+        from functions.editor_predmety import nepredmety
+        ine = nepredmety(zoznam)
+        if not ine or len(zoznam) < 2:
+            return None
+        poradie = self.rnd.randrange(len(ine))
+        i, kam = ine[poradie][0], self.rnd.randrange(len(zoznam))
+        if i == kam:
+            return None
+        self.s.poradie(blok, poradie, kam + 1)
+        zoznam.insert(kam, zoznam.pop(i))
+        return f"{blok}: polozka z {i + 1} na {kam + 1}"
+
+    def zmaz_riadok(self):
+        vyber = self._zoznam()
+        if not vyber:
+            return None
+        popis, zoznam, kl, blok = vyber
+        predmety = [i for i, p in enumerate(zoznam) if _je_predmet(p)]
+        if len(predmety) < 2:
+            return None
+        riadok = self.rnd.randrange(len(predmety))
+        kod = _kod(zoznam[predmety[riadok]])
+        self.s.zmaz_riadok(kl, riadok)
+        del zoznam[predmety[riadok]]
+        return f"{popis}: zmaz {kod}"
+
+    def pridaj(self):
+        vyber = self._zoznam()
+        if not vyber:
+            return None
+        popis, zoznam, kl, _ = vyber
+        kod = self.rnd.choice(["PB162", "PV080", "IB000", "MA010", "PřF:C1170"])
+        self.s.pridaj_predmet(kl, kod)
+        predmety = [i for i, p in enumerate(zoznam) if _je_predmet(p)]
+        zoznam.insert(predmety[-1] + 1 if predmety else len(zoznam), kod)
+        return f"{popis}: pridaj {kod}"
+
+    def pole_volby(self):
+        blok = self.rnd.choice(self._bloky())
+        zoznam = self.s.ocak.get(blok) or []
+        from functions.editor_predmety import nepredmety
+        volby = [(poradie, i) for poradie, (i, p) in enumerate(nepredmety(zoznam))
+                 if isinstance(p, dict) and not _je_predmet(p) and "textCZ" not in p and list(p) != ["choice"]]
+        if not volby:
+            return None
+        poradie, i = self.rnd.choice(volby)
+        nazov = _kod(zoznam[i])
+        if sum(1 for b in self._bloky() for p in self.s.ocak.get(b) or [] if isinstance(p, dict) and nazov in p) > 1:
+            return None  # rovnomenne volby skusa s_rovnomenne_volby
+        kluc, pole = self.rnd.choice([("type", "type"), ("refnCZ", "refncz"), ("refnEN", "refnen"), ("sem", "sem")])
+        hodnota = {"type": f"{self.rnd.randint(0, 3)}:{self.rnd.randint(0, 9)}", "sem": self.rnd.choice(self._semestre()),
+                   "refnCZ": self.rnd.choice(["Volba: nová", "yes", "# x", "Ščř"]),
+                   "refnEN": self.rnd.choice(["Choice", "no", "a: b"])}[kluc]
+        self.s.pole(f"{self.s.kl_polozky(blok, poradie)}::{pole}", hodnota)
+        udaje = zoznam[i][nazov]
+        if not (kluc in udaje and str(udaje[kluc]) == hodnota):
+            udaje[kluc] = hodnota
+        return f"{blok}/{nazov}.{kluc} = {hodnota!r}"
+
+
+def s_nahodne(koren, pocet=int(next((a[2:] for a in sys.argv if a.startswith("-n")), 12)),
+              krokov=8, seed=int(next((a[2:] for a in sys.argv if a.startswith("-s")), 0))):
+    """Nahodne kombinacie akcii v roznych programoch, ulozenie a katalog po kazdej kombinacii."""
+    import random
+    rnd = random.Random(seed)
+    subory = sorted(str(p.relative_to(koren / "yamls")) for p in (koren / "yamls").rglob("*.yaml"))
+    vysledky = []
+    for cislo in range(pocet):
+        relativny = rnd.choice(subory)
+        s = Scenar(koren, relativny)
+        n = NahodnyScenar(s, rnd)
+        try:
+            for _ in range(krokov):
+                n.akcia()
+            s.uloz()
+        except Exception as e:
+            raise AssertionError(f"kombinacia {cislo} ({relativny}): {n.kroky}\n{e}") from e
+        vysledky.append(f"{relativny}: {len(n.kroky)} krokov, zmenenych riadkov {len(s.zmenene_riadky)} - "
+                        + "; ".join(n.kroky))
+        # dalsia kombinacia zacina od povodneho suboru
+        (koren / "yamls" / relativny).write_text(s.text, encoding="utf-8")
+    return vysledky
+
+
+SCENARE = [s_bunky_a_presuny, s_volby, s_zatvorenie, s_hlavicka_a_zmazanie, s_rovnomenne_volby, s_single, s_specializacie,
+           s_specializacie_sprava, s_zle_hodnoty, s_nahodne]
+
+
+def main() -> int:
+    argumenty = [a for a in sys.argv[1:] if not a.startswith("-")]
+    filter_ = argumenty[0] if argumenty else ""
+    zlyhania = 0
+    for scenar in SCENARE:
+        if filter_ not in scenar.__name__:
+            continue
+        with tempfile.TemporaryDirectory() as adresar:
+            koren = Path(adresar)
+            for cast in ("main.py", "functions", "yamls", "subjects", "sablony_yaml"):
+                zdroj = ZAKLAD / cast
+                (shutil.copytree if zdroj.is_dir() else shutil.copy)(zdroj, koren / cast)
+            try:
+                vysledok = scenar(koren)
+                print(f"OK    {scenar.__name__}: {scenar.__doc__.strip().splitlines()[0]}")
+                if isinstance(vysledok, Scenar):
+                    for riadok in vysledok.zmenene_riadky:
+                        print(f"        {riadok[:150]}")
+                else:
+                    for riadok in vysledok:
+                        print(f"        {riadok}")
+            except Exception:  # noqa: BLE001
+                zlyhania += 1
+                print(f"CHYBA {scenar.__name__}:")
+                print("        " + traceback.format_exc().strip().replace("\n", "\n        ")[-1500:])
+    print(f"\nzlyhanych scenarov: {zlyhania}")
+    return zlyhania
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(0 if main() == 0 else 1)

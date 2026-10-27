@@ -23,7 +23,8 @@ def prepni_na_editor():
 
 def _ciel(subor: Path, yaml_dir: Path) -> Path | None:
     """Cesta noveho suboru podla vyberu priecinka a nazvu (None, ked nazov chyba)."""
-    priecinky = [yaml_dir] + sorted(p for p in yaml_dir.iterdir() if p.is_dir())
+    # yaml_dir nemusi existovat (zmazany / presunuty) - `_vytvor` si ho vytvori
+    priecinky = [yaml_dir] + (sorted(p for p in yaml_dir.iterdir() if p.is_dir()) if yaml_dir.is_dir() else [])
     typ = (yaml.safe_load(subor.read_text(encoding="utf-8")) or {}).get("type")  # `bc` / `nmgr` sedi s podpriecinkom
     predvolba = next((i for i, p in enumerate(priecinky) if p.name == typ), 0)
     stlpec_priecinok, stlpec_nazov = st.columns([1, 2])
