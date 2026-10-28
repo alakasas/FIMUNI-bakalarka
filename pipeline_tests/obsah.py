@@ -12,6 +12,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from functions.kontroly import DRUHY_OBSAHU, YAML_DIR, kontrola_obsahu, nacitaj_xml, yaml_subory
+from vypis import chyby_a_koniec  # pipeline_tests/ je pri spusteni skriptu v sys.path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -37,7 +38,6 @@ for yaml_subor in subory:
 
 print(f"kontrola: {DRUHY_OBSAHU[druh]}\n")
 if len(errors) > 0:
-    print("\n\n".join(errors))
-    print(f"\nproblemove subory ({len(problem_files)}/{len(subory)}):", ", ".join(problem_files))
-    sys.exit(1)
+    chyby_a_koniec("\n\n".join(errors)
+                   + f"\n\nproblemove subory ({len(problem_files)}/{len(subory)}): " + ", ".join(problem_files))
 print(f"v poriadku: {len(subory)} suborov")

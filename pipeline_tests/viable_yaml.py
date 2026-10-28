@@ -8,6 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from functions.kontroly import YAML_DIR, kontrola_struktury, yaml_subory
+from vypis import chyby_a_koniec  # pipeline_tests/ je pri spusteni skriptu v sys.path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -25,7 +26,6 @@ for yaml_subor in subory:
         problem_files.append(yaml_subor.name)
 
 if len(errors) > 0:
-    print("\n\n".join(errors))
-    print(f"\nproblemove subory ({len(problem_files)}/{len(subory)}):", ", ".join(problem_files))
-    sys.exit(1)
+    chyby_a_koniec("\n\n".join(errors)
+                   + f"\n\nproblemove subory ({len(problem_files)}/{len(subory)}): " + ", ".join(problem_files))
 print(f"struktura v poriadku: {len(subory)} suborov")

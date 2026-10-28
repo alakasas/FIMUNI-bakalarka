@@ -3,6 +3,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from functions.kontroly import SABLONY_DIR, kontrola_struktury, yaml_subory
+from vypis import chyby_a_koniec  # pipeline_tests/ je pri spusteni skriptu v sys.path
 
 if not SABLONY_DIR.is_dir():
     sys.exit(f"Priečinok {SABLONY_DIR} neexistuje")
@@ -20,6 +21,4 @@ for yaml_subor in subory:
         problem_files.append(yaml_subor.name)
 
 if len(errors) > 0:
-    print("\n\n".join(errors))
-    print("problemove subory:", ", ".join(dict.fromkeys(problem_files)))
-    sys.exit(1)
+    chyby_a_koniec("\n\n".join(errors) + "\n\nproblemove subory: " + ", ".join(dict.fromkeys(problem_files)))
