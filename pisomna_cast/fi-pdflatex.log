@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.10.7)  6 NOV 2026 23:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.10.7)  8 NOV 2026 23:39
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -1472,7 +1472,7 @@ Package biblatex Info: Reference section=0 on input line 107.
 Package biblatex Info: Reference segment=0 on input line 107.
 \@logowidth=\skip104
 \@logoheight=\skip105
-<fithesis/logo/mu/fithesis-base-slovak.pdf, id=85, 202.7575pt x 52.195pt>
+<fithesis/logo/mu/fithesis-base-slovak.pdf, id=81, 202.7575pt x 52.195pt>
 File: fithesis/logo/mu/fithesis-base-slovak.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-base-slovak.pdf>
 Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 107.
@@ -1510,7 +1510,7 @@ LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ec.enc} </usr/share/texlive/texmf-dist/tex/latex/fithesis/logo/mu/fithesis-base-slovak.pdf>]
 \@logowidth=\skip106
 \@logoheight=\skip107
-<fithesis/logo/mu/fithesis-base-slovak-color.pdf, id=94, 202.7575pt x 52.195pt>
+<fithesis/logo/mu/fithesis-base-slovak-color.pdf, id=90, 202.7575pt x 52.195pt>
 File: fithesis/logo/mu/fithesis-base-slovak-color.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-base-slovak-color.pdf>
 Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 107.
@@ -1526,7 +1526,7 @@ Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used o
  [1 </usr/share/texlive/texmf-dist/tex/latex/fithesis/logo/mu/fithesis-base-slovak-color.pdf>]
 \@logowidth=\skip108
 \@logoheight=\skip109
-<fithesis/logo/mu/fithesis-fi-color.pdf, id=100, 291.0875pt x 291.0875pt>
+<fithesis/logo/mu/fithesis-fi-color.pdf, id=96, 291.0875pt x 291.0875pt>
 File: fithesis/logo/mu/fithesis-fi-color.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-fi-color.pdf>
 Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 107.
@@ -1605,14 +1605,8 @@ File: ts1qpl.fd 2009/09/25 v1.2 font definition file for TS1/qpl
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/qpl/m/sc/12'.
 (microtype)             Ignoring protrusion settings for this character.
- [3{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ec-sc.enc}]
-Kapitola 2.
-[4]
-Kapitola 3.
-[5]
-Kapitola 4.
-[6] [7]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 196.
+ [3{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ec-sc.enc}] [4]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 165.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1620,30 +1614,46 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [8{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}] (./fi-pdflatex.aux)
+ [5{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}] [6]
+Kapitola 2.
+[7]
+Kapitola 3.
+[8]
+Kapitola 4.
+[9] [10]
+Overfull \hbox (3.29893pt too wide) in paragraph at lines 207--207
+[]\T1/qpl/m/n/12 (-20) BEN-KIKI, Oren; EVANS, Clark; NET, Ingy döt. \T1/qpl/m/it/12 (-20) YAML Ain't Markup
+ []
+
+
+Overfull \hbox (11.10349pt too wide) in paragraph at lines 207--207
+\T1/qpl/m/n/12 (-20) stupné z [][]: []$\T1/lmtt/m/n/12 https : / / www . csc . kth . se / utbildning / kandidatexjobb /
+ []
+
+[11] (./fi-pdflatex.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `fi-pdflatex.out' has not changed.
-(rerunfilecheck)             Checksum: 97CFF0305ACD27FA558F8829505D9318;1649.
+(rerunfilecheck)             Checksum: 928B5A4008EDF8454423187DDCA47278;1499.
 Package logreq Info: Writing requests to 'fi-pdflatex.run.xml'.
 \openout1 = `fi-pdflatex.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 41600 strings out of 474222
- 807748 string characters out of 5748733
- 1933975 words of memory out of 5000000
- 62964 multiletter control sequences out of 15000+600000
- 617075 words of font info for 127 fonts, out of 8000000 for 9000
+ 41649 strings out of 474222
+ 808753 string characters out of 5748733
+ 1934975 words of memory out of 5000000
+ 62982 multiletter control sequences out of 15000+600000
+ 618735 words of font info for 139 fonts, out of 8000000 for 9000
  1143 hyphenation exceptions out of 8191
- 100i,7n,103p,1192b,4919s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 100i,8n,103p,1192b,4920s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qhvb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qhvr.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplr.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplri.pfb>
-Output written on fi-pdflatex.pdf (17 pages, 269371 bytes).
+Output written on fi-pdflatex.pdf (20 pages, 289197 bytes).
 PDF statistics:
- 250 PDF objects out of 1000 (max. 8388607)
- 212 compressed objects within 3 object streams
- 46 named destinations out of 1000 (max. 500000)
- 34508 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 277 PDF objects out of 1000 (max. 8388607)
+ 236 compressed objects within 3 object streams
+ 53 named destinations out of 1000 (max. 500000)
+ 34500 words of extra memory for PDF output out of 35830 (max. 10000000)
 

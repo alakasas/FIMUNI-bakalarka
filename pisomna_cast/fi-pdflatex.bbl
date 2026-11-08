@@ -1,0 +1,345 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{rfc4180}{online}{}
+      \name{author}{1}{}{%
+        {{hash=991aa0aed55e5b5b5017acf76e103b75}{%
+           family={Shafranovich},
+           familyi={S\bibinitperiod},
+           given={Yakov},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IETF}%
+      }
+      \strng{namehash}{991aa0aed55e5b5b5017acf76e103b75}
+      \strng{fullhash}{991aa0aed55e5b5b5017acf76e103b75}
+      \strng{bibnamehash}{991aa0aed55e5b5b5017acf76e103b75}
+      \strng{authorbibnamehash}{991aa0aed55e5b5b5017acf76e103b75}
+      \strng{authornamehash}{991aa0aed55e5b5b5017acf76e103b75}
+      \strng{authorfullhash}{991aa0aed55e5b5b5017acf76e103b75}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{month}{10}
+      \field{number}{4180}
+      \field{title}{Common Format and {MIME} Type for Comma-Separated Values ({CSV}) Files}
+      \field{type}{RFC}
+      \field{urlday}{6}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2005}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.rfc-editor.org/rfc/rfc4180
+      \endverb
+      \verb{url}
+      \verb https://www.rfc-editor.org/rfc/rfc4180
+      \endverb
+    \endentry
+    \entry{rfc8259}{online}{}
+      \name{author}{1}{}{%
+        {{hash=3e2f0f38495aebf8b91a698c2ccbfae3}{%
+           family={Bray},
+           familyi={B\bibinitperiod},
+           given={Tim},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {IETF}%
+      }
+      \strng{namehash}{3e2f0f38495aebf8b91a698c2ccbfae3}
+      \strng{fullhash}{3e2f0f38495aebf8b91a698c2ccbfae3}
+      \strng{bibnamehash}{3e2f0f38495aebf8b91a698c2ccbfae3}
+      \strng{authorbibnamehash}{3e2f0f38495aebf8b91a698c2ccbfae3}
+      \strng{authornamehash}{3e2f0f38495aebf8b91a698c2ccbfae3}
+      \strng{authorfullhash}{3e2f0f38495aebf8b91a698c2ccbfae3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{month}{12}
+      \field{number}{8259}
+      \field{title}{The JavaScript Object Notation ({JSON}) Data Interchange Format}
+      \field{type}{RFC}
+      \field{urlday}{11}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{year}{2017}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.rfc-editor.org/rfc/rfc8259
+      \endverb
+      \verb{url}
+      \verb https://www.rfc-editor.org/rfc/rfc8259
+      \endverb
+    \endentry
+    \entry{xml10}{online}{}
+      \name{author}{5}{}{%
+        {{hash=3e2f0f38495aebf8b91a698c2ccbfae3}{%
+           family={Bray},
+           familyi={B\bibinitperiod},
+           given={Tim},
+           giveni={T\bibinitperiod}}}%
+        {{hash=9214441ae3faa5e08a8e45546e290045}{%
+           family={Paoli},
+           familyi={P\bibinitperiod},
+           given={Jean},
+           giveni={J\bibinitperiod}}}%
+        {{hash=909ffa7620d4114fdff3589725c5d4ad}{%
+           family={Sperberg-McQueen},
+           familyi={S\bibinithyphendelim M\bibinitperiod},
+           given={C.\bibnamedelimi M.},
+           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=54417844275122bb3acca0fe09b15690}{%
+           family={Maler},
+           familyi={M\bibinitperiod},
+           given={Eve},
+           giveni={E\bibinitperiod}}}%
+        {{hash=08acd4919f163df4d188c5d6488bd46e}{%
+           family={Yergeau},
+           familyi={Y\bibinitperiod},
+           given={François},
+           giveni={F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {W3C}%
+      }
+      \strng{namehash}{f6461792ecb37b1c0dbd34b618328d3e}
+      \strng{fullhash}{f6461792ecb37b1c0dbd34b618328d3e}
+      \strng{bibnamehash}{f6461792ecb37b1c0dbd34b618328d3e}
+      \strng{authorbibnamehash}{f6461792ecb37b1c0dbd34b618328d3e}
+      \strng{authornamehash}{f6461792ecb37b1c0dbd34b618328d3e}
+      \strng{authorfullhash}{f6461792ecb37b1c0dbd34b618328d3e}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{26}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{subtitle}{Fifth Edition}
+      \field{title}{Extensible Markup Language ({XML}) 1.0}
+      \field{urlday}{7}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2008}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.w3.org/TR/xml/
+      \endverb
+      \verb{url}
+      \verb https://www.w3.org/TR/xml/
+      \endverb
+    \endentry
+    \entry{nurseitov2009}{inproceedings}{}
+      \name{author}{4}{}{%
+        {{hash=d35702b7fedfa9cd87ffa77c6e5449f2}{%
+           family={Nurseitov},
+           familyi={N\bibinitperiod},
+           given={Nurzhan},
+           giveni={N\bibinitperiod}}}%
+        {{hash=a72f33a0aab5235c2310fa996aa80b60}{%
+           family={Paulson},
+           familyi={P\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=328099d509e716fbc961fdfd68c2a825}{%
+           family={Reynolds},
+           familyi={R\bibinitperiod},
+           given={Randall},
+           giveni={R\bibinitperiod}}}%
+        {{hash=07523b87cb4bbd636eabdf2c8f37fbc5}{%
+           family={Izurieta},
+           familyi={I\bibinitperiod},
+           given={Clemente},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{e5b9da3502209c42db1c16aaf4675771}
+      \strng{fullhash}{e5b9da3502209c42db1c16aaf4675771}
+      \strng{bibnamehash}{e5b9da3502209c42db1c16aaf4675771}
+      \strng{authorbibnamehash}{e5b9da3502209c42db1c16aaf4675771}
+      \strng{authornamehash}{e5b9da3502209c42db1c16aaf4675771}
+      \strng{authorfullhash}{e5b9da3502209c42db1c16aaf4675771}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{CAINE 2009}
+      \field{langid}{english}
+      \field{title}{Comparison of {JSON} and {XML} Data Interchange Formats: A Case Study}
+      \field{urlday}{7}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2009}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{157\bibrangedash 162}
+      \range{pages}{6}
+      \verb{urlraw}
+      \verb https://www.cs.montana.edu/izurieta/pubs/IzurietaCAINE2009.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.cs.montana.edu/izurieta/pubs/IzurietaCAINE2009.pdf
+      \endverb
+    \endentry
+    \entry{toml100}{online}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{hash=86c590c4ef15d0078286562a483eb052}{%
+           family={Preston-Werner},
+           familyi={P\bibinithyphendelim W\bibinitperiod},
+           given={Tom},
+           giveni={T\bibinitperiod}}}%
+        {{hash=ae25587cc75b154deba383c566c204cf}{%
+           family={Gedam},
+           familyi={G\bibinitperiod},
+           given={Pradyun},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{9e0ab84eec77de9d810193a2ba74fe94}
+      \strng{fullhash}{9e0ab84eec77de9d810193a2ba74fe94}
+      \strng{bibnamehash}{9e0ab84eec77de9d810193a2ba74fe94}
+      \strng{authorbibnamehash}{9e0ab84eec77de9d810193a2ba74fe94}
+      \strng{authornamehash}{9e0ab84eec77de9d810193a2ba74fe94}
+      \strng{authorfullhash}{9e0ab84eec77de9d810193a2ba74fe94}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{month}{1}
+      \field{subtitle}{Version 1.0.0}
+      \field{title}{{TOML}: Tom's Obvious Minimal Language}
+      \field{urlday}{7}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://toml.io/en/v1.0.0
+      \endverb
+      \verb{url}
+      \verb https://toml.io/en/v1.0.0
+      \endverb
+    \endentry
+    \entry{yaml122}{online}{}
+      \name{author}{3}{}{%
+        {{hash=af524d39d04a6d5f268ba8f9b03ccda3}{%
+           family={Ben-Kiki},
+           familyi={B\bibinithyphendelim K\bibinitperiod},
+           given={Oren},
+           giveni={O\bibinitperiod}}}%
+        {{hash=9df9fe00e4c7e0b52b9aba3ded92aaab}{%
+           family={Evans},
+           familyi={E\bibinitperiod},
+           given={Clark},
+           giveni={C\bibinitperiod}}}%
+        {{hash=fa4c33ecf7ad13b7e041b1793297dcd5}{%
+           family={Net},
+           familyi={N\bibinitperiod},
+           given={Ingy},
+           giveni={I\bibinitperiod},
+           prefix={döt},
+           prefixi={d\bibinitperiod}}}%
+      }
+      \strng{namehash}{838650295a24faa3ff0133dd8c1a41d5}
+      \strng{fullhash}{838650295a24faa3ff0133dd8c1a41d5}
+      \strng{bibnamehash}{838650295a24faa3ff0133dd8c1a41d5}
+      \strng{authorbibnamehash}{838650295a24faa3ff0133dd8c1a41d5}
+      \strng{authornamehash}{838650295a24faa3ff0133dd8c1a41d5}
+      \strng{authorfullhash}{838650295a24faa3ff0133dd8c1a41d5}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{langid}{english}
+      \field{month}{10}
+      \field{subtitle}{Revision 1.2.2}
+      \field{title}{{YAML} Ain't Markup Language ({YAML}) Version 1.2}
+      \field{urlday}{11}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://yaml.org/spec/1.2.2/
+      \endverb
+      \verb{url}
+      \verb https://yaml.org/spec/1.2.2/
+      \endverb
+    \endentry
+    \entry{eriksson2011}{thesis}{}
+      \name{author}{2}{}{%
+        {{hash=93ca6b87c6e60858e38b686da16b08f3}{%
+           family={Eriksson},
+           familyi={E\bibinitperiod},
+           given={Malin},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fa8e3ff2fb421909afe0f7962e6b65a2}{%
+           family={Hallberg},
+           familyi={H\bibinitperiod},
+           given={Victor},
+           giveni={V\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Royal Institute of Technology}%
+      }
+      \strng{namehash}{1e3f66876c107d510a1b666d91837ede}
+      \strng{fullhash}{1e3f66876c107d510a1b666d91837ede}
+      \strng{bibnamehash}{1e3f66876c107d510a1b666d91837ede}
+      \strng{authorbibnamehash}{1e3f66876c107d510a1b666d91837ede}
+      \strng{authornamehash}{1e3f66876c107d510a1b666d91837ede}
+      \strng{authorfullhash}{1e3f66876c107d510a1b666d91837ede}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{Comparison between {JSON} and {YAML} for data serialization}
+      \field{type}{Bakalárska práca}
+      \field{urlday}{7}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2011}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.csc.kth.se/utbildning/kandidatexjobb/datateknik/2011/sammanfattning/victor.hallberg.malin.eriksson.abstract.html
+      \endverb
+      \verb{url}
+      \verb https://www.csc.kth.se/utbildning/kandidatexjobb/datateknik/2011/sammanfattning/victor.hallberg.malin.eriksson.abstract.html
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

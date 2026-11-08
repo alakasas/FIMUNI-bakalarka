@@ -629,12 +629,12 @@ INPUT /usr/share/texmf/fonts/tfm/public/tex-gyre/ts1-qplr.tfm
 INPUT /usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc
 INPUT /usr/share/texmf/fonts/tfm/public/tex-gyre/ec-qplr-sc.tfm
 INPUT /usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ec-sc.enc
-INPUT /usr/share/texmf/fonts/tfm/public/tex-gyre/ec-qplri.tfm
 INPUT /usr/share/texmf/tex/latex/lm/t1lmtt.fd
 INPUT /usr/share/texmf/tex/latex/lm/t1lmtt.fd
 INPUT /usr/share/texmf/tex/latex/lm/t1lmtt.fd
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmtt12.tfm
 INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc
+INPUT /usr/share/texmf/fonts/tfm/public/tex-gyre/ec-qplri.tfm
 INPUT fi-pdflatex.aux
 INPUT ./fi-pdflatex.out
 INPUT ./fi-pdflatex.out
