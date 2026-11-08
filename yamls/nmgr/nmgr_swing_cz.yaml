@@ -95,7 +95,7 @@ base:
 - net:
     type: "1:0"
     list:
-    - PA159: {p: Z}
+    - PA159: {p: Z, only_warning: true}
     - PA191: {p: Z}
     refnCZ: Počítačové sítě
     refnEN: Networking
@@ -115,14 +115,14 @@ dev:
     - PV179: {p: P}
     - PV168
     - PV264
-    - PV248
-    - PV249
+    - PV248: {only_warning: true}
+    - PV249: {only_warning: true}
     - PV255
     - PV197
     - PV198
     - PV239
     - PV281
-    - PV288
+    - PV288: {only_warning: true}
     - PV292
     refnCZ: Rozšířené Programování
     refnEN: Extended Programing
@@ -162,7 +162,7 @@ dev:
     list:
     - PV247: {p: P}
     - PV252: {p: P}
-    - PV278: {p: P}
+    - PV278: {p: P, only_warning: true}
     - PV182: {p: P}
     refnCZ: Uživatelská rozhraní
     refnEN: User Interfaces

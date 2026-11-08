@@ -110,7 +110,7 @@ base:
     - PA182: {p: P}
     - PV214: {p: P}
     - PV237: {p: P}
-    - PV271: {p: P}
+    - PV271: {p: P, only_warning: true}
     - PV203: {p: P}
     refnCZ: Management
     refnEN: Management
@@ -120,16 +120,24 @@ base:
     nobase: true
     refnCZ: Ekonomie
     refnEN: Economy
+    only_warning: true
 - progsw:
     type: "1:0"
-    list: [PA036, PV179, PV229, PV248, PV249, PV288]
+    list:
+    - PA036
+    - PV179
+    - PV229
+    - PV248: {only_warning: true}
+    - PV249: {only_warning: true}
+    - PV288: {only_warning: true}
     nobase: true
     refnCZ: Programování
     refnEN: Programming
+    only_warning: true
 
 smsd:
 - IV124: {p: P, sem: 2}
-- PA015: {p: Z, sem: 2}
+- PA015: {p: Z, sem: 2, only_warning: true}
 - PA116: {p: P, sem: 1}
 - PA194: {p: P, sem: 1}
 - PA181: {p: P, sem: 4}
@@ -152,7 +160,15 @@ smsd:
     refnEN: Marketing
 - skil:
     type: "2:0"
-    list: ["ESF:MPV_RKMD", "ESF:MPV_COMA", "ESF:MPP_CEIT", PV236, PV209, IV064, PA212, PV263]
+    list:
+    - "ESF:MPV_RKMD"
+    - "ESF:MPV_COMA"
+    - "ESF:MPP_CEIT"
+    - PV236
+    - PV209
+    - IV064: {only_warning: true}
+    - PA212
+    - PV263
     refnCZ: Soft skills
     refnEN: Soft skills
     sem: 4

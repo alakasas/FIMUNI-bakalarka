@@ -12,7 +12,7 @@ descEN: ''
 gradEN: ''
 reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC]
 base:
-- IV106
+- IV106: {only_warning: true}
 - MA012
 - PV251
 - ai:
@@ -27,7 +27,13 @@ base:
     refnEN: Programming
 - volit_arbit:
     type: "0:0"
-    list: ["PřF:Bi0001", "PřF:Bi8350", PA152, PA195, PV247, PV287]
+    list:
+    - "PřF:Bi0001": {only_warning: true}
+    - "PřF:Bi8350"
+    - PA152
+    - PA195
+    - PV247
+    - PV287
     refnCZ: Volitelné předměty
     refnEN: ""
 
@@ -35,7 +41,7 @@ base:
 
 struct:
 - "PřF:C2136"
-- "PřF:C2137"
+- "PřF:C2137": {only_warning: true}
 - "PřF:C3760"
 - PV082
 - "PřF:C2145"
@@ -43,7 +49,14 @@ struct:
 - "PřF:C9088"
 - pv_struct:
     type: "2:0"
-    list: ["PřF:C3770", "PřF:C3771", "PřF:C7920", "PřF:C7925", "PřF:C9530", "PřF:C9531", "PřF:C9920"]
+    list:
+    - "PřF:C3770"
+    - "PřF:C3771": {only_warning: true}
+    - "PřF:C7920"
+    - "PřF:C7925"
+    - "PřF:C9530"
+    - "PřF:C9531": {only_warning: true}
+    - "PřF:C9920"
     refnCZ: Volba Strukturní bioinformatika a drug design
     refnEN: ""
 

@@ -81,7 +81,7 @@ base:
     refnEN: Relevant voluntary courses
 - SOBHA: {sem: 6}
 - SZB: {sem: 6}
-- PB152cv: {p: P, sem: 3}
+- PB152cv: {p: P, sem: 3, only_warning: true}
 
 spec:
   single:

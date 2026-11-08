@@ -153,7 +153,12 @@ nlp:
 - nlpadv:
     type: "2:0"
     sem: 3
-    list: [MA010, MA015, MA018, IV029, "PřF:M7130"]
+    list:
+    - MA010
+    - MA015
+    - MA018
+    - IV029: {only_warning: true}
+    - "PřF:M7130": {only_warning: true}
     refnCZ: Rozšiřující teoretické předměty
     refnEN: Advanced Theoretical Courses
     credits: 8

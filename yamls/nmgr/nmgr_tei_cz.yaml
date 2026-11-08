@@ -58,6 +58,7 @@ base:
     nobase: true
     refnCZ: Grafy
     refnEN: Graphs
+    only_warning: true
 
 dam:
 - IA101: {p: Z, sem: 3}
@@ -78,7 +79,7 @@ dam:
     refnEN: Choice of Seminar
 
 faps:
-- IA023: {p: Z, sem: 2}
+- IA023: {p: Z, sem: 2, only_warning: true}
 - IA085: {sem: 2}
 - IA159: {p: Z, sem: 1}
 - IA168: {p: Z, sem: 1}
@@ -118,7 +119,7 @@ fai:
 - IA168: {p: P, sem: 3}
 - IA176: {p: Z, sem: 3}
 - IA177: {p: P, sem: 4}
-- IA178: {p: P, sem: 3}
+- IA178: {p: P, sem: 3, only_warning: true}
 - PA230: {p: P, sem: 3}
 - PV021: {p: Z, sem: 3}
 - reasonver:
@@ -225,7 +226,7 @@ spec:
 alg:
 - IV100: {p: Z}
 - IA066: {p: Z}
-- IA082: {p: Z}
+- IA082: {p: Z, only_warning: true}
 - IA101: {p: Z}
 - IA174: {p: P}
 - PV056

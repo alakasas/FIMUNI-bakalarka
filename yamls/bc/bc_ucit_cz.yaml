@@ -103,7 +103,7 @@ minor:
     type: "1:0"
     list:
     - PB138: {p: P}
-    - PV256
+    - PV256: {only_warning: true}
     refnCZ: Vývoj aplikací
     refnEN: Application development
     sem: 6

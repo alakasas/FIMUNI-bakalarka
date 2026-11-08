@@ -85,12 +85,17 @@ base:
     refnEN: Physical education
 - SOBHA: {sem: 6}
 - SZB: {sem: 6}
-- PB152cv: {sem: 3}
+- PB152cv: {sem: 3, only_warning: true}
 - PV028: {p: P, sem: 3}
 - PV170: {p: Z, sem: 3}
 - prog:
     type: "2:0"
-    list: [PB160, PB161, PB162, PB174, PB178]
+    list:
+    - PB160
+    - PB161
+    - PB162
+    - PB174: {only_warning: true}
+    - PB178
     refnCZ: Programování
     refnEN: Programming
     sem: "4,4/5,5"

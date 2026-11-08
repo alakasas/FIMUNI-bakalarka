@@ -129,7 +129,7 @@ apl:
 - "PřF:C2145": {sem: 5}
 - "PřF:C7170": {sem: 3}  
 - "PřF:C9088": {sem: 6}
-- "PřF:C9531": {sem: 5}
+- "PřF:C9531": {sem: 5, only_warning: true}
 - "PřF:C2110": {sem: 3, nobase: true}
 
 vyvoj:

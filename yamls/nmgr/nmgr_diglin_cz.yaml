@@ -48,7 +48,11 @@ base:
 - foundations:
     type: "2:0"
     sem: local:1,1/4,4
-    list: [IB000, IV029, "FF:CJJ14", "FF:PLIN041"]
+    list:
+    - IB000
+    - IV029: {only_warning: true}
+    - "FF:CJJ14"
+    - "FF:PLIN041"
     refnCZ: Základy
     refnEN: Foundations
 - prog:
@@ -84,7 +88,15 @@ base:
 - advanced:
     type: "2:0"
     sem: local:4,4
-    list: [IV003, PA128, PA154, PA212, "FF:CJJ45", "FF:PLIN065", "FF:PLIN068", "FF:PLIN069"]
+    list:
+    - IV003
+    - PA128
+    - PA154
+    - PA212
+    - "FF:CJJ45"
+    - "FF:PLIN065"
+    - "FF:PLIN068": {only_warning: true}
+    - "FF:PLIN069"
     refnCZ: Pokročilá témata
     refnEN: Advanced Topics
 - SDIPR: {sem: "local:2,4/5,15"}
@@ -97,13 +109,28 @@ visitors:
 - foreignspecial:
     type: "3:0"
     sem: "3,3,3"
-    list: [PA164, PA220, PV021, PV061, PV251, IV029, IV111, "FF:CJJ63", "FF:CJBB184", "FF:PLIN035", "FF:PLIN064"]
+    list:
+    - PA164
+    - PA220
+    - PV021
+    - PV061
+    - PV251
+    - IV029: {only_warning: true}
+    - IV111
+    - "FF:CJJ63"
+    - "FF:CJBB184"
+    - "FF:PLIN035"
+    - "FF:PLIN064"
     refnCZ: Vybraná témata v digitální linguistice
     refnEN: Selected Topics in Digital Linguistics
 - foreignprojects:
     type: "0:4"
     sem: 3
-    list: [PB106, PV277, "FF:PLIN075", "FF:PLIN081"]
+    list:
+    - PB106
+    - PV277
+    - "FF:PLIN075"
+    - "FF:PLIN081": {only_warning: true}
     refnCZ: Projekty
     refnEN: Projects
 

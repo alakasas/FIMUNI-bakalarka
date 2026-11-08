@@ -159,8 +159,8 @@ nlp:
     - MA015
     - MV008
     - MA018
-    - IV029
-    - "PřF:M7130"
+    - IV029: {only_warning: true}
+    - "PřF:M7130": {only_warning: true}
     refnCZ: Rozšiřující teoretické předměty
     refnEN: Advanced Theoretical Courses
     credits: 8

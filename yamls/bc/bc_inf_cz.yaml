@@ -99,7 +99,12 @@ uni:
 - prog:
     type: "1:0"
     sem: 4
-    list: [PB160, PB161, PB162, PB174, PB178]
+    list:
+    - PB160
+    - PB161
+    - PB162
+    - PB174: {only_warning: true}
+    - PB178
     refnCZ: Programování
     refnEN: Programming
 - textCZ: Splnit podmínky alespoň jednoho povinně volitelného zaměření.
@@ -124,9 +129,13 @@ major:
 - connect:
     nobase: true
     type: "0:3"
-    list: [PV165, IV057, IV109]
+    list:
+    - PV165
+    - IV057: {only_warning: true}
+    - IV109
     refnCZ: Předmět propojující studijní obory Major a Minor.
     refnEN: Subject interconnecting study fields of Major and Minor.
+    only_warning: true
 
 minor:
 - SKIPBASE
@@ -148,7 +157,65 @@ minor:
 open:
 - openlist:
     type: "0:25"
-    list: [MA010, MA018, MV008, IA006, IV029, IV100, IV107, IV119, IV126, PB029, PB050, PB095, PB173, PV005, PV017, PV061, PV065, PV090, PV110, PV112, PV119, PV123, PV168, PV169, PV170, PV171, PV175, PV197, PV210, PV248, PV251, PV281, PV288, IB016, IB030, IB047, IB109, IV109, IV124, IV128, IV130, PB009, PB051, PB138, PB176, PV003, PV056, PV077, PV113, PV291, PV165, PV176, PV182, PV211, PV249, PV254, PV285, PV287]
+    list:
+    - MA010
+    - MA018
+    - MV008
+    - IA006
+    - IV029: {only_warning: true}
+    - IV100
+    - IV107
+    - IV119
+    - IV126
+    - PB029
+    - PB050
+    - PB095
+    - PB173
+    - PV005
+    - PV017
+    - PV061
+    - PV065
+    - PV090
+    - PV110
+    - PV112
+    - PV119
+    - PV123
+    - PV168
+    - PV169
+    - PV170
+    - PV171: {only_warning: true}
+    - PV175
+    - PV197
+    - PV210
+    - PV248: {only_warning: true}
+    - PV251
+    - PV281
+    - PV288: {only_warning: true}
+    - IB016
+    - IB030
+    - IB047
+    - IB109
+    - IV109
+    - IV124
+    - IV128
+    - IV130
+    - PB009
+    - PB051
+    - PB138
+    - PB176
+    - PV003
+    - PV056
+    - PV077
+    - PV113
+    - PV291
+    - PV165
+    - PV176: {only_warning: true}
+    - PV182
+    - PV211
+    - PV249: {only_warning: true}
+    - PV254
+    - PV285
+    - PV287
     refnCZ: Volba v otevřené informatice
     refnEN: Choice in open informatics
 

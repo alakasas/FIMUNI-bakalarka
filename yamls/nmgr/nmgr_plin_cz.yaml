@@ -16,14 +16,34 @@ base:
 - PA153
 - PA154
 - povin:
-    type: '0:20'
-    list: ["FF:CJJ14", "FF:CJJ60", IA161, IB110, "FF:PLIN035", "FF:PLIN064", "FF:PLIN076", "FF:PLIN082"]
+    type: "0:20"
+    list:
+    - "FF:CJJ14"
+    - "FF:CJJ60"
+    - IA161: {only_warning: true}
+    - IB110
+    - "FF:PLIN035"
+    - "FF:PLIN064"
+    - "FF:PLIN076": {only_warning: true}
+    - "FF:PLIN082"
     refnCZ: Povinně volitelné
     refnEN: choice
 - inf:
-    type: '0:27'
-    list: [PB029, PB112, PB138, PB007, "FF:PLIN068", "FF:PLIN069", "FF:PLIN081", "FF:PLIN086", PV056, PV061, PV173,
-           PV251, PV277]
+    type: "0:27"
+    list:
+    - PB029
+    - PB112
+    - PB138
+    - PB007
+    - "FF:PLIN068": {only_warning: true}
+    - "FF:PLIN069"
+    - "FF:PLIN081": {only_warning: true}
+    - "FF:PLIN086": {only_warning: true}
+    - PV056
+    - PV061
+    - PV173
+    - PV251
+    - PV277
     refnCZ: Povinně volitelné
     refnEN: choice
 

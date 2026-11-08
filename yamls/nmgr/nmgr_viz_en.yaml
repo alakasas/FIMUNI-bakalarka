@@ -96,7 +96,7 @@ grd:
 - PV067: {sem: 1}
 - PV083: {sem: 1}
 - PV085: {p: P, sem: 2}
-- PV251: {sem: 4}
+- PV251: {sem: 4, only_warning: true}
 - PV257: {sem: 2}
 - PV259: {p: P, sem: 1}
 - PV268: {p: P, sem: 3}

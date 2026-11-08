@@ -94,10 +94,18 @@ base:
     refnEN: Hardware Systems
 - chipprog:
     type: "0:4"
-    list: [PV179, PV248, PV249, PV197, PV264, PV248, PV288]
+    list:
+    - PV179
+    - PV248: {only_warning: true}
+    - PV249: {only_warning: true}
+    - PV197
+    - PV264
+    - PV248: {only_warning: true}
+    - PV288: {only_warning: true}
     nobase: true
     refnCZ: Programování
     refnEN: Programming
+    only_warning: true
 
 hw:
 - PB170: {p: P, sem: 1}
@@ -162,7 +170,18 @@ sec:
 - hwprog:
     type: "0:4"
     sem: 3
-    list: [PA164, PA165, PA228, PV179, PV197, PV248, PV249, PV260, PV275, PV284, PV288]
+    list:
+    - PA164
+    - PA165
+    - PA228
+    - PV179
+    - PV197
+    - PV248: {only_warning: true}
+    - PV249: {only_warning: true}
+    - PV260
+    - PV275: {only_warning: true}
+    - PV284
+    - PV288: {only_warning: true}
     refnCZ: Programování
     refnEN: Programming
 
@@ -182,11 +201,22 @@ net:
 - hwprog:
     type: "0:4"
     sem: 3
-    list: [PA164, PA165, PA228, PV179, PV197, PV248, PV249, PV260, PV275, PV284, PV288]
+    list:
+    - PA164
+    - PA165
+    - PA228
+    - PV179
+    - PV197
+    - PV248: {only_warning: true}
+    - PV249: {only_warning: true}
+    - PV260
+    - PV275: {only_warning: true}
+    - PV284
+    - PV288: {only_warning: true}
     refnCZ: Programování
     refnEN: Programming
-- PV233: {p: P, sem: 3}
-- PV234: {p: P, sem: 4}
+- PV233: {p: P, sem: 3, only_warning: true}
+- PV234: {p: P, sem: 4, only_warning: true}
 - PA190: {sem: 2, nobase: true}
 
 spec:

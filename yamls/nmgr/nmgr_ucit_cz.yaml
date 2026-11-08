@@ -58,13 +58,13 @@ base:
 - UA104: {p: P, sem: 2}
 - UA105: {p: P, sem: 3}
 - UA442: {sem: 2}
-- UA542: {sem: 3}
+- UA542: {sem: 3, only_warning: true}
 - UA642: {sem: 4}
 - SOBHA: {sem: "solo:4 major:4"}
 - SZMGR: {sem: 4}
 - "PřF:XS080": {p: Z, sem: 1}
 - "PřF:XS092": {sem: 1}
-- "PřF:XS093": {p: P, sem: 1}
+- "PřF:XS093": {p: P, sem: 1, only_warning: true}
 - "PřF:XS100": {sem: "solo:3 major:3"}
 - "PřF:XS130": {p: P, sem: "solo:2 major:2"}
 - "PřF:XS150": {p: Z, sem: 1}
@@ -73,7 +73,8 @@ base:
 - free:
     nobase: true
     type: "0:5"
-    list: [Předměty na FI s prefixem I nebo P.]
+    list:
+    - Předměty na FI s prefixem I nebo P.: {only_warning: true}
     refnCZ: Informatika
     refnEN: Informatics
     sem: "minor:4"
@@ -81,14 +82,14 @@ base:
 solo:
 - textCZ: Absolvovat povinné předměty programu.
   textEN: Pass all obligatory courses of the program.
-- UA742: {sem: 3}
+- UA742: {sem: 3, only_warning: true}
 - UA842: {sem: 4}
 - "PřF:XS020": {p: P, sem: 1}
 - "PřF:XS050": {p: P, sem: 1}
 - "PřF:XS060": {p: P, sem: 2}
 - "PřF:XS090": {sem: 2}
 - "PřF:XS220": {sem: 2}
-- PA159: {p: Z, sem: 1}
+- PA159: {p: Z, sem: 1, only_warning: true}
 - uci_choice:
     type: "1:0"
     list:
