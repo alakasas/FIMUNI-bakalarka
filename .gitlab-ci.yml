@@ -1,4 +1,6 @@
-image: python:3.12
+# oficialny obraz python z AWS ECR Public (zrkadlo Docker Hubu): anonymne stahovanie z Docker Hubu
+# zdielane runnery FI narazaju na limit ("429 Too Many Requests") a job zlyha este pred spustenim
+image: public.ecr.aws/docker/library/python:3.12
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
