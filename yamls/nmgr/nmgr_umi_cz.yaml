@@ -72,15 +72,15 @@ specializations: ["mal","dat","nlp"]
 base:
 - MA012: {p: P, sem: 1}
 - IV126: {p: Z, sem: 1}
-- PA234: {p: P, sem: 2}
+- PA234: {sem: 2}
 - PA152: {p: Z, sem: 2}
 - PV021: {p: Z, sem: "mal:1 dat:3 nlp:3"}
-- PV026: {p: Z, sem: 2}
 - PV056: {p: Z, sem: 2}
 - PV251: {p: Z, sem: 1}
 - SOBHA: {sem: 4}
 - SZMGR: {sem: 4}
 - SDIPR: {sem: "mal:3,4/10,10 dat:3,4/10,10 nlp:3,4/5,15", nobase: true}
+- PV211: {p: Z, sem: 2}
 
 mal:
 - IV111: {p: P, sem: 1}
@@ -88,12 +88,6 @@ mal:
 - PA163: {p: P, sem: 1}
 - PA228: {p: P, sem: 4}
 - PA230: {sem: 3}
-- suui-prof:
-    type: '3:0'
-    sem: "2,3,4/3,4,4"
-    list: [PV027, MA018, IA008, IA267, PA212, PA128, PV254, PA164, IA168]
-    refnCZ: Rozšiřující předměty specializace
-    refnEN: Advanced courses of specialization
 - mllab:
     type: '0:6'
     credits: 6
@@ -101,12 +95,35 @@ mal:
     list: [PA026, IV125, IV127, PV253, PV212]
     refnCZ: Projekty a Laboratoř
     refnEN: Projects and Laboratory
+- IA008: {sem: 2}
+- opt:
+    type: "1:0"
+    list: [PV027, MA018, "PřF:M7PNM1"]
+    credits: 5
+    refnCZ: Optimalizace a numerické výpočty
+    refnEN: Optimizations and Numeric Computing
+    sem: "2/0"
+- apl:
+    type: "1:0"
+    list: [IA267, PA212, PA128, PV026, PV254, PA164, IA168]
+    credits: 3
+    refnCZ: Aplikace strojového učení
+    refnEN: Applications of Machine Learning
+    sem: 4
+- opt:
+    type: "1:0"
+    list: [PV027, MA018, "PřF:M7PNM1"]
+    credits: 5
+    refnCZ: Optimalizace a numerické výpočty
+    refnEN: Optimizations and Numeric Computing
+    sem: 3
+    nobase: true
 
 dat:
 - MA018: {sem: 3}
 - PA017: {p: P, sem: 1}
-- PA128: {p: P, sem: 2}
-- PA195: {p: P, sem: 3}
+- PA128: {sem: 2}
+- PA195: {sem: 3}
 - PA200: {p: P, sem: 4}
 - PA212: {p: P, sem: 2}
 - PA220: {p: Z, sem: 1}
@@ -134,11 +151,19 @@ nlp:
 - PA164: {sem: 1}
 - PV061: {sem: 3}
 - nlpadv:
-    type: '3:0'
+    type: "2:0"
     sem: 3
-    list: [MA007, MA010, MA015, MV008, MA018, IA008, IV029]
+    list:
+    - MA007: {p: Z}
+    - MA010
+    - MA015
+    - MV008
+    - MA018
+    - IV029
+    - "PřF:M7130"
     refnCZ: Rozšiřující teoretické předměty
     refnEN: Advanced Theoretical Courses
+    credits: 8
 - nlpsem:
     type: '0:4'
     credits: 4
@@ -146,6 +171,7 @@ nlp:
     list: [PV173, PV277, PB106, PA107]
     refnCZ: Seminář nebo projekt
     refnEN: Seminar or Project
+- IA008: {sem: 2}
 
 spec:
   mal:
@@ -162,16 +188,15 @@ spec:
   dat:
     nameCZ: Zpracování a analýza rozsáhlých dat
     nameEN: Processing and Analysis of Large-scale Data
-    descCZ: Specializace Analýza a zpracování rozsáhlých dat propojuje datovou analytiku,
-      business intelligence a technologie pro práci s rozsáhlými a různorodými daty.
-      Důraz klade na získávání, interpretaci a komunikaci poznatků využitelných pro
-      rozhodování v technickém, analytickém i manažerském kontextu.
+    descCZ: Specializace Analýza a zpracování rozsáhlých dat se zaměřuje na datové
+      vědy, které vytvářejí hodnotu z obrovských datových toků tím, že sbírají, prozkoumávají,
+      interpretují a prezentují data z různých hledisek za účelem datové analytiky,
+      tzv. business intelligence.
     recoCZ: ''
-    descEN: The specialization in Analysis and Processing of Large-Scale Data combines
-      data analytics, business intelligence, and technologies for working with large
-      and diverse datasets. It emphasizes the acquisition, interpretation, and communication
-      of insights applicable to decision-making in technical, analytical, and managerial
-      contexts.
+    descEN: Processing and analysis of large-scale data specialization focuses on
+      data science, which creates value from big data by collecting, exploring, interpreting,
+      and presenting data from different viewpoints with the goal of so called business
+      intelligence.
     recoEN: ''
   nlp:
     nameCZ: Zpracování přirozeného jazyka

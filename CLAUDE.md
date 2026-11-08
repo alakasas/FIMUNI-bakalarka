@@ -24,7 +24,9 @@ python tests/run_tests.py -v   # + vypis jednotlivych rozdielov
 python tests/test_jsons.py     # len porovnanie, bez generovania
 python tests/test_yaml_to_json.py   # generator vs. nezavisla implementacia pravidiel (presna zhoda)
 python tests/test_ulozenie.py [pocet] [seed]   # nahodne upravy ako v editore -> ulozenie -> katalog
+python tests/test_only_warning.py   # only_warning: kontroly, katalog, editor, skripty CI na kopii projektu
 python tests/test_editor_gui.py [filter] [-nPOCET -sSEED]   # klikanie v editore (AppTest), kopia projektu
+python tests/test_streamlit_ci.py [pocet] [seed]   # chyby v aplikacii (editor, Kontrola) == chyby, na ktorych zlyha CI
 ```
 
 Závislosti sú v `requirements.txt` (**PyYAML**, **streamlit**, **pandas**) —
@@ -89,6 +91,7 @@ base:
 | `credits:`, `completion:` | idú do katalógu pod tým istým názvom |
 | `nazevCZ:`, `nazevEN:` | len pri zástupných kódoch (`*:CORE*`, `FSpS:p9*`) |
 | `nobase: true` | položka sa **nezapíše do zoznamu `base`**, všetko ostatné platí |
+| `only_warning: true` | chyby položky sa len vypíšu ako upozornenie, nezhodia pipeline; do katalógu nejde (predmet a voľba) |
 
 **Predmet vs. voľba.** Oboje je mapa s jediným kľúčom. Voľbou je položka, ktorej hodnota
 má niektorý z kľúčov `list`, `type`, `refnCZ`, `refnEN`, `add_to_kontrolni_sablona`
@@ -149,7 +152,7 @@ premenovanie, pridanie a zmazanie. Premenovanie zmení kľúč bloku aj v `spec:
 zoznamy, `focs:` a predpony v `sem: "dev:2 ops:1"`; zmazanie odstráni aj tieto predpony. Poradie položiek sa mení prepísaním pozície (stĺpec `#` v tabuľke predmetov, číslo `#` pri voľbe/texte/odkaze; jedno číslovanie pre celý zoznam bloku, resp. zoznam voľby) — `presun()` v `editor_predmety.py`. Zmenená položka sa v súbore prepíše celá. Ukladanie **neprepisuje celý
 súbor** — v pôvodnom texte nahradí iba zmenené položky zoznamov (komentáre a zalomenie
 ostanú), výsledok overí `safe_load == upravený program`. Kontroly pri ukladaní sú v
-`functions/kontroly.py` (tie isté volá CI): najprv štruktúra (aj `kontrola_volieb` a `kontrola_specializacii` — každá špecializácia zo zoznamu a z `focs:` má popis v `spec:`, `focs:` netvoria kruh), potom obsah (existencia a vypísanosť predmetov — XML obsahuje len predmety vypísané v obdobiach zo šablóny a `semester` je najnovšie z nich (`jaro 2027`); `nevypisuje_sa` chce každý semester → najnovšie obdobie, raz ročne alebo neuvedené → posledné 2, raz za dva roky → posledné 4; `kontrola_rozvrhu` — položka „len do rozvrhu“, v YAMLe `nobase: true`, musí mať `sem`, okrem voľby, na ktorú odkazuje iná voľba; v editore sa `nobase` ukazuje ako „len do rozvrhu“ — a `kontrola_semestrov` — `sem` predmetu musí sedieť s `pravidelnost`/`semester` z XML: raz za rok (aj neuvedená pravidelnosť) = nepárny semester v podzim, párny v jaro); chyby vzniknuté úpravou sa
+`functions/kontroly.py` (tie isté volá CI): najprv štruktúra (aj `kontrola_volieb` a `kontrola_specializacii` — každá špecializácia zo zoznamu a z `focs:` má popis v `spec:`, `focs:` netvoria kruh), potom obsah (existencia a vypísanosť predmetov — XML obsahuje len predmety vypísané v obdobiach zo šablóny a `semester` je najnovšie z nich (`jaro 2027`); `nevypisuje_sa` chce každý semester → najnovšie obdobie, raz ročne alebo neuvedené → posledné 2, raz za dva roky → posledné 4; pravidelnosť `naposledy` alebo `již není vypisováno` je chyba vždy — predmet sa už ďalej vypisovať nebude (a editor ho nepúšťa ani do výberu „Pridať predmet“); `kontrola_rozvrhu` — položka „len do rozvrhu“, v YAMLe `nobase: true`, musí mať `sem`, okrem voľby, na ktorú odkazuje iná voľba; v editore sa `nobase` ukazuje ako „len do rozvrhu“ — a `kontrola_semestrov` — `sem` predmetu musí sedieť s `pravidelnost`/`semester` z XML: raz za rok (aj neuvedená pravidelnosť) = nepárny semester v podzim, párny v jaro; `kontrola_ukoncenia` — zadané `completion` musí byť jedno z `vsechna_ukonceni` v XML, napr. `zk k z`; editor obe ukazuje aj červeno pod tabuľkou predmetov v zozname „Nesedí s XML“, spolu s neexistujúcim / nevypisovaným predmetom). Editor chyby ukazuje **priebežne**, nie až pri uložení: panel hore vypíše chyby aktuálneho, aj neuloženého stavu (`_aktualne_zistenia` — text sa tvorí zo slovníka, chyby samotného textu ukáže až uloženie). Pri uložení sa chyby vzniknuté úpravou
 vypisujú oddelene od tých, čo v súbore boli už predtým, no obe skupiny zastavia uloženie
 a človek potvrdí „Uložiť aj tak“. **Chyby štruktúry uloženie zastavia úplne** (tlačidlo
 „Uložiť aj tak“ sa neukáže) — z takého YAMLu sa nedá vygenerovať katalóg, alebo by v ňom
@@ -162,12 +165,25 @@ do ostatných, `sem` a `nobase` ostanú pri každej kópii vlastné. Zmazanie ri
 nechá ostatné predmety na ich miestach (`zloz_blok`); blok, ktorý v súbore nebol, po zmazaní
 poslednej položky zmizne.
 
-Záložka „Kontrola“ (`functions/zalozka_kontrola.py`) spustí tie isté kontroly nad vybranými YAMLmi a navyše `kontrola_upozorneni` (zadané `credits`/`completion` iné než doporučené v XML; editor ich nekontroluje). Každé hlásenie je `Zistenie` — `str` s atribútom `druh` (kľúče v `DRUHY_STRUKTURY`, `DRUHY_OBSAHU`, `DRUHY_UPOZORNENI` v `kontroly.py`); checkboxy v záložke filtrujú výpis podľa druhu, chyby sú predvolene zapnuté, upozornenia vypnuté. Nové hlásenie v kontrolách treba vytvoriť ako `Zistenie(text, druh)`, inak sa v záložke neukáže.
+Záložka „Kontrola“ (`functions/zalozka_kontrola.py`) spustí tie isté kontroly nad vybranými YAMLmi a navyše `kontrola_upozorneni` (zadané `credits`/`completion` iné než doporučené v XML — neponúkané ukončenie je chyba `ukoncenie`, nie upozornenie; editor ich nekontroluje). Každé hlásenie je `Zistenie` — `str` s atribútom `druh` (kľúče v `DRUHY_STRUKTURY`, `DRUHY_OBSAHU`, `DRUHY_UPOZORNENI` v `kontroly.py`); checkboxy v záložke filtrujú výpis podľa druhu, chyby sú predvolene zapnuté, upozornenia vypnuté. Nové hlásenie v kontrolách treba vytvoriť ako `Zistenie(text, druh)`, inak sa v záložke neukáže.
+
+Tlačidlá **„Označiť chyby ako only warning“** a **„Zrušiť všetky only warning“** v záložke Kontrola
+(`functions/oznacenie.py`) pracujú nad vybranými súbormi (nič nevybrané = všetky). Označenie pridá
+`only_warning: true` položke každej chyby, ktorej druh je zapnutý v „Čo kontrolovať“ (upozornenia nie sú chyby,
+tie nie); opakuje sa, kým pribúdajú — po označení chýb štruktúry sa prvýkrat skontroluje obsah. Zrušenie odstráni
+`only_warning` zo všetkých predmetov a volieb (predmet bez ďalších údajov sa vráti na holý kód). Oboje najprv ukáže
+návrh s diffom, zapisuje sa až po potvrdení cez `uprav_text` (ako editor — dotknutá položka sa prepíše celá) a súbor
+zmenený medzitým na disku sa preskočí. Ktorú položku označiť, vie hlásenie samo: `Zistenie.polozka` je cesta
+`(blok, i)` alebo `(blok, i, j, …)` do zoznamu voľby; text a odkaz vo voľbe označia voľbu, text a odkaz priamo v bloku
+a chyby celého programu majú `None` (`_oznacitelna` v `kontroly.py`). Nové hlásenie o položke má dostať aj štvrtý
+argument `Zistenie(text, druh, only_warning, polozka)`, inak ho tlačidlo neoznačí.
 
 Záložka „Vytvor nový“ (`functions/zalozka_novy.py`) vezme šablónu zo `sablony_yaml/`, nechá zadať
-priečinok a názov súboru a vytvorí jej kópiu; potom prepne do Editora YAML s týmto súborom. Šablóny kontroluje CI (`pipeline_tests/viable_sablony.py`, job `yaml-templates-check`).
+priečinok a názov súboru a vytvorí jej kópiu; potom prepne do Editora YAML s týmto súborom. Názov, ktorý už je v inom priečinku `yamls/`, odmietne — katalóg sa volá podľa názvu súboru a CONVERT by jeden prepísal druhým. Šablóny kontroluje CI (`pipeline_tests/viable_sablony.py`, job `yaml-templates-check`).
 
-**CI** (`.gitlab-ci.yml`) má dve stage. `validate` = čo rozbije funkcionalitu: štruktúra YAMLov (`viable_yaml.py` → `kontrola_struktury`), šablóny, XML; keď zlyhá, `content` sa nespustí. `content` = job `content-check` cez `parallel: matrix`, jeden pre každý kľúč `DRUHY_OBSAHU` (`pipeline_tests/obsah.py <druh>`); každý prejde všetky YAMLy a vypíše všetky nálezy naraz. Nový druh obsahu treba pridať aj do matice. Upozornenia (`DRUHY_UPOZORNENI`) v CI nie sú.
+**`only_warning`** (v editore checkbox „only warning“ pri predmete aj voľbe) je pre problémy, ktoré v programe majú zostať. `Zistenie` s `only_warning` vracajú `only_warning_struktury` / `only_warning_obsahu` namiesto `kontrola_struktury` / `kontrola_obsahu`, takže nezhodí CI ani nezastaví uloženie; CI ho vypíše ako `WARNING`, v aplikácii je to upozornenie: editor ho ukáže priebežne v paneli aj v dialógu pri uložení, oranžovo v zozname „Nesedí s XML“ pod tabuľkou, a záložka Kontrola v skupine Upozornenia (vlastný checkbox, predvolene zapnutý). Pri voľbe platí aj pre predmety a odkazy v jej zozname a pri rovnomenných voľbách stačí na jednej kópii (`volba_obsah`), inak je to pre každý výskyt zvlášť, ako `sem`. **Neplatí, keď spadne generátor** (`sem: 7`): katalóg by nevznikol, súbor teda neprejde. Neoznačiteľné zostávajú chyby celého programu (`type_programu`, `spec_popis`, `focs_kruh`, neplatný YAML) a odkaz priamo v bloku. Nové hlásenie o položke má dostať tretí argument `Zistenie(text, druh, only_warning)`, inak ho checkbox neovplyvní.
+
+**CI** (`.gitlab-ci.yml`) má dve stage. `validate` = čo rozbije funkcionalitu: štruktúra YAMLov (`viable_yaml.py` → `kontrola_struktury`, plus `kontrola_nazvov` — rovnaký názov súboru v inom priečinku, ktorý odmieta „Vytvor nový“, a zhoda matice `content-check` s `DRUHY_OBSAHU`), šablóny, XML; keď zlyhá, `content` sa nespustí. `content` = job `content-check` cez `parallel: matrix`, jeden pre každý kľúč `DRUHY_OBSAHU` (`pipeline_tests/obsah.py <druh>`); každý prejde všetky YAMLy a vypíše všetky nálezy naraz. Nový druh obsahu treba pridať aj do matice (inak zlyhá `viable_yaml.py`). **Čo aplikácia hlási ako chybu, musí zhodiť pipeline** — editor aj záložka Kontrola volajú tie isté funkcie z `kontroly.py`; overuje to `test_streamlit_ci.py`. Novú kontrolu preto nepíš len do GUI. Upozornenia (`DRUHY_UPOZORNENI`) v CI nie sú.
 
 ## Testy
 
@@ -178,6 +194,7 @@ priečinok a názov súboru a vytvorí jej kópiu; potom prepne do Editora YAML 
   overí, že `uprav_text` zapíše presne upravený program, nezmenené kľúče ostanú bajt po bajte
   a ak kontrola zmenu pustí, katalóg = `ocakavany_katalog`. Plus `test_zle_hodnoty`: zlé `sem`,
   `type`, `credits`, `p` musí kontrola zastaviť.
+- `test_only_warning.py` — `only_warning` v kontrolách a funkciách editora, v katalógu (nesmie ho zmeniť), hromadné označenie / zrušenie (`test_hromadne`) a skripty CI na kópii projektu; na skutočných YAMLoch s označeným všetkým musia prejsť všetky joby.
 - `test_editor_gui.py` — Streamlit `AppTest` na kópii projektu (yamls/ sa nemenia): pevné
   scenáre a `s_nahodne` (náhodné kombinácie akcií). Po každej akcii porovná stav editora
   s programom, ktorý si test upraví sám priamo v slovníku; po uložení súbor, zmenené riadky
@@ -191,37 +208,40 @@ uzlom nezáleží** — zoznamy sa porovnávajú ako multimnožiny (vrátane ná
 
 ## Stav a známe odchýlky
 
-`python tests/run_tests.py` je zdroj pravdy. Aktuálne **30 rozdielov v katalógoch**
-(7 zo 16 programov sedí presne). Generátor sedí na všetkých YAMLoch s `test_yaml_to_json.py`,
-rozdiely voči referenciám sú teda v obsahu YAMLov.
-
-**13 rozdielov pribudlo úpravami YAMLov** (commity `95e2169`, `9b85adf`, `118067b`) — obsahové
-rozhodnutia, nie chyby generátora:
+`python tests/run_tests.py` je zdroj pravdy. Referencie v `jsons/` sú **tohtoročné šablóny**
+(nahradené 2026-11-08; minuloročné sú v git histórii). YAMLy sa podľa nich prepísali tak, aby
+generátor vyrobil čo najpresnejšie to isté — aktuálne **6 rozdielov**, všetky **akceptované**
+(nie je ich čo opravovať v YAMLe):
 
 | program | × | čo to je |
 |---|---|---|
-| `bc_inf` | 5 | `PB154` v semestri 3 (referencia 1), `PV080` pridaný do `minor` |
-| `bc_prog` | 3 | `IB000` má `credits: 4, completion: z`; `lowprog` má v zozname `{choice: highprog}` |
-| `nmgr_rsss` | 1 | `SDIPR` stratil `nobase: true` (v `9b85adf`), je teda v `base` — **pravdepodobne omyl**, všade inde `nobase` má |
-| `nmgr_swing` | 4 | `progdev` má zakomentovaný `sem`, namiesto neho `IA014: {sem: 1}`, `IB016: {sem: 2}` |
+| `bc_ucit`, `nmgr_ucit` | 1+1 | `plan` pre `major`, ktorý `variants` neuvádza |
+| `nmgr_tei` | 1 | `plan` pre `alg`, ktorá nie je v `specializations` |
+| `nmgr_pskb_en` | 1 | `plan` pre `net`, ktorá nie je v `specializations` |
+| `nmgr_bio`, `nmgr_plin` | 1+1 | chybu má **referencia** (`type: bc`), YAML má správne `nmgr` |
 
-**Pôvodných 17 rozdielov nie je naša chyba:**
+**Plán pre špecializáciu mimo zoznamu sa vedome negeneruje** — generátor dáva `plan` len
+špecializáciám zo zoznamu (`focs`/`variants`/`specializations`) a tak to ostane.
 
-| program | × | čo to je |
-|---|---|---|
-| `bc_kyber` | 4 | `credits: 0` pri voľbe `voluntary` v pláne; vedomé rozhodnutie, referencia nuly nemá |
-| `bc_ucit` | 2 | `spec/major` je v YAMLe zakomentovaná, `uci_choice` s ňou |
-| `nmgr_bio` | 1 | chybu má **referenčný JSON** (`type: bc`), YAML má správne `nmgr` |
-| `nmgr_pskb` | 1 | `choices/chipprog-unused` — mŕtva voľba v referencii |
-| `nmgr_rsss` | 1 | `note_status` — poznámka autora katalógu |
-| `nmgr_tei` | 6 | `todo-profile?`, `todo-profile-je-ve-statnicich`, `choices/gra`, `spec/alg` |
-| `nmgr_ucit` | 2 | `add_to_kontrolni_sablona` (šablónový údaj v katalógu) a `plan` pre `major`, ktorý `variants` neuvádza |
+**Anglické verzie programov sú samostatné YAMLy** (`yamls/nmgr/nmgr_{pskb,rsss,umi,viz}_en.yaml`,
+vznikli kópiou českej verzie). Sú to tie isté programy s `lang: EN` a s podmnožinou obsahu (bez
+predmetov vyučovaných len česky, `pskb_en` bez špecializácie `net` v zozname; `viz_en` sa líši len
+v `lang`). Zmenu, ktorá platí pre obe verzie, treba urobiť v oboch súboroch. `nameCZ` majú rovnaký
+ako česká verzia — hľadanie predmetu preto k programu s `lang` iným než `CZ` pripíše jazyk.
+
+Prepisom podľa nových referencií sa vrátili aj minuloročné obsahové rozhodnutia, ktoré
+referencia nemá (`PB154` v `bc_inf` znova v 1. semestri, `PV080` už nie je v `minor`, `IB000`
+v `bc_prog` bez `credits`/`completion`, `SDIPR` v `nmgr_rsss` znova `nobase`, `voluntary`
+v `bc_kyber` v pláne bez `credits: 0`).
+
+Nové referencie obsahujú predmety, ktoré `subjects/prezentator.xml` nepozná (napr. PV248,
+PV249, PV288 v piatich programoch) a mŕtve voľby (`chipprog`, `ekon`, `progsw`, `gra`,
+`connect` — sú v `choices`, nič ich nepoužíva); joby `content-check` preto padajú, kým sa
+XML neaktualizuje alebo sa nálezy neoznačia ako `only_warning`.
 
 Referenčné katalógy obsahujú aj preklepy, ktoré generátor vedome reprodukuje, lebo sú
 v referencii (`Programing`, `Quality assuarance` v `jsons/nmgr_swing_cz.json`,
 `Volba Semináře` oproti podobe `Volba semináře` v CSV exportoch).
-
-**Anglická vetva neexistuje** — v `yamls/` sú len `*_cz.yaml`.
 
 ## Čo zostalo po CSV šablónach
 
@@ -261,5 +281,12 @@ Z YAMLov boli zahodené údaje, ktoré čítali len CSV generátory: `ukonceni:`
   Výber „Pridať predmet“ (~1 MB možností) má kľúč **bez verzie bloku** (`kl_vyberu` v `edituj_zoznam`):
   Streamlit nezmenený prvok znova neposiela, s novým kľúčom by ho pri každom pridaní voľby či textu
   poslal a prehliadač vykreslil za každý zoznam v bloku (zamrznutie na ~2 s).
+- `_slovniky()` (XML predmetov) je `st.cache_resource` — všetci volajúci dostanú **ten istý** objekt,
+  nič doň nesmie zapisovať. (`cache_data` by pri každom volaní, teda za každý otvorený blok, kopírovala ~2,6 MB.)
+- Hľadanie predmetu (`find_subject` / `_najdi_v_subore` v `main.py`) chytá výnimku pri každom súbore zvlášť —
+  rozpracovaný YAML zo šablóny (prázdne `base:`) predtým zhodil hľadanie vo všetkých programoch.
+- V scenároch `test_editor_gui.py` neimportuj `functions` priamo: AppTest nechá v `sys.modules` moduly z kópie
+  projektu, ktorú predošlý scenár zmazal (`FileNotFoundError` na `subjects/prezentator.xml` len v celom behu).
+  Výsledky ber z aplikácie (napr. `session_state["kontrola_vysledky"]`).
 - Výstup obsahuje češtinu; skripty v `tests/` si preto nastavujú
   `sys.stdout.reconfigure(encoding="utf-8")`. Pri vlastných skriptoch na to mysli tiež.

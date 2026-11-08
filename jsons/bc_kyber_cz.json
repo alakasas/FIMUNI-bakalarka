@@ -19,32 +19,32 @@
     "base":[
 	{"code":"FSS:BSSb1203","profile":"Z"},
 	{"code":"FSS:BSSb1103","profile":"Z"},
-	{"code":"PrF:BVV14K"},
 	{"code":"PrF:BI201K"},
-	{"code":"PrF:BI301K","profile":"P"},
+	{"code":"PrF:BI301K"},
 	{"code":"PrF:BVV03K","profile":"Z"},
-	{"code":"PV080","profile":"Z"},
-	{"code":"PV017","profile":"P"},
-	{"code":"PB177","profile":"P"},
-	{"code":"PV210","profile":"P"},
-	{"code":"PV157","profile":"P"},
-	{"choice":"profil"},
+	{"code":"PrF:BVV14K"},
 	{"code":"IB000"},
 	{"code":"IB002", "completion":"k", "credits":5},
 	{"code":"IB110"},
-	{"code":"IB111"},
+	{"code":"IB111","profile":"Z"},
 	{"code":"PB007","profile":"P"},
 	{"code":"PB015"},
 	{"code":"PB111"},
 	{"code":"PB112", "completion":"z", "credits":3},
 	{"code":"PB151","profile":"Z"},
 	{"code":"PB152","profile":"Z"},
+	{"code":"PB152cv","profile":"P"},
 	{"code":"PB156","profile":"Z"},
 	{"code":"PB156cv","profile":"P"},
 	{"code":"PB168","profile":"Z"},
+	{"code":"PB177","profile":"P"},
 	{"code":"PV004","profile":"P"},
+	{"code":"PV017","profile":"P"},
 	{"code":"PV028","profile":"P"},
+	{"code":"PV080","profile":"Z"},
+	{"code":"PV157","profile":"P"},
 	{"code":"PV175","profile":"P"},
+	{"code":"PV210","profile":"P"},
 	{"choice":"styl"},
 	{"code":"VB001"},
 	{"code":"SB200Reg"},
@@ -66,9 +66,9 @@
 	},
 	"styl":{
 	    "type":"1:0",
-	    "list":["VB000","VB000Eng"],
+	    "list":["VB000","VB000Eng","PB029"],
 	    "refnCZ":"Sazba a akademické psaní",
-	    "refnEN":"Typesetting and Academic writing"
+	    "refnEN":"Typesetting and academic writing"
 	},
 	"tv":{
 	    "type":"0:2",
@@ -78,20 +78,14 @@
                       "credits":1 }
 		   ],
 	    "refnCZ":"Tělesná výchova",
-	    "refnEN":"Physical Education"
-	},
-	"profil":{
-	    "type":"1:0",
-	    "list":["PV302", "PV280", "PV297", "PA211", "PV301", "PV300"],
-	    "refnCZ":"Profilace",
-	    "refnEN":"Focus Area"
+	    "refnEN":"Physical education"
 	},
 	"voluntary":{
 	    "type":"0:0",
 	    "credits":0,
-	    "list":["FSS:BSSb1152","PrF:MVV57911K","PA232","PV285","IV130","MB141","PB161"],
+	    "list":["FSS:BSSb1152","PrF:MVV57911K","PA211","PV280","PV285","PV300","IV130","MB141","PB161"],
 	    "refnCZ":"Relevantní nepovinné kurzy",
-	    "refnEN":"Relevant Voluntary Courses"
+	    "refnEN":"Relevant voluntary courses"
 	}
     },
 
@@ -106,10 +100,10 @@
 		  "plan":{
 		    "1":[{"code":"FSS:BSSb1203"},{"code":"IB000"},{"code":"IB111"},{"code":"PB151"},{"code":"PB168"},{"code":"VB035"},{"choice":"tv","credits":1}],
 		    "2":[{"code":"IB002"},{"code":"PB111"},{"code":"PB112"},{"code":"PB152"},{"code":"PB156"},{"code":"PB156cv"},{"code":"PV004"},{"code":"PV080"},{"code":"VB036"}],
-		    "3":[{"code":"PrF:BVV14K"},{"code":"PB177"},{"code":"PV017"},{"code":"PV175"},{"code":"PV210"},{"code":"VB001"},{"code":"PB007"}],
-		    "4":[{"code":"FSS:BSSb1103"},{"code":"IB110"},{"code":"PB015"},{"code":"PrF:BI201K"},{"code":"SB200Reg"},{"choice":"profil"},{"choice":"tv","credits":1}],
-		    "5":[{"code":"PrF:BI301K"},{"code":"PV028"},{"code":"PV157"},{"code":"SB200","credits":14},{"code":"SBAPR","credits":2},{"choice":"styl"},{"choice":"voluntary"}],
-	      	    "6":[{"code":"PrF:BVV03K"},{"code":"SB200","credits":6},{"code":"SBAPR","credits":8},{"code":"SOBHA"},{"code":"SZB"},{"choice":"voluntary"}]
+		    "3":[{"code":"PrF:BVV14K"},{"code":"PB152cv"},{"code":"PB177"},{"code":"PV017"},{"code":"PV175"},{"code":"PV210"},{"code":"VB001"},{"code":"PB007"}],
+		    "4":[{"code":"FSS:BSSb1103"},{"code":"IB110"},{"code":"PB015"},{"code":"PrF:BI201K"},{"code":"SB200Reg"},{"choice":"tv","credits":1}],
+		    "5":[{"code":"PrF:BI301K"},{"code":"PV028"},{"code":"PV157"},{"code":"SB200"},{"code":"SBAPR","credits":2},{"choice":"voluntary"}],
+	      	    "6":[{"code":"PrF:BVV03K"},{"code":"VB000"},{"code":"SBAPR","credits":8},{"code":"SOBHA"},{"code":"SZB"},{"choice":"voluntary"}]
 		}
 	      }
     }

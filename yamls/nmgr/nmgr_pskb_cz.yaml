@@ -1,7 +1,7 @@
 ---
 nameCZ: Počítačové systémy, komunikace a bezpečnost
 nameEN: Computer Systems, Communication and Security
-trace_status: draft - add plan for Cagliari
+trace_status: ready
 type: nmgr
 garantuco: '344'
 garant: prof. RNDr. Václav Matyáš, M.Sc., Ph.D.
@@ -22,7 +22,7 @@ gradCZ: 'Absolvent programu bude připraven na navrhování a zajištění provo
   a při využívání IT pro činnost organizací. Absolventi specializace Informační bezpečnost
   najdou uplatnění ve společnostech vyvíjejících či dodávajících systémy zohledňující
   bezpečnostní požadavky, ale i při pokročilé správě a provozu takových systémů, mj.
-  v pozicích: Vývojář bezpečnostního softwaru nebo hardwaru; Analytik bezpečnosti
+  v pozicích: Vývojář bezpečnostního softwaru nebo hardwaru; Analytik bezpečnosti
   a zranitelnosti systémů; Specialista na testování a hodnocení bezpečnosti systémů
   či Specialista pro reakce na bezpečnostní incidenty. Absolvent specializace Počítačové
   sítě a komunikace bude schopen působit mj. jako Síťový analytik; Síťový inženýr;
@@ -52,28 +52,42 @@ gradEN: Program graduate will be prepared to design and maintain operations of s
 reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC, TXT_SPECCHOICE]
 specializations: ["hw","sw","sec","net"]
 base:
-- IA174: {p: Z, sem: "hw:3 sw:3 sec:1 net:3"}
-- PA191: {p: P, sem: 1}
-- PV079: {p: P, sem: "hw:3 net:3 sec:1 sw:3"}
+- IA174: {sem: "hw:3 sw:3 sec:1 net:3"}
+- PA191: {p: Z, sem: 1}
+- PV079: {p: Z, sem: "hw:3 net:3 sec:1 sw:3"}
 - MV013: {sem: 2, nobase: true}
 - SOBHA: {sem: 4}
 - SZMGR: {sem: 4}
 - SDIPR: {sem: "hw:3,4/5,15 sw:3,4/10,10 net:3,4/5,15 sec:3,4/5,15", nobase: true}
 - stat:
-    type: '1:0'
-    list: [MV013: {p: Z}, MA012: {p: Z}]
+    type: "1:0"
+    list: [MV013, MA012]
     refnCZ: Statistika
     refnEN: Statistics
 - mat:
-    type: '2:0'
+    type: "2:0"
     sem: "sw:1,1/5,5 net:1,1/5,5 sec:3/5"
-    list: [IV111: {p: P}, MA007, MA010: {p: P}, MA015, MA018, MA026]
+    list:
+    - IV111: {p: P}
+    - MA007: {p: P}
+    - MA010: {p: P}
+    - MA015
+    - MA018: {p: P}
+    - MA026
     refnCZ: Matematika
     refnEN: Math
 - inf:
-    type: '1:0'
+    type: "1:0"
     sem: "hw:1 net:1"
-    list: [IA008, IA066, IA101, IA159, IA169, IA267, IV003, PV021]
+    list:
+    - IA008
+    - IA066
+    - IA101: {p: Z}
+    - IA159
+    - IA169: {p: Z}
+    - IA267
+    - IV003
+    - PV021
     refnCZ: Teorie Informatiky
     refnEN: Theory of Informatics
 - hws:
@@ -82,13 +96,19 @@ base:
     list: [PA192, PV198, PV286]
     refnCZ: Hardwarové systémy
     refnEN: Hardware Systems
+- chipprog:
+    type: "0:4"
+    list: [PV179, PV248, PV249, PV197, PV264, PV248, PV288]
+    nobase: true
+    refnCZ: Programování
+    refnEN: Programming
 
 hw:
 - PB170: {p: P, sem: 1}
 - PB171: {p: P, sem: 2}
 - PA121: {sem: 4}
 - PA122: {sem: 3}
-- PA174: {p: P, sem: 1}
+- PA174: {sem: 1}
 - PA176: {p: P, sem: 2}
 - PV200: {sem: 1}
 - PA221: {sem: 2}
@@ -130,9 +150,9 @@ sw:
 sec:
 - PV181: {p: P, sem: 1}
 - PV204: {p: P, sem: 2}
-- PA197: {sem: 2}
+- PA197: {p: Z, sem: 2}
 - PA193: {p: P, sem: 2}
-- PV286: {p: Z, sem: 2}
+- PV286: {sem: 2}
 - PA018: {p: Z, sem: 3}
 - PA168: {p: Z, sem: 4}
 - IV111: {sem: 1, nobase: true}
@@ -144,9 +164,9 @@ sec:
     refnCZ: Bezpečnost
     refnEN: Security
 - hwprog:
-    type: '0:4'
+    type: "0:4"
     sem: 3
-    list: [PA164, PA165, PA228, PV179, PV197, PV260]
+    list: [PA164, PA165, PA228, PV179, PV197, PV248, PV249, PV260, PV275, PV284, PV288]
     refnCZ: Programování
     refnEN: Programming
 
@@ -157,26 +177,21 @@ net:
 - PA197: {sem: 2}
 - PV169: {p: P, sem: 1}
 - PV188: {p: Z, sem: 3}
-- PV284: {p: P, sem: 3}
-- PV301: {p: P, sem: 3}
 - compinfra:
     type: '1:0'
     sem: 4
     list: [PA039, PA234]
     refnCZ: Výpočetní infrastruktury
     refnEN: Computational Infrastructures
-- netchoice:
-    type: '1:0'
-    sem: 4
-    list: [PV285, PA232, PV280]
-    refnCZ: Bezpečnost pro sítě
-    refnEN: Security for networks
 - hwprog:
-    type: '0:4'
+    type: "0:4"
     sem: 3
-    list: [PA164, PA165, PA228, PV179, PV197, PV260]
+    list: [PA164, PA165, PA228, PV179, PV197, PV248, PV249, PV260, PV275, PV284, PV288]
     refnCZ: Programování
     refnEN: Programming
+- PV233: {p: P, sem: 3}
+- PV234: {p: P, sem: 4}
+- PA190: {sem: 2, nobase: true}
 
 spec:
   hw:

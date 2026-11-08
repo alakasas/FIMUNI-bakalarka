@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.10.7)  16 OCT 2026 00:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.10.7)  6 NOV 2026 23:35
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -1312,8 +1312,8 @@ Package biblatex Info: ... and expl3
  (/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty
 Package: blx-case-expl3 2023/03/05 v3.19 expl3 case changing code for biblatex
 )))
-Package hyperref Info: Option `unicode' set `true' on input line 98.
-Package hyperref Info: Option `unicode' set `true' on input line 98.
+Package hyperref Info: Option `unicode' set `true' on input line 107.
+Package hyperref Info: Option `unicode' set `true' on input line 107.
  (/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 ) (/usr/share/texlive/texmf-dist/tex/generic/stringenc/se-pdfdoc.def
@@ -1324,26 +1324,26 @@ Package csquotes Info: ... found 'babel' package.
  (./fi-pdflatex.aux)
 \openout1 = `fi-pdflatex.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 98.
-LaTeX Font Info:    ... okay on input line 98.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 98.
-LaTeX Font Info:    ... okay on input line 98.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 98.
-LaTeX Font Info:    ... okay on input line 98.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 98.
-LaTeX Font Info:    ... okay on input line 98.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 98.
-LaTeX Font Info:    ... okay on input line 98.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 98.
-LaTeX Font Info:    ... okay on input line 98.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 98.
-LaTeX Font Info:    ... okay on input line 98.
-LaTeX Font Info:    Checking defaults for T2A/cmr/m/n on input line 98.
-LaTeX Font Info:    ... okay on input line 98.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 98.
-LaTeX Font Info:    ... okay on input line 98.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 98.
-LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for T2A/cmr/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 107.
+LaTeX Font Info:    ... okay on input line 107.
  (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count498
@@ -1376,22 +1376,22 @@ Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 )
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
-LaTeX Info: Redefining \microtypecontext on input line 98.
+LaTeX Info: Redefining \microtypecontext on input line 107.
 
 
-Package microtype Warning: Unable to apply patch `item' on input line 98.
+Package microtype Warning: Unable to apply patch `item' on input line 107.
 
-Package microtype Info: Applying patch `toc' on input line 98.
-Package microtype Info: Applying patch `eqnum' on input line 98.
-Package microtype Info: Applying patch `footnote' on input line 98.
-Package microtype Info: Applying patch `verbatim' on input line 98.
+Package microtype Info: Applying patch `toc' on input line 107.
+Package microtype Info: Applying patch `eqnum' on input line 107.
+Package microtype Info: Applying patch `footnote' on input line 107.
+Package microtype Info: Applying patch `verbatim' on input line 107.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 98.
+LaTeX Info: Redefining \showhyphens on input line 107.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -1399,7 +1399,7 @@ Package microtype Info: Redefining babel's language switching commands.
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-ppl.cfg
 File: mt-ppl.cfg 2005/11/16 v1.6 microtype config. file: Palatino (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 98.
+Package hyperref Info: Link coloring OFF on input line 107.
  (./fi-pdflatex.out) (./fi-pdflatex.out)
 \@outlinefile=\write8
 \openout8 = `fi-pdflatex.out'.
@@ -1468,74 +1468,113 @@ Package biblatex Info: Automatic encoding selection.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'fi-pdflatex.bbl' found.
  (./fi-pdflatex.bbl)
-Package biblatex Info: Reference section=0 on input line 98.
-Package biblatex Info: Reference segment=0 on input line 98.
+Package biblatex Info: Reference section=0 on input line 107.
+Package biblatex Info: Reference segment=0 on input line 107.
 \@logowidth=\skip104
 \@logoheight=\skip105
-<fithesis/logo/mu/fithesis-base-slovak.pdf, id=89, 202.7575pt x 52.195pt>
+<fithesis/logo/mu/fithesis-base-slovak.pdf, id=85, 202.7575pt x 52.195pt>
 File: fithesis/logo/mu/fithesis-base-slovak.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-base-slovak.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 98.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 107.
 (pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
 File: fithesis/logo/mu/fithesis-base-slovak.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-base-slovak.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 98.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 107.
 (pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
 File: fithesis/logo/mu/fithesis-base-slovak.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-base-slovak.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 98.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 107.
 (pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
-LaTeX Font Info:    Trying to load font information for T1+qhv on input line 98.
+LaTeX Font Info:    Trying to load font information for T1+qhv on input line 107.
  (/usr/share/texmf/tex/latex/tex-gyre/t1qhv.fd
 File: t1qhv.fd 2009/09/25 v1.2 font definition file for T1/qhv
 )
 LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
-(Font)              scaled to size 10.35608pt on input line 98.
+(Font)              scaled to size 10.35608pt on input line 107.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `qhv' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
-(Font)              scaled to size 12.42728pt on input line 98.
+(Font)              scaled to size 12.42728pt on input line 107.
 LaTeX Font Info:    Font shape `T1/qhv/b/n' will be
-(Font)              scaled to size 10.35608pt on input line 98.
+(Font)              scaled to size 10.35608pt on input line 107.
 LaTeX Font Info:    Font shape `T1/qhv/b/n' will be
-(Font)              scaled to size 21.4716pt on input line 98.
-LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 98.
+(Font)              scaled to size 21.4716pt on input line 107.
+LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
+(Font)              scaled to size 14.91275pt on input line 107.
+LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
+(Font)              scaled to size 17.89876pt on input line 107.
+ [1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ec.enc} </usr/share/texlive/texmf-dist/tex/latex/fithesis/logo/mu/fithesis-base-slovak.pdf>]
+\@logowidth=\skip106
+\@logoheight=\skip107
+<fithesis/logo/mu/fithesis-base-slovak-color.pdf, id=94, 202.7575pt x 52.195pt>
+File: fithesis/logo/mu/fithesis-base-slovak-color.pdf Graphic file (type pdf)
+<use fithesis/logo/mu/fithesis-base-slovak-color.pdf>
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 107.
+(pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
+File: fithesis/logo/mu/fithesis-base-slovak-color.pdf Graphic file (type pdf)
+<use fithesis/logo/mu/fithesis-base-slovak-color.pdf>
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 107.
+(pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
+File: fithesis/logo/mu/fithesis-base-slovak-color.pdf Graphic file (type pdf)
+<use fithesis/logo/mu/fithesis-base-slovak-color.pdf>
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 107.
+(pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
+ [1 </usr/share/texlive/texmf-dist/tex/latex/fithesis/logo/mu/fithesis-base-slovak-color.pdf>]
+\@logowidth=\skip108
+\@logoheight=\skip109
+<fithesis/logo/mu/fithesis-fi-color.pdf, id=100, 291.0875pt x 291.0875pt>
+File: fithesis/logo/mu/fithesis-fi-color.pdf Graphic file (type pdf)
+<use fithesis/logo/mu/fithesis-fi-color.pdf>
+Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 107.
+(pdftex.def)             Requested size: 276.53154pt x 276.53154pt.
+File: fithesis/logo/mu/fithesis-fi-color.pdf Graphic file (type pdf)
+<use fithesis/logo/mu/fithesis-fi-color.pdf>
+Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 107.
+(pdftex.def)             Requested size: 276.53154pt x 276.53154pt.
+File: fithesis/logo/mu/fithesis-fi-color.pdf Graphic file (type pdf)
+<use fithesis/logo/mu/fithesis-fi-color.pdf>
+Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 107.
+(pdftex.def)             Requested size: 276.53154pt x 276.53154pt.
+ [2 </usr/share/texlive/texmf-dist/tex/latex/fithesis/logo/mu/fithesis-fi-color.pdf>] [3] [4] [5] (./fi-pdflatex.toc
+LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 4.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ppl.fd
 File: ot1ppl.fd 2001/06/04 font definitions for OT1/ppl.
 )<<ot1.cmap>>
-LaTeX Font Info:    Trying to load font information for OML+zplm on input line 98.
+LaTeX Font Info:    Trying to load font information for OML+zplm on input line 4.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlzplm.fd
 File: omlzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OML/zplm.
 )<<oml.cmap>>
-LaTeX Font Info:    Trying to load font information for OMS+zplm on input line 98.
+LaTeX Font Info:    Trying to load font information for OMS+zplm on input line 4.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omszplm.fd
 File: omszplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMS/zplm.
 )<<oms.cmap>>
-LaTeX Font Info:    Trying to load font information for OMX+zplm on input line 98.
+LaTeX Font Info:    Trying to load font information for OMX+zplm on input line 4.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxzplm.fd
 File: omxzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMX/zplm.
 )<<omx.cmap>>
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 25.92514pt on input line 98.
+(Font)              scaled to size 12.50409pt on input line 4.
  (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 21.61124pt on input line 98.
+(Font)              scaled to size 9.37807pt on input line 4.
 LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 15.0049pt on input line 98.
+(Font)              scaled to size 7.29405pt on input line 4.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 25.92514pt on input line 98.
+(Font)              scaled to size 12.50409pt on input line 4.
  (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 21.61124pt on input line 98.
+(Font)              scaled to size 9.37807pt on input line 4.
 LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 15.0049pt on input line 98.
-LaTeX Font Info:    Trying to load font information for OT1+zplm on input line 98.
+(Font)              scaled to size 7.29405pt on input line 4.
+LaTeX Font Info:    Trying to load font information for OT1+zplm on input line 4.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1zplm.fd
 File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
 )
@@ -1543,65 +1582,6 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zplm' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 98.
- (/usr/share/texmf/tex/latex/lm/ot1lmss.fd
-File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `lmss' (encoding: OT1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
-(Font)              scaled to size 14.91275pt on input line 98.
-LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
-(Font)              scaled to size 17.89876pt on input line 98.
- [1
-
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc} </usr/share/texlive/texmf-dist/tex/latex/fithesis/logo/mu/fithesis-base-slovak.pdf>]
-\@logowidth=\skip106
-\@logoheight=\skip107
-<fithesis/logo/mu/fithesis-base-slovak-color.pdf, id=104, 202.7575pt x 52.195pt>
-File: fithesis/logo/mu/fithesis-base-slovak-color.pdf Graphic file (type pdf)
-<use fithesis/logo/mu/fithesis-base-slovak-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 98.
-(pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
-File: fithesis/logo/mu/fithesis-base-slovak-color.pdf Graphic file (type pdf)
-<use fithesis/logo/mu/fithesis-base-slovak-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 98.
-(pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
-File: fithesis/logo/mu/fithesis-base-slovak-color.pdf Graphic file (type pdf)
-<use fithesis/logo/mu/fithesis-base-slovak-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 98.
-(pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
- [1 </usr/share/texlive/texmf-dist/tex/latex/fithesis/logo/mu/fithesis-base-slovak-color.pdf>]
-\@logowidth=\skip108
-\@logoheight=\skip109
-<fithesis/logo/mu/fithesis-fi-color.pdf, id=110, 291.0875pt x 291.0875pt>
-File: fithesis/logo/mu/fithesis-fi-color.pdf Graphic file (type pdf)
-<use fithesis/logo/mu/fithesis-fi-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 98.
-(pdftex.def)             Requested size: 276.53154pt x 276.53154pt.
-File: fithesis/logo/mu/fithesis-fi-color.pdf Graphic file (type pdf)
-<use fithesis/logo/mu/fithesis-fi-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 98.
-(pdftex.def)             Requested size: 276.53154pt x 276.53154pt.
-File: fithesis/logo/mu/fithesis-fi-color.pdf Graphic file (type pdf)
-<use fithesis/logo/mu/fithesis-fi-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 98.
-(pdftex.def)             Requested size: 276.53154pt x 276.53154pt.
- [2 </usr/share/texlive/texmf-dist/tex/latex/fithesis/logo/mu/fithesis-fi-color.pdf>] [3] [4] [5] (./fi-pdflatex.toc
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 12.50409pt on input line 5.
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 9.37807pt on input line 5.
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 7.29405pt on input line 5.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 12.50409pt on input line 5.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 9.37807pt on input line 5.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 7.29405pt on input line 5.
 )
 \tf@toc=\write9
 \openout9 = `fi-pdflatex.toc'.
@@ -1616,23 +1596,23 @@ LaTeX Font Info:    Font shape `U/msb/m/n' will be
 
  [8] [1
 
-] [2]
+]
 Kapitola 1.
-LaTeX Font Info:    Trying to load font information for TS1+qpl on input line 125.
+LaTeX Font Info:    Trying to load font information for TS1+qpl on input line 124.
 (/usr/share/texmf/tex/latex/tex-gyre/ts1qpl.fd
 File: ts1qpl.fd 2009/09/25 v1.2 font definition file for TS1/qpl
-) [3{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc}]
+) [2{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc}]
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/qpl/m/sc/12'.
 (microtype)             Ignoring protrusion settings for this character.
- [4{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ec-sc.enc}]
+ [3{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ec-sc.enc}]
 Kapitola 2.
-[5]
+[4]
 Kapitola 3.
-[6]
+[5]
 Kapitola 4.
-[7] [8]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 190.
+[6] [7]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 196.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1640,30 +1620,30 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [9{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}] (./fi-pdflatex.aux)
+ [8{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}] (./fi-pdflatex.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `fi-pdflatex.out' has not changed.
-(rerunfilecheck)             Checksum: 286B10670F7CA2914CA5C26C046111EF;1700.
+(rerunfilecheck)             Checksum: 97CFF0305ACD27FA558F8829505D9318;1649.
 Package logreq Info: Writing requests to 'fi-pdflatex.run.xml'.
 \openout1 = `fi-pdflatex.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 41712 strings out of 474222
- 809844 string characters out of 5748733
- 1932975 words of memory out of 5000000
- 63047 multiletter control sequences out of 15000+600000
- 641297 words of font info for 155 fonts, out of 8000000 for 9000
+ 41600 strings out of 474222
+ 807748 string characters out of 5748733
+ 1933975 words of memory out of 5000000
+ 62964 multiletter control sequences out of 15000+600000
+ 617075 words of font info for 127 fonts, out of 8000000 for 9000
  1143 hyphenation exceptions out of 8191
- 100i,7n,103p,1192b,4917s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmss17.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qhvb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qhvr.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplr.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplri.pfb>
-Output written on fi-pdflatex.pdf (18 pages, 281294 bytes).
+ 100i,7n,103p,1192b,4919s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qhvb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qhvr.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplr.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplri.pfb>
+Output written on fi-pdflatex.pdf (17 pages, 269371 bytes).
 PDF statistics:
- 265 PDF objects out of 1000 (max. 8388607)
- 223 compressed objects within 3 object streams
- 47 named destinations out of 1000 (max. 500000)
- 40660 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 250 PDF objects out of 1000 (max. 8388607)
+ 212 compressed objects within 3 object streams
+ 46 named destinations out of 1000 (max. 500000)
+ 34508 words of extra memory for PDF output out of 35830 (max. 10000000)
 

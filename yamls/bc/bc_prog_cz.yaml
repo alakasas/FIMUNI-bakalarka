@@ -37,22 +37,21 @@ gradEN: Graduates are able to immediately work as junior programmers, designers 
   and career growth.
 reqs: ["TXT_180KR","TXT_BACHELOR","TXT_ALLCOURSES","TXT_BCINTERNREQ"]
 base:
-- IB000: {p: Z, sem: 1, credits: 4, completion: z}
+- IB000: {p: Z, sem: 1}
 - IB002: {p: Z, sem: 2}
 - IB015: {p: Z, sem: 1}
 - IB109: {p: Z, sem: 6}
 - IB110: {p: Z, sem: 4}
 - IB111: {p: Z, sem: 1}
 - PB006: {p: Z, sem: 3}
-- PB007: {p: P, sem: 3}
+- PB007: {p: P, sem: 5}
 - PB111: {sem: 2}
-- PB138: {sem: 4}
+- PB138: {p: P, sem: 6}
 - PB151: {p: P, sem: 1}
 - PB152: {p: P, sem: 2}
 - PB154: {p: Z, sem: 1}
 - PB156: {p: Z, sem: 2}
 - PB156cv: {sem: 4}
-- PB173: {sem: 3}
 - PB175: {sem: 4}
 - PB176: {sem: 4}
 - PV004: {sem: 2}
@@ -60,10 +59,12 @@ base:
 - MB141: {p: P, sem: 2}
 - MB142: {p: P, sem: 3}
 - MB143: {p: P, sem: 4}
-- styl: 
-    sem: 5
+- styl:
     type: "1:0"
-    list: [VB000, VB000Eng]
+    list:
+    - VB000: {sem: 6}
+    - VB000Eng
+    - PB029
     refnCZ: Sazba a akademické psaní
     refnEN: Typesetting and academic writing
 - VB001: {sem: 3}
@@ -71,22 +72,6 @@ base:
 - SB100: {sem: 5}
 - SBPrip: {sem: 6}
 - SBAPR: {sem: "5,6/5,5"}
-- lowprog:
-    type: "1:0"
-    sem: 6
-    list:
-    - PB160
-    - PB161
-    - PV170
-    - {choice: highprog}
-    refnCZ: Vývoj nízkoúrovňových systémů
-    refnEN: Low-Level System Development
-- highprog:
-    type: "1:0"
-    sem: 4
-    list: [PB162, PB178]
-    refnCZ: Vysokoúrovňové programování
-    refnEN: High-Level Programming
 - lang:
     type: 0:3
     list: [VB035: {sem: 1}, VB036: {sem: 2}, VV064]
@@ -100,6 +85,15 @@ base:
     refnEN: Physical education
 - SOBHA: {sem: 6}
 - SZB: {sem: 6}
+- PB152cv: {sem: 3}
+- PV028: {p: P, sem: 3}
+- PV170: {p: Z, sem: 3}
+- prog:
+    type: "2:0"
+    list: [PB160, PB161, PB162, PB174, PB178]
+    refnCZ: Programování
+    refnEN: Programming
+    sem: "4,4/5,5"
 
 spec:
   single:

@@ -11,7 +11,7 @@ import re
 import pandas as pd
 import streamlit as st
 
-from .editor_predmety import (STLPCE, predmety_bloku, do_riadku, zloz_blok, pridaj_predmet, presun,
+from .editor_predmety import (STLPCE, ZASKRTAVACIE, predmety_bloku, do_riadku, zloz_blok, pridaj_predmet, presun,
                               volba_do_polozky, text_do_polozky, nepredmety, _prazdne)
 from .yaml_to_json import rozober, SKIPBASE
 
@@ -20,6 +20,9 @@ XML_STLPCE = ["pravidelnosť (XML)"]
 # `nobase` v YAMLe - v editore sa ukazuje ako "len do rozvrhu"
 POPIS_NOBASE = ("Vkladať len do rozvrhu (v YAMLe `nobase`): položka nebude v zozname povinných predmetov, "
                 "iba v pláne podľa rozvrhu `sem` — bez neho by v katalógu nebola nikde.")
+POPIS_ONLY_WARNING = ("Chyby tejto položky sa vypíšu len ako upozornenie a nezhodia pipeline (v YAMLe `only_warning`). "
+                      "Pri voľbe to platí aj pre predmety v jej zozname. Ak sa pre chybu nedá vygenerovať katalóg, "
+                      "súbor ani tak neprejde.")
 # pozicia predmetu v celom zozname (od 1) - prepisanim sa predmet presunie
 PORADIE = "#"
 
@@ -57,33 +60,40 @@ def _markdown_kod(kod) -> str:
     return re.sub(r"([*_\\[\]`])", r"\\\1", str(kod))
 
 
-def _problemy_semestrov(riadky, kontrola_sem):
-    """Cerveny zoznam predmetov, ktorych `sem` nesedi s pravidelnostou (vazny problem)."""
-    problemy = [(riadok["kod"], kontrola_sem(riadok["kod"], riadok["sem"]))
-                for riadok in riadky if riadok["sem"] and str(riadok["kod"]).strip()]
-    problemy = [f"- :red[**{_markdown_kod(kod)}**: {text}]" for kod, text in problemy if text]
-    if problemy:
-        st.markdown("\n".join([":red[**Semester nesedí s pravidelnosťou:**]", *problemy]))
+def _problemy_riadkov(riadky, kontrola_riadku, volba_only_warning=False):
+    """Predmety, ktore nesedia s xml (`sem` s pravidelnostou, neponukane ukoncenie): cerveny zoznam
+    (zastavi ulozenie), oranzovy pri `only_warning`."""
+    problemy = {"red": [], "orange": []}
+    for riadok in riadky:
+        if not str(riadok["kod"]).strip():
+            continue
+        farba = "orange" if volba_only_warning or riadok.get("only_warning") else "red"
+        problemy[farba] += [f"- :{farba}[**{_markdown_kod(riadok['kod'])}**: {text}]"
+                            for text in kontrola_riadku(riadok["kod"], riadok)]
+    for farba, nadpis in (("red", "Nesedí s XML:"), ("orange", "Nesedí s XML (only warning):")):
+        if problemy[farba]:
+            st.markdown("\n".join([f":{farba}[**{nadpis}**]", *problemy[farba]]))
 
 
-def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_sem=None, kl_vyberu=None):
+def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyberu=None, volba_only_warning=False):
     """Tabulka predmetov zoznamu + vyber predmetu na pridanie; vrati upraveny zoznam.
 
     Polozky, ktore nie su predmety (volby, texty, odkazy), v nom ostavaju, kde su.
     `z_xml(kod)` dava (doporucene kredity, doporucene ukoncenie, pravidelnost) z xml: prve dve sa
     ukazu v prazdnych bunkach `credits` / `completion` (da sa prepisat; nezmenene sa nezapisu),
-    pravidelnost je stlpec len na citanie. `kontrola_sem(kod, sem)` dava text problemu, ked `sem`
-    nesedi s pravidelnostou predmetu (cerveny zoznam pod tabulkou).
+    pravidelnost je stlpec len na citanie. `kontrola_riadku(kod, riadok)` dava texty problemov riadku
+    voci xml - `sem` nesedi s pravidelnostou, neponukane ukoncenie (cerveny zoznam pod tabulkou).
     `kl_vyberu` je kluc vyberu predmetu na pridanie, ktory sa pri strukturalnej zmene bloku nemeni
     (bez neho `kl`): vyber nesie vsetky predmety z xml (~1 MB) a s novym klucom by ho Streamlit
     poslal a prehliadac vykreslil znova - pri kazdom pridani volby ci textu za kazdy zoznam v bloku.
+    `volba_only_warning`: zoznam patri volbe s `only_warning`, ktore plati aj pre jej predmety.
     """
     stav = st.session_state.setdefault(f"ez::{kl}", {"zaklad": copy.deepcopy(list(zaklad or [])), "ver": 0})
     zaklad = stav["zaklad"]
     pocet = len(predmety_bloku(zaklad))
     df = pd.DataFrame([do_riadku(p) for _, p in predmety_bloku(zaklad)], columns=STLPCE)
     # prazdna bunka je prazdny retazec, nie None - po napisani a zmazani textu by sa inak lisila od povodnej
-    textove = [s for s in STLPCE if s != "nobase"]
+    textove = [s for s in STLPCE if s not in ZASKRTAVACIE]
     df[textove] = df[textove].astype(object).where(df[textove].notna(), "")
 
     # prazdne `credits` a `completion` ukazu doporucenu hodnotu z xml; kym ju clovek nezmeni, v YAMLi ostanu prazdne
@@ -105,6 +115,7 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_sem=None, kl_vyberu
             "kod": st.column_config.TextColumn("kód", required=True),
             "p": st.column_config.SelectboxColumn("p", options=["Z", "P"]),
             "nobase": st.column_config.CheckboxColumn("len do rozvrhu", help=POPIS_NOBASE),
+            "only_warning": st.column_config.CheckboxColumn("only warning", help=POPIS_ONLY_WARNING),
         })
     riadky = upravene.to_dict("records")
     for i, riadok in zip(upravene.index, riadky):
@@ -114,8 +125,8 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_sem=None, kl_vyberu
                     riadok[stlpec] = ""  # nezmenena doporucena hodnota sa nezapisuje
     if z_xml:
         _zadane_ine_nez_xml(upravene.index, riadky, navrhy, pocet)
-    if kontrola_sem:
-        _problemy_semestrov(riadky, kontrola_sem)
+    if kontrola_riadku:
+        _problemy_riadkov(riadky, kontrola_riadku, volba_only_warning)
     nove = [(i if i < pocet else None, riadok) for i, riadok in zip(upravene.index, riadky)]
     novy = zloz_blok(zaklad, nove)
     stav["aktualny"] = novy  # rovnaky objekt ako vysledok - dopisu sa don aj upravy poloziek
@@ -173,7 +184,7 @@ def _odkazy_v_zozname(kl, zoznam):
               on_click=_zmen_zoznam, args=(kl, lambda z: z.append({"choice": ""})))
 
 
-def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_sem=None, kl_vyberu=None):
+def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_riadku=None, kl_vyberu=None):
     """Editor jednej polozky, ktora nie je predmet; vrati jej upravenu podobu (`kl_vyberu` ako v `edituj_zoznam`)."""
     if polozka == SKIPBASE:
         st.markdown("**SKIPBASE** — špecializácia nepoužíva predmety z `base`")
@@ -195,7 +206,7 @@ def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_sem=None, kl_vybe
     # volba
     st.markdown("**Voľba**")
     # nazov a type su kratke (`lang`, `0:3`), sem byva dlhy (`4,5,6/3,3,3`, `dev:2 ops:1`)
-    c1, c2, c3, c4, c5, c6, c7 = st.columns([2, 1.5, 3, 1, 3, 3, 1], vertical_alignment="bottom")
+    c1, c2, c3, c4, c5, c6, c7, c8 = st.columns([2, 1.5, 3, 1, 3, 3, 1, 1], vertical_alignment="bottom")
     novy_nazov = c1.text_input("názov", value=_text(nazov), key=f"{kl}::nazov").strip() or nazov
     hodnoty = {
         "type": c2.text_input("type (počet:kredity)", value=_text(udaje.get("type")), key=f"{kl}::type"),
@@ -205,9 +216,11 @@ def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_sem=None, kl_vybe
         "refnEN": c6.text_input("refnEN", value=_text(udaje.get("refnEN")), key=f"{kl}::refnen"),
         "nobase": c7.checkbox("len do rozvrhu", value=bool(udaje.get("nobase")), key=f"{kl}::nobase",
                               help=POPIS_NOBASE),
+        "only_warning": c8.checkbox("only warning", value=bool(udaje.get("only_warning")), key=f"{kl}::only_warning",
+                                    help=POPIS_ONLY_WARNING),
     }
 
-    zoznam = edituj_zoznam(f"{kl}::list", udaje.get("list"), moznosti, z_xml, kontrola_sem,
-                           f"{kl_vyberu}::list" if kl_vyberu else None)
+    zoznam = edituj_zoznam(f"{kl}::list", udaje.get("list"), moznosti, z_xml, kontrola_riadku,
+                           f"{kl_vyberu}::list" if kl_vyberu else None, hodnoty["only_warning"])
     _odkazy_v_zozname(f"{kl}::list", zoznam)
     return volba_do_polozky(novy_nazov, udaje, hodnoty, zoznam)

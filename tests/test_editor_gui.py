@@ -29,6 +29,9 @@ sys.path.insert(0, str(ZAKLAD / "tests"))
 from test_yaml_to_json import ocakavany_katalog, vygeneruj, rozdiel  # noqa: E402
 
 
+ZLY_KOD = "NEEXISTUJE1"
+
+
 class Scenar:
     def __init__(self, koren: Path, relativny: str):
         self.koren = koren
@@ -270,33 +273,33 @@ def s_volby(koren):
     s = Scenar(koren, "bc/bc_prog_cz.yaml")
     base = s.ocak["base"]
 
-    p = s.poradie_polozky("base", "lowprog")
+    p = s.poradie_polozky("base", "prog")
     kl = s.kl_polozky("base", p)
-    s.pole(f"{kl}::type", "2:0")
-    base[najdi(base, "lowprog")]["lowprog"]["type"] = "2:0"
-    s.over("lowprog type")
+    s.pole(f"{kl}::type", "1:0")
+    base[najdi(base, "prog")]["prog"]["type"] = "1:0"
+    s.over("prog type")
 
     s.pole(f"{kl}::refncz", "Nízkoúrovňové: programování")
-    base[najdi(base, "lowprog")]["lowprog"]["refnCZ"] = "Nízkoúrovňové: programování"
-    s.over("lowprog refnCZ s dvojbodkou")
+    base[najdi(base, "prog")]["prog"]["refnCZ"] = "Nízkoúrovňové: programování"
+    s.over("prog refnCZ s dvojbodkou")
 
     s.pole(f"{kl}::sem", "5,6/3,3")
-    base[najdi(base, "lowprog")]["lowprog"]["sem"] = "5,6/3,3"
-    s.over("lowprog sem")
+    base[najdi(base, "prog")]["prog"]["sem"] = "5,6/3,3"
+    s.over("prog sem")
 
-    # predmety v zozname volby: PB161 (pozicia 2) na poziciu 1, bunka, pridanie
-    zoznam = base[najdi(base, "lowprog")]["lowprog"]["list"]
+    # predmety v zozname volby [PB160, PB161, PB162, PB174, PB178]: PB161 (pozicia 2) na poziciu 1, bunka, pridanie
+    zoznam = base[najdi(base, "prog")]["prog"]["list"]
     s.bunka(f"{kl}::list", 1, "#", 1)
     presun(zoznam, 1, 0)
     s.over("PB161 na zaciatok zoznamu volby")
 
-    s.bunka(f"{kl}::list", 2, "sem", "4")  # PV170
-    zoznam[2] = {"PV170": {"sem": "4"}}
-    s.over("sem PV170 vo volbe")
+    s.bunka(f"{kl}::list", 2, "sem", "4")  # PB162
+    zoznam[2] = {"PB162": {"sem": "4"}}
+    s.over("sem PB162 vo volbe")
 
     s.pridaj_predmet(f"{kl}::list", "PB173")
-    # novy predmet ide za posledny predmet zoznamu (pred odkaz `{choice: highprog}`)
-    zoznam.insert(3, "PB173")
+    # novy predmet ide za posledny predmet zoznamu (zoznam nema odkaz na inu volbu, teda na koniec)
+    zoznam.append("PB173")
     s.over("pridaj PB173 do volby")
 
     # nova volba, text a odkaz na koniec bloku
@@ -514,7 +517,7 @@ def s_zle_hodnoty(koren):
         ("sem bez kreditov", lambda s: s.bunka(f"{s.kl('base')}::predmety", 0, "sem", "5,6/14")),
         ("sem s neznamou specializaciou", lambda s: s.bunka(f"{s.kl('base')}::predmety", 0, "sem", "nikto:2")),
         ("kredity text", lambda s: s.bunka(f"{s.kl('base')}::predmety", 0, "credits", "styri")),
-        ("type volby", lambda s: s.pole(f"{s.kl_polozky('base', s.poradie_polozky('base', 'lowprog'))}::type", "jeden")),
+        ("type volby", lambda s: s.pole(f"{s.kl_polozky('base', s.poradie_polozky('base', 'prog'))}::type", "jeden")),
         ("odkaz na neexistujucu volbu", lambda s: (s.tlacidlo(f"nova::odkaz::{s.kl('base')}"))),
     ]:
         s = Scenar(koren, "bc/bc_prog_cz.yaml")
@@ -522,6 +525,229 @@ def s_zle_hodnoty(koren):
         chyby = s.uloz(ma_prejst=False)
         vysledky.append(f"zastavene - {popis}: {chyby[0][:90]}")
     return vysledky
+
+
+def s_sablony_a_hladanie(koren):
+    """Vytvor nový zo vsetkych sablon; potom hladanie predmetu, porovnanie a CONVERT s tymito subormi v yamls/."""
+    at = AppTest.from_file(str(koren / "main.py"), default_timeout=120)
+
+    def spusti(zalozka):
+        at.session_state["hlavne_zalozky"] = zalozka
+        at.run()
+        if at.exception:
+            raise AssertionError(f"vynimka v zalozke {zalozka}: {at.exception[0].value}")
+
+    spusti("Vytvor nový")
+    sablony = list(at.selectbox(key="novy_sablona").options)
+    for sablona in sorted((koren / "sablony_yaml").rglob("*.yaml")):
+        spusti("Vytvor nový")  # po predoslom vytvoreni je otvoreny editor
+        at.selectbox(key="novy_sablona").set_value(sablona)
+        spusti("Vytvor nový")
+        at.text_input(key=f"novy_nazov::{sablona}").input(f"novy_{sablona.stem}")
+        spusti("Vytvor nový")
+        at.button(key=f"novy_vytvor::{sablona}").click()
+        spusti("Vytvor nový")
+        assert at.session_state["hlavne_zalozky"] == "Editor YAML", "po vytvoreni sa neprepol editor"
+        spusti("Editor YAML")
+        assert not any("Chyby" in e.value for e in at.error), f"novy subor zo {sablona.name} ma chyby"
+
+    spusti("Hľadanie predmetu")
+    at.selectbox(key="subject_find").set_value("IB002")
+    spusti("Hľadanie predmetu")
+    vystup = at.session_state["vystup_hladanie"]
+    assert "CHYBA" not in vystup and "povinny v" in vystup, f"hladanie so subormi zo sablon: {vystup[:300]}"
+
+    spusti("Porovnanie štúdií")
+    nazvy = at.selectbox(key="studium_a").options
+    at.selectbox(key="studium_a").set_value(nazvy[0])
+    at.selectbox(key="studium_b").set_value(nazvy[-1])
+    at.button(key="porovnaj_studia").click()
+    spusti("Porovnanie štúdií")
+    assert at.session_state["vystup_porovnanie"].startswith("Spolocne:"), at.session_state["vystup_porovnanie"][:300]
+
+    spusti("Konverzia")
+    at.checkbox(key="prepisat").check()
+    at.button(key="convert_to_json").click()
+    spusti("Konverzia")
+    assert "CHYBA" not in at.session_state["vystup_convert"], at.session_state["vystup_convert"]
+
+    # rovnaky nazov v inom priecinku by mal rovnaky katalog (generated_jsons/<nazov>.json) - nevytvori sa
+    sablona = koren / "sablony_yaml" / "nmgr_specializations.yaml"
+    spusti("Vytvor nový")
+    at.selectbox(key="novy_sablona").set_value(sablona)
+    spusti("Vytvor nový")
+    at.text_input(key=f"novy_nazov::{sablona}").input("bc_inf_cz")
+    spusti("Vytvor nový")
+    at.button(key=f"novy_vytvor::{sablona}").click()
+    spusti("Vytvor nový")
+    assert not (koren / "yamls" / "nmgr" / "bc_inf_cz.yaml").exists(), "vznikol subor s nazvom, ktory uz je v bc/"
+    assert any("bc_inf_cz" in e.value for e in at.error), "rovnaky nazov v inom priecinku bez chyby"
+    return [f"sablony: {', '.join(sablony)}", f"hladanie IB002: {vystup.splitlines()[0]}",
+            "rovnaky nazov v inom priecinku odmietnuty"]
+
+
+def s_hromadne_only_warning(koren):
+    """Kontrola: oznacit chyby ako only warning (podla filtra druhov), zapisat, zrusit vsetky only warning."""
+    subory = sorted((koren / "yamls").rglob("*.yaml"))
+    s = Scenar(koren, "nmgr/nmgr_bio_cz.yaml")  # editor so suborom, ktory sa oznacenim zmeni
+    at = s.at
+
+    def spusti():
+        at.session_state["hlavne_zalozky"] = "Kontrola"
+        at.run()
+        if at.exception:
+            raise AssertionError(f"vynimka: {at.exception[0].value}")
+
+    def chyby():
+        """Chyby vsetkych suborov podla samotnej zalozky Kontrola (jej moduly su z kopie projektu; vlastny
+        import `functions` by mohol byt z kopie predosleho scenara, ktora uz neexistuje)."""
+        at.button(key="kontrola_spusti").click()
+        spusti()
+        return sum(len(v["struktura"]) + len(v["obsah"]) for v in at.session_state["kontrola_vysledky"].values())
+
+    spusti()
+    pred = chyby()
+    assert pred, "projekt nema ziadne chyby - scenar nema co oznacit"
+    # filter: s vypnutym druhom `neexistuje` sa predmety, ktore neexistuju, neoznacia
+    at.checkbox(key="kontrola_druh::neexistuje").uncheck()
+    spusti()
+    at.button(key="kontrola_oznac").click()
+    spusti()
+    navrh = at.session_state["kontrola_hromadne"]["navrh"]
+    assert all(subor.read_text(encoding="utf-8") == zmena["text"] for subor in subory
+               for zmena in navrh.values() if zmena["subor"] == subor), "navrh nieco zapisal pred potvrdenim"
+    at.button(key="kontrola_hromadne_zrus").click()
+    spusti()
+    assert "kontrola_hromadne" not in at.session_state and chyby() == pred, "zrusenie navrhu nieco zmenilo"
+
+    at.button(key="kontrola_oznac").click()
+    spusti()
+    at.button(key="kontrola_hromadne_zapis").click()
+    spusti()
+    po_filtri = chyby()
+    assert 0 < po_filtri < pred, f"s vypnutym druhom malo ostat menej chyb, ale nie 0: {pred} -> {po_filtri}"
+    at.checkbox(key="kontrola_druh::neexistuje").check()
+    spusti()
+    at.button(key="kontrola_oznac").click()
+    spusti()
+    at.button(key="kontrola_hromadne_zapis").click()
+    spusti()
+    assert any("Zapísané" in x.value for x in at.success), "chyba hlasenie o zapisani"
+    stav = at.session_state[f"editor_stav::{s.subor}"] if f"editor_stav::{s.subor}" in at.session_state else None
+    assert chyby() == 0, f"po oznaceni vsetkych druhov ostali chyby: {chyby()}"
+    # editor bez rozpracovanych zmien sa nacita znova - ukazuje oznaceny subor
+    assert stav is None, "editor drzi stary obsah suboru, ktory sa zmenil"
+
+    at.button(key="kontrola_odznac").click()
+    spusti()
+    at.button(key="kontrola_hromadne_zapis").click()
+    spusti()
+    zostali = sum("only_warning" in subor.read_text(encoding="utf-8") for subor in subory)
+    assert zostali == 0, f"po zruseni ostalo only_warning v {zostali} suboroch"
+    assert chyby() >= pred, f"po zruseni sa chyby nevratili: {pred} -> {chyby()}"
+    return [f"chyby {pred} -> s filtrom {po_filtri} -> 0 -> po zruseni {chyby()}"]
+
+
+def s_chyby_v_editore(koren):
+    """bc_prog, bc_plin: chyby obsahu editor ukaze hned (bez ulozenia) - v paneli aj pod tabulkou."""
+    def v_paneli(s, text):
+        return any("Chyby" in e.value for e in s.at.error) and any(text in c.value for c in s.at.code)
+    def pod_tabulkou(s, text):
+        return any(":red[" in m.value and text in m.value for m in s.at.markdown)
+
+    # chyba, ktora v subore uz je (neexistujuci predmet), sa ukaze hned po otvoreni
+    subor = koren / "yamls" / "bc" / "bc_prog_cz.yaml"
+    povodny = subor.read_text(encoding="utf-8")
+    subor.write_text(povodny.replace("\nbase:\n", f"\nbase:\n- {ZLY_KOD}: {{sem: 1}}\n", 1), encoding="utf-8")
+    s = Scenar(koren, "bc/bc_prog_cz.yaml")
+    assert v_paneli(s, f"base/{ZLY_KOD}"), "editor po otvoreni neukazal chybu, ktora v subore uz je"
+    assert pod_tabulkou(s, f"**{ZLY_KOD}**"), "neexistujuci predmet nie je cerveno pod tabulkou bloku"
+    subor.write_text(povodny, encoding="utf-8")
+
+    s = Scenar(koren, "bc/bc_plin_cz.yaml")
+    assert not any("Chyby" in e.value for e in s.at.error), "bc_plin nema chyby, editor ich hlasi"
+    s.bunka(f"{s.kl('base')}::predmety", 0, "completion", "asdf")
+    assert v_paneli(s, "ukončenie asdf"), "neponukane ukoncenie sa v paneli neukazalo pred ulozenim"
+    assert pod_tabulkou(s, "ukončenie asdf"), "neponukane ukoncenie nie je cerveno pod tabulkou"
+    s.bunka(f"{s.kl('base')}::predmety", 0, "completion", "")
+    assert not any("Chyby" in e.value for e in s.at.error), "po oprave chyba v paneli ostala"
+    return ["neexistujuci predmet po otvoreni v paneli aj pod tabulkou", "completion asdf hned, po oprave zmizne"]
+
+
+def s_only_warning(koren):
+    """bc_prog: checkbox only warning pri predmete a volbe; zlu hodnotu pusti, po vypnuti ju znova zastavi."""
+    s = Scenar(koren, "bc/bc_prog_cz.yaml")
+    base = s.ocak["base"]
+    i = next(i for i, p in enumerate(base) if _je_predmet(p))
+    s.bunka(f"{s.kl('base')}::predmety", 0, "only_warning", True)
+    base[i] = _s_udajmi(base[i], {**_udaje(base[i]), "only_warning": True})
+    s.over("only warning pri predmete")
+    s.bunka(f"{s.kl('base')}::predmety", 0, "credits", "styri")
+    base[i] = _s_udajmi(base[i], {**_udaje(base[i]), "credits": "styri"})
+    s.over("zle kredity pri predmete s only warning")
+
+    kl = s.kl_polozky("base", s.poradie_polozky("base", "prog"))
+    s.at.checkbox(key=f"{kl}::only_warning").check()
+    s._spusti()
+    base[najdi(base, "prog")]["prog"]["only_warning"] = True
+    s.over("only warning pri volbe")
+    s.pole(f"{kl}::type", "jeden")
+    base[najdi(base, "prog")]["prog"]["type"] = "jeden"
+    s.over("zly type pri volbe s only warning")
+    s.uloz()  # struktura s oznacenymi polozkami ulozenie nezastavi
+    zmeny = s.zmenene_riadky
+
+    # editor: po ulozeni (a pri otvoreni suboru) su medzi upozorneniami, nie chybami
+    s._spusti()
+    assert any("only warning" in w.value for w in s.at.warning), "editor neukazal upozornenie only warning"
+    assert any("styri" in c.value for c in s.at.code), "editor nevypisal zistenie only warning"
+    assert not any("Štruktúra" in e.value for e in s.at.error), "only warning sa v editore ukazal ako chyba"
+
+    # zalozka Kontrola: subor nema chybu struktury, zistenia su v skupine Upozornenia
+    s._spusti("Kontrola")
+    s.at.button(key="kontrola_spusti").click()
+    s._spusti("Kontrola")
+    vysledok = s.at.session_state["kontrola_vysledky"]["bc/bc_prog_cz.yaml"]
+    assert not vysledok["struktura"], f"kontrola hlasi only warning ako chybu: {vysledok['struktura']}"
+    assert {z.druh for z in vysledok["only_warning"]} >= {"credits", "type_volby"}, vysledok["only_warning"]
+    assert any("styri" in c.value and "(only warning)" in c.value for c in s.at.code), "kontrola nevypisala upozornenie"
+    s.at.checkbox(key="kontrola_druh::only_warning").uncheck()
+    s._spusti("Kontrola")
+    assert not any("styri" in c.value for c in s.at.code), "checkbox only warning zistenia neskryl"
+
+    # tabulka: semester nesedi - cerveny, po oznaceni volby oranzovy (plati aj pre predmety v jej zozname)
+    # IA014 je len v jari - `sem: 1` (podzim) mu nesedi; do kopie suboru sa vlozi tu, nech test nezavisi od obsahu
+    swing = koren / "yamls" / "nmgr" / "nmgr_swing_cz.yaml"
+    text = swing.read_text(encoding="utf-8")
+    zaciatok = text.index("- progdev:")
+    assert "    - IA014\n" in text[zaciatok:], "nmgr_swing: progdev uz nema IA014 bez udajov"
+    swing.write_text(text[:zaciatok] + text[zaciatok:].replace("    - IA014\n", "    - IA014: {sem: 1}\n", 1),
+                     encoding="utf-8")
+    s3 = Scenar(koren, "nmgr/nmgr_swing_cz.yaml")
+    def farby():
+        return {f for m in s3.at.markdown for f in ("red", "orange") if f":{f}[**IA014" in m.value}
+    assert farby() == {"red"}, f"IA014 ma mat cerveny problem: {farby()}"
+    kl = s3.kl_polozky("dev", s3.poradie_polozky("dev", "progdev"))
+    s3.at.checkbox(key=f"{kl}::only_warning").check()
+    s3._spusti()
+    assert farby() == {"orange"}, f"IA014 vo volbe s only warning ma byt oranzovy: {farby()}"
+    s3.at.checkbox(key=f"{kl}::only_warning").uncheck()
+    s3._spusti()
+    assert farby() == {"red"}, f"IA014 po vypnuti ma byt znova cerveny: {farby()}"
+    s3.bunka(f"{kl}::list", 0, "only_warning", True)
+    assert farby() == {"orange"}, f"IA014 s vlastnym only warning ma byt oranzovy: {farby()}"
+
+    s2 = Scenar(koren, "bc/bc_prog_cz.yaml")
+    assert s2.ocak == s.ocak, "only_warning sa do suboru nezapisal"
+    kl = s2.kl_polozky("base", s2.poradie_polozky("base", "prog"))
+    s2.at.checkbox(key=f"{kl}::only_warning").uncheck()
+    s2._spusti()
+    del s2.ocak["base"][najdi(s2.ocak["base"], "prog")]["prog"]["only_warning"]
+    s2.over("vypnute only warning pri volbe")
+    chyby = s2.uloz(ma_prejst=False)
+    assert any("type" in c for c in chyby), f"zly type mal po vypnuti zastavit ulozenie: {chyby}"
+    s2.zmenene_riadky = zmeny
+    return s2
 
 
 # --- nahodne kombinacie ---
@@ -626,22 +852,22 @@ class NahodnyScenar:
         kod = _kod(zoznam[i])
         if kod == "SKIPBASE":
             return None
-        stlpec = self.rnd.choice(["p", "sem", "credits", "completion", "nobase"])
+        stlpec = self.rnd.choice(["p", "sem", "credits", "completion", "nobase", "only_warning"])
         udaje = _udaje(zoznam[i])
         doporucene = dict(zip(("credits", "completion"), self.doporucene(kod)))
         hodnota = {"p": self.rnd.choice(["Z", "P", None]), "sem": self.rnd.choice(self._semestre() + [""]),
                    "credits": self.rnd.choice(["1", "5", "11", ""]), "completion": self.rnd.choice(["zk", "k", "z", ""]),
-                   "nobase": self.rnd.choice([True, False])}[stlpec]
+                   "nobase": self.rnd.choice([True, False]), "only_warning": self.rnd.choice([True, False])}[stlpec]
         if stlpec in doporucene and not udaje.get(stlpec) and hodnota == doporucene[stlpec]:
             hodnota = ""  # doporucena hodnota z xml sa (zamerne) nezapisuje - v tabulke ju clovek uz vidi
         if stlpec in doporucene and not udaje.get(stlpec) and hodnota == "" and doporucene[stlpec]:
             return None  # zmazat doporucenu hodnotu = zostava prazdna bunka, nic sa nemeni
         self.s.bunka(kl, riadok, stlpec, hodnota)
-        if stlpec == "nobase":
+        if stlpec in ("nobase", "only_warning"):
             if hodnota:
-                udaje["nobase"] = True
+                udaje[stlpec] = True
             else:
-                udaje.pop("nobase", None)
+                udaje.pop(stlpec, None)
         elif hodnota in ("", None):
             udaje.pop(stlpec, None)
         elif stlpec in udaje and str(udaje[stlpec]) == str(hodnota):
@@ -755,7 +981,8 @@ def s_nahodne(koren, pocet=int(next((a[2:] for a in sys.argv if a.startswith("-n
 
 
 SCENARE = [s_bunky_a_presuny, s_volby, s_zatvorenie, s_hlavicka_a_zmazanie, s_rovnomenne_volby, s_single, s_specializacie,
-           s_specializacie_sprava, s_zle_hodnoty, s_nahodne]
+           s_specializacie_sprava, s_zle_hodnoty, s_chyby_v_editore, s_sablony_a_hladanie, s_hromadne_only_warning, s_only_warning,
+           s_nahodne]
 
 
 def main() -> int:

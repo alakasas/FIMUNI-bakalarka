@@ -19,13 +19,13 @@
     "base":[
 	{"code":"IV003","profile":"Z"},
 	{"code":"MA018","profile":"P"},
-	{"code":"MV013","profile":"Z"},
+	{"code":"MV013","profile":"P"},
 	{"code":"PA103","profile":"P"},
 	{"code":"PA010","profile":"Z"},
 	{"code":"PV021","profile":"Z"},
 	{"code":"PV182","profile":"Z"},
 	{"code":"PV189","profile":"Z"},
-	{"code":"VV035","profile":"P"},
+	{"code":"VV035"},
 	{"code":"SOBHA"},
 	{"code":"SZMGR"}
     ],
@@ -62,7 +62,7 @@
 	       "descEN":"Computer Graphics and Visualization specialization offers a set of courses about basic principles, as well as the latest achievements in computer graphics and data visualization. These are accompanied by courses providing the students with the necessary basic background in informatics. We are particularly focusing on the applicability of the presented topics and their utilization in other disciplines and research areas. Students will learn about basic principles and algorithms, forming the building blocks of final visual outputs. These can be, for example, in a form of real-time rendering or large scenes or visualization design of complex multidimensional datasets. In seminars and projects, students will enrich this knowledge by implementational tasks on selected topics.",
 	       "recoEN":"",
 	       "base":[
-		  {"code":"PA228","profile":"P"},
+		  {"code":"PA228"},
 		  {"code":"MA017","profile":"P"},
 		  {"code":"PA213","profile":"Z"},
 		  {"code":"PA093"},
@@ -91,12 +91,12 @@
 		   {"code":"PA093"},
 		   {"code":"PA166","profile":"Z"},
 		   {"code":"PA170","profile":"Z"},
-		   {"code":"PA229","profile":"Z"},
+		   {"code":"PA229"},
 		   {"code":"PA172","profile":"Z"},
 		   {"code":"PA173","profile":"Z"},
 		   {"code":"PV187","profile":"Z"},
 		   {"code":"PV197","profile":"P"},
-		   {"code":"PA228","profile":"P"}
+		   {"code":"PA228"}
 	       ],
 	       "plan":{
 		   "1":[{"code":"PV189"},{"code":"PA010"},{"code":"MA018"},{"code":"PA229"},{"code":"PA170"}],
@@ -112,10 +112,10 @@
 	       "descEN":"Graphic Design Specialization offers the study of graphic design and related disciplines in cooperation with the Graphic Design and Multimedia Studio (AGD + M). The studio focuses primarily on digital media, which nowadays replaces most of the printed forms. In terms of mastering high-quality graphic design, this is an identical problem, but digital media opens up new opportunities in communicating with the consumer. For these media, concurrent informatic education of students is necessary and is developed in the course of this specialization. Students work on topics such as game making, interactive information graphics, creating interactive media applications, generative programming, animation, video, 3D digital modeling and 3D printing, e-publishing, web-design, font creation, and more.",
 	       "recoEN":"",
 	       "base":[
-		   {"code":"PV067","profile":"P"},
-		   {"code":"PV083","profile":"P"},
+		   {"code":"PV067"},
+		   {"code":"PV083"},
 		   {"code":"PV085","profile":"P"},
-		   {"code":"PV251","profile":"Z"},
+		   {"code":"PV251"},
 		   {"code":"PV257"},
 		   {"code":"PV259","profile":"P"},
 		   {"code":"PV268","profile":"P"},

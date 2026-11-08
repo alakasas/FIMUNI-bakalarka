@@ -52,12 +52,18 @@ base:
 - SOBHA: {sem: 4}
 - SZMGR: {sem: 4}
 - SDIPR: {sem: "fai:3,4/5,15 dam:3,4/10,10 faps:3,4/10,10 ppj:3,4/5,15", nobase: true}
+- gra:
+    type: "1:0"
+    list: [MA010, MA015]
+    nobase: true
+    refnCZ: Grafy
+    refnEN: Graphs
 
 dam:
 - IA101: {p: Z, sem: 3}
 - IA168: {p: Z, sem: 1}
 - MA010: {p: P, sem: 1}
-- MA015: {p: P, sem: 3}
+- MA015: {sem: 3}
 - advmath:
     sem: "1,2,2,3/4,5,5,5"
     type: '4:0'
@@ -73,12 +79,12 @@ dam:
 
 faps:
 - IA023: {p: Z, sem: 2}
-- IA085: {p: P, sem: 2}
+- IA085: {sem: 2}
 - IA159: {p: Z, sem: 1}
 - IA168: {p: Z, sem: 1}
 - IA169: {p: Z, sem: 2}
-- IA175: {p: Z, sem: 3}
-- IV120: {sem: 3}
+- IA175: {sem: 3}
+- IV120: {p: Z, sem: 3}
 - PA013: {sem: 2}
 - sem3:
     sem: 4
@@ -88,20 +94,18 @@ faps:
     refnEN: Choice of Seminar
 
 ppj:
-- IA008: {p: Z, sem: 2}
+- IA008: {sem: 2}
 - IA010: {p: Z, sem: 1}
 - IA014: {p: Z, sem: 2}
 - typ:
     sem: 2
-    type: '1:0'
-    list:
-    - IA038: {p: Z}
-    - IA081: {p: Z}
+    type: "1:0"
+    list: [IA038, IA081]
     refnCZ: Pokročilé typování
     refnEN: Advanced Types
 - IA159: {sem: 3, todo-profile: Z}
 - IA174: {sem: 3, todo-profile-je-ve-statnicich: Z}
-- PA008: {p: P, sem: 2}
+- PA008: {sem: 2}
 - PA037: {sem: 3}    
 - sem6:
     sem: "3,4/3,3"
@@ -206,3 +210,23 @@ spec:
       compilers. Graduates can choose the optimal programming tools for a given application
       type and can quickly acquire new programming languages.
     recoEN: ''
+  alg:
+    nameCZ: Kvantové a jiné neklasické výpočetní modely
+    nameEN: Quantum and other Nonclassical Computational Models
+    descCZ: Specializace Kvantové a jiné neklasické výpočetní modely seznámí studenty
+      s metodami řešení problemů, které jsou na klasických počítačích výpočetně náročné.
+      Absolventi se rovněž obeznámí s principy, výhodami a omezeními neklasických
+      výpočetních systémů, jako jsou neuronové sítě nebo kvantové počítače.
+    descEN: Specialization Quantum and other Nonclassical Computational Models will
+      familiarize students with problem solving methods, which are computationally
+      demanding on conventional computers. Graduates are also familiar with the principles,
+      benefits and limitations of non-classical computing systems such as neural networks
+      or quantum computers.
+alg:
+- IV100: {p: Z}
+- IA066: {p: Z}
+- IA082: {p: Z}
+- IA101: {p: Z}
+- IA174: {p: P}
+- PV056
+- PV021

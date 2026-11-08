@@ -48,13 +48,13 @@ base:
 - MB154: {p: P, sem: "3"}
 - PB006: {p: Z, sem: "3"}
 - PB016: {p: P, sem: "5"}
-- PB111: {p: P, sem: "2"}
+- PB111: {sem: "2"}
 - PB151: {p: P, sem: "1"}
 - PB152: {p: P, sem: "2"}
 - PB152zk: {p: P, sem: "2"}
-- PB154: {p: Z, sem: "3"}
+- PB154: {p: Z, sem: 1}
 - PB156: {p: Z, sem: "2"}
-- PV004: {p: P, sem: "2"}
+- PV004: {p: Z, sem: "2"}
 - PV080: {p: Z, sem: "4"}
 - VB001: {sem: "uni:2 major:3"}
 - SBPrip: {sem: "6"}
@@ -62,10 +62,13 @@ base:
 - SOBHA: {sem: "6"}
 - SZB: {sem: "6"}
 - styl:
-    type: '1:0'
-    list: [VB000: {sem: "uni:5 major:6"}, VB000Eng]
-    refnCZ: Akademické psaní
-    refnEN: Academic writing
+    type: "1:0"
+    list:
+    - VB000: {sem: 6}
+    - VB000Eng
+    - PB029
+    refnCZ: Sazba a akademické psaní
+    refnEN: Typesetting and academic writing
 - lang:
     type: "0:3"
     list:
@@ -90,11 +93,11 @@ base:
 uni:
 - textCZ: Absolvovat povinné předměty programu.
   textEN: Pass all obligatory courses of the program.
-- IB107: {p: Z, sem: 5}
-- IB031: {p: Z, sem: 6}
+- IB107: {sem: 5}
+- IB031: {sem: 6}
 - PB007: {sem: 5}
 - prog:
-    type: '1:0'
+    type: "1:0"
     sem: 4
     list: [PB160, PB161, PB162, PB174, PB178]
     refnCZ: Programování
@@ -119,9 +122,8 @@ major:
     refnCZ: Minor
     refnEN: Minor
 - connect:
-    # referencna sablona B-INF Major tento uzol nema (KS26 ho nema vobec)
     nobase: true
-    type: '0:3'
+    type: "0:3"
     list: [PV165, IV057, IV109]
     refnCZ: Předmět propojující studijní obory Major a Minor.
     refnEN: Subject interconnecting study fields of Major and Minor.
@@ -129,12 +131,11 @@ major:
 minor:
 - SKIPBASE
 - IB000ext: {p: Z, sem: 3}
-- IB110: {p: Z, sem: 6}
+- IB110: {sem: 6}
 - IB113: {p: Z, sem: 3}
 - IB114: {p: Z, sem: 4}
 - PB001: {p: Z, sem: 3}
 - PB016: {sem: 5}
-- PV080
 - PB153: {p: Z, sem: 4}
 - PB156: {p: Z, sem: 4}
 - PB168: {p: Z, sem: 5}
@@ -146,12 +147,8 @@ minor:
 
 open:
 - openlist:
-    type: '0:25'
-    list: [MA010, MA018, MV008, IA006, IV029, IV100, IV107, IV119, IV126, PB015,
-      PB050, PB095, PB173, PV005, PV017, PV061, PV065, PV090, PV112, PV119, PV123,
-      PV168, PV169, PV170, PV175, PV197, PV210, PV248, PV251, PV281, PV288, IB016,
-      IB030, IB047, IB109, IV109, IV124, IV128, IV130, PB009, PB051, PB138, PB176,
-      PV003, PV056, PV077, PV291, PV165, PV182, PV211, PV254, PV285, PV287]
+    type: "0:25"
+    list: [MA010, MA018, MV008, IA006, IV029, IV100, IV107, IV119, IV126, PB029, PB050, PB095, PB173, PV005, PV017, PV061, PV065, PV090, PV110, PV112, PV119, PV123, PV168, PV169, PV170, PV171, PV175, PV197, PV210, PV248, PV251, PV281, PV288, IB016, IB030, IB047, IB109, IV109, IV124, IV128, IV130, PB009, PB051, PB138, PB176, PV003, PV056, PV077, PV113, PV291, PV165, PV176, PV182, PV211, PV249, PV254, PV285, PV287]
     refnCZ: Volba v otevřené informatice
     refnEN: Choice in open informatics
 
@@ -180,9 +177,9 @@ robo:
     refnEN: Choice in robotics
 
 vizi:
-- PB130
+- PB130: {p: Z}
 - PB009
-- PV112
+- PV112: {p: Z}
 - PV291
 - fviz:
     type: '0:2'

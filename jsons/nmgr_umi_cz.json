@@ -19,26 +19,35 @@
     "base":[
 	{"code":"MA012","profile":"P"},
 	{"code":"IV126","profile":"Z"},
-	{"code":"PA234","profile":"P"},
+	{"code":"PA234"},
 	{"code":"PA152","profile":"Z"},
 	{"code":"PV021","profile":"Z"},
-	{"code":"PV026","profile":"Z"},
 	{"code":"PV056","profile":"Z"},
+	{"code":"PV211","profile":"Z"},
 	{"code":"PV251","profile":"Z"},
 	{"code":"SOBHA"},
 	{"code":"SZMGR"}
     ],
 
     "choices":{
-	"suui-prof":{
-	    "type":"3:0",
-	    "list":["PV027","MA018","IA008","IA267","PA212","PA128","PV254","PA164","IA168"],
-	    "refnCZ":"Rozšiřující předměty specializace",
-	    "refnEN":"Advanced courses of specialization"
+	"opt":{
+	    "type":"1:0",
+	    "credits":5,
+	    "list":["PV027","MA018","PřF:M7PNM1"],
+	    "refnCZ":"Optimalizace a numerické výpočty",
+	    "refnEN":"Optimizations and Numeric Computing"
+	},
+	"apl":{
+	    "type":"1:0",
+	    "credits":3,
+	    "list":["IA267","PA212","PA128","PV026","PV254","PA164","IA168"],
+	    "refnCZ":"Aplikace strojového učení",
+	    "refnEN":"Applications of Machine Learning"
 	},
 	"nlpadv":{
-	    "type":"3:0",
-	    "list":["MA007","MA010","MA015","MV008","MA018","IA008","IV029"],
+	    "type":"2:0",
+	    "credits":8,
+	    "list":[{"code":"MA007","profile":"Z"},"MA010","MA015","MV008","MA018","IV029","PřF:M7130"],
 	    "refnCZ":"Rozšiřující teoretické předměty",
 	    "refnEN":"Advanced Theoretical Courses"
 	},
@@ -83,31 +92,33 @@
 	       "recoEN":"",
 	       "base":[
 		   {"code":"IV111","profile":"P"},
+		   {"code":"IA008"},
 		   {"code":"PA153","profile":"P"},
 		   {"code":"PA163","profile":"P"},
 		   {"code":"PA228","profile":"P"},
 		   {"code":"PA230"},
-		   {"choice":"suui-prof"},
+		   {"choice":"opt"},
+		   {"choice":"apl"},
 		   {"choice":"mllab"}
 	      ],
 	      "plan":{
 		   "1":[{"code":"IV126"},{"code":"MA012"},{"code":"PV021"},{"code":"PV251"},{"code":"IV111"},{"code":"PA163"}],
-		   "2":[{"code":"PV056"},{"code":"PA152"},{"code":"PA234"},{"code":"PV026"},{"choice":"suui-prof","credits":3}],
-		   "3":[{"code":"PA153"},{"code":"PA230"},{"choice":"suui-prof","credits":4},{"choice":"mllab","credits":3},{"code":"SDIPR","credits":10}],
-		   "4":[{"code":"PA228"},{"choice":"suui-prof","credits":4},{"choice":"mllab","credits":3},{"code":"SDIPR","credits":10},{"code":"SOBHA"},{"code":"SZMGR"}]
+		   "2":[{"code":"PV056"},{"code":"PA152"},{"code":"PA234"},{"code":"PV211"},{"code":"IA008"},{"choice":"opt","credits":0}],
+		   "3":[{"code":"PA153"},{"code":"PA230"},{"choice":"opt"},{"choice":"mllab","credits":3},{"code":"SDIPR","credits":10}],
+		   "4":[{"code":"PA228"},{"choice":"apl"},{"choice":"mllab","credits":3},{"code":"SDIPR","credits":10},{"code":"SOBHA"},{"code":"SZMGR"}]
 	      }
 	     },
 	"dat":{"nameCZ":"Zpracování a analýza rozsáhlých dat",
 	       "nameEN":"Processing and Analysis of Large-scale Data",
-	       "descCZ":"Specializace Analýza a zpracování rozsáhlých dat propojuje datovou analytiku, business intelligence a technologie pro práci s rozsáhlými a různorodými daty. Důraz klade na získávání, interpretaci a komunikaci poznatků využitelných pro rozhodování v technickém, analytickém i manažerském kontextu.",
+	       "descCZ":"Specializace Analýza a zpracování rozsáhlých dat se zaměřuje na datové vědy, které vytvářejí hodnotu z obrovských datových toků tím, že sbírají, prozkoumávají, interpretují a prezentují data z různých hledisek za účelem datové analytiky, tzv. business intelligence.",
 	       "recoCZ":"",
-	       "descEN":"The specialization in Analysis and Processing of Large-Scale Data combines data analytics, business intelligence, and technologies for working with large and diverse datasets. It emphasizes the acquisition, interpretation, and communication of insights applicable to decision-making in technical, analytical, and managerial contexts.",
+	       "descEN":"Processing and analysis of large-scale data specialization focuses on data science, which creates value from big data by collecting, exploring, interpreting, and presenting data from different viewpoints with the goal of so called business intelligence.",
 	       "recoEN":"",
 	       "base":[
 		   {"code":"MA018"},
 		   {"code":"PA017","profile":"P"},
-		   {"code":"PA128","profile":"P"},
-		   {"code":"PA195","profile":"P"},
+		   {"code":"PA128"},
+		   {"code":"PA195"},
 		   {"code":"PA200","profile":"P"},
 		   {"code":"PA212","profile":"P"},
 		   {"code":"PA220","profile":"Z"},
@@ -117,7 +128,7 @@
 	       ],
 	       "plan":{
 		   "1":[{"code":"IV126"},{"code":"MA012"},{"code":"PV251"},{"code":"PA017"},{"code":"PA220"},{"choice":"datalg"},{"choice":"datlab","credits":2}],
-		   "2":[{"code":"PV056"},{"code":"PA152"},{"code":"PA234"},{"code":"PV026"},{"code":"PA128"},{"code":"PA212"},{"choice":"datlab","credits":2}],
+		   "2":[{"code":"PV056"},{"code":"PA152"},{"code":"PA234"},{"code":"PV211"},{"code":"PA128"},{"code":"PA212"},{"choice":"datlab","credits":2}],
 		   "3":[{"code":"MA018"},{"code":"PA195"},{"code":"PV021"},{"code":"SDIPR","credits":10}],
 		   "4":[{"code":"PA200"},{"code":"PV206"},{"code":"SDIPR","credits":10},{"code":"SOBHA"},{"code":"SZMGR"}]
 	       }
@@ -135,12 +146,13 @@
 		   {"code":"PA154","profile":"P"},
 		   {"code":"PA164"},
 		   {"code":"PV061"},
+		   {"code":"IA008"},
 		   {"choice":"nlpadv"},
 		   {"choice":"nlpsem"}
 	       ],
 	       "plan":{
 		   "1":[{"code":"IV126"},{"code":"MA012"},{"code":"PV251"},{"code":"IV111"},{"code":"PA153"},{"code":"PA164"}],
-		   "2":[{"code":"PV056"},{"code":"PA152"},{"code":"PA234"},{"code":"PV026"},{"code":"PA154"}],
+		   "2":[{"code":"PV056"},{"code":"PA152"},{"code":"PA234"},{"code":"PV211"},{"code":"PA154"},{"code":"IA008"}],
 		   "3":[{"code":"PV021"},{"code":"IV161"},{"code":"PV061"},{"choice":"nlpadv"},{"choice":"nlpsem","credits":2},{"code":"SDIPR","credits":5}],
 		   "4":[{"choice":"nlpsem","credits":2},{"code":"SDIPR","credits":15},{"code":"SOBHA"},{"code":"SZMGR"}]
 	       }

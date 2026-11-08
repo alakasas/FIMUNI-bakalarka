@@ -25,6 +25,49 @@ json_path.mkdir(parents=True, exist_ok=True)
 def obsahuje(zoznam, string):
     return any(x == string or (isinstance(x, dict) and string in x) for x in zoznam)
 
+def _najdi_v_subore(yaml_subor, subject):
+    """Vyskyty predmetu v jednom YAMLe: [(nameCZ, nameZameranieCZ, volba, type, okrem, bc/nmgr)]."""
+    result = []
+    with open(yaml_subor, "r", encoding="utf-8") as file:
+        yaml_dict = yaml.safe_load(file) or {}
+    spec = yaml_dict.get("spec") or {}
+    nazov_programu = yaml_dict.get("nameCZ") or yaml_subor.name
+    if yaml_dict.get("lang") and yaml_dict.get("lang") != "CZ":  # anglicka verzia ma rovnaky nazov ako ceska
+        nazov_programu += f" ({yaml_dict['lang']})"
+    typ = yaml_dict.get("type")
+
+    def nazov_spec(nazov):
+        return (spec.get(nazov) or {}).get("nameCZ") or nazov
+
+    # zamerania so SKIPBASE nepocitaju base - predmety z base v nich neplatia
+    okrem = ", ".join(nazov_spec(nazov) for nazov in spec if preskakuje_base(yaml_dict, nazov))
+
+    def prejdi(zoznam, zameranie, okrem_base):
+        for line in zoznam or []:
+            if line == SKIPBASE:
+                continue
+            if isinstance(line, str):  # predmet bez udajov
+                if line == subject:
+                    result.append((nazov_programu, zameranie, "", "", okrem_base, typ))
+                continue
+            for key, value in line.items():
+                if key == subject:
+                    result.append((nazov_programu, zameranie, "", "", okrem_base, typ))
+                if str(key)[:1].islower() and isinstance(value, dict) and obsahuje(value.get("list") or [], subject):
+                    result.append((nazov_programu, zameranie, value["list"], value.get("type", ""), okrem_base, typ))
+
+    prejdi(yaml_dict.get("base"), "", okrem)
+
+    specializations = []
+    for kluc in ("specializations", "focs", "variants"):
+        specializations += yaml_dict.get(kluc) or []
+    for info in spec.values():
+        specializations += (info or {}).get("focs") or []
+    for specialization in dict.fromkeys(specializations):  # blok, ktory je v dvoch zoznamoch, len raz
+        prejdi(yaml_dict.get(specialization), nazov_spec(specialization), "")
+    return result
+
+
 def find_subject():
 
     if not st.session_state.get("subject_find"):
@@ -34,63 +77,13 @@ def find_subject():
     #(nameCZ, nameZameranieCZ, volba, type, SKIPBASE, bc/nmgr)
 
 
-    yaml_dir = Path(__file__).resolve().parent / "yamls"
-    # yaml_dir = yaml_path
-    for yaml_subor in yaml_dir.rglob("*"):
+    for yaml_subor in sorted(yaml_path.rglob("*")):
         if yaml_subor.is_file() and yaml_subor.suffix.lower() in {".yaml", ".yml"}:
-            with open(yaml_subor, "r", encoding="utf-8") as file:
-                yaml_dict = yaml.safe_load(file)
-
-            # zamerania so SKIPBASE nepocitaju base - predmety z base v nich neplatia
-            bez_base = [yaml_dict["spec"][nazov]["nameCZ"] for nazov in yaml_dict["spec"]
-                        if preskakuje_base(yaml_dict, nazov)]
-            okrem = ", ".join(bez_base)
-
-            for line in yaml_dict["base"]:
-                if isinstance(line, str): # po normalizaci odstranit
-                    if line == subject:
-                        result.append((yaml_dict["nameCZ"], "", "", "", okrem, yaml_dict["type"]))
-
-                else:        
-                    for key, value in line.items():
-                        if key == subject:
-                            result.append((yaml_dict["nameCZ"], "", "", "", okrem, yaml_dict["type"]))
-                        if key[0].islower() and isinstance(value, dict) and obsahuje(value["list"], subject):
-                            result.append((yaml_dict["nameCZ"], "", value["list"], value["type"], okrem, yaml_dict["type"]))
-
-
-            specializations = []
-
-            if "specializations" in yaml_dict:
-                specializations = specializations + yaml_dict["specializations"]
-
-            if "focs" in yaml_dict:
-                specializations = specializations + yaml_dict["focs"]
-
-            if "variants" in yaml_dict:
-                specializations = specializations + yaml_dict["variants"]
-
-
-            for info in yaml_dict["spec"].values():
-                if "focs" in info:
-                    specializations = specializations + info["focs"]
-
-            for specialization in specializations:
-                for line in (yaml_dict.get(specialization) or []):
-                    if line == SKIPBASE:
-                        continue
-                    if isinstance(line, str): # po normalizaci odstranit
-                        if line == subject:
-                            result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], "", "", "", yaml_dict["type"]))
-
-                    else:
-                        for key, value in line.items():
-                            if key == subject:
-                                result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], "", "", "", yaml_dict["type"]))
-                            if key[0].islower() and isinstance(value, dict) and obsahuje(value["list"], subject):
-                                result.append((yaml_dict["nameCZ"], yaml_dict["spec"][specialization]["nameCZ"], value["list"], value["type"], "", yaml_dict["type"]))
-
-
+            # jeden pokazeny / rozpracovany YAML (napr. novy zo sablony s prazdnym `base:`) nesmie zhodit hladanie
+            try:
+                result += _najdi_v_subore(yaml_subor, subject)
+            except Exception as chyba:
+                print(f"CHYBA v {yaml_subor.name}: {type(chyba).__name__}: {chyba}")
 
     #vypis
     if result == []:
@@ -192,7 +185,7 @@ def zobraz_historiu(zalozka):
     """Historia vystupov; zobrazuje sa len v zalozkach, ktore do nej pisu."""
     hlavicka, vymaz = st.columns([3, 1], vertical_alignment="bottom")
     hlavicka.subheader("Výpis")
-    if vymaz.button("Vymazať", key=f"vymaz_historiu::{zalozka}", use_container_width=True):
+    if vymaz.button("Vymazať", key=f"vymaz_historiu::{zalozka}", width="stretch"):
         st.session_state.vypis = []
     with st.container(border=True, height=500):
         for riadok in reversed(st.session_state.vypis):
@@ -255,10 +248,10 @@ def main():
                      horizontal=True, help="Najpodobnejší priechod vyberá z volieb predmety, ktoré sa dajú "
                      "zapísať v oboch štúdiách, do spoločného zoznamu a voľby o ne zníži.")
             tlacidlo.button("POROVNAJ", key="porovnaj_studia", on_click=spusti,
-                            args=("vystup_porovnanie", porovnaj), use_container_width=True)
+                            args=("vystup_porovnanie", porovnaj), width="stretch")
             with st.expander("Zoznam všetkých štúdií"):
                 st.dataframe([{"program": s["program"], "zameranie": s["zameranie"], "subor": s["subor"]}
-                              for s in studia], use_container_width=True, height=250)
+                              for s in studia], width="stretch", height=250)
             zobraz_historiu("porovnanie")
 
     if zalozka_editor_yaml.open:

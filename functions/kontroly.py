@@ -2,6 +2,9 @@
 
 Pouzivaju ich skripty v `pipeline_tests/` (CI) aj aplikacia. Kazda kontrola vrati
 zoznam textov chyb, prazdny zoznam znamena, ze je vsetko v poriadku.
+
+Predmet alebo volba s `only_warning: true` nezhodi pipeline ani nezastavi ulozenie: jej zistenia
+`kontrola_struktury` a `kontrola_obsahu` nevratia, su v `only_warning_struktury` / `only_warning_obsahu`.
 """
 from pathlib import Path
 import json
@@ -26,11 +29,29 @@ class Zistenie(str):
     """Text chyby, ktory si pamata svoj druh (kluc z `DRUHY`) - zalozka Kontrola podla neho filtruje.
 
     Inak je to obycajny str, takze ho ostatne miesta (editor, CI) pouzivaju ako doteraz.
+    `only_warning` = zistenie patri polozke s `only_warning: true`, hlasi sa len ako upozornenie.
+    `polozka` = cesta k polozke, ktorej `only_warning` zistenie umlci: `(blok, i)` v bloku, `(blok, i, j, ...)`
+    v zozname volby (kazdy dalsi index ide do `list` volby); None, ked sa zistenie oznacit neda.
     """
-    def __new__(cls, text, druh="ine"):
+    def __new__(cls, text, druh="ine", only_warning=False, polozka=None):
         zistenie = super().__new__(cls, text)
         zistenie.druh = druh
+        zistenie.only_warning = only_warning
+        zistenie.polozka = polozka
         return zistenie
+
+
+def _only_warning(druh, udaje, rodic=False) -> bool:
+    """Hlasia sa zistenia polozky len ako upozornenie? Volba s `only_warning` plati aj pre svoj zoznam."""
+    return rodic or (druh in ("predmet", "volba") and bool(udaje.get("only_warning")))
+
+
+def _oznacitelna(cesta: tuple, druh: str) -> tuple | None:
+    """Cesta polozky, ktorej `only_warning` umlci zistenie polozky na `cesta`: predmet a volba samy seba,
+    text a odkaz v zozname volby tu volbu; text a odkaz priamo v bloku sa oznacit nedaju."""
+    if druh in ("predmet", "volba"):
+        return cesta
+    return cesta[:-1] if len(cesta) > 2 else None
 
 
 # druh -> popis v zalozke Kontrola; skupiny su podla toho, kde sa zistenie hlasi
@@ -47,12 +68,14 @@ DRUHY_STRUKTURY = {
     "kod": "prázdny kód predmetu",
     "p": "p nie je Z/P",
     "type_volby": "type voľby nie je pocet:kredity",
+    "nazov": "rovnaký názov súboru v inom priečinku",
 }
 DRUHY_OBSAHU = {
     "slovnik": "fakulta (slovník) v XML neexistuje",
     "neexistuje": "predmet nie je na fakulte alebo neexistuje",
     "nevypisuje": "predmet sa v zadaných obdobiach nevypisuje",
     "semester": "sem nesedí s pravidelnosťou",
+    "ukoncenie": "ukončenie, ktoré predmet neponúka",
     "rozvrh": "len do rozvrhu, ale bez sem",
 }
 # upozornenia nie su chyby - editor ich pri ulozeni nekontroluje a v zalozke su predvolene vypnute
@@ -121,23 +144,28 @@ def kontrola_volieb(yaml_dict: dict) -> list[str]:
     Volba s rovnakym nazvom sa moze opakovat vo viacerych specializaciach (`hwprog`),
     do katalogu ide ale len jedna - ked sa obsah lisi, generator ticho vezme poslednu.
     """
-    obsahy, odkazy, chyby = {}, [], []
+    obsahy, prve, odkazy, oznacene, chyby = {}, {}, [], set(), []
 
-    def prejdi(zoznam):
-        for polozka in zoznam or []:
+    def prejdi(zoznam, cesta, rodic=False):
+        for i, polozka in enumerate(zoznam or []):
             druh, nazov, udaje = rozober(polozka)
             if druh == "volba":
                 obsahy.setdefault(nazov, []).append({k: udaje[k] for k in UDAJE_VOLBY if k in udaje})
-                prejdi(udaje.get("list"))
+                prve.setdefault(nazov, cesta + (i,))
+                only_warning = _only_warning(druh, udaje, rodic)
+                if only_warning:
+                    oznacene.add(nazov)  # staci jedna kopia - zistenie sa tyka vsetkych naraz
+                prejdi(udaje.get("list"), cesta + (i,), only_warning)
             elif druh == "odkaz":
-                odkazy.append(nazov)
+                odkazy.append((nazov, rodic, _oznacitelna(cesta + (i,), druh)))
 
     for blok in ["base"] + list(yaml_dict.get("spec") or {}):
-        prejdi(yaml_dict.get(blok))
+        prejdi(yaml_dict.get(blok), (blok,))
 
-    chyby += [Zistenie(f"volba '{n}' je v programe viackrat s roznym obsahom", "volba_obsah")
+    chyby += [Zistenie(f"volba '{n}' je v programe viackrat s roznym obsahom", "volba_obsah", n in oznacene, prve[n])
               for n, o in obsahy.items() if any(x != o[0] for x in o)]
-    chyby += [Zistenie(f"odkaz na neexistujucu volbu '{o}'", "odkaz") for o in odkazy if o not in obsahy]
+    chyby += [Zistenie(f"odkaz na neexistujucu volbu '{o}'", "odkaz", only_warning, polozka)
+              for o, only_warning, polozka in odkazy if o not in obsahy]
     return chyby
 
 
@@ -188,18 +216,35 @@ def yaml_subory(adresar: Path = YAML_DIR) -> list[Path]:
                   if p.is_file() and p.suffix.lower() in {".yaml", ".yml"})
 
 
+def kontrola_nazvov(subory: list[Path], adresar: Path = YAML_DIR) -> dict[Path, list[str]]:
+    """{subor: chyby} pre subory s rovnakym nazvom (bez pripony) ako iny subor.
+
+    Katalog sa vola podla nazvu suboru (`generated_jsons/<nazov>.json`), CONVERT by jeden prepisal
+    druhym - preto ich zalozka "Vytvor nový" odmieta. Je to chyba celeho suboru (neoznacitelna).
+    """
+    podla_nazvu = {}
+    for subor in subory:
+        podla_nazvu.setdefault(subor.stem, []).append(subor)
+    chyby = {}
+    for rovnake in podla_nazvu.values():
+        for subor in rovnake if len(rovnake) > 1 else []:
+            ine = ", ".join(str(s.relative_to(adresar)) for s in rovnake if s != subor)
+            chyby[subor] = [Zistenie(f"rovnaký názov ako {ine} - katalógy by sa prepisovali", "nazov")]
+    return chyby
+
+
 # --- obsah ---
 
-def kody_predmetov(zoznam):
-    """Kody predmetov v zozname `base:` / bloku specializacie, aj z volieb."""
-    for polozka in zoznam or []:
+def kody_predmetov(zoznam, rodic=False, cesta=()):
+    """(kod, only_warning, cesta polozky) predmetov v zozname `base:` / bloku specializacie, aj z volieb."""
+    for i, polozka in enumerate(zoznam or []):
         if polozka == SKIPBASE:  # znacka specializacie, nie predmet
             continue
         druh, nazov, udaje = rozober(polozka)
         if druh == "predmet":
-            yield str(nazov)
+            yield str(nazov), _only_warning(druh, udaje, rodic), cesta + (i,)
         elif druh == "volba":
-            yield from kody_predmetov(udaje.get("list"))
+            yield from kody_predmetov(udaje.get("list"), _only_warning(druh, udaje, rodic), cesta + (i,))
 
 
 def obdobia_zo_sablony(path: Path = SABLONA_XML_PATH) -> str:
@@ -232,6 +277,8 @@ def zoznam_obdobi(path: Path = SABLONA_XML_PATH) -> list[str]:
 # v kolkych poslednych obdobiach musi byt predmet vypisany podla pravidelnosti;
 # chybajuca (alebo ina) pravidelnost sa berie ako jednou ročně
 POSLEDNYCH_OBDOBI = {"každý semestr": 1, "jednou ročně": 2, "jednou za dva roky": 4, "jednou za tři roky": 6}
+# pravidelnost predmetu, ktory sa uz dalej vypisovat nebude (v programe by nemal byt)
+KONCIACE = {"naposledy", "již není vypisováno"}
 
 
 def nevypisuje_sa(udaje: dict, obdobia: list[str]) -> bool:
@@ -240,7 +287,7 @@ def nevypisuje_sa(udaje: dict, obdobia: list[str]) -> bool:
     `semester` v xml je najnovsie obdobie z `obdobia`, v ktorom bol predmet vypisany. Ked je
     obdobi menej, ako pravidelnost vyzaduje (2 obdobia a `jednou za dva roky`), staci ktorekolvek.
     """
-    if udaje.get("vypsan", "Ano") != "Ano":
+    if udaje.get("vypsan", "Ano") != "Ano" or udaje.get("pravidelnost") in KONCIACE:
         return True
     if udaje.get("semester") not in obdobia:  # obdobie mimo sablony - xml je z inej sablony, nevieme posudit
         return False
@@ -267,6 +314,10 @@ def chyba_kodu(kod: str, slovniky: dict) -> str | None:
     if nevypisuje_sa(udaje, obdobia):
         if udaje.get("vypsan", "Ano") != "Ano":
             return Zistenie(f'{kod}: predmet sa v obdobiach "{obdobia_zo_sablony()}" nevypisuje', "nevypisuje")
+        if udaje.get("pravidelnost") in KONCIACE:
+            posledne = f" (naposledy v {udaje['semester']})" if udaje.get("semester") else ""
+            return Zistenie(f"{kod}: predmet má pravidelnosť „{udaje['pravidelnost']}“{posledne} - "
+                            "ďalej sa už nebude vypisovať", "nevypisuje")
         pravidelnost = udaje.get("pravidelnost") or "bez pravidelnosti (berie sa jednou ročně)"
         return Zistenie(f"{kod}: predmet je {pravidelnost}, mal by byť vypísaný v "
                         f"{' alebo '.join(ocakavane_obdobia(udaje, obdobia))}, "
@@ -284,10 +335,10 @@ def kontrola_predmetov(yaml_dict: dict, slovniky: dict) -> list[str]:
     bloky = ["base"] + list((yaml_dict.get("spec") or {}))
     chyby = []
     for blok in bloky:
-        for kod in kody_predmetov(yaml_dict.get(blok)):
+        for kod, only_warning, cesta in kody_predmetov(yaml_dict.get(blok), cesta=(blok,)):
             chyba = chyba_kodu(kod, slovniky)
             if chyba:
-                chyby.append(Zistenie(f"{blok}/{chyba}", chyba.druh))
+                chyby.append(Zistenie(f"{blok}/{chyba}", chyba.druh, only_warning, cesta))
     return chyby
 
 
@@ -332,18 +383,60 @@ def kontrola_semestrov(yaml_dict: dict, slovniky: dict) -> list[str]:
     """Sedi `sem` kazdeho predmetu (v bloku aj vo volbach) s jeho pravidelnostou?"""
     chyby = []
 
-    def prejdi(blok, zoznam):
-        for polozka in zoznam or []:
+    def prejdi(blok, zoznam, cesta, rodic=False):
+        for i, polozka in enumerate(zoznam or []):
             druh, nazov, udaje = rozober(polozka)
+            only_warning = _only_warning(druh, udaje, rodic)
             if druh == "predmet" and udaje.get("sem") is not None:
                 problem = semester_nesedi(str(nazov), udaje["sem"], slovniky)
                 if problem:
-                    chyby.append(Zistenie(f"{blok}/{nazov}: {problem}", "semester"))
+                    chyby.append(Zistenie(f"{blok}/{nazov}: {problem}", "semester", only_warning, cesta + (i,)))
             elif druh == "volba":
-                prejdi(blok, udaje.get("list"))
+                prejdi(blok, udaje.get("list"), cesta + (i,), only_warning)
 
     for blok in ["base"] + list(yaml_dict.get("spec") or {}):
-        prejdi(blok, yaml_dict.get(blok))
+        prejdi(blok, yaml_dict.get(blok), (blok,))
+    return chyby
+
+
+def ponukane_ukoncenia(kod: str, slovniky: dict) -> list[str]:
+    """Ukoncenia, ktore predmet ponuka (`vsechna_ukonceni` v xml, napr. `zk k z`); prazdne, ked ich nepozname."""
+    prefix, _, cislo = str(kod).strip().rpartition(":")
+    udaje = (slovniky.get((prefix or "fi").lower()) or {}).get(cislo) or {}
+    return [u for u in str(udaje.get("vsechna_ukonceni") or "").split() if u != "-"]  # `-` = bez ukoncenia
+
+
+def ukoncenie_nesedi(kod: str, completion, slovniky: dict) -> str | None:
+    """Text problemu, ked predmet zadane `completion` neponuka, inak None.
+
+    Predmet, ktory v xml nie je (alebo nema ziadne ukoncenie), sa neda overit - chybajuci predmet hlasi
+    `kontrola_predmetov`.
+    """
+    ponukane = ponukane_ukoncenia(kod, slovniky)
+    if completion in (None, "") or not ponukane or str(completion).strip() in ponukane:
+        return None
+    return f"ukončenie {completion} predmet neponúka (ponúka {', '.join(ponukane)})"
+
+
+def kontrola_ukoncenia(yaml_dict: dict, slovniky: dict) -> list[str]:
+    """Ponuka predmet (v bloku aj vo volbach) zadane `completion`?"""
+    chyby = []
+
+    def prejdi(blok, zoznam, cesta, rodic=False):
+        for i, polozka in enumerate(zoznam or []):
+            if polozka == SKIPBASE:
+                continue
+            druh, nazov, udaje = rozober(polozka)
+            only_warning = _only_warning(druh, udaje, rodic)
+            if druh == "predmet":
+                problem = ukoncenie_nesedi(str(nazov), udaje.get("completion"), slovniky)
+                if problem:
+                    chyby.append(Zistenie(f"{blok}/{nazov}: {problem}", "ukoncenie", only_warning, cesta + (i,)))
+            elif druh == "volba":
+                prejdi(blok, udaje.get("list"), cesta + (i,), only_warning)
+
+    for blok in ["base"] + list(yaml_dict.get("spec") or {}):
+        prejdi(blok, yaml_dict.get(blok), (blok,))
     return chyby
 
 
@@ -389,56 +482,78 @@ def kontrola_hodnot(yaml_dict: dict) -> list[str]:
     if yaml_dict.get("type") not in ("bc", "nmgr"):
         chyby.append(Zistenie(f"type programu {yaml_dict.get('type')!r}: ma byt bc alebo nmgr", "type_programu"))
 
-    def skontroluj(cesta, udaje):
+    def skontroluj(cesta, udaje, only_warning, polozka):
         if "sem" in udaje:
             problem = chyba_sem(udaje["sem"], yaml_dict)
             if problem:
-                chyby.append(Zistenie(f"{cesta}: {problem}", "sem"))
+                chyby.append(Zistenie(f"{cesta}: {problem}", "sem", only_warning, polozka))
         if "credits" in udaje and (isinstance(udaje["credits"], bool) or not isinstance(udaje["credits"], int)):
-            chyby.append(Zistenie(f"{cesta}: credits {udaje['credits']!r} ma byt cele cislo", "credits"))
+            chyby.append(Zistenie(f"{cesta}: credits {udaje['credits']!r} ma byt cele cislo", "credits", only_warning,
+                                  polozka))
 
-    def prejdi(cesta, zoznam):
-        for polozka in zoznam or []:
+    def prejdi(cesta, zoznam, miesto, rodic=False):
+        for i, polozka in enumerate(zoznam or []):
             if polozka == SKIPBASE:
                 continue
             druh, nazov, udaje = rozober(polozka)
+            only_warning = _only_warning(druh, udaje, rodic)
+            oznacit = _oznacitelna(miesto + (i,), druh)
             if druh == "predmet":
                 # medzery su povolene: zoznam volby moze mat aj slovny popis (`free` v nmgr_ucit)
                 if not isinstance(nazov, str) or not nazov.strip():
-                    chyby.append(Zistenie(f"{cesta}: kod predmetu {nazov!r} ma byt neprazdny text", "kod"))
+                    chyby.append(Zistenie(f"{cesta}: kod predmetu {nazov!r} ma byt neprazdny text", "kod", only_warning,
+                                          oznacit))
                 if "p" in udaje and udaje["p"] not in ("Z", "P"):
-                    chyby.append(Zistenie(f"{cesta}/{nazov}: p {udaje['p']!r} ma byt Z alebo P", "p"))
-                skontroluj(f"{cesta}/{nazov}", udaje)
+                    chyby.append(Zistenie(f"{cesta}/{nazov}: p {udaje['p']!r} ma byt Z alebo P", "p", only_warning,
+                                          oznacit))
+                skontroluj(f"{cesta}/{nazov}", udaje, only_warning, oznacit)
             elif druh == "text":
-                skontroluj(f"{cesta}/text", udaje)
+                skontroluj(f"{cesta}/text", udaje, only_warning, oznacit)
             elif druh == "volba":
                 typ = udaje.get("type")
                 if typ is not None and not re.fullmatch(r"\d+:\d+", str(typ)):
                     chyby.append(Zistenie(f"{cesta}/{nazov}: type {typ!r} ma byt `pocet:kredity` (napr. 1:0)",
-                                          "type_volby"))
-                skontroluj(f"{cesta}/{nazov}", udaje)
-                prejdi(f"{cesta}/{nazov}", udaje.get("list"))
+                                          "type_volby", only_warning, oznacit))
+                skontroluj(f"{cesta}/{nazov}", udaje, only_warning, oznacit)
+                prejdi(f"{cesta}/{nazov}", udaje.get("list"), miesto + (i,), only_warning)
 
     for blok in ["base"] + list(yaml_dict.get("spec") or {}):
-        prejdi(blok, yaml_dict.get(blok))
+        prejdi(blok, yaml_dict.get(blok), (blok,))
     return chyby
 
 
 # --- cely subor (to, co sa kontroluje pri ulozeni) ---
 
+def _zistenia_struktury(obsah: dict) -> list[str]:
+    return kontrola_volieb(obsah) + kontrola_specializacii(obsah) + kontrola_hodnot(obsah)
+
+
 def kontrola_struktury(text: str) -> list[str]:
-    """Struktura programu v texte YAMLu: platny YAML, da sa z neho generovat katalog, volby sedia."""
+    """Struktura programu v texte YAMLu: platny YAML, da sa z neho generovat katalog, volby sedia.
+
+    Zistenia poloziek s `only_warning` tu nie su (pozri `only_warning_struktury`), az na pripad, ked
+    generator spadne: katalog by nevznikol, `only_warning` to nezachrani a zistenia vysvetluju preco.
+    """
     chyby = kontrola_yaml_text(text)
     if chyby:
         return chyby
     generovanie = kontrola_generovania(text)
     obsah = yaml.safe_load(text)
     try:
-        chyby = kontrola_volieb(obsah) + kontrola_specializacii(obsah) + kontrola_hodnot(obsah)
+        zistenia = _zistenia_struktury(obsah)
     except Exception as chyba:  # program je tak pokazeny, ze ho kontroly nevedia prejst
         return generovanie or [Zistenie(f"kontrola struktury zlyhala: {type(chyba).__name__}: {chyba}", "generovanie")]
+    chyby = [z for z in zistenia if not z.only_warning]
     # generator pada aj na chybach, ktore kontroly popisu presnejsie (`sem: 7` -> KeyError: '7')
-    return chyby or generovanie
+    return chyby or (generovanie + zistenia if generovanie else [])
+
+
+def only_warning_struktury(text: str) -> list[str]:
+    """Zistenia struktury pri polozkach s `only_warning`; prazdne, ked sa program neda skontrolovat."""
+    try:
+        return [z for z in _zistenia_struktury(yaml.safe_load(text)) if z.only_warning]
+    except Exception:  # pokazeny program hlasi `kontrola_struktury`
+        return []
 
 
 def kontrola_rozvrhu(yaml_dict: dict) -> list[str]:
@@ -464,7 +579,7 @@ def kontrola_rozvrhu(yaml_dict: dict) -> list[str]:
 
     chyby = []
     for blok in bloky:
-        for polozka in yaml_dict.get(blok) or []:
+        for i, polozka in enumerate(yaml_dict.get(blok) or []):
             if polozka == SKIPBASE:
                 continue
             druh, nazov, udaje = rozober(polozka)
@@ -475,14 +590,24 @@ def kontrola_rozvrhu(yaml_dict: dict) -> list[str]:
             popis = f"text '{str(udaje.get('textCZ') or '')[:40]}'" if druh == "text" else nazov
             dosledok = ("v katalogu bude len v `choices`, nic ju nepouzije" if druh == "volba"
                         else "v katalogu nebude nikde")
-            chyby.append(Zistenie(f"{blok}/{popis}: je len do rozvrhu, ale nema rozvrh (sem) - {dosledok}", "rozvrh"))
+            chyby.append(Zistenie(f"{blok}/{popis}: je len do rozvrhu, ale nema rozvrh (sem) - {dosledok}", "rozvrh",
+                                  _only_warning(druh, udaje), _oznacitelna((blok, i), druh)))
     return chyby
+
+
+def _zistenia_obsahu(yaml_dict: dict, slovniky: dict) -> list[str]:
+    return (kontrola_predmetov(yaml_dict, slovniky) + kontrola_semestrov(yaml_dict, slovniky)
+            + kontrola_ukoncenia(yaml_dict, slovniky) + kontrola_rozvrhu(yaml_dict))
 
 
 def kontrola_obsahu(yaml_dict: dict, slovniky: dict) -> list[str]:
     """Obsah programu: existencia predmetov a semestre voci xml, rozvrh poloziek len do rozvrhu."""
-    return (kontrola_predmetov(yaml_dict, slovniky) + kontrola_semestrov(yaml_dict, slovniky)
-            + kontrola_rozvrhu(yaml_dict))
+    return [z for z in _zistenia_obsahu(yaml_dict, slovniky) if not z.only_warning]
+
+
+def only_warning_obsahu(yaml_dict: dict, slovniky: dict) -> list[str]:
+    """To iste ako `kontrola_obsahu`, ale pre polozky s `only_warning`."""
+    return [z for z in _zistenia_obsahu(yaml_dict, slovniky) if z.only_warning]
 
 
 def kontrola_upozorneni(yaml_dict: dict, slovniky: dict) -> list[str]:
@@ -508,6 +633,8 @@ def kontrola_upozorneni(yaml_dict: dict, slovniky: dict) -> list[str]:
                 # predmet, ktory v xml nie je, nema doporucenu hodnotu - to hlasi kontrola_predmetov
                 if zadane in (None, "") or not navrh or str(zadane).strip() == navrh:
                     continue
+                if kluc == "completion" and ukoncenie_nesedi(str(nazov), zadane, slovniky):
+                    continue  # neponukane ukoncenie je chyba (`kontrola_ukoncenia`), nie upozornenie
                 upozornenia.append(Zistenie(f"{blok}/{nazov}: {popis} {zadane} (doporučené {navrh})", druh_zistenia))
 
     for blok in ["base"] + list(yaml_dict.get("spec") or {}):

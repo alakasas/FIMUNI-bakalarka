@@ -38,19 +38,19 @@ specializations: ["gra","img","gam","grd"]
 base:
 - IV003: {p: Z, sem: 2}
 - MA018: {p: P, sem: 1}
-- MV013: {p: Z, sem: 2}
+- MV013: {p: P, sem: 2}
 - PA103: {p: P, sem: 3}
 - PA010: {p: Z, sem: 1}
 - PV021: {p: Z, sem: 3}
 - PV182: {p: Z, sem: 2}
 - PV189: {p: Z, sem: 1}
-- VV035: {p: P, sem: "gra:3 img:3 grd:1 gam:1"}
+- VV035: {sem: "gra:3 img:3 grd:1 gam:1"}
 - SOBHA: {sem: 4}
 - SZMGR: {sem: 4}
 - SDIPR: {sem: "3,4/5,15", nobase: true}
 
 gra:
-- PA228: {p: P, sem: 4}
+- PA228: {sem: 4}
 - MA017: {p: P, sem: 1}
 - PA213: {p: Z, sem: 4}
 - PA093: {sem: 1}
@@ -66,12 +66,12 @@ img:
 - PA093: {sem: 3}
 - PA166: {p: Z, sem: 2}
 - PA170: {p: Z, sem: 1}
-- PA229: {p: Z, sem: 1}
+- PA229: {sem: 1}
 - PA172: {p: Z, sem: 2}
 - PA173: {p: Z, sem: 2}
 - PV187: {p: Z, sem: 4}
 - PV197: {p: P, sem: 3}
-- PA228: {p: P, sem: 4}
+- PA228: {sem: 4}
 
 gam:
 - PA213: {p: Z, sem: 4}
@@ -93,10 +93,10 @@ gam:
     refnEN: Game Development
 
 grd:
-- PV067: {p: P, sem: 1}
-- PV083: {p: P, sem: 1}
+- PV067: {sem: 1}
+- PV083: {sem: 1}
 - PV085: {p: P, sem: 2}
-- PV251: {p: Z, sem: 4}
+- PV251: {sem: 4}
 - PV257: {sem: 2}
 - PV259: {p: P, sem: 1}
 - PV268: {p: P, sem: 3}

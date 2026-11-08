@@ -7,8 +7,11 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from functions.kontroly import YAML_DIR, kontrola_struktury, yaml_subory
-from vypis import chyby_a_koniec  # pipeline_tests/ je pri spusteni skriptu v sys.path
+import yaml
+
+from functions.kontroly import (DRUHY_OBSAHU, ROOT, YAML_DIR, kontrola_nazvov, kontrola_struktury,
+                                only_warning_struktury, yaml_subory)
+from vypis import chyby_a_koniec, only_warning  # pipeline_tests/ je pri spusteni skriptu v sys.path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -18,13 +21,28 @@ if not YAML_DIR.is_dir():
 subory = yaml_subory()
 errors = []
 problem_files = []
+warnings = []
 
+# joby content-check musia pokryt vsetky druhy chyb obsahu, inak by chyba, ktoru hlasi aplikacia, pipeline nezhodila
+matica = yaml.safe_load((ROOT / ".gitlab-ci.yml").read_text(encoding="utf-8"))["content-check"]["parallel"]["matrix"]
+v_matici = {druh for riadok in matica for druh in riadok.get("DRUH", [])}
+if v_matici != set(DRUHY_OBSAHU):
+    chyby_a_koniec(".gitlab-ci.yml: matica content-check nesedi s DRUHY_OBSAHU v functions/kontroly.py\n"
+                   f"  chyba v matici: {', '.join(sorted(set(DRUHY_OBSAHU) - v_matici)) or '-'}\n"
+                   f"  navyse v matici: {', '.join(sorted(v_matici - set(DRUHY_OBSAHU))) or '-'}")
+
+rovnake_nazvy = kontrola_nazvov(subory)
 for yaml_subor in subory:
-    chyby_suboru = kontrola_struktury(yaml_subor.read_text(encoding="utf-8"))
+    text = yaml_subor.read_text(encoding="utf-8")
+    chyby_suboru = rovnake_nazvy.get(yaml_subor, []) + kontrola_struktury(text)
     if chyby_suboru:
         errors.append(f"{yaml_subor.relative_to(YAML_DIR)}:\n" + "\n".join(f"  {c}" for c in chyby_suboru))
         problem_files.append(yaml_subor.name)
+    upozornenia = only_warning_struktury(text)
+    if upozornenia:
+        warnings.append(f"{yaml_subor.relative_to(YAML_DIR)}:\n" + "\n".join(f"  {c}" for c in upozornenia))
 
+only_warning(warnings)
 if len(errors) > 0:
     chyby_a_koniec("\n\n".join(errors)
                    + f"\n\nproblemove subory ({len(problem_files)}/{len(subory)}): " + ", ".join(problem_files))

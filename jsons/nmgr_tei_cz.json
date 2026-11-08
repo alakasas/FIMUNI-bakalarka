@@ -44,7 +44,7 @@
 	},
 	"typ":{
 	    "type":"1:0",
-	    "list":[{"code":"IA038","profile":"Z"},{"code":"IA081","profile":"Z"}],
+	    "list":["IA038","IA081"],
 	    "refnCZ":"Pokročilé typování",
 	    "refnEN":"Advanced Types"
 	},
@@ -87,7 +87,7 @@
 		   {"code":"IA101","profile":"Z"},
 		   {"code":"IA168","profile":"Z"},
 		   {"code":"MA010","profile":"P"},
-		   {"code":"MA015","profile":"P"},
+		   {"code":"MA015"},
 		   {"choice":"advmath"},
 		   {"choice":"sem6"}
 	       ],
@@ -151,12 +151,12 @@
 	       "recoEN":"",
 	       "base":[
 		   {"code":"IA023","profile":"Z"},
-		   {"code":"IA085","profile":"P"},
+		   {"code":"IA085"},
 		   {"code":"IA159","profile":"Z"},
 		   {"code":"IA168","profile":"Z"},
 		   {"code":"IA169","profile":"Z"},
-		   {"code":"IA175","profile":"Z"},
-		   {"code":"IV120"},
+		   {"code":"IA175"},
+		   {"code":"IV120","profile":"Z"},
 		   {"code":"PA013"},
 		   {"choice":"sem3"}
 	       ],
@@ -174,13 +174,13 @@
 	       "descEN":"Specialization Principles of programming languages provide a deeper insight into the paradigms of modern programming languages and the structure of their compilers. Graduates can choose the optimal programming tools for a given application type and can quickly acquire new programming languages.",
 	       "recoEN":"",
 	       "base":[
-		   {"code":"IA008","profile":"Z"},
+		   {"code":"IA008"},
 		   {"code":"IA010","profile":"Z"},
 		   {"code":"IA014","profile":"Z"},
 		   {"choice":"typ"},
-		   {"code":"IA159","todo-profile?":"Z"},
-		   {"code":"IA174","todo-profile-je-ve-statnicich":"Z"},
-		   {"code":"PA008","profile":"P"},
+		   {"code":"IA159"},
+		   {"code":"IA174"},
+		   {"code":"PA008"},
 		   {"code":"PA037"},
 		   {"choice":"sem6"}
 	       ],

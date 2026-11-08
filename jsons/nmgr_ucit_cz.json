@@ -17,11 +17,9 @@
 	"TXT_ALLCOURSESPROGVAR"
     ],
     "base":[
-	{"code":"PB009"},
-	{"code":"PV004","profile":"Z"},
-	{"code":"PV080"},
 	{"code":"PV094","profile":"P"},
 	{"code":"PV175","profile":"P"},
+	{"code":"PV004","profile":"Z"},
 	{"code":"UA104","profile":"P"},
 	{"code":"UA105","profile":"P"},
 	{"code":"UA442"},
@@ -46,12 +44,11 @@
 	    "refnCZ":"Informatika",
 	    "refnEN":"Informatics"
 	},
-	"psycho_choice":{
+	"uci_choice":{
 	    "type":"1:0",
-	    "list":["FF:PG2B007", "FF:SPEDB003"],
-            "add_to_kontrolni_sablona":"PřF:XS140",
-	    "refnCZ":"Psychologie",
-	    "refnEN":"Psychology"
+	    "list":[{"code":"DUCIT", "completion":"k", "credits":4}, {"code":"UB001","profile":"P"}],
+	    "refnCZ":"Informatická výuka",
+	    "refnEN":"Informatics teching"
 	}
     },
 
@@ -67,25 +64,24 @@
 		"base":[
 		    {"textCZ":"Absolvovat povinné předměty programu.",
 		     "textEN":"Pass all obligatory courses of the program."},
-		    {"code":"PA191"},
+		    {"code":"PA159","profile":"Z"},
+		    {"choice":"uci_choice"},
 		    {"code":"UA742"},
 		    {"code":"UA842"},
-		    {"code":"UB101"},
-		    {"code":"UB102"},
-		    {"code":"UB103"},
-		    {"code":"UB104"},
 		    {"code":"PřF:XS020","profile":"P"},
 		    {"code":"PřF:XS050","profile":"P"},
 		    {"code":"PřF:XS060","profile":"P"},
+		    {"code":"PřF:XS140","profile":"P"},
 		    {"code":"PřF:XS090"},
 		    {"code":"PřF:XS220"},
-		    {"choice":"psycho_choice"}
+		    {"textCZ":"Získat celkem 36 kreditů z předmětů FI s prefixem I nebo P.",
+		     "textEN":"Collect at least 36 credits from courses taught at FI with prefixes I or P."}
 		],
 		"plan":{
-		    "1":[{"code":"PA191"},{"code":"PV094"},{"code":"UB101"},{"code":"PřF:XS080"},{"code":"PřF:XS020"},{"code":"PřF:XS050"},{"code":"PřF:XS093"},{"code":"PřF:XS092"},{"choice":"psycho_choice"}],
-		    "2":[{"code":"PV080"},{"code":"PV004"},{"code":"UA104"},{"code":"UA442"},{"code":"UB102"},{"code":"PřF:XS130"},{"code":"PřF:XS060"},{"code":"PřF:XS090"},{"code":"PřF:XS220"},{"code":"PřF:XS021"}],
-		    "3":[{"code":"UA105"},{"code":"UA542"},{"code":"UA742"},{"code":"UB103"},{"code":"PV175"},{"code":"PřF:XS100"},{"code":"PřF:XS150"},{"code":"PřF:XS350"},{"code":"SDIPR","credits":5}],
-		    "4":[{"code":"PB009"},{"code":"UA642"},{"code":"UA842"},{"code":"UB104"},{"code":"SDIPR","credits":15},{"code":"SOBHA"},{"code":"SZMGR"}]
+		    "1":[{"code":"PA159"},{"code":"PV094"},{"code":"PřF:XS080"},{"code":"PřF:XS150"},{"choice":"uci_choice"},{"code":"PřF:XS020"},{"code":"PřF:XS050"},{"code":"PřF:XS093"},{"code":"PřF:XS092"}],
+		    "2":[{"code":"PV004"},{"code":"UA104"},{"code":"UA442"},{"code":"PřF:XS130"},{"code":"PřF:XS060"},{"code":"PřF:XS140"},{"code":"PřF:XS090"},{"code":"PřF:XS220"},{"code":"PřF:XS021"}],
+		    "3":[{"code":"UA105"},{"code":"UA542"},{"code":"UA742"},{"code":"PV175"},{"code":"PřF:XS100"},{"code":"PřF:XS350"},{"code":"SDIPR"}],
+		    "4":[{"code":"UA642"},{"code":"UA842"},{"code":"SDIPR"},{"code":"SOBHA"},{"code":"SZMGR"}]
 		}
 	       },
 	"major":{"nameCZ":"Major","nameEN":"Major",
@@ -123,14 +119,14 @@
 		     {"code":"UA542"},
 		     {"code":"UA642"},
 		     {"code":"SZMGR"},
-		     {"textCZ":"Získat celkem 22 kreditů z předmětů FI s prefixem I nebo P (tj. dalších 9 kreditů).",
-		      "textEN":"Collect at least 22 credits from courses taught at FI with prefixes I or P (i.e., aditional 9 credits).", "credits":9}
+		     {"textCZ":"Získat celkem 22 kreditů z předmětů FI s prefixem I nebo P.",
+		      "textEN":"Collect at least 22 credits from courses taught at FI with prefixes I or P."}
 		 ],
 		 "plan":{
-		     "1":[{"code":"PV094"}],
-		     "2":[{"code":"UA104"},{"code":"UA442"}],
+		     "1":[{"code":"PV094"},{"code":"PřF:XS080"},{"code":"PřF:XS150"},{"code":"PřF:XS093"},{"code":"PřF:XS092"}],
+		     "2":[{"code":"UA104"},{"code":"UA442"},{"code":"PřF:XS021"}],
 		     "3":[{"code":"UA105"},{"code":"UA542"},{"code":"PV175"}],
-		     "4":[{"code":"PV004"},{"code":"UA642"},{"code":"SZMGR"}]
+		     "4":[{"code":"PV004"},{"code":"UA642"},{"choice":"free"},{"code":"SZMGR"}]
 		 }
 		}
     }

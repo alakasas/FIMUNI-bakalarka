@@ -7,14 +7,14 @@ import streamlit as st
 from .editor_predmety import (nepredmety, nazvy_volieb, nova_polozka, moznosti_predmetov, z_xml, presun,
                               bloky_s_volbou, obsahy_volieb, zjednot_volby)
 from .editor_prvky import edituj_zoznam, edituj_polozku
-from .kontroly import (yaml_subory, nacitaj_xml, kontrola_struktury, kontrola_obsahu, semester_nesedi,
-                       nevypisuje_sa, zoznam_obdobi)
+from .kontroly import (yaml_subory, nacitaj_xml, kontrola_struktury, kontrola_obsahu, semester_nesedi, ukoncenie_nesedi, chyba_kodu,
+                       nevypisuje_sa, zoznam_obdobi, only_warning_struktury, only_warning_obsahu)
 from .ulozenie import HLAVICKA, uprav_text, rozdiel, zapis, NepodporovanaZmena
 from .yaml_to_json import rozober, preskakuje_base, SKIPBASE
 from . import editor_spec
 from .editor_spec import KLUCE_SPECIALIZACII, kluc_specializacii
 # stlpce tabulky predmetov (kluce udajov polozky v YAMLe)
-UDAJE = ["p", "sem", "credits", "completion", "nobase"]
+UDAJE = ["p", "sem", "credits", "completion", "nobase", "only_warning"]
 # dlhe texty programu / specializacie - zobrazuju sa ako odstavce, nie v tabulke
 DLHE_TEXTY = ["descCZ", "descEN", "gradCZ", "gradEN"]
 
@@ -97,9 +97,13 @@ def _uprav_hlavicku(subor, stav, hlavicka):
         stav["dict"][kluc] = _hodnota_hlavicky(kluc, text, stav["povodny"][kluc])
 
 
-@st.cache_data
+@st.cache_resource
 def _slovniky():
-    """Slovniky predmetov zo `subjects/prezentator.xml`; None, ked sa xml neda nacitat."""
+    """Slovniky predmetov zo `subjects/prezentator.xml`; None, ked sa xml neda nacitat.
+
+    `cache_resource`, nie `cache_data`: ta by pri kazdom volani (kazdy otvoreny blok) vracala kopiu
+    ~2,6 MB slovnikov (~25 ms). Vysledok sa preto nesmie menit - nikto do neho nezapisuje.
+    """
     try:
         return nacitaj_xml()
     except (OSError, json.JSONDecodeError):
@@ -122,6 +126,16 @@ def moznosti_vyberu():
         # predmety, ktore sa nevypisuju podla svojej pravidelnosti, sa neponukaju (rovnako ako v kontrole)
         nazov: {kod: u for kod, u in slovniky[nazov].items() if not nevypisuje_sa(u, obdobia)}
         for nazov in PONUKANE_SLOVNIKY if nazov in slovniky})
+
+
+def _problemy_riadku(kod, riadok, slovniky) -> list[str]:
+    """Co v riadku tabulky predmetov nesedi s xml (to iste hlasi `kontrola_obsahu` pri ulozeni)."""
+    kod = str(kod).strip()
+    chyba = chyba_kodu(kod, slovniky)  # text zacina kodom, ten zoznam pod tabulkou uz ukazuje
+    problemy = [chyba.removeprefix(f"{kod}: ") if chyba else None,
+                semester_nesedi(kod, riadok["sem"], slovniky) if riadok["sem"] else None,
+                ukoncenie_nesedi(kod, riadok["completion"], slovniky)]
+    return [p for p in problemy if p]
 
 
 KLUC_BEHU = "editor_beh"
@@ -170,9 +184,9 @@ def _uprav_blok(subor, stav, blok):
     moznosti = moznosti_vyberu()
     slovniky = _slovniky()
     z_xml_kod = (lambda kod: z_xml(kod, slovniky)) if slovniky else None
-    kontrola_sem = (lambda kod, sem: semester_nesedi(kod, sem, slovniky)) if slovniky else None
+    kontrola_riadku = (lambda kod, riadok: _problemy_riadku(kod, riadok, slovniky)) if slovniky else None
 
-    novy = edituj_zoznam(f"{kl}::predmety", zaklad, moznosti, z_xml_kod, kontrola_sem, f"{kl_vyberu}::predmety")
+    novy = edituj_zoznam(f"{kl}::predmety", zaklad, moznosti, z_xml_kod, kontrola_riadku, f"{kl_vyberu}::predmety")
     ciele = {}  # presuny volieb, textov a odkazov: {pozicia v bloku: nova pozicia}
     for poradie, (pozicia, polozka) in enumerate(nepredmety(novy)):
         with st.container(border=True):
@@ -192,8 +206,8 @@ def _uprav_blok(subor, stav, blok):
                     ine = [b for b in bloky_s_volbou(stav["dict"], rozober(polozka)[1]) if b != blok]
                     if ine:
                         st.caption(f"Voľba je aj v {', '.join(f'`{b}`' for b in ine)} — zmena obsahu "
-                                   "(okrem rozvrhu `sem` a „len do rozvrhu“) sa prenesie aj tam.")
-                novy[pozicia] = edituj_polozku(f"{kl}::{poradie}", polozka, moznosti, z_xml_kod, kontrola_sem,
+                                   "(okrem rozvrhu `sem`, „len do rozvrhu“ a „only warning“) sa prenesie aj tam.")
+                novy[pozicia] = edituj_polozku(f"{kl}::{poradie}", polozka, moznosti, z_xml_kod, kontrola_riadku,
                                                f"{kl_vyberu}::{poradie}")
     if ciele:
         # az po editoroch poloziek, nech presun neprepise ich rozpracovane upravy
@@ -346,6 +360,25 @@ def _nazov_bloku(yaml_dict, blok, kluc_zoznamu):
     return f"{kluc_zoznamu or 'spec'}: {blok} — {popis}"
 
 
+def _aktualne_zistenia(program) -> tuple[list[str], list[str]]:
+    """(chyby, only_warning) programu tak, ako je v editore (aj neulozeny) - tie iste kontroly ako pri ulozeni.
+
+    Text sa tvori zo slovnika; chyby samotneho textu (napr. duplicitne kluce) ukaze az ulozenie.
+    """
+    text = yaml.safe_dump(program, allow_unicode=True, sort_keys=False)
+    struktura = kontrola_struktury(text)
+    slovniky = _slovniky()
+    # obsah sa kontroluje az nad platnou strukturou
+    chyby = struktura or (kontrola_obsahu(program, slovniky) if slovniky else [])
+    return chyby, _only_warning(program, text)
+
+
+def _only_warning(program, text) -> list[str]:
+    """Zistenia poloziek s `only_warning` - nezastavia ulozenie, editor ich ukazuje ako upozornenia."""
+    slovniky = _slovniky()
+    return only_warning_struktury(text) + (only_warning_obsahu(program, slovniky) if slovniky else [])
+
+
 def _nacitaj(subor):
     text = subor.read_text(encoding="utf-8")
     povodny = yaml.safe_load(text)
@@ -395,7 +428,19 @@ def _uloz(subor, kluc_stavu, stav):
         _zapis(subor, kluc_stavu, stav, text)
         return
     stav["cakajuce"] = {"dict": copy.deepcopy(stav["dict"]), "text": text, "struktura": struktura,
-                        "obsah": obsah, "stare": stare}
+                        "obsah": obsah, "stare": stare, "only_warning": _only_warning(stav["dict"], text)}
+
+
+def _zobraz_only_warning(zistenia):
+    if zistenia:
+        st.warning(f"**Upozornenia — only warning** ({len(zistenia)}): uloženie ani pipeline nezastavia")
+        st.code("\n".join(zistenia), language=None)
+
+
+def _zobraz_chyby(chyby):
+    if chyby:
+        st.error(f"**Chyby** ({len(chyby)}): zastavia uloženie aj pipeline")
+        st.code("\n".join(chyby), language=None)
 
 
 def _zobraz_cakajuce(subor, kluc_stavu, stav):
@@ -414,6 +459,7 @@ def _zobraz_cakajuce(subor, kluc_stavu, stav):
     if cakajuce["stare"]:
         st.warning(f"**Obsah — už existujúce problémy** ({len(cakajuce['stare'])}): boli v súbore pred úpravou")
         st.code("\n".join(cakajuce["stare"]), language=None)
+    _zobraz_only_warning(cakajuce.get("only_warning"))
     with st.expander("Zmeny v súbore"):
         st.code(rozdiel(stav["text"], cakajuce["text"]), language="diff")
     ulozit, zrusit = st.columns(2)
@@ -495,4 +541,9 @@ def zalozka_editor(yaml_dir: Path):
             _zahod(subor, kluc_stavu)
         if uloz.button("Uložiť", key=f"uloz::{subor}", disabled=not zmenene, type="primary", width="stretch"):
             _uloz(subor, kluc_stavu, stav)
-        _zobraz_cakajuce(subor, kluc_stavu, stav)
+        if stav["cakajuce"]:
+            _zobraz_cakajuce(subor, kluc_stavu, stav)
+        else:  # priebezne: chyby aktualneho stavu (aj tie, co v subore boli uz pred upravou)
+            chyby, only_warning = _aktualne_zistenia(yaml_dict)
+            _zobraz_chyby(chyby)
+            _zobraz_only_warning(only_warning)

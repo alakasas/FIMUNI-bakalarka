@@ -1,0 +1,160 @@
+{
+    "nameCZ":"Vizuální informatika",
+    "nameEN":"Visual Informatics",
+    "trace_status":"ready",
+    "type":"nmgr",
+    "garantuco":"3019",
+    "garant":"doc. RNDr. Petr Matula, Ph.D.",
+    "lang":"EN",
+    "descCZ":"Studijní program vizuální informatika připravuje studenty na práci s obrazovou informací a modely prostorových scén, což zahrnuje nebo se dotýká oblastí jako je počítačová grafika, zpracování obrazu, vizualizace, počítačové vidění, virtuální a rozšířená realita, zpracování videa, rozpoznávání vzorů, komunikace člověka s počítačem, 3D modelování, animace, grafický design a strojové učení.",
+    "gradCZ":"Absolvent nalezne dle zvoleného zaměření uplatnění v různých oblastech, například vývoji grafických aplikací, simulátorů, počítačových her, aplikací pro zpracování a analýzu multimédií, vizualizaci dat, virtuální a rozšířené realitě nebo vytváření kvalitního grafického designu. Absolvent může působit například jako analytik, grafický designer, aplikační programátor, vedoucí výzkumného nebo vývojového týmu. Získané teoretické znalosti a praktické dovednosti mu dovolí řešeným problémům důkladně porozumět a umožní v praxi efektivně využívat široké spektrum moderních technologií - od běžných mobilních zařízení až po dedikované systémy s velkým výpočetním výkonem.",
+    "descEN":"The study program Visual Informatics prepares students to work with image information and spatial scene models that involve or touch areas such as computer graphics, image processing, visualisation, computer vision, virtual and expanded reality, video processing, pattern recognition, human-computer communication, 3D modeling, animation, graphic design, and machine learning.",
+    "gradEN":"The graduate will find application in various fields, such as the development of graphics applications, simulators, computer games, applications for multimedia processing and analysis, visualisation of data, virtual and enhanced reality or creation of the professional-level graphic design. For example, a graduate may be an analyst, graphic designer, application programmer, research or development team leader. The acquired theoretical knowledge and practical skills allow them to thoroughly understand the problems solved and will make it possible in practice to use a wide range of modern technologies - from common mobile devices to dedicated systems with high computing power.",
+    "reqs":[
+	"TXT_120KR",
+	"TXT_MASTER",
+	"TXT_ALLCOURSESSPEC",
+	"TXT_SPECCHOICE"
+    ],
+    "base":[
+	{"code":"IV003","profile":"Z"},
+	{"code":"MA018","profile":"P"},
+	{"code":"MV013","profile":"P"},
+	{"code":"PA103","profile":"P"},
+	{"code":"PA010","profile":"Z"},
+	{"code":"PV021","profile":"Z"},
+	{"code":"PV182","profile":"Z"},
+	{"code":"PV189","profile":"Z"},
+	{"code":"VV035"},
+	{"code":"SOBHA"},
+	{"code":"SZMGR"}
+    ],
+
+    "choices":{
+	"gdvl":{
+	    "type":"1:0",
+	    "credits":3,
+	    "list":["PA199","PV283"],
+	    "refnCZ":"Game Development",
+	    "refnEN":"Game Development"
+	},
+	"gd1":{
+	    "type":"1:0",
+	    "list":["PV112","PV239","VV036"],
+	    "refnCZ":"Gr.Design I",
+	    "refnEN":"Gr.Design I"
+	},
+	"gd2":{
+	    "type":"3:0",
+	    "list":["PV156","VV067","VV050","PV110","PV101","VV034","PV097","PV113"],
+	    "refnCZ":"Gr.Design II",
+	    "refnEN":"Gr.Design II"
+	}
+    },
+
+    "specializations":["gra","img","gam","grd"],
+
+    "spec":{
+	"gra":{"nameCZ":"Počítačová grafika a vizualizace",
+	       "nameEN":"Computer Graphics and Visualization",
+	       "descCZ":"Specializace Počítačová grafika a vizualizace nabízí řadu kurzů zaměřených základní principy i nejnovější poznatky z oblastí počítačové grafiky a vizualizace dat, doplněných o nezbytné všeobecné znalosti z informatiky. Důraz je kladen na získání praktických dovedností v těchto oblastech a aplikaci jejich principů v dalších disciplínách a vědních oborech. Posluchači se seznámí se základními principy a algoritmy, které jsou nezbytnými stavebními bloky při tvorbě vizuálních výstupů, ať už ve formě vytváření a vykreslování rozsáhlých scén v reálném čase, tak i v podobě návrhů způsobu vizualizace komplexních multidimenzionálních dat. Prakticky zaměřená cvičení a projekty pak umožní posluchačům prohloubit tyto znalosti pomocí řady implementačních úloh.",
+	       "recoCZ":"",
+	       "descEN":"Computer Graphics and Visualization specialization offers a set of courses about basic principles, as well as the latest achievements in computer graphics and data visualization. These are accompanied by courses providing the students with the necessary basic background in informatics. We are particularly focusing on the applicability of the presented topics and their utilization in other disciplines and research areas. Students will learn about basic principles and algorithms, forming the building blocks of final visual outputs. These can be, for example, in a form of real-time rendering or large scenes or visualization design of complex multidimensional datasets. In seminars and projects, students will enrich this knowledge by implementational tasks on selected topics.",
+	       "recoEN":"",
+	       "base":[
+		  {"code":"PA228"},
+		  {"code":"MA017","profile":"P"},
+		  {"code":"PA213","profile":"Z"},
+		  {"code":"PA093"},
+		  {"code":"PA157"},
+		  {"code":"PA166","profile":"Z"},
+		  {"code":"PA214","profile":"Z"},
+		  {"code":"PV160"},
+		  {"code":"PV227","profile":"P"},
+		  {"code":"PV251","profile":"Z"}
+	      ],
+	      "plan":{
+		  "1":[{"code":"PV189"},{"code":"PA010"},{"code":"MA018"},{"code":"MA017"},{"code":"PA093"},{"code":"PV251"}],
+		  "2":[{"code":"MV013"},{"code":"IV003"},{"code":"PV182"},{"code":"PV160"},{"code":"PA166"},{"code":"PA214"}],
+		  "3":[{"code":"PA103"},{"code":"PV021"},{"code":"VV035"},{"code":"PV227"},{"code":"PA157"},{"code":"SDIPR","credits":5}],
+		  "4":[{"code":"PA213"},{"code":"PA228"},{"code":"SDIPR","credits":15},{"code":"SOBHA"},{"code":"SZMGR"}]
+	      }
+	     },
+	"img":{"nameCZ":"Analýza a zpracování obrazu",
+	       "nameEN":"Image Processing and Analysis",
+	       "descCZ":"Specializace Analýza a zpracování obrazu poskytuje komplexní rozhled v oblasti získávání a zpracování obrazové informace počínaje jednoduchými úpravami obrazů pomocí bodových transformací či lineárních filtrů a konče sofistikovanými nástroji, jakými jsou matematická morfologie nebo deformabilní modely. Absolventi naleznou uplatnění zejména při vývoji a nasazení systémů pro zpracování obrazu v nejrůznějších oblastech, např. pro použití v  lékařství, biologii, při zpracování meteorologických a geografických dat, pro biometrické aplikace atd.",
+	       "recoCZ":"",
+	       "descEN":"Image Processing and Analysis specialization provides a comprehensive view of getting and processing image information, starting with simple image editing using point transformations or linear filters, and ending with sophisticated tools such as mathematical morphology or deformable models. Graduates will find their place in the development and deployment of imaging systems in a variety of fields, for example in medicine, biology, meteorological and geographic data processing, biometric applications, etc.",
+	       "recoEN":"",
+	       "base":[
+		   {"code":"MA017","profile":"P"},
+		   {"code":"PA093"},
+		   {"code":"PA166","profile":"Z"},
+		   {"code":"PA170","profile":"Z"},
+		   {"code":"PA229"},
+		   {"code":"PA172","profile":"Z"},
+		   {"code":"PA173","profile":"Z"},
+		   {"code":"PV187","profile":"Z"},
+		   {"code":"PV197","profile":"P"},
+		   {"code":"PA228"}
+	       ],
+	       "plan":{
+		   "1":[{"code":"PV189"},{"code":"PA010"},{"code":"MA018"},{"code":"PA229"},{"code":"PA170"}],
+		   "2":[{"code":"MV013"},{"code":"IV003"},{"code":"PV182"},{"code":"PA172"},{"code":"PA173"},{"code":"PA166"}],
+		   "3":[{"code":"PA103"},{"code":"PV021"},{"code":"VV035"},{"code":"PV197"},{"code":"MA017"},{"code":"PA093"},{"code":"SDIPR","credits":5}],
+		   "4":[{"code":"PA228"},{"code":"PV187"},{"code":"SDIPR","credits":15},{"code":"SOBHA"},{"code":"SZMGR"}]
+	       }
+	      },
+	"grd":{"nameCZ":"Grafický design",
+	       "nameEN":"Graphic Design",
+	       "descCZ":"Specializace Grafický design nabízí vzdělání v oboru grafický design a souvisejících disciplín, a to ve spolupráci s Ateliérem grafického designu a multimédií (AGD+M). Ateliér se orientuje především na digitální média, která v dnešní době větší měrou nahrazují média tištěná. V rovině zvládnutí kvalitního grafického designu se jedná o problém totožný, nicméně digitální média otevírají nové možnosti v komunikaci s konzumentem. Pro tato média je souběžné informatické vzdělání studentů nezbytné, a je v rámci studia specializace rozvíjeno. Studenti zpracovávají témata jako například tvorba her, interaktivní informační grafika, tvorba aplikací pro interaktivní média. Výuka uvede studenty do programování generativního designu, animace, videa, 3D digitálního modelování a 3D tisku, e-publishingu, webdesignu, tvorby fontů a typografie. ",
+	       "recoCZ":"",
+	       "descEN":"Graphic Design Specialization offers the study of graphic design and related disciplines in cooperation with the Graphic Design and Multimedia Studio (AGD + M). The studio focuses primarily on digital media, which nowadays replaces most of the printed forms. In terms of mastering high-quality graphic design, this is an identical problem, but digital media opens up new opportunities in communicating with the consumer. For these media, concurrent informatic education of students is necessary and is developed in the course of this specialization. Students work on topics such as game making, interactive information graphics, creating interactive media applications, generative programming, animation, video, 3D digital modeling and 3D printing, e-publishing, web-design, font creation, and more.",
+	       "recoEN":"",
+	       "base":[
+		   {"code":"PV067"},
+		   {"code":"PV083"},
+		   {"code":"PV085","profile":"P"},
+		   {"code":"PV251"},
+		   {"code":"PV257"},
+		   {"code":"PV259","profile":"P"},
+		   {"code":"PV268","profile":"P"},
+		   {"code":"VV051"},
+		   {"choice":"gd1"},
+		   {"choice":"gd2"}
+	       ],
+	       "plan":{
+		   "1":[{"code":"PV189"},{"code":"PA010"},{"code":"MA018"},{"code":"VV035"},{"code":"PV083"},{"code":"PV067"},{"code":"PV259"}],
+		   "2":[{"code":"MV013"},{"code":"IV003"},{"code":"PV085"},{"code":"PV182"},{"code":"PV257"},{"choice":"gd1"}],
+		   "3":[{"code":"PA103"},{"code":"PV021"},{"code":"PV268"},{"choice":"gd2","credits":3},{"choice":"gd2","credits":3},{"code":"SDIPR","credits":5}],
+		   "4":[{"code":"VV051"},{"code":"PV251"},{"choice":"gd2","credits":3},{"code":"SDIPR","credits":15},{"code":"SOBHA"},{"code":"SZMGR"}]
+	       }
+	      },
+	"gam":{"nameCZ":"Vývoj počítačových her",
+	       "nameEN":"Computer Game Development",
+	       "descCZ":"Specializace Vývoj počítačových her dává studentům vhled do multidisciplinární problematiky vývoje digitálních her. Studenti se seznámí jak s principy navrhování her, tak s moderními nástroji a postupy pro implementaci her a dalších aplikací založených na herních technologiích, včetně využití rozšířené a virtuální reality. Důraz je kladen i na vizuální aspekty vývoje her – od tvorby 3D modelů až k programování moderních grafických karet. Vedle přednášek pokrývajících teoretické principy obsahuje studium i řadu projektově zaměřených seminářů, které studentům umožní získat praxi s vývojem her a rozšířit si své profesní portfolio. Povinnou součástí studia je rovněž stáž v herním studiu v rozsahu 480 hodin.",
+	       "recoCZ":"",
+	       "descEN":"Computer Games Development specialization gives students insight into the multidisciplinary process of digital games development. Students will get acquainted with the principles of game design as well as with modern tools and techniques for the implementation of games and other applications based on game technologies, including the use of augmented and virtual reality. Emphasis is also placed on the visual aspects of game development – from the authoring of 3D models up to the programming of modern graphics cards. In addition to lectures covering theoretical principles, the study also includes several project-oriented seminars that will enable students to gain experience in the area of the game development and expand their professional portfolio. A mandatory part of the studies is also an internship in a game studio lasting 480 hours.",
+	       "recoEN":"",
+	       "base":[
+		   {"code":"PA213","profile":"Z"},
+		   {"code":"PA215","profile":"P"},
+		   {"code":"PA216","profile":"P"},
+		   {"code":"PA217","profile":"Z"},
+		   {"code":"SA300Reg"},
+		   {"code":"SA300"},
+		   {"code":"PV227","profile":"P"},
+		   {"code":"PV255","profile":"P"},
+		   {"code":"PV266","profile":"P"},
+		   {"code":"VV036","profile":"P"},
+		   {"choice":"gdvl"}
+	       ],
+	       "plan":{
+		   "1":[{"code":"PV189"},{"code":"PA010"},{"code":"MA018"},{"code":"PV255"},{"code":"PV227"},{"code":"VV035"},{"code":"PA215"}],
+		   "2":[{"code":"MV013"},{"code":"IV003"},{"code":"PV182"},{"code":"PV266"},{"code":"PA216"},{"code":"VV036"},{"code":"PA217"},{"code":"SA300Reg"}],
+		   "3":[{"code":"PA103"},{"code":"PV021"},{"code":"SA300"},{"choice":"gdvl"},{"code":"SDIPR","credits":5}],
+		   "4":[{"code":"PA213"},{"code":"SDIPR","credits":15},{"code":"SOBHA"},{"code":"SZMGR"}]
+	       }
+	      }
+    }
+}

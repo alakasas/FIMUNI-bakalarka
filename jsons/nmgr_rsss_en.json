@@ -1,0 +1,138 @@
+{
+    "nameCZ":"Řízení softwarových systémů a služeb",
+    "nameEN":"Software Systems and Services Management",
+    "trace_status":"ready",
+    "type":"nmgr",
+    "garantuco":"2952",
+    "garant":"doc. RNDr. Vlastislav Dohnal, Ph.D.",
+    "lang":"EN",
+    "descCZ":"Studijní program rozvíjí unikátní kompetenční profil studenta založený na průniku znalostí z více okruhů (tzv. T-shaped profile), které jsou relevantní při řízení vývoje služeb, ale jsou i obecně požadovány na pracovním trhu. Specifickou charakteristikou této programu je zaměření na strategické i operativní řízení související s cílením, návrhem, realizací a provozem softwarových systémů a služeb v rámci kontextu organizací a různých typů s možným zaměřením na jejich bezpečný provoz nebo IT služby. <br/> Kromě rozvíjení základních teoretických a technologických znalostí a praktických softwarově-vývojářských dovedností získaných v bakalářském studiu přidává navazující studium další dimenze, jako je řízení týmů, projektů a procesů, komunikace a soft-skills, jakož i znalosti podstatné pro fungování v ekonomických vztazích – základy marketingu, managementu a dalších. <br/> V rámci specializace Smart Service Design a Systems Thinking (Návrh chytrých služeb a systémové myšlení) studenti dostanou potřebné znalosti pro použití umělé inteligence a strojového učení v designu služeb. Nejde tedy o znalosti vývoje v oblasti AI, ale spíše o dovednosti jejího praktického využití. Důležitým aspektem je i důraz na systémové myšlení a zejména holistický přístup a jeho využití pro řízení inovací v oblasti služeb. Tito odborníci budou čím dál více žádáni nejen v IT společnostech, ale obecně ve všech organizacích, včetně organizací municipalit a státu. Druhou možnou specializací je řízení kyberbezpečnosti, které poskytuje multidisciplinární vzdělání rozšiřující technologické kyberbezpečnostní znalosti a dovednosti o schopnosti porozumět také právní problematice a implementovat organizační, právní i procesní opatření v různých organizacích.",
+    "gradCZ":"Absolventi nacházejí uplatnění v podnicích a organizacích různých zaměření a velikostí, ale dostávají rovněž motivaci a možnost základní přípravy pro vlastní inovační podnikání. Výraznou konkurenční výhodou absolventů této specializace je schopnost řešení složitých problémů souvisejících s řízením vývoje systémů a služeb, pro něž mohou využívat studiem získané schopnosti. Jejich potenciál je předurčuje k zastávání manažerských pozic, jako je například manažer informatiky ve společnosti (CIO - Chief Information Officer), projektový manažer a manažer rizik, nově také jako Service Designer nebo lépe Service Architect, který dokáže chápat vazby mezi jednotlivými službami a řídit celé portfolio komplexně provázaných služeb. Absolventi nacházejí uplatnění v široké škále firem a organizací včetně organizací municipalit a státu, stejně jako ve vlastním podnikání. <br/> U specializace Řízení kyberbezpečnosti jsou předpokládané pracovní role například manažer kyberbezpečnosti, v řízení správy systémů a dohledových center kyberbezpečnosti, jakož i při řízení bezpečnostních aspektů návrhu IT služeb nebo kyberbezpečnostním vzdělávání.",
+    "descEN":"The study program develops a unique competency profile based on the integration of knowledge from multiple domains (a so-called T-shaped profile), which are essential for managing service development and are in high demand across the labor market. A distinctive feature of the program is its focus on both strategic and operational management related to the targeting, design, implementation, and operation of software systems and services within organizational contexts and diverse settings — potentially with an emphasis on secure operation or IT service delivery.<br/> In addition to deepening the theoretical and technological foundations and the practical software development skills acquired at the bachelor’s level, the master’s program adds further dimensions such as team, project, and process management, communication, soft skills, and essential knowledge for operating in economic and business environments — including the basics of marketing, management, and more.<br/>Within the Smart Service Design and Systems Thinking specialization, students acquire the knowledge needed to apply artificial intelligence and machine learning in service design. The focus is not on AI development itself, but rather on its practical application. A key aspect is the emphasis on systems thinking and, in particular, a holistic approach and its use in driving innovation in service-oriented domains. Experts with this profile are increasingly sought after not only in IT companies but across a broad range of organizations, including municipal and governmental institutions.<br/>The second possible specialization is Cybersecurity Management, which provides a multidisciplinary education that extends core cybersecurity knowledge and skills with the ability to understand legal contexts and to implement organizational, legal, and procedural measures in a variety of organizations.",
+    "gradEN":"Graduates find employment in companies and organizations of various types and sizes, while also receiving motivation and basic preparation for launching their own innovation-driven entrepreneurial ventures. A significant competitive advantage of graduates from this specialization lies in their ability to address complex challenges related to the development and management of systems and services, drawing on the competencies acquired during their studies. Their profile naturally qualifies them for managerial roles such as Chief Information Officer (CIO), project manager, or risk manager, and increasingly also for positions such as Service Designer or, preferably, Service Architect – a role that requires an understanding of the interrelations among services and the ability to manage an entire portfolio of interconnected service offerings. Graduates can be employed across a broad spectrum of organizations, including municipalities and public institutions, as well as in their own entrepreneurial ventures. In the Cybersecurity Management specialization, anticipated career roles include Cybersecurity Manager, positions in system administration and the operation of cybersecurity monitoring centers (SOC), as well as roles focused on managing the security aspects of IT service design or contributing to cybersecurity education and training.",
+    "reqs":[
+	"TXT_120KR",
+	"TXT_MASTER",
+	"TXT_ALLCOURSESSPEC",
+	"TXT_SPECCHOICE"
+    ],
+    "base":[
+	{"code":"PA017","profile":"P"},
+	{"code":"PV206","profile":"Z"},
+	{"code":"MV013","profile":"Z"},
+	{"code":"PA152","profile":"Z"},
+	{"code":"PA179","profile":"P"},
+	{"code":"PV215","profile":"P"},
+	{"code":"SOBHA"},
+	{"code":"SZMGR"},
+	{"code":"SA100Reg"},
+	{"code":"SA100"},
+	{"choice":"sec"},
+	{"choice":"mng"}
+    ],
+
+    "choices":{
+	"sec":{
+	    "type":"1:0",
+	    "list":["PV079","PV080"],
+	    "refnCZ":"Bezpečnost",
+	    "refnEN":"Security"
+	},
+	"cybersec":{
+	    "type":"1:0",
+	    "list":["PV204",{"code":"PV210","profile":"P"},"PV297"],
+	    "refnCZ":"Kyberbezpečnost",
+	    "refnEN":"Cybersecurity"
+	},
+	"mng":{
+	    "type":"1:0",
+	    "list":[{"code":"PA182","profile":"P"},{"code":"PV237","profile":"P"},{"code":"PV271","profile":"P"},{"code":"PV203","profile":"P"}],
+	    "refnCZ":"Management",
+	    "refnEN":"Management"
+	},
+	"ekon":{
+	    "type":"1:0",
+	    "list":["PV028","PV241"],
+	    "refnCZ":"Ekonomie",
+	    "refnEN":"Economy"
+	},
+	"progsw":{
+	    "type":"1:0",
+	    "list":["PA036","PV179","PV229","PV248","PV249","PV288"],
+	    "refnCZ":"Programování",
+	    "refnEN":"Programming"
+	},
+	"inov":{
+	    "type":"2:0",
+	    "list":[{"code":"PV241","profile":"P"},{"code":"PV298","profile":"P"},{"code":"PV299","profile":"P"}],
+	    "refnCZ":"Inovační myšlení",
+	    "refnEN":"Innovation thinking"
+	},
+	"skil":{
+	    "type":"2:0",
+	    "list":["ESF:MPV_COMA","PV236","PV209","IV064","PA212","PV263"],
+	    "refnCZ":"Soft skills",
+	    "refnEN":"Soft skills"
+	},
+	"mark":{
+	    "type":"1:0",
+	    "list":[{"code":"PV216","profile":"Z"},{"code":"PV240","profile":"P"}],
+	    "refnCZ":"Marketing",
+	    "refnEN":"Marketing"
+	}
+    },
+
+    "specializations":["smsd","kyb"],
+ 
+    "spec":{
+	"smsd":{"nameCZ":"Smart Service Design a Systems Thinking",
+		"nameEN":"Smart Service Design and Systems Thinking",
+		"descCZ":"Specializace Smart Service Design a Systems Thinking (volně lze překládat jako Návrh chytrých služeb a systémové myšlení) sleduje současný velký posun od tradičního paradigmatu návrhu IT k IT jako službě a od produktově orientované ekonomiky k servisně orientované. Jádrem této specializace je multidisciplinární pohled, kdy studenti získají nejen dobré znalosti IT, ale také dovednosti potřebné k pochopení problémů v jejich složitosti (marketing, řízení, finance nebo právo) a potřebné komunikační kompetence. Studenti navíc dostanou potřebné znalosti pro použití umělé inteligence a strojového učení v designu služeb. Nejde tedy o znalosti vývoje v oblasti AI, ale spíše o dovednosti jejího praktického využití. Důležitým aspektem bude i důraz na systémové myšlení a zejména holistický přístup a jeho využití pro řízení inovací v oblasti služeb. Tito odborníci budou čím dál více žádáni nejen v IT společnostech, ale obecně ve všech organizacích, včetně organizací municipalit a státu.",
+		"recoCZ":"",
+		"descEN":"The Smart Service Design and Systems Thinking specialization (which can be loosely translated as Design of Smart Services and Systems Thinking) reflects the current significant shift from the traditional IT design paradigm towards IT-as-a-Service, and from a product-oriented economy to a service-oriented one. At the core of this specialization lies a multidisciplinary perspective: students not only acquire solid IT knowledge, but also develop the skills necessary to understand complex problems in context—spanning marketing, management, finance, or law—alongside essential communication competencies. Moreover, students gain the knowledge needed to apply artificial intelligence and machine learning in service design. The focus is not on developing AI technologies per se, but rather on acquiring skills for their practical application. A key aspect of the specialization is its emphasis on systems thinking and, in particular, a holistic approach and its use in managing innovation in the service domain. Experts with this profile will be increasingly in demand not only in IT companies, but across a broad range of organizations, including municipalities and public sector institutions.",
+		"recoEN":"",
+	      "base":[
+		  {"code":"IV124","profile":"P"},
+		  {"code":"PA015","profile":"Z"},
+		  {"code":"PA116","profile":"P"},
+		  {"code":"PA194","profile":"P"},
+		  {"code":"PA181","profile":"P"},
+		  {"code":"PV207","profile":"P"},
+		  {"choice":"inov"},
+		  {"choice":"skil"},
+		  {"choice":"mark"}
+	      ],
+	      "plan":{
+		  "1":[{"code":"PA017"},{"code":"PV206"},{"code":"PA116"},{"code":"PA194"},{"choice":"sec"},{"choice":"inov"}],
+		  "2":[{"code":"MV013"},{"code":"IV124"},{"code":"PV215"},{"code":"PA015"},{"code":"PA152"},{"code":"PA179"},{"code":"PV207"},{"code":"SA100Reg"}],
+		  "3":[{"code":"SA100"},{"code":"SDIPR","credits":10}],
+		  "4":[{"code":"PA181"},{"choice":"mng"},{"choice":"skil"},{"choice":"mark"},{"code":"SDIPR","credits":10},{"code":"SOBHA"},{"code":"SZMGR"}]
+	      }
+	     },
+	"kyb":{"nameCZ":"Řízení kyberbezpečnosti",
+	       "nameEN":"Cybersecurity Management",
+	       "descCZ":"Specializace Řízení kyberbezpečnosti zohledňuje aspekty přesahu počítačového zpracování dat mimo pevně definované systémové perimetry (např. s dopadem na kritické infrastruktury), reflektované v oblasti kyberbezpečnosti a umožňující specifický víceoborový přesah jak technických, tak společenských a právních aspektů kyberbezpečnosti. <br/>Cílem specializace je připravit absolventy k pracovním rolím vyžadujícím hlubší poznání problémů a zvládání pracovních úkolů zahrnujících technologické, právní a organizační aspekty. Předpokládané pracovní role jsou například manažer kyberbezpečnosti, v řízení správy systémů a dohledových center kyberbezpečnosti, jakož i při řízení bezpečnostních aspektů návrhu IT služeb nebo kyberbezpečnostním vzdělávání.",
+	       "recoCZ":"",
+	       "descEN":"The Cybersecurity Management specialization addresses the growing challenges of data processing extending beyond clearly defined system perimeters (e.g. affecting critical infrastructure), as reflected in the evolving field of cybersecurity. It enables a distinctive interdisciplinary overlap that encompasses not only technical, but also societal and legal aspects of cybersecurity. <br/>The aim of this specialization is to prepare graduates for professional roles that require a deeper understanding of cybersecurity challenges and the ability to handle tasks involving technological, legal, and organizational dimensions. Typical career paths include roles such as Cybersecurity Manager, positions in system administration and security operations center management, as well as roles related to managing the security aspects of IT service design or cybersecurity education and training.",
+	       "recoEN":"",
+	       "base":[
+		   {"code":"IA174"},
+		   {"code":"PrF:MVV60K"},
+		   {"code":"PA197","profile":"Z"},
+		   {"code":"PA211"},
+		   {"code":"PV079"},
+		   {"code":"PA018","profile":"Z"},
+		   {"code":"PrF:SOC022"},
+		   {"code":"IV128","profile":"Z"},
+		   {"choice":"cybersec"}
+
+	       ],
+	       "plan":{
+		   "1":[{"code":"PA017"},{"code":"PV206"},{"code":"PV079"},{"code":"IA174"},{"code":"PrF:SOC022"}],
+		   "2":[{"code":"MV013"},{"code":"PA152"},{"code":"PA179"},{"code":"PA197"},{"code":"PA211"},{"code":"PV215"},{"choice":"cybersec"},{"code":"SA100Reg"}],
+		   "3":[{"code":"SA100"},{"code":"PA018"},{"code":"SDIPR","credits":10}],
+		   "4":[{"choice":"mng"},{"code":"PrF:MVV60K"},{"code":"IV128"},{"code":"SDIPR","credits":10},{"code":"SOBHA"},{"code":"SZMGR"}]
+	       }
+	      }
+    }
+}

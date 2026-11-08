@@ -18,6 +18,12 @@
     "base":[],
 
     "choices":{
+	"apli":{
+	    "type":"1:0",
+	    "list":[{"code":"PB138","profile":"P"},"PV256"],
+	    "refnCZ":"Vývoj aplikací",
+	    "refnEN":"Application development"
+	},
 	"free":{
 	    "type":"0:14",
 	    "refnCZ":"předměty FI s prefixem I nebo P",
@@ -28,12 +34,6 @@
 	    "list":[{"code":"DUCIT", "completion":"k", "credits":4}, "UB001"],
 	    "refnCZ":"Informatická výuka",
 	    "refnEN":"Informatics teching"
-	},
-	"ai_choice":{
-	    "type":"1:0",
-	    "list":["PB015", "PB016"],
-	    "refnCZ":"Základy umělé inteligence",
-	    "refnEN":"Basics of artificial intelligence"
 	}
     },
 
@@ -52,16 +52,12 @@
 		     {"code":"IB114","profile":"P"},
 		     {"code":"PB007","profile":"Z"},
 		     {"code":"PB112"},
-		     {"code":"PB138","profile":"P"},
 		     {"code":"PB168","profile":"P"},
 		     {"code":"PB151"},
 		     {"code":"PB153","profile":"P"},
 		     {"code":"PB156","profile":"P"},
 		     {"code":"PV157","profile":"Z"},
- 		     {"code":"UB101"},
- 		     {"code":"UB102"},
- 		     {"code":"UB103"},
- 		     {"code":"UB104"},
+		     {"choice":"uci_choice"},
 		     {"code":"VB000"},
  		     {"code":"VB001"},
 		     {"code":"VB035"},
@@ -75,18 +71,19 @@
 		     {"code":"SBPrip"},
 		     {"code":"SOBHA"},
 		     {"code":"SZB"},
+		     {"choice":"apli"},
 		     {"textCZ": "Získat celkem 66 kreditů z předmětů FI s prefixem I nebo P.",
 		      "textEN": "Collect at least 66 credits from courses taught at FI with prefixes I or P."},
 		     {"textCZ": "Splnit studijní variantu Minor jiného studijního programu zaměřeného na vzdělávání.",
 		      "textEN": "Fulfil the conditions of Minor study variant of another study program focused on Education."}
 		 ],
 		 "plan":{
-		     "1":[{"code":"IB113"},{"code":"PB151"},{"code":"PřF:XS020"},{"code":"PřF:XS050"},{"code":"VB035"},{"code":"UB101"}],
-		     "2":[{"code":"PB153"},{"code":"PB156"},{"code":"IB114"},{"code":"PřF:XS060"},{"code":"PřF:XS140"},{"code":"VB036"},{"code":"UB102"}],
-		     "3":[{"code":"PV157"},{"code":"IB000"},{"code":"UB103"}],
-		     "4":[{"code":"IB110"},{"code":"PB112"},{"code":"UB104"}],
-		     "5":[{"code":"PB007"},{"code":"PB168"},{"code":"SBAPR"}],
-		     "6":[{"code":"VB000"},{"code":"PB138"},{"code":"PřF:XS090"},{"code":"PřF:XS220"},{"code":"SBPrip"},{"code":"SBAPR"},{"code":"SOBHA"},{"code":"SZB"}]
+		     "1":[{"code":"IB113"},{"code":"PB151"},{"code":"PřF:XS020"},{"code":"PřF:XS050"},{"code":"VB035"}],
+		     "2":[{"code":"PB153"},{"code":"PB156"},{"code":"IB114"},{"code":"PřF:XS060"},{"code":"PřF:XS140"},{"code":"VB036"}],
+		     "3":[{"code":"PV157"},{"code":"IB000"}],
+		     "4":[{"code":"IB110"},{"code":"PB112"}],
+		     "5":[{"code":"PB007"},{"code":"PB168"},{"choice":"uci_choice"},{"code":"SBAPR"}],
+		     "6":[{"code":"VB000"},{"choice":"apli"},{"code":"PřF:XS090"},{"code":"PřF:XS220"},{"code":"SBPrip"},{"code":"SBAPR"},{"code":"SOBHA"},{"code":"SZB"}]
 		 }
 		},
 	"minor":{"nameCZ":"Minor","nameEN":"Minor",
@@ -100,29 +97,26 @@
 		     {"code":"IB113","profile":"P"},
 		     {"code":"IB114","profile":"P"},
 		     {"code":"PB112"},
-		     {"code":"PB138","profile":"P"},
 		     {"code":"PB150","profile":"Z"},
 		     {"code":"PB153","profile":"P"},
 		     {"code":"PB156","profile":"P"},
+		     {"code":"PV157","profile":"Z"},
+		     {"code":"PB007","profile":"Z"},
 		     {"code":"PB168","profile":"P"},
-		     {"choice":"ai_choice"},
- 		     {"code":"UB101"},
- 		     {"code":"UB102"},
- 		     {"code":"UB103"},
- 		     {"code":"UB104"},
+		     {"choice":"uci_choice"},
 		     {"code":"VB036"},
-		     {"code":"CORE024"},
 		     {"code":"SBPrip"},
+		     {"choice":"apli"},
 		     {"textCZ": "Získat celkem 70 kreditů z předmětů FI s prefixem I nebo P.",
 		      "textEN": "Collect at least 70 credits from courses tought at FI with prefixes I or P.", "credits":14}
 		 ],
 		 "plan":{
-		     "1":[{"code":"IB113"},{"code":"PB150"},{"code":"UB101"}],
-		     "2":[{"code":"PB153"},{"code":"PB156"},{"code":"IB114"},{"code":"VB036"},{"code":"UB102"}],
-		     "3":[{"code":"IB000ext"},{"code":"UB103"}],
-		     "4":[{"code":"IB110"},{"code":"PB112"},{"code":"CORE024"},{"code":"UB104"}],
-		     "5":[{"code":"PB168"}],
-		     "6":[{"code":"SBPrip"},{"code":"PB138"},{"choice":"free"},{"code":"SZB"}]
+		     "1":[{"code":"IB113"},{"code":"PB150"}],
+		     "2":[{"code":"PB153"},{"code":"PB156"},{"code":"IB114"},{"code":"VB036"}],
+		     "3":[{"code":"PV157"},{"code":"IB000ext"}],
+		     "4":[{"code":"IB110"},{"code":"PB112"}],
+		     "5":[{"code":"PB007"},{"code":"PB168"},{"choice":"uci_choice"}],
+		     "6":[{"code":"SBPrip"},{"choice":"apli"},{"choice":"free"},{"code":"SZB"}]
 		 }
 		}
     }

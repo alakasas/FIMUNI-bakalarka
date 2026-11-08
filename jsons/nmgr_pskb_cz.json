@@ -1,13 +1,13 @@
 {
     "nameCZ":"Počítačové systémy, komunikace a bezpečnost",
     "nameEN":"Computer Systems, Communication and Security",
-    "trace_status":"draft - add plan for Cagliari",
+    "trace_status":"ready",
     "type":"nmgr",
     "garantuco":"344",
     "garant":"prof. RNDr. Václav Matyáš, M.Sc., Ph.D.",
     "lang":"CZ",
     "descCZ":"Program Počítačové systémy, komunikace a bezpečnost umožní dobře pochopit architektury, principy, metody navrhování a provozu bezpečných počítačových systémů se zohledněním hardwarových i softwarových aspektů, včetně síťové komunikace. Absolvent získá také v jedné ze zvolených specializací oboru hlubší znalosti.",
-    "gradCZ":"Absolvent programu bude připraven na navrhování a zajištění provozu bezpečných počítačových systémů se zohledněním hardwarových i softwarových aspektů, včetně síťové komunikace. Absolvent specializace Hardwarové systémy bude připraven navrhovat řešení praktických problémů s využitím počítačového hardwaru, tvořivě upravovat hardwarové systémy a nasazovat je, najde uplatnění mj. v pozicích: Vývojář vestavěných systémů; Návrhář a analytik hardwarových systémů; Programátor jednočipových řadičů. Absolvent specializace Softwarové systémy bude schopen zastávat různé role (např. Vývojář systémového softwaru; Vývojář podnikových systémů; Systémový inženýr pro cloud) v IT odděleních podílejících se na vývoji a provozu informačních systémů a při využívání IT pro činnost organizací. Absolventi specializace Informační bezpečnost najdou uplatnění ve společnostech vyvíjejících či dodávajících systémy zohledňující bezpečnostní požadavky, ale i při pokročilé správě a provozu takových systémů, mj. v pozicích: Vývojář bezpečnostního softwaru nebo hardwaru; Analytik bezpečnosti a zranitelnosti systémů; Specialista na testování a hodnocení bezpečnosti systémů či Specialista pro reakce na bezpečnostní incidenty. Absolvent specializace Počítačové sítě a komunikace bude schopen působit mj. jako Síťový analytik; Síťový inženýr; Inženýr síťových aplikací.",
+    "gradCZ":"Absolvent programu bude připraven na navrhování a zajištění provozu bezpečných počítačových systémů se zohledněním hardwarových i softwarových aspektů, včetně síťové komunikace. Absolvent specializace Hardwarové systémy bude připraven navrhovat řešení praktických problémů s využitím počítačového hardwaru, tvořivě upravovat hardwarové systémy a nasazovat je, najde uplatnění mj. v pozicích: Vývojář vestavěných systémů; Návrhář a analytik hardwarových systémů; Programátor jednočipových řadičů. Absolvent specializace Softwarové systémy bude schopen zastávat různé role (např. Vývojář systémového softwaru; Vývojář podnikových systémů; Systémový inženýr pro cloud) v IT odděleních podílejících se na vývoji a provozu informačních systémů a při využívání IT pro činnost organizací. Absolventi specializace Informační bezpečnost najdou uplatnění ve společnostech vyvíjejících či dodávajících systémy zohledňující bezpečnostní požadavky, ale i při pokročilé správě a provozu takových systémů, mj. v pozicích: Vývojář bezpečnostního softwaru nebo hardwaru; Analytik bezpečnosti a zranitelnosti systémů; Specialista na testování a hodnocení bezpečnosti systémů či Specialista pro reakce na bezpečnostní incidenty. Absolvent specializace Počítačové sítě a komunikace bude schopen působit mj. jako Síťový analytik; Síťový inženýr; Inženýr síťových aplikací.",
     "descEN":"The study program Computer Systems, Communications and Security provides a solid understanding of architectures, principles, design methods and operations of secure computer systems, respecting both hardware and software aspects, including network communications. The graduate will also gain deeper knowledge in of the selected specializations of the programme.",
     "gradEN":"Program graduate will be prepared to design and maintain operations of secure computer systems with respect to both hardware and software aspects, including network communications. Graduate in the specialization Hardware Systems will be prepared to design solutions to practical problems with the use of computer hardware, to creatively adjust hardware systems and to deploy them, working in positions such as Embedded systems developer; Hardware systems designer and analyst; Onechip controllers programmer. Graduate in the specialization Software Systems will be ready to take various roles (e.g., System software developer; Enterprise system developer or Cloud system engineer) in the IT departments taking part in the development and operations of information systems and in the use of IT for support of organizations. Graduates of the specialization Information Security will be able to work in organizations developing or providing systems respecting security requirements, but also in advanced management and operations of such systems, in positions like Security software or hardware developer; Systems security and vulnerability analyst; Systems security testing and evaluation specialist or Security incident response specialist. Graduate on the specialization Computer Networks and Communications will be able to work, for example, as Network analyst; Network engineer or Network applications engineer.",
     "reqs":[
@@ -17,9 +17,9 @@
 	"TXT_SPECCHOICE"
     ],
     "base":[
-	{"code":"IA174","profile":"Z"},
-	{"code":"PA191","profile":"P"},
-	{"code":"PV079","profile":"P"},
+	{"code":"IA174"},
+	{"code":"PA191","profile":"Z"},
+	{"code":"PV079","profile":"Z"},
 	{"code":"SOBHA"},
 	{"code":"SZMGR"},
 	{"choice":"stat"},
@@ -31,19 +31,19 @@
     "choices":{
 	"stat":{
 	    "type":"1:0",
-	    "list":[{"code":"MV013","profile":"Z"},{"code":"MA012","profile":"Z"}],
+	    "list":["MV013","MA012"],
 	    "refnCZ":"Statistika",
 	    "refnEN":"Statistics"
 	},
 	"mat":{
 	    "type":"2:0",
-	    "list":[{"code":"IV111","profile":"P"},"MA007",{"code":"MA010","profile":"P"},"MA015","MA018","MA026"],
+	    "list":[{"code":"IV111","profile":"P"},{"code":"MA007","profile":"P"},{"code":"MA010","profile":"P"},"MA015",{"code":"MA018","profile":"P"},"MA026"],
 	    "refnCZ":"Matematika",
 	    "refnEN":"Math"
 	},
 	"inf":{
 	    "type":"1:0",
-	    "list":["IA008","IA066","IA101","IA159","IA169","IA267","IV003","PV021"],
+	    "list":["IA008","IA066",{"code":"IA101","profile":"Z"},"IA159",{"code":"IA169","profile":"Z"},"IA267","IV003","PV021"],
 	    "refnCZ":"Teorie Informatiky",
 	    "refnEN":"Theory of Informatics"
 	},
@@ -55,7 +55,7 @@
 	},
 	"hwprog":{
 	    "type":"0:4",
-	    "list":["PA164","PA165","PA228","PV179","PV197","PV260"],
+	    "list":["PA164","PA165","PA228","PV179","PV197","PV248","PV249","PV260","PV275","PV284","PV288"],
 	    "refnCZ":"Programování",
 	    "refnEN":"Programming"
 	},
@@ -71,7 +71,7 @@
 	    "refnCZ":"Digitální systémy",
 	    "refnEN":"Digital Systems"
 	},
-	"chipprog-unused":{
+	"chipprog":{
 	    "type":"0:4",
 	    "list":["PV179","PV248","PV249","PV197","PV264","PV248","PV288"],
 	    "refnCZ":"Programování",
@@ -88,12 +88,6 @@
 	    "list":["PA039","PA200","PA234","PV293"],
 	    "refnCZ":"Výpočetní infrastruktury",
 	    "refnEN":"Computational Infrastructures"
-	},
-	"netchoice":{
-	    "type":"1:0",
-	    "list":["PV285","PA232","PV280"],
-	    "refnCZ":"Bezpečnost pro sítě",
-	    "refnEN":"Security for networks"
 	},
 	"secchoice":{
 	    "type":"1:0",
@@ -117,7 +111,7 @@
 		  {"code":"PB171","profile":"P"},
 		  {"code":"PA121"},
 		  {"code":"PA122"},
-		  {"code":"PA174","profile":"P"},
+		  {"code":"PA174"},
 		  {"code":"PA176","profile":"P"},
 		  {"code":"PV200"},
 		  {"code":"PA221"},
@@ -169,17 +163,16 @@
 		   {"code":"PA197"},
 		   {"code":"PV169","profile":"P"},
 		   {"code":"PV188","profile":"Z"},
-		   {"code":"PV284","profile":"P"},
-		   {"code":"PV301","profile":"P"},
+		   {"code":"PV233","profile":"P"},
+		   {"code":"PV234","profile":"P"},
 		   {"choice":"compinfra"},
-		   {"choice":"netchoice"},
 		   {"choice":"hwprog"}
 	       ],
 	       "plan":{
 		   "1":[{"code":"PA191"},{"choice":"mat","credits":5},{"choice":"mat","credits":5},{"choice":"inf"},{"choice":"hws","credits":5},{"code":"PV169"}],
-		   "2":[{"code":"MV013"},{"code":"PA053"},{"code":"PA151"},{"code":"PA160"},{"code":"PA197"}],
-		   "3":[{"code":"PV284"},{"code":"IA174"},{"code":"PV079"},{"code":"PV188"},{"code":"PV301"},{"choice":"hwprog"},{"code":"SDIPR","credits":5}],
-		   "4":[{"choice":"compinfra"},{"choice":"netchoice"},{"code":"SDIPR","credits":15},{"code":"SOBHA"},{"code":"SZMGR"}]
+		   "2":[{"code":"MV013"},{"code":"PA190"},{"code":"PA053"},{"code":"PA151"},{"code":"PA160"},{"code":"PA197"}],
+		   "3":[{"code":"IA174"},{"code":"PV079"},{"code":"PV188"},{"code":"PV233"},{"choice":"hwprog"},{"code":"SDIPR","credits":5}],
+		   "4":[{"code":"PV234"},{"choice":"compinfra"},{"code":"SDIPR","credits":15},{"code":"SOBHA"},{"code":"SZMGR"}]
 	       }
 	      },
 	"sec":{"nameCZ":"Informační bezpečnost",
@@ -191,9 +184,9 @@
 	       "base":[
 		   {"code":"PV181","profile":"P"},
 		   {"code":"PV204","profile":"P"},
-		   {"code":"PA197"},
+		   {"code":"PA197","profile":"Z"},
 		   {"code":"PA193","profile":"P"},
-		   {"code":"PV286","profile":"Z"},
+		   {"code":"PV286"},
 		   {"code":"PA018","profile":"Z"},
 		   {"code":"PA168","profile":"Z"},
 		   {"choice":"secchoice"},

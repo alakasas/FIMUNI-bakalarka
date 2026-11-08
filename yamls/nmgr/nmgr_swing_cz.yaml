@@ -19,12 +19,12 @@ descCZ: Softwarové systémy ve vzrůstající míře stojí na pozadí většin
   týmu. Tyto kompetence jsou nezbytné pro splnění nástupních podmínek zamýšlených
   pracovních pozic. Praktické dovednosti budou studenti získávat zejména na stážích
   ve firmách, ale také prací na projektech pod vedením odborníků z praxe. Vzhledem
-  k tomu, že studijní program je akreditován v profesním profilu, obsahuje blok povinné
-  praxe. Od uchazeče se očekává středně pokročilá znalost programování ve zvoleném
-  objektově orientovaném jazyce, případně ochota si tuto znalost během studia doplnit.
-  Současně se od uchazeče očekává znalost angličtiny alespoň na úrovni B2, potřebná
-  pro práci se studijními materiály v angličtině a spolupráci se studujícími a vyučujícími
-  ze zahraničí.
+  k tomu, že studijní program je akreditován v profesním profilu, obsahuje studijního
+  plán šest týdnů povinné praxe. Od uchazeče se očekává středně pokročilá znalost
+  programování ve zvoleném objektově orientovaném jazyce, případně ochota si tuto
+  znalost během studia doplnit. Současně se od uchazeče očekává znalost angličtiny
+  alespoň na úrovni B2, potřebná pro práci se studijními materiály v angličtině a
+  spolupráci se studujícími a vyučujícími ze zahraničí.
 gradCZ: Absolventi programu jsou připraveni pro odborné působení na pozicích seniorních
   softwarových vývojářů (při zaměření Návrh a vývoj softwarových systémů) a inženýrů
   pro nasazení systémů, tzv. DevOps inženýrů (při zaměření Nasazení a provoz softwarových
@@ -43,9 +43,9 @@ descEN: Software systems are in an increasing way supporting most activities of 
   of the relevant job positions in industry. The practical skills will be acquired
   mainly within internships in industry but also when working on projects under the
   supervision of experts from practice. Given that the degree program is accredited
-  in a professional profile, the curriculum includes a compulsory practice block.
-  The study applicant is expected to have intermediate knowledge of programming in
-  the chosen object-oriented language, or the willingness to complete this knowledge
+  in a professional profile, the content of the curriculum include six weeks of compulsory
+  practice. The study applicant is expected to have intermediate knowledge of programming
+  in the chosen object-oriented language, or the willingness to complete this knowledge
   during the course of study. At the same time, the applicant is expected to know
   English at least at the B2 level, which is necessary for working with study materials
   in English and cooperation with students and teachers from abroad.
@@ -57,11 +57,9 @@ reqs: [TXT_120KR,TXT_MASTER,TXT_ALLCOURSESSPEC,TXT_SPECCHOICE,TXT_NMGRINTERNREQ_
 specializations: ["dev","ops"]
 
 base:
-- PA015: {p: Z, sem: 1}
 - PA017: {p: P, sem: 3}
 - PV157: {p: Z, sem: 1}
 - PA053: {p: P, sem: 4}
-- PA191: {p: Z, sem: 1}
 - SOBHA: {sem: 4}
 - SZMGR: {sem: 4}
 - SA200Reg: {sem: 2}
@@ -93,85 +91,103 @@ base:
     - PV260: {p: P}
     refnCZ: Zajištění kvality
     refnEN: Quality assuarance 
+- PA179: {p: P, sem: 2}
+- net:
+    type: "1:0"
+    list:
+    - PA159: {p: Z}
+    - PA191: {p: Z}
+    refnCZ: Počítačové sítě
+    refnEN: Networking
+    sem: 1
 
 #---------------
 dev:
 - PA103: {p: P, sem: 1}
 - PA036: {p: P, sem: 4}
 - progdev:
-    # sem: "1,2/10,7"
-    type: '0:17'
-    list: [IA014: {sem: 1}, IB016: {sem: 2}, PA165, PA200, PV179, PV168, PV264, PV294, PV255, PV197, PV198, PV239, PV281, PV292]
+    type: "0:17"
+    list:
+    - IA014
+    - IB016
+    - PA165: {p: P}
+    - PA200
+    - PV179: {p: P}
+    - PV168
+    - PV264
+    - PV248
+    - PV249
+    - PV255
+    - PV197
+    - PV198
+    - PV239
+    - PV281
+    - PV288
+    - PV292
     refnCZ: Rozšířené Programování
     refnEN: Extended Programing
+    sem: "1,2/10,7"
 
 - danal:
     sem: 3
-    type: '1:0'
-    list: 
+    type: "1:0"
+    list:
     - PA220: {p: Z}
     - PA212: {p: P}
-    - PA231: {p: P}
     refnCZ: Datová analytika
     refnEN: Data Analysis
 
-- ananas: 
+- ananas:
     sem: 1
-    type: '1:0'
+    type: "1:0"
     list:
     - PV167: {p: P}
     - PV258: {p: P}
-    - PV293: {p: P}
+    - PV293
     refnCZ: Analýza a návrh
     refnEN: Design and Analysis
 
-- mngdev:
-    sem: 2
-    type: '1:0'
-    list:
-    - PA179: {p: P}
-    - PA187: {p: P}
-    refnCZ: Řízení vývoje
-    refnEN: Management of Development
-
 - securitydev:
     sem: 2
-    type: '1:0'
+    type: "1:0"
     list:
-      - PV286: {p: P}
-      - PV017: {p: P}
-    refnCZ: Bezpečný kód
-    refnEN: Secure Code
+    - PV286: {p: P}
+    - PV017
+    refnCZ: Informační bezpečnost
+    refnEN: Information Security
 
-- ui: 
+- ui:
     sem: 3
-    type: '1:0'
-    list: 
+    type: "1:0"
+    list:
     - PV247: {p: P}
     - PV252: {p: P}
+    - PV278: {p: P}
     - PV182: {p: P}
     refnCZ: Uživatelská rozhraní
     refnEN: User Interfaces
 
+- PA187: {p: P, sem: 2}
+
 #---------------
 ops:   
 - PA195: {p: Z, sem: 1}
-- PV301: {p: P, sem: 3}
-- PA234: {p: P, sem: 2}
+- PA234: {sem: 2}
 - PV175: {p: P, sem: 1}
 - PV065: {p: P, sem: 1}
 - PV077: {p: P, sem: 2}
 - PA200: {p: P, sem: 4}
 - securityops:
-    sem: "1,2,3/5,5,5"
-    type: '3:0'
+    sem: "1,3/5,5"
+    type: "2:0"
     list:
     - PA018: {p: Z}
     - PA211: {p: P}
-    - PA232: {p: P}
-    - PB177: {p: P}
-    refnCZ: Bezpečná infrastruktura
-    refnEN: Secure Infrastructure
+    - PB177
+    refnCZ: Informační bezpečnost
+    refnEN: Information Security
+- PA160: {p: P, sem: 2}
+- PA197: {sem: 2}
 
 
 spec:

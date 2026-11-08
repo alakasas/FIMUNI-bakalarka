@@ -25,23 +25,17 @@ base:
 - "FSS:BSSb1103": {p: Z, sem: 4}
 - "PrF:BVV14K": {sem: 3}
 - "PrF:BI201K": {sem: 4}
-- "PrF:BI301K": {p: P, sem: 5}
+- "PrF:BI301K": {sem: 5}
 - "PrF:BVV03K": {p: Z, sem: 6}
 - PV080: {p: Z, sem: 2}
 - PV017: {p: P, sem: 3}
 - PB177: {p: P, sem: 3}
 - PV210: {p: P, sem: 3}
 - PV157: {p: P, sem: 5}
-- profil: 
-    type: "1:0"
-    sem: 4
-    list: [PV302, PV280, PV297, PA211, PV301, PV300]
-    refnCZ: Profilace
-    refnEN: Focus Area
 - IB000: {sem: 1}
 - IB002: {sem: 2, credits: 5, completion: k}
 - IB110: {sem: 4}
-- IB111: {sem: 1}
+- IB111: {p: Z, sem: 1}
 - PB007: {p: P, sem: 3}
 - PB015: {sem: 4}
 - PB111: {sem: 2}
@@ -56,13 +50,15 @@ base:
 - PV175: {p: P, sem: 3}
 - styl:
     type: "1:0"
-    sem: 5
-    list: [VB000, VB000Eng]
+    list:
+    - VB000: {sem: 6}
+    - VB000Eng
+    - PB029
     refnCZ: Sazba a akademické psaní
-    refnEN: Typesetting and Academic writing
+    refnEN: Typesetting and academic writing
 - VB001: {sem: 3}
 - SB200Reg: {sem: 4}
-- SB200: {sem: "5,6/14,6"}
+- SB200: {sem: 5}
 - SBAPR: {sem: "5,6/2,8"}
 - lang:
     type: 0:3
@@ -70,20 +66,22 @@ base:
     refnCZ: Angličtina
     refnEN: English
 - tv:
-    type: 0:2
+    type: "0:2"
     sem: "1,4/1,1"
-    list: ["FSpS:p9*": {credits: 1, nazevCZ: Předměty povinné tělesné výchovy, nazevEN: Courses for compulsory physical education}]
+    list:
+    - "FSpS:p9*": {credits: 1, nazevCZ: Předměty povinné tělesné výchovy, nazevEN: Courses for compulsory physical education}
     refnCZ: Tělesná výchova
-    refnEN: Physical Education
+    refnEN: Physical education
 - voluntary:
-    type: 0:0
+    type: "0:0"
     credits: 0
-    sem: "5,6/0,0"
-    list: ["FSS:BSSb1152", "PrF:MVV57911K", PA232, PV285, IV130, MB141, PB161]
-    refnCZ: "Relevantní nepovinné kurzy"
-    refnEN: "Relevant Voluntary Courses"
+    sem: "5,6"
+    list: ["FSS:BSSb1152", "PrF:MVV57911K", PA211, PV280, PV285, PV300, IV130, MB141, PB161]
+    refnCZ: Relevantní nepovinné kurzy
+    refnEN: Relevant voluntary courses
 - SOBHA: {sem: 6}
 - SZB: {sem: 6}
+- PB152cv: {p: P, sem: 3}
 
 spec:
   single:

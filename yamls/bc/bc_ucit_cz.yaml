@@ -34,40 +34,37 @@ variants: ["minor"]
 
 base: []
 
-# major:
-# - IB000: {p: Z}
-# - IB110: {p: P}
-# - IB113: {p: P}
-# - IB114: {p: P}
-# - PB007: {p: Z}
-# - PB112
-# - PB138: {p: P}
-# - PB168: {p: P}
-# - PB151
-# - PB153: {p: P}
-# - PB156: {p: P}
-# - PV157: {p: Z}
-# - UB101
-# - UB102
-# - UB103
-# - UB104
-# - VB000
-# - VB001
-# - VB035
-# - VB036
-# - "PřF:XS020": {p: P}
-# - "PřF:XS050": {p: P}
-# - "PřF:XS060": {p: P}
-# - "PřF:XS090"
-# - "PřF:XS140": {p: P}
-# - "PřF:XS220"
-# - SBPrip
-# - SOBHA
-# - SZB
-# - {textCZ: Získat celkem 66 kreditů z předmětů FI s prefixem I nebo P.,
-#    textEN: Collect at least 66 credits from courses taught at FI with prefixes I or P.}
-# - {textCZ: Splnit studijní variantu Minor jiného studijního programu zaměřenéhona vzdělávání.,
-#    textEN: Fulfil the conditions of Minor study variant of another study program focused on Education.}
+major:
+- IB000: {p: Z}
+- IB110: {p: P}
+- IB113: {p: P}
+- IB114: {p: P}
+- PB007: {p: Z}
+- PB112
+- PB168: {p: P}
+- PB151
+- PB153: {p: P}
+- PB156: {p: P}
+- PV157: {p: Z}
+- {choice: uci_choice}
+- VB000
+- VB001
+- VB035
+- VB036
+- "PřF:XS020": {p: P}
+- "PřF:XS050": {p: P}
+- "PřF:XS060": {p: P}
+- "PřF:XS090"
+- "PřF:XS140": {p: P}
+- "PřF:XS220"
+- SBPrip
+- SOBHA
+- SZB
+- {choice: apli}
+- textCZ: Získat celkem 66 kreditů z předmětů FI s prefixem I nebo P.
+  textEN: Collect at least 66 credits from courses taught at FI with prefixes I or P.
+- textCZ: Splnit studijní variantu Minor jiného studijního programu zaměřeného na vzdělávání.
+  textEN: Fulfil the conditions of Minor study variant of another study program focused on Education.
 
 minor:
 - IB000ext: {p: Z, sem: 3}
@@ -75,22 +72,11 @@ minor:
 - IB113: {p: P, sem: 1}
 - IB114: {p: P, sem: 2}
 - PB112: {sem: 4}
-- PB138: {p: P, sem: 6}
 - PB150: {p: Z, sem: 1}
 - PB153: {p: P, sem: 2}
 - PB156: {p: P, sem: 2}
 - PB168: {p: P, sem: 5}
-- ai_choice:
-    type: '1:0'
-    list: [PB015, PB016]
-    refnCZ: Základy umělé inteligence
-    refnEN: Basics of artificial intelligence
-- UB101: {sem: 1}
-- UB102: {sem: 2}
-- UB103: {sem: 3}
-- UB104: {sem: 4}
 - VB036: {sem: 2}
-- CORE024: {sem: 4}
 - SBPrip: {sem: 6}
 - SZB: {sem: 6, nobase: true}
 - free:
@@ -103,16 +89,30 @@ minor:
 - {textCZ: Získat celkem 70 kreditů z předmětů FI s prefixem I nebo P.,
    textEN: Collect at least 70 credits from courses tought at FI with prefixes I or P.,
    credits: 14}
+- PV157: {p: Z, sem: 3}
+- PB007: {p: Z, sem: 5}
+- uci_choice:
+    type: "1:0"
+    list:
+    - DUCIT: {credits: 4, completion: k}
+    - UB001
+    refnCZ: Informatická výuka
+    refnEN: Informatics teching
+    sem: 5
+- apli:
+    type: "1:0"
+    list:
+    - PB138: {p: P}
+    - PV256
+    refnCZ: Vývoj aplikací
+    refnEN: Application development
+    sem: 6
 
 
 spec:
-  # major:
-  #   nameCZ: Major
-  #   nameEN: Major
-  #   descCZ: ''
-  #   recoCZ: ''
-  #   descEN: ''
-  #   recoEN: ''
+  major:
+    nameCZ: Major
+    nameEN: Major
 
   minor:
     nameCZ: Minor

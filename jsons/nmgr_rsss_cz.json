@@ -2,7 +2,6 @@
     "nameCZ":"Řízení softwarových systémů a služeb",
     "nameEN":"Software Systems and Services Management",
     "trace_status":"ready",
-    "note_status":"v kyber je PV079 z global base? networks v kyber? PA197 -> PA232 ale ten je v digskills?",
     "type":"nmgr",
     "garantuco":"2952",
     "garant":"doc. RNDr. Vlastislav Dohnal, Ph.D.",
@@ -15,8 +14,7 @@
 	"TXT_120KR",
 	"TXT_MASTER",
 	"TXT_ALLCOURSESSPEC",
-	"TXT_SPECCHOICE",
-	"TXT_NMGRINTERNREQ_OUR"
+	"TXT_SPECCHOICE"
     ],
     "base":[
 	{"code":"PA017","profile":"P"},
@@ -36,9 +34,15 @@
     "choices":{
 	"sec":{
 	    "type":"1:0",
-	    "list":[{"code":"PV079","profile":"P"},{"code":"PV080","profile":"P"}],
+	    "list":["PV079","PV080"],
 	    "refnCZ":"Bezpečnost",
 	    "refnEN":"Security"
+	},
+	"cybersec":{
+	    "type":"1:0",
+	    "list":["PV204",{"code":"PV210","profile":"P"},"PV297"],
+	    "refnCZ":"Kyberbezpečnost",
+	    "refnEN":"Cybersecurity"
 	},
 	"mng":{
 	    "type":"1:0",
@@ -46,23 +50,29 @@
 	    "refnCZ":"Management",
 	    "refnEN":"Management"
 	},
+	"ekon":{
+	    "type":"1:0",
+	    "list":["PV028","PV241"],
+	    "refnCZ":"Ekonomie",
+	    "refnEN":"Economy"
+	},
+	"progsw":{
+	    "type":"1:0",
+	    "list":["PA036","PV179","PV229","PV248","PV249","PV288"],
+	    "refnCZ":"Programování",
+	    "refnEN":"Programming"
+	},
 	"inov":{
 	    "type":"2:0",
-	    "list":["PV241","PV242","PV298","PV299"],
+	    "list":[{"code":"PV241","profile":"P"},"PV242",{"code":"PV298","profile":"P"},{"code":"PV299","profile":"P"}],
 	    "refnCZ":"Inovační myšlení",
 	    "refnEN":"Innovation thinking"
 	},
-	"profskil":{
-	    "type":"1:0",
-	    "list":["ESF:MPV_RKMD","ESF:MPV_COMA","PV236","PV209","PV263"],
-	    "refnCZ":"Profesní dovednosti",
-	    "refnEN":"Professional Skills"
-	},
-	"digskil":{
-	    "type":"1:0",
-	    "list":["ESF:MPP_CEIT","PA212","PA231","PA232"],
-	    "refnCZ":"Analytika a digitální služby",
-	    "refnEN":"Digital Services and Analytics"
+	"skil":{
+	    "type":"2:0",
+	    "list":["ESF:MPV_RKMD","ESF:MPV_COMA","ESF:MPP_CEIT","PV236","PV209","IV064","PA212","PV263"],
+	    "refnCZ":"Soft skills",
+	    "refnEN":"Soft skills"
 	},
 	"mark":{
 	    "type":"1:0",
@@ -89,15 +99,14 @@
 		  {"code":"PA181","profile":"P"},
 		  {"code":"PV207","profile":"P"},
 		  {"choice":"inov"},
-		  {"choice":"profskil"},
-		  {"choice":"digskil"},
+		  {"choice":"skil"},
 		  {"choice":"mark"}
 	      ],
 	      "plan":{
-		  "1":[{"code":"PA015"},{"code":"PA017"},{"code":"PV206"},{"code":"PA116"},{"code":"PA194"},{"choice":"inov"}],
-		  "2":[{"code":"MV013"},{"code":"IV124"},{"code":"PV215"},{"code":"PA152"},{"code":"PA179"},{"code":"PA181"},{"code":"PV207"},{"code":"SA100Reg"}],
-		  "3":[{"code":"SA100"},{"choice":"digskil"},{"code":"SDIPR","credits":10}],
-		  "4":[{"choice":"mng"},{"choice":"profskil"},{"choice":"mark"},{"choice":"sec"},{"code":"SDIPR","credits":10},{"code":"SOBHA"},{"code":"SZMGR"}]
+		  "1":[{"code":"PA017"},{"code":"PV206"},{"code":"PA116"},{"code":"PA194"},{"choice":"sec"},{"choice":"inov"}],
+		  "2":[{"code":"MV013"},{"code":"IV124"},{"code":"PV215"},{"code":"PA015"},{"code":"PA152"},{"code":"PA179"},{"code":"PV207"},{"code":"SA100Reg"}],
+		  "3":[{"code":"SA100"},{"code":"SDIPR","credits":10}],
+		  "4":[{"code":"PA181"},{"choice":"mng"},{"choice":"skil"},{"choice":"mark"},{"code":"SDIPR","credits":10},{"code":"SOBHA"},{"code":"SZMGR"}]
 	      }
 	     },
 	"kyb":{"nameCZ":"Řízení kyberbezpečnosti",
@@ -107,21 +116,23 @@
 	       "descEN":"The Cybersecurity Management specialization addresses the growing challenges of data processing extending beyond clearly defined system perimeters (e.g. affecting critical infrastructure), as reflected in the evolving field of cybersecurity. It enables a distinctive interdisciplinary overlap that encompasses not only technical, but also societal and legal aspects of cybersecurity. <br/>The aim of this specialization is to prepare graduates for professional roles that require a deeper understanding of cybersecurity challenges and the ability to handle tasks involving technological, legal, and organizational dimensions. Typical career paths include roles such as Cybersecurity Manager, positions in system administration and security operations center management, as well as roles related to managing the security aspects of IT service design or cybersecurity education and training.",
 	       "recoEN":"",
 	       "base":[
-		   {"code":"PrF:BVV14K","profile":"P"},
+		   {"code":"PrF:BVV14K"},
 		   {"code":"IA174"},
-		   {"code":"PrF:BI301K","profile":"P"},
-		   {"code":"PA197"},
-		   {"code":"PA211","profile":"P"},
-		   {"code":"PV079","profile":"P"},
-		   {"code":"PA018"},
-		   {"code":"PrF:BVV03K","profile":"P"},
-		   {"code":"IV128"}
+		   {"code":"PrF:BI301K"},
+		   {"code":"PA197","profile":"Z"},
+		   {"code":"PA211"},
+		   {"code":"PV079"},
+		   {"code":"PA018","profile":"Z"},
+		   {"code":"PrF:BVV03K"},
+		   {"code":"IV128","profile":"Z"},
+		   {"choice":"cybersec"}
+
 	       ],
 	       "plan":{
 		   "1":[{"code":"PA017"},{"code":"PV206"},{"code":"PV079"},{"code":"PrF:BVV14K"},{"code":"IA174"},{"code":"PrF:BI301K"}],
-		   "2":[{"code":"MV013"},{"code":"PA152"},{"code":"PA179"},{"code":"PA211"},{"code":"PV215"},{"code":"SA100Reg"}],
+		   "2":[{"code":"MV013"},{"code":"PA152"},{"code":"PA179"},{"code":"PA197"},{"code":"PA211"},{"code":"PV215"},{"choice":"cybersec"},{"code":"SA100Reg"}],
 		   "3":[{"code":"SA100"},{"code":"PA018"},{"code":"SDIPR","credits":10}],
-		   "4":[{"choice":"mng"},{"code":"PrF:BVV03K"},{"code":"IV128"},{"code":"PA197"},{"code":"SDIPR","credits":10},{"code":"SOBHA"},{"code":"SZMGR"}]
+		   "4":[{"choice":"mng"},{"code":"PrF:BVV03K"},{"code":"IV128"},{"code":"SDIPR","credits":10},{"code":"SOBHA"},{"code":"SZMGR"}]
 	       }
 	      }
     }

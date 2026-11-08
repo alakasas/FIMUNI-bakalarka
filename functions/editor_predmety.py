@@ -9,8 +9,10 @@ import re
 from .yaml_to_json import rozober, SKIPBASE, UDAJE_VOLBY
 
 # stlpce tabulky; vsetko okrem `kod` su kluce udajov predmetu v YAMLe
-STLPCE = ["kod", "p", "sem", "credits", "completion", "nobase"]
+STLPCE = ["kod", "p", "sem", "credits", "completion", "nobase", "only_warning"]
 UDAJE = STLPCE[1:]
+# zaskrtavacie stlpce: v YAMLe `kluc: true`, alebo kluc vobec nie je
+ZASKRTAVACIE = {"nobase", "only_warning"}
 # kluce, ktore su v YAMLe cele cislo (ostatne, napr. `sem`, ostavaju retazce)
 CELE_CISLA = {"credits"}
 
@@ -35,7 +37,7 @@ def do_riadku(polozka) -> dict:
     riadok = {"kod": str(kod)}
     for kluc in UDAJE:
         hodnota = udaje.get(kluc)
-        riadok[kluc] = bool(hodnota) if kluc == "nobase" else (None if hodnota is None else str(hodnota))
+        riadok[kluc] = bool(hodnota) if kluc in ZASKRTAVACIE else (None if hodnota is None else str(hodnota))
     return riadok
 
 
@@ -45,7 +47,7 @@ def nastav_udaje(udaje: dict, povodne: dict, hodnoty: dict) -> None:
     Ked sa hodnota textovo rovna povodnej, ostane povodna (`sem: 3` nezmeni typ).
     """
     for kluc, hodnota in hodnoty.items():
-        if kluc == "nobase":
+        if kluc in ZASKRTAVACIE:
             if hodnota:
                 udaje[kluc] = True
             else:

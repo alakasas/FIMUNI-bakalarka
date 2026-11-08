@@ -39,9 +39,15 @@ def _ciel(subor: Path, yaml_dir: Path) -> Path | None:
     return priecinok / (nazov if nazov.lower().endswith((".yaml", ".yml")) else nazov + ".yaml")
 
 
-def _vytvor(subor: Path, ciel: Path):
+def _vytvor(subor: Path, ciel: Path, yaml_dir: Path):
     if ciel.exists():
         st.error(f"Súbor {ciel.name} už existuje, nový ho neprepíše.")
+        return
+    # katalog sa vola podla nazvu suboru (`generated_jsons/<nazov>.json`) - rovnaky nazov v inom priecinku
+    # by pri CONVERT ticho prepisal katalog toho druheho
+    rovnaky = next((s for s in yaml_subory(yaml_dir) if s.stem == ciel.stem), None) if yaml_dir.is_dir() else None
+    if rovnaky:
+        st.error(f"Súbor s názvom {ciel.stem} už je v {rovnaky.parent.name}/ — katalógy by mali rovnaký názov.")
         return
     ciel.parent.mkdir(parents=True, exist_ok=True)
     zapis(ciel, subor.read_text(encoding="utf-8"))
@@ -62,5 +68,5 @@ def zalozka_novy(sablony_dir: Path, yaml_dir: Path):
         return
     ciel = _ciel(subor, yaml_dir)
     if st.button("Vytvoriť nový YAML", key=f"novy_vytvor::{subor}", type="primary", disabled=ciel is None):
-        _vytvor(subor, ciel)
+        _vytvor(subor, ciel, yaml_dir)
     st.caption("Súbor je kópia šablóny; všetky úpravy sa robia po vytvorení v záložke Editor YAML.")

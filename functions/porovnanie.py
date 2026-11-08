@@ -57,6 +57,16 @@ def _polozky_volby(zoznam):
     return predmety, odkazy
 
 
+def _definicie_volieb(yaml_dict: dict) -> dict:
+    """{nazov: udaje} volieb definovanych priamo v blokoch programu (ciel odkazu `{choice: X}` v bloku)."""
+    definicie = {}
+    for blok in ["base"] + list(yaml_dict.get("spec") or {}):
+        for polozka in yaml_dict.get(blok) or []:
+            if polozka != SKIPBASE and rozober(polozka)[0] == "volba":
+                definicie.setdefault(rozober(polozka)[1], rozober(polozka)[2])
+    return definicie
+
+
 def obsah_studia(studium: dict) -> dict:
     """-> {"predmety": {kod: kredity}, "volby": {nazov: volba}, "texty": {textCZ: textEN}}
 
@@ -68,11 +78,15 @@ def obsah_studia(studium: dict) -> dict:
         bloky.insert(0, "base")
 
     obsah = {"predmety": {}, "volby": {}, "texty": {}}
+    definicie = _definicie_volieb(yaml_dict)
     for blok in bloky:
         for polozka in yaml_dict.get(blok) or []:
             if polozka == SKIPBASE:
                 continue
             druh, nazov, udaje = rozober(polozka)
+            if druh == "odkaz" and nazov in definicie:
+                # odkaz priamo v bloku: volba definovana inde patri aj do tohto bloku (aj ked je tam `nobase`)
+                druh, udaje = "volba", {k: v for k, v in definicie[nazov].items() if k != "nobase"}
             if udaje.get("nobase"):
                 continue
             if druh == "predmet":

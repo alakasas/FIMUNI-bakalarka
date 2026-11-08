@@ -95,7 +95,8 @@ def _uprav_predmet_v_zozname(zoznam, program, rnd):
     riadok = do_riadku(polozka)
     stlpec = rnd.choice(UDAJE + ["kod"])
     hodnoty = {"p": ["Z", "P", ""], "sem": [_sem(program, rnd), ""], "credits": [str(rnd.randint(1, 20)), ""],
-               "completion": ["zk", "k", "z", ""], "nobase": [True, False], "kod": [rnd.choice(KODY)]}
+               "completion": ["zk", "k", "z", ""], "nobase": [True, False], "only_warning": [True, False],
+               "kod": [rnd.choice(KODY)]}
     riadok[stlpec] = hodnota = rnd.choice(hodnoty[stlpec])
     zoznam[pozicia] = z_riadku(riadok, polozka)
 
@@ -103,8 +104,8 @@ def _uprav_predmet_v_zozname(zoznam, program, rnd):
     kod, udaje = rozober(polozka)[1], dict(rozober(polozka)[2])
     if stlpec == "kod":
         kod = hodnota
-    elif stlpec == "nobase":
-        udaje.pop("nobase", None) if not hodnota else udaje.update(nobase=True)
+    elif stlpec in ("nobase", "only_warning"):
+        udaje.pop(stlpec, None) if not hodnota else udaje.update({stlpec: True})
     elif hodnota == "":
         udaje.pop(stlpec, None)
     elif not (stlpec in udaje and str(udaje[stlpec]) == str(hodnota)):
@@ -214,10 +215,10 @@ def u_volba(program, rnd, stav):
         return None
     blok, i, nazov = rnd.choice(volby)
     udaje = program[blok][i][nazov]
-    kluc = rnd.choice(["type", "sem", "credits", "refnCZ", "refnEN", "nobase", "nazov"])
+    kluc = rnd.choice(["type", "sem", "credits", "refnCZ", "refnEN", "nobase", "only_warning", "nazov"])
     hodnoty = {"type": [f"{rnd.randint(0, 3)}:{rnd.randint(0, 12)}", ""], "sem": [_sem(program, rnd), ""],
                "credits": [str(rnd.randint(1, 12)), ""], "refnCZ": ZLUTE_TEXTY + [""],
-               "refnEN": ZLUTE_TEXTY + [""], "nobase": [True, False]}
+               "refnEN": ZLUTE_TEXTY + [""], "nobase": [True, False], "only_warning": [True, False]}
     if kluc == "nazov":
         if sum(n == nazov for _, _, n in _volby(program)) > 1:
             return None  # rovnomenne volby (hwprog) by sa museli premenovat vsetky

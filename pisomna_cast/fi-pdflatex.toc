@@ -1,24 +1,31 @@
 \babel@toc {slovak}{}\relax 
-\contentsline {chapter}{Deklarácia}{1}{chapter*.8}%
-\contentsline {chapter}{Úvod}{2}{chapter*.9}%
-\contentsline {chapter}{\numberline {1}\bfseries Súčasný stav a možnosti riešenia}{3}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Prehľad a kontext}{3}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Súčasný stav}{4}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Kritériá a možné formáty}{4}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Výber formátu}{4}{section.1.4}%
-\contentsline {chapter}{\numberline {2}\bfseries Návrh formátu}{5}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Štruktúra súboru}{5}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Predmety a voľby}{5}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Zápisy semestrov a požiadaviek}{5}{section.2.3}%
-\contentsline {chapter}{\numberline {3}\bfseries Implementácia a funkcionality}{6}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Generovanie katalógu}{6}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Grafické rozhranie}{6}{section.3.2}%
-\contentsline {chapter}{\numberline {4}\bfseries Overenie a diskusia}{7}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Spôsob overenia}{7}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Výsledky}{7}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Diskusia a obmedzenia}{7}{section.4.3}%
-\contentsline {chapter}{Záver}{8}{chapter*.10}%
-\contentsline {chapter}{Bibliografia}{9}{chapter*.11}%
+\contentsline {chapter}{Úvod}{1}{chapter*.8}%
+\contentsline {chapter}{\numberline {1}\bfseries Súčasný stav a možnosti riešenia}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Prehľad a kontext}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Súčasný stav}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Kritériá a možné formáty}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Výber formátu}{3}{section.1.4}%
+\contentsline {chapter}{\numberline {2}\bfseries Návrh formátu}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Štruktúra súboru}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Predmety a voľby}{4}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Zápisy semestrov a požiadaviek}{4}{section.2.3}%
+\contentsline {chapter}{\numberline {3}\bfseries Implementácia a funkcionality}{5}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Generovanie katalógu}{5}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Grafické rozhranie}{5}{section.3.2}%
+\contentsline {chapter}{\numberline {4}\bfseries Overenie a diskusia}{6}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Spôsob overenia}{6}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Výsledky}{6}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Diskusia a obmedzenia}{6}{section.4.3}%
+\contentsline {chapter}{Záver}{7}{chapter*.9}%
+\contentsline {chapter}{Bibliografia}{8}{chapter*.10}%
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 

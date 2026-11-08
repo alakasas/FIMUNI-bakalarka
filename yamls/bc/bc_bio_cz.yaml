@@ -54,13 +54,6 @@ base:
 - IV114: {sem: 4}
 - MB141: {p: Z, sem: 2}
 - MB142: {p: Z, sem: 3}
-- stat:
-    type: '1:0'
-    list: 
-    - MB143: {p: Z}
-    - "PřF:C1170": {p: Z, sem: 4}
-    refnCZ: Statistika
-    refnEN: Statistics
 - PA052: {p: P, sem: 1}
 - PA055: {p: P, sem: 3}
 - PB001: {p: Z, sem: 1}
@@ -69,11 +62,8 @@ base:
 - PB051: {p: P, sem: 2}
 - PB153: {sem: 4}
 - PB168: {p: P, sem: 3}
-- PB176: {sem: 4}
+- PB176: {sem: 6}
 - PV225: {sem: 3}
-- "PřF:C2110": {sem: 1}
-- "PřF:C2115": {sem: 4}
-- "PřF:C7119": {p: P, sem: 4}
 - "PřF:C2131": {p: Z, sem: 2}
 - "PřF:C2132": {sem: 2}
 - "PřF:C2133": {p: P, sem: 3}
@@ -94,8 +84,8 @@ base:
     nobase: true
 - styl:
     type: "1:0"
-    sem: 5
-    list: [VB000, VB000Eng]
+    sem: 6
+    list: [VB000, VB000Eng, PB029]
     refnCZ: Sazba a akademické psaní
     refnEN: Typesetting and academic writing
 - lang:
@@ -122,6 +112,15 @@ base:
 - SBAPR: {sem: "5,6/5,5"}
 - SOBHA: {sem: 6}
 - SZB: {sem: 6}
+- MB143: {p: Z, sem: 4}
+- "PřF:Bi4020": {p: P, sem: 4}
+- "PřF:C7007": {sem: 1}
+- PV119: {sem: 1}
+- unix:
+    type: "1:0"
+    list: [PV004, "PřF:C2110"]
+    refnCZ: Práce s operačním systémem UNIX
+    refnEN: Work with unix-based systems
 
 apl:
 - "PřF:C9530": {sem: 5}
@@ -130,9 +129,11 @@ apl:
 - "PřF:C2145": {sem: 5}
 - "PřF:C7170": {sem: 3}  
 - "PřF:C9088": {sem: 6}
+- "PřF:C9531": {sem: 5}
+- "PřF:C2110": {sem: 3, nobase: true}
 
 vyvoj:
-- PV004: {sem: 2}
+- PV004: {sem: 2, nobase: true}
 - PB112: {sem: 4}
 - PB138: {sem: 6}
 - vypmet:
@@ -144,11 +145,11 @@ vyvoj:
     refnCZ: Výpočetní metody
     refnEN: Computational methods
 - poctech:
-    type: '2:0'
+    type: "0:3"
     list:
-    - PV003: {sem: 6, credits: 4, completion: k}
+    - PV003
     - PV005: {sem: 3}
-    - PA039
+    - PA039: {sem: 4}
     refnCZ: Počítačové technologie
     refnEN: Computational technologies
 

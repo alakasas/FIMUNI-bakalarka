@@ -26,10 +26,10 @@ base:
     refnCZ: Programování
     refnEN: Programming
 - volit_arbit:
-    type: '0:0'
+    type: "0:0"
     list: ["PřF:Bi0001", "PřF:Bi8350", PA152, PA195, PV247, PV287]
     refnCZ: Volitelné předměty
-    refnEN: ''
+    refnEN: ""
 
 "focs": ["struct","sekv","vypoc"]
 
@@ -42,10 +42,10 @@ struct:
 - "PřF:C7170"
 - "PřF:C9088"
 - pv_struct:
-    type: '2:0'
+    type: "2:0"
     list: ["PřF:C3770", "PřF:C3771", "PřF:C7920", "PřF:C7925", "PřF:C9530", "PřF:C9531", "PřF:C9920"]
     refnCZ: Volba Strukturní bioinformatika a drug design
-    refnEN: ''
+    refnEN: ""
 
 sekv:
 - "PřF:C3780"

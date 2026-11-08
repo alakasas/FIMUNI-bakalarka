@@ -1,0 +1,161 @@
+{
+    "nameCZ":"Umělá inteligence a zpracování dat",
+    "nameEN":"Artificial Intelligence and Data Processing",
+    "trace_status":"ready",
+    "type":"nmgr",
+    "garantuco":"4074",
+    "garant":"doc. RNDr. Tomáš Brázdil, Ph.D.",
+    "lang":"EN",
+    "descCZ":"Studijní program Umělá inteligence a zpracování dat připravuje studenty na práci v oblasti návrhu a vývoje inteligentních systémů a analytiky rozsáhlých dat. Jde o oblasti informatiky, které se dnes velmi rychle vyvíjejí a nabývají stále větší důležitosti. Program studenty vede k důkladnému pochopení základních teoretických pojmů a metod. Již v průběhu studia studenti řeší konkrétní případové studie, při kterých se seznámí s aktuálně používanými nástroji a technologiemi. Studenti tak získají zkušenosti, které jim umožní bezprostředně využít aktuální stav poznání v praxi, i pevné základy, díky kterým mohou nadále samostatně sledovat další vývoj v oblasti. Program se dělí do tří specializací, které prohlubují znalosti ve vybraném směru. Specializace sdílí společný základ studia, který představuje studentům nejdůležitější matematické, algoritmické i technologické aspekty práce oboru. Specializace Strojové učení a umělá inteligence vede absolventy k získání hlubších znalostí metod v oblasti technik strojového učení a umělé inteligence a zkušeností s jejich aplikací. Specializace Zpracování přirozeného jazyka připravuje absolventy na práci s přirozenými jazyky (např. čeština, angličtina) v psané i mluvené podobě z pohledu informatiky. Specializace Analýza a zpracování rozsáhlých dat se zaměřuje na datové vědy, které vytvářejí hodnotu z obrovských datových toků tím, že sbírají, prozkoumávají, interpretují a prezentují data z různých hledisek za účelem datové analytiky, tzv. business intelligence.",
+    "gradCZ":"Díky dynamickému vývoji oblasti, na kterou studenty program připravuje, mají absolventi širokou škálu uplatnění, přičemž konkrétní způsoby uplatnění kontinuálně vznikají a mnohé se teprve objeví v průběhu studia. Rámcové možnosti uplatnění představují: aplikovaný i základní výzkum, typicky zpracování rozsáhlých dat, často ve spolupráci s odborníky z jiných oborů jako je lingvistika nebo medicína; práce ve firmách, jejichž bezprostředním zájmem jsou umělá inteligence a zpracování dat (např. Seznam, Google), například na pozicích Data Scientist a Machine Learning Engineer; práce ve firmách, které mají k dispozici cenná a často rozsáhlá data (např. bankovnictví, telekomunikační operátoři), ale i firmách poskytující technologie pro datovou analytiku v cloudech, například na pozicích Business Intelligence Analyst a Data Analyst; založení vlastního start-upu specializujícího se na využití metod umělé inteligence v konkrétní oblasti.",
+    "descEN":"The Artificial Intelligence and Data Processing program prepares students to work in the areas of design and development of intelligent systems and analysis of big data. These areas are currently undergoing very fast development and are becoming increasingly important. The program leads students to a thorough understanding of basic theoretical concepts and methods. During the study students also solve specific case studies to familiarize themselves with the currently used tools and technologies. Students will thus gain experience that will allow them to immediately use the current state of knowledge in practice, as well as solid foundations, which will enable them to continue to independently follow the developments in the field. The program is divided into three specializations that provide deeper knowledge in a chosen direction. Specializations share a common core, where students learn the most important mathematical, algorithmic, and technological aspects of the field. Machine Learning and Artificial Intelligence specialization lead graduates to gain in-depth knowledge of machine learning and artificial intelligence techniques and to gain experience with their practical application. Natural Language Processing specialization prepares graduates to work with natural languages (eg. Czech, English) in written and spoken form from the perspective of computer science. Data Management and Analysis specialization focus on data science, which creates value from big data by collecting, exploring, interpreting, and presenting data from different viewpoints with the goal of so-called business intelligence.",
+    "gradEN":"Due to the dynamic development of the area, the graduates have a wide range of career opportunities, with specific employment positions being created continuously during the course of their studies. Examples of different types of possible positions: positions in applied and basic research, typically concerning extensive data processing, often also in collaboration with experts from other disciplines such as linguistics or medicine; positions in companies with an immediate interest in artificial intelligence and data processing (e.g., Seznam, Google) such as Data Scientist and Machine Learning Engineer; positions in companies that have extensive, valuable data (such as banking, telecom operators) or companies focusing on cloud data analysis, e.g., Business Intelligence Analyst or Data Analyst; graduates can also start their own start-up specializing in the use of artificial intelligence methods in a particular area.",
+    "reqs":[
+	"TXT_120KR",
+	"TXT_MASTER",
+	"TXT_ALLCOURSESSPEC",
+	"TXT_SPECCHOICE"
+    ],
+    "base":[
+	{"code":"MA012","profile":"P"},
+	{"code":"IV126","profile":"Z"},
+	{"code":"PA234"},
+	{"code":"PA152","profile":"Z"},
+	{"code":"PV021","profile":"Z"},
+	{"code":"PV056","profile":"Z"},
+	{"code":"PV211","profile":"Z"},
+	{"code":"PV251","profile":"Z"},
+	{"code":"SOBHA"},
+	{"code":"SZMGR"}
+    ],
+
+    "choices":{
+	"opt":{
+	    "type":"1:0",
+	    "credits":5,
+	    "list":["PV027","MA018"],
+	    "refnCZ":"Optimalizace a numerické výpočty",
+	    "refnEN":"Optimizations and Numeric Computing"
+	},
+	"apl":{
+	    "type":"1:0",
+	    "credits":3,
+	    "list":["IA267","PA212","PA128","PV026","PV254","PA164","IA168"],
+	    "refnCZ":"Aplikace strojového učení",
+	    "refnEN":"Applications of Machine Learning"
+	},
+	"nlpadv":{
+	    "type":"2:0",
+	    "credits":8,
+	    "list":["MA010","MA015","MA018","IV029","PřF:M7130"],
+	    "refnCZ":"Rozšiřující teoretické předměty",
+	    "refnEN":"Advanced Theoretical Courses"
+	},
+	"nlpsem":{
+	    "type":"0:4",
+	    "credits":4,
+	    "list":["PV173","PV277","PB106","PA107"],
+	    "refnCZ":"Seminář nebo projekt",
+	    "refnEN":"Seminar or Project"
+	},
+	"mllab":{
+	    "type":"0:6",
+	    "credits":6,
+	    "list":["PA026","IV125","PV253", "PV212"],
+	    "refnCZ":"Projekty a Laboratoř",
+	    "refnEN":"Projects and Laboratory"
+	},
+	"datlab":{
+	    "type":"0:4",
+	    "credits":4,
+	    "list":["PV253","PV229","PA036","PV212","PA026"],
+	    "refnCZ":"Projekty a Laboratoř",
+	    "refnEN":"Projects and Laboratory"
+	},
+	"datalg":{
+	    "type":"0:4",
+	    "credits":4,
+	    "list":["PA228","PV079","IA267","PV254","MA015"],
+	    "refnCZ":"Datové algoritmy",
+	    "refnEN":"Data Algorithms"
+	}
+    },
+
+    "specializations":["mal","dat","nlp"],
+ 
+    "spec":{
+	"mal":{"nameCZ":"Strojové učení a umělá inteligence",
+	       "nameEN":"Machine Learning and Artificial Intelligence",
+	       "descCZ":"Specializace Strojové učení a umělá inteligence vede absolventy k získání hlubších znalostí metod v oblasti technik strojového učení a umělé inteligence a zkušeností s jejich aplikací.",
+	       "recoCZ":"",
+	       "descEN":"Machine Learning and Artificial Intelligence specialization leads graduates to gain in-depth knowledge of machine learning and artificial intelligence techniques and to gain experience with their practical application.",
+	       "recoEN":"",
+	       "base":[
+		   {"code":"IV111","profile":"P"},
+		   {"code":"IA008"},
+		   {"code":"PA153","profile":"Z"},
+		   {"code":"PA163"},
+		   {"code":"PA228"},
+		   {"code":"PA230"},
+		   {"choice":"opt"},
+		   {"choice":"apl"},
+		   {"choice":"mllab"}
+	      ],
+	      "plan":{
+		   "1":[{"code":"IV126"},{"code":"MA012"},{"code":"PV021"},{"code":"PV251"},{"code":"IV111"},{"code":"PA163"}],
+		   "2":[{"code":"PV056"},{"code":"PA152"},{"code":"PA234"},{"code":"PV211"},{"code":"IA008"},{"choice":"opt","credits":0}],
+		   "3":[{"code":"PA153"},{"code":"PA230"},{"choice":"opt"},{"choice":"mllab","credits":3},{"code":"SDIPR","credits":10}],
+		   "4":[{"code":"PA228"},{"choice":"apl"},{"choice":"mllab","credits":3},{"code":"SDIPR","credits":10},{"code":"SOBHA"},{"code":"SZMGR"}]
+	      }
+	     },
+	"dat":{"nameCZ":"Zpracování a analýza rozsáhlých dat",
+	       "nameEN":"Processing and Analysis of Large-scale Data",
+	       "descCZ":"Specializace Analýza a zpracování rozsáhlých dat se zaměřuje na datové vědy, které vytvářejí hodnotu z obrovských datových toků tím, že sbírají, prozkoumávají, interpretují a prezentují data z různých hledisek za účelem datové analytiky, tzv. business intelligence.",
+	       "recoCZ":"",
+	       "descEN":"Processing and analysis of large-scale data specialization focuses on data science, which creates value from big data by collecting, exploring, interpreting, and presenting data from different viewpoints with the goal of so called business intelligence.",
+	       "recoEN":"",
+	       "base":[
+		   {"code":"MA018"},
+		   {"code":"PA017","profile":"P"},
+		   {"code":"PA128"},
+		   {"code":"PA195"},
+		   {"code":"PA200","profile":"P"},
+		   {"code":"PA212","profile":"P"},
+		   {"code":"PA220","profile":"Z"},
+		   {"code":"PV206"},
+		   {"choice":"datalg"},
+		   {"choice":"datlab"}
+	       ],
+	       "plan":{
+		   "1":[{"code":"IV126"},{"code":"MA012"},{"code":"PV251"},{"code":"PA017"},{"code":"PA220"},{"choice":"datalg"},{"choice":"datlab","credits":2}],
+		   "2":[{"code":"PV056"},{"code":"PA152"},{"code":"PA234"},{"code":"PV211"},{"code":"PA128"},{"code":"PA212"},{"choice":"datlab","credits":2}],
+		   "3":[{"code":"MA018"},{"code":"PA195"},{"code":"PV021"},{"code":"SDIPR","credits":10}],
+		   "4":[{"code":"PA200"},{"code":"PV206"},{"code":"SDIPR","credits":10},{"code":"SOBHA"},{"code":"SZMGR"}]
+	       }
+	      },
+	"nlp":{"nameCZ":"Zpracování přirozeného jazyka",
+	       "nameEN":"Natural Language Processing",
+	       "descCZ":"Specializace Zpracování přirozeného jazyka připravuje absolventy na práci s přirozenými jazyky (např. čeština, angličtina) v psané i mluvené podobě z pohledu informatiky.",
+	       "recoCZ":"",
+	       "descEN":"Natural Language Processing specialization prepares graduates to work with natural languages (eg. Czech, English) in written and spoken form from the perspective of computer science.",
+	       "recoEN":"",
+	       "base":[
+		   {"code":"IV161","profile":"Z"},
+		   {"code":"IV111","profile":"P"},
+		   {"code":"PA153","profile":"Z"},
+		   {"code":"PA154","profile":"P"},
+		   {"code":"PA164"},
+		   {"code":"PV061"},
+		   {"code":"IA008"},
+		   {"choice":"nlpadv"},
+		   {"choice":"nlpsem"}
+	       ],
+	       "plan":{
+		   "1":[{"code":"IV126"},{"code":"MA012"},{"code":"PV251"},{"code":"IV111"},{"code":"PA153"},{"code":"PA164"}],
+		   "2":[{"code":"PV056"},{"code":"PA152"},{"code":"PA234"},{"code":"PV211"},{"code":"PA154"},{"code":"IA008"}],
+		   "3":[{"code":"PV021"},{"code":"IV161"},{"code":"PV061"},{"choice":"nlpadv"},{"choice":"nlpsem","credits":2},{"code":"SDIPR","credits":5}],
+		   "4":[{"choice":"nlpsem","credits":2},{"code":"SDIPR","credits":15},{"code":"SOBHA"},{"code":"SZMGR"}]
+	       }
+	      }
+    }
+}

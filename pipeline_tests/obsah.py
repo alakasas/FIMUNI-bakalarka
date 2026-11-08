@@ -3,6 +3,7 @@
 CI spusta tento skript ako samostatny job pre kazdy druh (`parallel: matrix` v .gitlab-ci.yml),
 takze po pipeline je vidiet, ktore kontroly prešli a ktore nie. Skript sa pri chybe nezastavi -
 prejde vsetky subory a az na konci vypise vsetky najdene problemy a skonci s chybou.
+Problemy poloziek s `only_warning: true` len vypise, job kvoli nim nezlyha.
 Predpoklada platnu strukturu (stage `validate`).
 """
 from pathlib import Path
@@ -11,8 +12,8 @@ import sys
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from functions.kontroly import DRUHY_OBSAHU, YAML_DIR, kontrola_obsahu, nacitaj_xml, yaml_subory
-from vypis import chyby_a_koniec  # pipeline_tests/ je pri spusteni skriptu v sys.path
+from functions.kontroly import DRUHY_OBSAHU, YAML_DIR, kontrola_obsahu, nacitaj_xml, only_warning_obsahu, yaml_subory
+from vypis import chyby_a_koniec, only_warning  # pipeline_tests/ je pri spusteni skriptu v sys.path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -27,6 +28,7 @@ slovniky = nacitaj_xml()  # {"fi": {kod: {...}}, "přf": {...}, ...}
 subory = yaml_subory()
 errors = []
 problem_files = []
+warnings = []
 
 for yaml_subor in subory:
     with open(yaml_subor, "r", encoding="utf-8") as file:
@@ -35,8 +37,12 @@ for yaml_subor in subory:
     if chyby_suboru:
         errors.append(f"{yaml_subor.relative_to(YAML_DIR)}:\n" + "\n".join(f"  {c}" for c in chyby_suboru))
         problem_files.append(yaml_subor.name)
+    upozornenia = [c for c in only_warning_obsahu(yaml_dict, slovniky) if c.druh == druh]
+    if upozornenia:
+        warnings.append(f"{yaml_subor.relative_to(YAML_DIR)}:\n" + "\n".join(f"  {c}" for c in upozornenia))
 
 print(f"kontrola: {DRUHY_OBSAHU[druh]}\n")
+only_warning(warnings)
 if len(errors) > 0:
     chyby_a_koniec("\n\n".join(errors)
                    + f"\n\nproblemove subory ({len(problem_files)}/{len(subory)}): " + ", ".join(problem_files))

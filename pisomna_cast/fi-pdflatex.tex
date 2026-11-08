@@ -56,10 +56,19 @@
     author      = Lukáš Mateička,
     gender      = m,
     advisor     = {doc. RNDr. Vojtěch Řehák, Ph.D.},
-    title       = {The Proof of P = NP},
-    TeXtitle    = {The Proof of $\mathsf{P}=\mathsf{NP}$},
+    title       = {Inovácia správy katalógu študijných programov Fakulty informatiky},
+    TeXtitle    = {Inovácia správy katalógu študijných programov Fakulty informatiky},
     keywords    = {keyword1, keyword2, ...},
     TeXkeywords = {keyword1, keyword2, \ldots},
+    declaration = {%
+      Vyhlasujem, že som túto bakalársku prácu vypracoval sám. Všetky zdroje a~informačné pramene, ktoré som použil pri vypracovaní tejto práce, boli citované v~texte a~sú uvedené v~zozname použitých zdrojov a~literatúry.
+
+      Vyhlasujem, že som nástroje umelej inteligencie využil v~súlade so zásadami akademickej integrity a~že na použitie týchto nástrojov v~práci primeraným spôsobom odkazujem.
+
+      Vyhlasujem, že som pri vypracovaní tejto práce použil nástroj Claude na vyhľadávanie oficiálnych zdrojov informácií a~ich zhrnutie. Po použití tohto nástroja som vykonal kontrolu obsahu a~preberám zaň plnú zodpovednosť.
+
+      Vyhlasujem, že som pri vypracovaní tejto práce použil nástroj Claude Code na rýchlejšie písanie kódu, overovanie jeho korektnosti a~kontrolu pravopisu. Po použití tohto nástroja som vykonal kontrolu obsahu a~preberám zaň plnú zodpovednosť.
+    },
     abstract    = {%
       This is the abstract of my thesis, which can
 
@@ -97,17 +106,6 @@
 \usepackage[babel]{csquotes} %% Context-sensitive quotation marks
 \begin{document}
 %% The \chapter* command can be used to produce unnumbered chapters:
-\chapter*{Deklarácia}
-\markright{\textsc{Deklarácia}}
-\addcontentsline{toc}{chapter}{Deklarácia}
-
-
-Týmto prehlasujem, že táto bakalárska práca je moje vlastné dielo, na ktorom som pracoval samostatne. Všetka literatúra a~zdroje, ktoré som pri jej vytváraní použil, sú dôkladne citované.
-
-Prehlasujem, že som pri príprave tejto práce použil korektor gramatiky a~pravopisu Lingea na kontrolu gramatiky. Za túto skutočnosť preberám plnú zodpovednosť.
-
-Prehlasujem, že som pri príprave tejto práce použil nástroj Claude na zhrňovanie a~jednoduchšie vyhľadávanie dostupných informácií a~na kontrolu kvality môjho kódu. Za túto skutočnosť preberám plnú zodpovednosť.
-
 \chapter*{Úvod}
 \markright{\textsc{Úvod}}
 \addcontentsline{toc}{chapter}{Úvod}
@@ -117,24 +115,27 @@ Prehlasujem, že som pri príprave tejto práce použil nástroj Claude na zhrň
 \chapter{Súčasný stav a možnosti riešenia}
 
 \section{Prehľad a kontext}
-Fakulta informatiky ponúka množstvo študijných odborov a~zameraní. Správnosť údajov o~nich je kľúčová, pretože sa podľa nich študenti rozhodujú a~zapisujú predmety. Pri vytváraní alebo úprave študijného odboru však ľahko dôjde k~chybe, napríklad k~preklepu v~kóde predmetu alebo k~zaradeniu predmetu do iného semestra, než v~ktorom sa vyučuje. Takéto chyby sú nenápadné a~ľahko sa prehliadnu, no ich oprava si môže vyžiadať niekoľko hodín práce. V~najhoršom prípade môžu spôsobiť kolíziu alebo nesúlad, ktorý si vyžiada zmenu samotného študijného plánu. Preto je potrebné, aby sa podobné problémy odhalili čo najskôr.
 
-Študijné programy spravujú predovšetkým študijné oddelenie a~garanti jednotlivých programov. Nové programy vznikajú len zriedka, no menšie úpravy a~návrhy zmien, napríklad presun predmetu do iného semestra alebo zmena povinných predmetov, sa robia prakticky každý rok. Systém sme preto navrhovali pre ľudí, ktorí nie sú programátori a~ktorí údaje upravujú opakovane, nie jednorazovo.
 
-Kľúčové informácie o~študijných programoch sa v~čase vzniku práce ukladali na viacerých miestach a~v~rôznych formátoch. Každý z~nich bol určený predovšetkým na strojové spracovanie, a~preto sa v~ňom človek zle orientoval a~ťažko ho mohol ručne prehľadávať či upravovať. Hlavné boli dva druhy:
+
+Fakulta informatiky Masarykovej univerzity (FI~MUNI) spravuje množstvo údajov o~štúdiu a~výučbe. Patria medzi ne aj rozsiahle informácie o~študijných programoch. Medzi najdôležitejšie patria predmety, ktoré musí študent absolvovať, aby úspešne ukončil štúdium. Patrí k~nim však aj omnoho viac, napríklad názov programu, jeho popis, garant alebo vyučovací jazyk. Keďže študijných programov je viacero, musí existovať systematický spôsob ukladania týchto informácií. V~čase vzniku práce sa však údaje ukladali na viacerých miestach a~v~rôznych formátoch. Hlavné boli dva druhy súborov:
 
 \begin{itemize}
-  \item \textbf{Šablóny} sú súbory vo formáte CSV, ktoré obsahujú veľké množstvo podrobných údajov. Slúžia na automatizovanú kontrolu splnenia určitých podmienok štúdia. Používajú sa dva druhy šablón, akreditačné a~kontrolné, ktoré sa líšia obsahom. Pre naše potreby boli príliš rozsiahle, a~preto sme sa nimi v~práci podrobnejšie nezaoberali.
-  \item \textbf{Katalógy} sú súbory vo formáte JSON \parencite{rfc8259} s~menším rozsahom údajov. Obsahujú predmety, zamerania a~odporúčaný rozvrh pre každé zameranie. Slúžia na zobrazenie študijného plánu na stránkach fakulty. Využívajú ich budúci študenti pri zisťovaní, aké predmety budú musieť absolvovať, aj súčasní študenti pri registrácii a~zápise predmetov počas štúdia.
+  \item \textbf{Šablóny} sú súbory vo formáte CSV \cite{rfc4180}, čo je tabuľkový formát. Obsahujú veľké množstvo podrobných údajov o~predmetoch daného študijného programu. Slúžia hlavne na automatizovanú kontrolu splnenia určitých podmienok štúdia a~sú integrované priamo do Informačného systému Masarykovej univerzity (IS~MU). Existuje viacero druhov šablón. Kontrolné šablóny slúžia na overenie, či boli študentom splnené všetky podmienky potrebné na pristúpenie k~štátnej záverečnej skúške. Môže ich však používať aj študent, aby zistil, ktoré predmety ešte musí absolvovať na dokončenie štúdia. Akreditačné šablóny majú rovnaký formát a~líšia sa len čiastočne predmetmi a~informáciami, ktoré obsahujú. Existujú aj ďalšie druhy šablón, no tie sa v~čase vzniku práce už nepoužívali.
+  \item \textbf{Katalógy} sú súbory vo formáte JSON \cite{rfc8259}, čo je slovníkový formát. Údajov o~predmetoch majú menej, zato obsahujú aj ostatné informácie o~študijnom programe a~tiež odporúčaný rozvrh pre každé zameranie. Slúžia na generovanie študijného plánu a~odporúčaného priebehu štúdia na stránkach fakulty. Využívajú ich hlavne študenti, ktorí s~nimi pracujú každý semester pri registrácii a~zápise predmetov. Keďže nie sú len súčasťou IS~MU, ale sú verejne dostupné, môžu ich využívať aj uchádzači o~štúdium. Môžu si v~nich pozrieť konkrétne predmety, ktoré jednotlivé študijné programy vyžadujú, a~na základe toho sa lepšie rozhodnúť, ktorý si vyberú.
 \end{itemize}
 
-Z~týchto dvoch druhov sme sa zamerali na katalógy, pretože sú prehľadnejšie a~obsahujú najdôležitejšie informácie. Ich nevýhodou bolo, že ručná úprava súborov JSON je neprehľadná a~náchylná na chyby. Taktiež katalógy obsahujú duplicitné informácie, ktorých sme sa chceli zbaviť.
+Hlavným problémom oboch druhov súborov bolo ich určenie predovšetkým na strojové spracovanie. Z~tohto dôvodu boli pre človeka neprehľadné a~ťažko sa v~nich orientoval. Na akúkoľvek zmenu bolo treba otvoriť súbor a~údaje v~ňom ručne prepísať. Správnosť údajov o~štúdiu je pritom kľúčová pre študentov aj pre vedenie fakulty. Pri vytváraní alebo úprave študijného programu však ľahko dochádzalo k~chybe, napríklad k~preklepu v~kóde predmetu alebo k~zaradeniu predmetu do iného semestra, než v~ktorom sa vyučoval. Takéto chyby boli nenápadné a~ľahko sa prehliadli, no ich oprava si mohla vyžiadať niekoľko hodín práce. V~najhoršom prípade mohli spôsobiť kolíziu alebo nesúlad, ktorý si vyžiadal zmenu študijného plánu. Podobné problémy bolo potrebné odhaliť čo najskôr a~ideálne im úplne predísť.
 
-Cieľom našej práce preto bolo vytvoriť prehľadné miesto, na ktorom sa so študijnými odbormi dá jednoducho pracovať. Toto miesto sme chceli urobiť prvým krokom pri každej zmene alebo tvorbe študijného programu. Používateľ by si na ňom overil, či nová verzia dáva zmysel a~či neobsahuje chyby, a~až potom by pokračoval v~úpravách na ostatných miestach.
+Študijné programy spravujú predovšetkým garanti jednotlivých programov. Nové programy vznikajú len zriedka, no menšie úpravy a~návrhy zmien, napríklad presun predmetu do iného semestra alebo zmena povinných predmetov, sa robia prakticky každý rok. Keďže sa zmeny robia často a~riešenie malo byť dostupné každému, kto so študijnými programami pracuje, bolo potrebné čo najviac znížiť jeho technickú náročnosť.
 
-Kvôli týmto požiadavkám nestačilo navrhnúť iba nový systém. Museli sme vytvoriť aj viacero funkcií, automatizáciu a~pomocnú aplikáciu vďaka ktorým sme zvýšili jeho efektivitu. Systém sme preto navrhli tak, aby bol dobre zrozumiteľný a~dostupný ľuďom aj programom.
+Cieľom našej práce preto bolo vytvoriť systém, v~ktorom by sa so študijnými programami dalo prehľadne a~jednoducho pracovať. Chceli sme, aby bol prvým krokom pri každej zmene alebo tvorbe študijného programu. Používateľ by si v~ňom overil, či je nová verzia zmysluplná a~či neobsahuje chyby, a~až potom by pokračoval v~úpravách na ostatných miestach. Kvôli týmto požiadavkám sme systém navrhli tak, aby bol dobre zrozumiteľný a~dostupný ľuďom aj programom.
 
-% Informácie o~programoch sme preto začali ukladať vo formáte YAML \parencite{yaml122}, ktorý je určený aj na ručné písanie a~čítanie človekom. Súbory sme spracovávali knižnicou PyYAML \parencite{pyyaml} a~grafické rozhranie sme vytvorili vo frameworku Streamlit \parencite{streamlit}.
+
+% koli lepsiemu strojovemu spracovaniu, rozsirenym informaciam o studiu a rozdelenia predmetov do semestrov sme sa rozhodli postavit cely system na json katalgoch. 
+% Z~týchto dvoch druhov sme sa zamerali na katalógy, pretože sú prehľadnejšie a~obsahujú najdôležitejšie informácie. Ich nevýhodou bolo, že ručná úprava súborov JSON je neprehľadná a~náchylná na chyby. Taktiež katalógy obsahujú duplicitné informácie, ktorých sme sa chceli zbaviť.
+
+% Informácie o~programoch sme preto začali ukladať vo formáte YAML \cite{yaml122}, ktorý je určený aj na ručné písanie a~čítanie človekom. Súbory sme spracovávali knižnicou PyYAML \cite{pyyaml} a~grafické rozhranie sme vytvorili vo frameworku Streamlit \cite{streamlit}.
 
 % Súčasťou práce bola aj ďalšia funkcionalita nad vytvoreným systémom: kontroly, prevody a~overovanie.
 
@@ -144,12 +145,26 @@ Kvôli týmto požiadavkám nestačilo navrhnúť iba nový systém. Museli sme 
 %% - súvisiace práce, nástroje a technológie (YAML, PyYAML, Streamlit)
 %% - vstupný stav a cieľ práce (rozsah 2--4 strany spolu)
 
-\section{Súčasný stav}
-%% Kde sa informácie o programoch ukladali: katalóg (JSON), CSV šablóny.
-%% Aké problémy to prinášalo: duplicita, rozchádzanie údajov, ručná práca.
 
-\section{Kritériá a možné formáty}
+\section{Možné formáty}
 %% JSON, CSV, XML, YAML, databáza -- porovnanie podľa kritérií.
+Z~oboch druhov súborov sme sa zamerali na katalógy, pretože okrem predmetov obsahujú aj ostatné informácie o~programe a~rozdelenie predmetov do semestrov. Informácie o~študijných programoch sme chceli udržiavať na jednom mieste v~novom formáte a~katalógy z~neho generovať. Katalógy totiž obsahujú aj duplicitné údaje, napríklad ten istý predmet je uvedený medzi povinnými predmetmi aj v~odporúčanom rozvrhu.
+
+Potrebovali sme preto nájsť formát, ktorý bude dostatočne kompatibilný s~katalógmi, bude sa dať dobre ručne upravovať a~zároveň bude vhodný aj na strojové spracovanie. Katalógy vo formáte JSON sú tvorené vnorenými slovníkmi, teda pármi kľúč -- hodnota, a~zoznamami. Do úvahy prichádzalo niekoľko možností.
+
+Najprv uvedieme kandidátov, ktorými sme sa veľmi nezaoberali a~hneď sme ich zamietli:
+\begin{itemize}
+  \item \textbf{XML} \cite{xml10} -- Čo sa týka prehľadnosti a~použiteľnosti, je na tom ešte horšie než JSON. Jeho zápis je zložitejší, pretože obsah prvkov sa uzatvára medzi otváraciu a~zatváraciu značku a~stručnosť zápisu nebola pri jeho návrhu dôležitá. Má síce aj výhody, napríklad overovanie štruktúry dokumentu podľa schémy, no tie pre nás nevyvážili horšiu čitateľnosť. V~prípadovej štúdii z~roku 2009 bol navyše pri prenose údajov medzi klientom a~serverom výrazne pomalší než JSON \cite{nurseitov2009}. Kedysi bol veľmi populárny, no vo webových rozhraniach ho dnes vo veľkej miere nahradil JSON.
+  \item \textbf{Databáza} -- Bola by užitočná a~efektívna, najmä pri vyhľadávaní a~strážení správnosti údajov. Neumožňovala by však to, čo bolo pre nás kľúčové: jednoduchý a~rýchly prístup človeka k~údajom. Údaje by sa nedali upraviť priamo v~textovom editore a~horšie by sa sledovali ich zmeny.
+  \item \textbf{CSV} -- Je to jednoduchý textový formát, ktorý sa dá otvoriť aj v~tabuľkovom editore, takže prístup k~údajom je jednoduchý. Výhody databázy však nemá, napríklad nepozná dátové typy. Hlavným problémom, kvôli ktorému sme ho zamietli, bolo, že tabuľka síce bola ideálna pre predmety, ale veľmi nevhodne by sa do nej zapisovali zvyšné informácie o~programe. Už hierarchiu predmetov musia šablóny riešiť pomocnými stĺpcami, ktoré uvádzajú identifikátor nadradeného uzla a~úroveň zanorenia.
+\end{itemize}
+
+Zistili sme, že najlepšie bude zostať pri slovníkovom formáte, ktorý sa v~katalógoch osvedčil. Medzi takýmito formátmi sme mali tiež niekoľko možností:
+\begin{itemize}
+  \item \textbf{JSON} -- Mohli sme zostať pri JSON a~len ho upraviť do prijateľnejšej formy, aby v~ňom neboli duplicity. Z~hľadiska kompatibility s~katalógmi by to bola určite najlepšia možnosť, keďže by išlo o~rovnaký formát. JSON má však viacero problémov, kvôli ktorým táto bakalárska práca aj vznikla. Existujúci systém správy katalógov sme nepotrebovali upraviť len kvôli duplicitám. Hlavným dôvodom bola neprehľadnosť tohto formátu. JSON sa dnes bežne používa a~na strojové spracovanie je vhodný, no na ručnú úpravu je veľmi nevhodný: zložené zátvorky a~úvodzovky sa v~ňom vyskytujú všade a~neumožňuje zapisovať komentáre. Okrem toho sme nepovažovali za dobrý nápad používať rovnaký formát pre náš systém aj pre katalógy. Mohol by vzniknúť zbytočný zmätok v~tom, ktorý súbor je zdrojový a~ktorý vygenerovaný.
+  \item \textbf{TOML} \cite{toml100} -- Ďalšou možnosťou bol TOML. Spomedzi týchto formátov je najmladší, vznikol až v~roku 2013. Je prehľadný, zbytočných znakov má menej než JSON, nezáleží v~ňom na odsadení a~aj napriek svojmu mladšiemu veku má knižnice pre bežné programovacie jazyky. V~jazyku Python ho dokonca vie čítať štandardná knižnica. Bol to najlepší kandidát a~pôvodne sme pracovali s~týmto formátom, no nakoniec sme sa rozhodli pre iný. Jeho slabinou je hlboké vnorenie, ktoré katalógy majú. V~hlavičkách tabuliek treba opakovať celú cestu, napríklad \texttt{[[base.lang.list]]}, a~zoznam, ktorý mieša holé kódy predmetov so slovníkmi, sa dá zapísať len ako pole takzvaných inline tabuliek. Tie musia byť vo verzii 1.0 na jednom riadku.
+  \item \textbf{YAML} \cite{yaml122} -- Nakoniec sme prešli na YAML. Má väčšinu výhod TOML: je prehľadný, podporuje komentáre a~má knižnice pre bežné programovacie jazyky. Záleží v~ňom na odsadení, čo je oproti TOML mierna nevýhoda. Hodnoty bez úvodzoviek môžu mať navyše nečakaný typ, napríklad \texttt{no} sa vo verzii 1.1 číta ako logická hodnota. Od verzie 1.2 je YAML striktnou nadmnožinou JSON, takže je s~ním kompatibilný. Namiesto zátvoriek môže štruktúru vyjadriť odsadením a~pri väčšine reťazcov nepotrebuje úvodzovky, vďaka čomu je používateľsky prívetivejší. Podporuje to aj porovnanie JSON a~YAML z~roku 2011, ktoré YAML odporúča vtedy, keď je dôležitá čitateľnosť pre človeka. V~testoch tohto porovnania bol síce JSON pri spracovaní niekoľkonásobne rýchlejší, no podľa autorov závisí význam tohto rozdielu od toho, nakoľko je rýchlosť v~projekte kritická \cite{eriksson2011}.
+\end{itemize}
 
 \section{Výber formátu}
 %% Zdôvodnenie výberu YAML.

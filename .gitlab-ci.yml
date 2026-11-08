@@ -44,7 +44,7 @@ content-check:
   stage: content
   parallel:
     matrix:
-      - DRUH: [slovnik, neexistuje, nevypisuje, semester, rozvrh]
+      - DRUH: [slovnik, neexistuje, nevypisuje, semester, ukoncenie, rozvrh]
   script:
     - pip install pyyaml
     - python pipeline_tests/obsah.py "$DRUH"
