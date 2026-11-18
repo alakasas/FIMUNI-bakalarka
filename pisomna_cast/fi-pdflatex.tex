@@ -122,7 +122,7 @@ Fakulta informatiky Masarykovej univerzity (FI~MUNI) spravuje množstvo údajov 
 
 \begin{itemize}
   \item \textbf{Šablóny} sú súbory vo formáte CSV \cite{rfc4180}, čo je tabuľkový formát. Obsahujú veľké množstvo podrobných údajov o~predmetoch daného študijného programu. Slúžia hlavne na automatizovanú kontrolu splnenia určitých podmienok štúdia a~sú integrované priamo do Informačného systému Masarykovej univerzity (IS~MU) \cite{ismu}. Existuje viacero druhov šablón. Kontrolné šablóny slúžia na overenie, či boli študentom splnené všetky podmienky potrebné na pristúpenie k~štátnej záverečnej skúške. Môže ich však používať aj študent, aby zistil, ktoré predmety ešte musí absolvovať na dokončenie štúdia. Akreditačné šablóny majú rovnaký formát a~líšia sa len čiastočne predmetmi a~informáciami, ktoré obsahujú. Existujú aj ďalšie druhy šablón, no tie sa v~čase vzniku práce už nepoužívali.
-  \item \textbf{Katalógy} sú súbory vo formáte JSON \cite{rfc8259}, čo je slovníkový formát. Údajov o~predmetoch majú menej, zato obsahujú aj ostatné informácie o~študijnom programe a~tiež odporúčaný rozvrh pre každé zameranie. Slúžia na generovanie študijného plánu a~odporúčaného priebehu štúdia na stránkach fakulty. Využívajú ich hlavne študenti, ktorí s~nimi pracujú každý semester pri registrácii a~zápise predmetov. Keďže nie sú len súčasťou IS~MU, ale sú verejne dostupné, môžu ich využívať aj uchádzači o~štúdium. Môžu si v~nich pozrieť konkrétne predmety, ktoré jednotlivé študijné programy vyžadujú, a~na základe toho sa lepšie rozhodnúť, ktorý si vyberú.
+  \item \textbf{Katalógy} sú súbory vo formáte JSON \cite{rfc8259}, čo je slovníkový formát. Údajov o~predmetoch majú menej, zato obsahujú aj ostatné informácie o~študijnom programe a~tiež odporúčaný plán štúdia pre každé zameranie. Slúžia na generovanie študijného plánu a~odporúčaného priebehu štúdia na stránkach fakulty. Využívajú ich hlavne študenti, ktorí s~nimi pracujú každý semester pri registrácii a~zápise predmetov. Keďže nie sú len súčasťou IS~MU, ale sú verejne dostupné, môžu ich využívať aj uchádzači o~štúdium. Môžu si v~nich pozrieť konkrétne predmety, ktoré jednotlivé študijné programy vyžadujú, a~na základe toho sa lepšie rozhodnúť, ktorý si vyberú.
 \end{itemize}
 
 Hlavným problémom oboch druhov súborov bolo ich určenie predovšetkým na strojové spracovanie. Z~tohto dôvodu boli pre človeka neprehľadné a~ťažko sa v~nich orientoval. Na akúkoľvek zmenu bolo treba otvoriť súbor a~údaje v~ňom ručne prepísať. Správnosť údajov o~štúdiu je pritom kľúčová pre študentov aj pre vedenie fakulty. Pri vytváraní alebo úprave študijného programu však ľahko dochádzalo k~chybe, napríklad k~preklepu v~kóde predmetu alebo k~zaradeniu predmetu do iného semestra, než v~ktorom sa vyučoval. Takéto chyby boli nenápadné a~ľahko sa prehliadli, no ich oprava si mohla vyžiadať niekoľko hodín práce. V~najhoršom prípade mohli spôsobiť kolíziu alebo nesúlad, ktorý si vyžiadal zmenu študijného plánu. Podobné problémy bolo potrebné odhaliť čo najskôr a~ideálne im úplne predísť.
@@ -147,8 +147,9 @@ Cieľom našej práce preto bolo vytvoriť systém, v~ktorom by sa so študijný
 
 
 \section{Možné formáty}
+\label{sec:formaty}
 %% JSON, CSV, XML, YAML, databáza -- porovnanie podľa kritérií.
-Z~oboch druhov súborov sme sa zamerali na katalógy, pretože okrem predmetov obsahujú aj ostatné informácie o~programe a~rozdelenie predmetov do semestrov. Informácie o~študijných programoch sme chceli udržiavať na jednom mieste v~novom formáte a~katalógy z~neho generovať. Katalógy totiž obsahujú aj duplicitné údaje, napríklad ten istý predmet je uvedený medzi povinnými predmetmi aj v~odporúčanom rozvrhu.
+Z~oboch druhov súborov sme sa zamerali na katalógy, pretože okrem predmetov obsahujú aj ostatné informácie o~programe a~rozdelenie predmetov do semestrov. Informácie o~študijných programoch sme chceli udržiavať na jednom mieste v~novom formáte a~katalógy z~neho generovať. Katalógy totiž obsahujú aj duplicitné údaje, napríklad ten istý predmet je uvedený medzi povinnými predmetmi aj v~odporúčanom pláne.
 
 Potrebovali sme preto nájsť formát, ktorý bude dostatočne kompatibilný s~katalógmi, bude sa dať dobre ručne upravovať a~zároveň bude vhodný aj na strojové spracovanie. Katalógy vo formáte JSON sú tvorené vnorenými slovníkmi, teda pármi kľúč -- hodnota, a~zoznamami. Do úvahy prichádzalo niekoľko možností.
 
@@ -166,37 +167,160 @@ Zistili sme, že najlepšie bude zostať pri slovníkovom formáte, ktorý sa v~
   \item \textbf{YAML} \cite{yaml122} -- Nakoniec sme prešli na YAML. Má väčšinu výhod TOML: je prehľadný, podporuje komentáre a~má knižnice pre bežné programovacie jazyky. Záleží v~ňom na odsadení, čo je oproti TOML mierna nevýhoda. Hodnoty bez úvodzoviek môžu mať navyše nečakaný typ, napríklad \texttt{no} sa vo verzii 1.1 číta ako logická hodnota. Od verzie 1.2 je YAML striktnou nadmnožinou JSON, takže je s~ním kompatibilný. Namiesto zátvoriek môže štruktúru vyjadriť odsadením a~pri väčšine reťazcov nepotrebuje úvodzovky, vďaka čomu je používateľsky prívetivejší. Podporuje to aj porovnanie JSON a~YAML z~roku 2011, ktoré YAML odporúča vtedy, keď je dôležitá čitateľnosť pre človeka. V~testoch tohto porovnania bol síce JSON pri spracovaní niekoľkonásobne rýchlejší, no podľa autorov závisí význam tohto rozdielu od toho, nakoľko je rýchlosť v~projekte kritická \cite{eriksson2011}.
 \end{itemize}
 
-\section{Výber formátu}
-%% Zdôvodnenie výberu YAML.
+\section{Štruktúra katalógu}
+Ako sme už povedali, katalógy sú vo formáte JSON. Pri tejto práci sme samotné katalógy nijako nemenili ani neupravovali. Aj napriek tomu považujeme za užitočné opísať ich štruktúru. Jednotlivé časti rozpisujeme pomerne podrobne, čitateľ však nemusí sledovať každý detail -- stačí, aby mal hrubú predstavu o~tom, ako je katalóg zostavený. Vďaka nej budú zrozumiteľnejšie rozhodnutia, ktoré sme urobili pri návrhu formátu YAML. Ukáže sa na nej aj to, prečo prerobenie správy katalógov nebolo vyslovene nevyhnutné, no určite praktické a~užitočné. Vychádzame z~katalógov aktuálneho akademického roka \cite{katalogfi}. Ďalej ich nazývame \emph{referenčné katalógy}, pretože s~nimi v~kapitole~\ref{kap:overenie} porovnávame výstup nášho generátora.
 
-\chapter{Návrh formátu}
+% Jeden katalóg opisuje jeden študijný program. Program sa môže deliť na viacero častí, pre ktoré katalógy používajú tri rôzne kľúče: \texttt{specializations}, \texttt{focs} a~\texttt{variants}. V~práci pre tieto časti používame zastrešujúci názov \emph{špecializácia}, lebo tak sú pomenované aj v~samotnom katalógu (kľúč \texttt{spec}); keď hovoríme o~konkrétnom druhu, uvedieme ho názvom jeho kľúča.
 
-\section{Štruktúra súboru}
-%% Hlavička, \texttt{base}, bloky špecializácií, \texttt{spec}.
+Kľúče sú vo všetkých katalógoch zapísané v~rovnakom poradí, líšia sa len tým, ktoré z~nepovinných kľúčov obsahujú. My niektoré informácie zoskupíme a~uvedieme ich v~poradí, ktoré skutočnému zápisu nezodpovedá. Môžeme si to dovoliť, pretože JSON je slovníkový formát a~na poradí kľúčov v~ňom nezáleží. Robíme to preto, aby na seba informácie lepšie nadväzovali a~boli jednoduchšie na pochopenie. Katalóg tak opíšeme v~piatich častiach: základné informácie, druh členenia programu, požiadavky na ukončenie, voľby a~špecializácie.
 
-\section{Predmety a voľby}
+\begin{enumerate}
+  \item \textbf{Základné informácie} -- hlavička, ktorú má každý katalóg:
+    \begin{itemize}
+      \item \texttt{nameCZ}, \texttt{nameEN} -- názov študijného programu
+      \item \texttt{type} -- typ programu, \texttt{bc} alebo \texttt{nmgr} 
+      \item \texttt{lang} -- jazyk, v~ktorom sa program vyučuje (\texttt{CZ} alebo \texttt{EN})
+      \item \texttt{garant}, \texttt{garantuco} -- meno garanta programu a~jeho UČO, teda identifikátor osoby v~IS~MU
+      \item \texttt{descCZ}, \texttt{descEN} -- popis štúdia; \texttt{gradCZ}, \texttt{gradEN} -- uplatnenie absolventa
+      \item \texttt{reqs} -- zoznam identifikátorov všeobecných podmienok ukončenia štúdia. V~bakalárskych programoch sú to napríklad \texttt{TXT\_180KR} a~\texttt{TXT\_BACHELOR}; samotné texty podmienok v~katalógu nie sú.
+      \item \texttt{trace\_status} -- stav katalógu, \texttt{ready} alebo \texttt{pro info}
+    \end{itemize}
 
-\section{Zápisy semestrov a požiadaviek}
-%% Mini-jazyky \texttt{sem} a \texttt{type}.
+  \item \textbf{Druh členenia programu} -- Jeden katalóg opisuje jeden študijný program. Ten sa však môže deliť na viacero častí. Existujú rôzne druhy delenia študijného programu. O~tom, o~aký druh delenia ide v~danom katalógu, rozhoduje názov kľúča, v~ktorom sú zapísané jednotlivé delenia.
+    \begin{itemize}
+      \item \texttt{specializations} -- študijný program so špecializáciami. Študent si špecializáciu vyberá už pri prihlasovaní na štúdium a~má ju uvedenú na záverečnom diplome.
+      \item \texttt{focs} -- študijný program s~povinne voliteľným zameraním. Zameranie si študent pri prihlasovaní nevyberá, na prihláške ani na diplome je uvedený len študijný program. Zameranie splní tým, že úspešne absolvuje všetky jeho predmety.
+      \item \texttt{variants} -- študijný program s~podporou združeného štúdia. Znamená to, že sa dá študovať v~kombinácii s~iným študijným programom.
+    \end{itemize}
+    Ak katalóg neobsahuje ani jeden z~uvedených kľúčov, ide o~jednoodborový študijný program. Kľúč \texttt{focs} sa môže objaviť aj vnútri popisu špecializácie -- potom má daná špecializácia svoje vlastné povinne voliteľné zamerania. Tak je to v~katalógu programu Informatika, v~ktorom si jednoodborové štúdium vyberá ešte zo siedmich zameraní.
 
-\chapter{Implementácia a funkcionality}
+  \item \textbf{Požiadavky na ukončenie} (\texttt{base}) -- táto časť definuje, čo musí študent splniť, aby štúdium úspešne ukončil. Požiadavky platné pre celý program sú zapísané v~hlavnej časti katalógu, požiadavky platné len pre jednu špecializáciu v~jej popise. Môžu byť troch druhov:
+    \begin{itemize}
+      \item \textbf{predmet} -- nutnosť úspešne absolvovať daný predmet. Okrem kódu predmetu môže mať uvedený aj kľúč \texttt{profile}, ktorý reprezentuje profiláciu a~môže nadobúdať hodnoty \texttt{Z} alebo \texttt{P}. Taktiež môže obsahovať kľúče \texttt{credits} a~\texttt{completion} s~počtom kreditov a~spôsobom ukončenia.
+      \item \textbf{voľba} -- nutnosť splniť danú voľbu, teda skupinu predmetov. Zapisuje sa ako odkaz na jej názov a~bližšie ju opíšeme v~nasledujúcom bode.
+      \item \textbf{text} -- informácia alebo povinnosť, ktorú nemožno vyjadriť predmetom ani voľbou
+    \end{itemize}
 
-\section{Generovanie katalógu}
-%% YAML $\to$ JSON.
+  \item \textbf{Voľby} (\texttt{choices}) -- táto časť definuje skupiny predmetov, z~ktorých treba splniť len niektoré. Každá voľba má svoj názov, pod ktorým sa na ňu odkazuje, a~obsahuje:
+    \begin{itemize}
+      \item \texttt{list} -- zoznam predmetov vo voľbe. Položkou je buď samotný kód predmetu, alebo kód spolu s~ďalšími údajmi; môže to byť aj odkaz na inú voľbu.
+      \item \texttt{type} -- požiadavka na splnenie voľby v~tvare \texttt{N:M}. Ak je prvé číslo nulové, treba z~voľby získať \texttt{M} kreditov, inak treba absolvovať \texttt{N} predmetov.
+      \item \texttt{refnCZ}, \texttt{refnEN} -- názov voľby
+    \end{itemize}
+    Samotná definícia voľby požiadavky programu ešte nijako nemení. Aby voľba na niečo vplývala, treba ju použiť v~požiadavkách na ukončenie alebo v~odporúčanom pláne.
 
-\section{Grafické rozhranie}
+  \item \textbf{Špecializácie} (\texttt{spec}) -- v~tejto časti je zapísané všetko, čo je špecifické pre jednotlivé špecializácie. Každá z~nich má:
+    \begin{itemize}
+      \item \texttt{nameCZ}, \texttt{nameEN}, \texttt{descCZ}, \texttt{descEN}, \texttt{recoCZ}, \texttt{recoEN} -- názov, popis a~odporúčanie špecializácie
+      \item \texttt{base} -- požiadavky na ukončenie, ktoré platia len pre túto špecializáciu
+      \item \texttt{plan} -- odporúčané rozdelenie predmetov do jednotlivých semestrov štúdia. Kľúčmi sú čísla semestrov (\texttt{"1"} až \texttt{"6"} pri bakalárskom a~\texttt{"1"} až \texttt{"4"} pri magisterskom programe) a~hodnotou zoznam položiek, ktoré je študentovi odporúčané v~danom semestri splniť. Položky sú rovnakého druhu ako v~požiadavkách na ukončenie a~pri voľbe môže byť navyše uvedené, koľko kreditov z~nej má študent v~tom semestri získať.
+    \end{itemize}
+    Pri jednoodborovom štúdiu sa tu nachádza jediná špecializácia, ktorá nemá skoro nič vyplnené.
+\end{enumerate}
+
+
+
+\chapter{Návrh formátu YAML}
+\label{kap:yaml}
+
+Náš nový formát YAML má plne nahradiť prácu s~katalógmi. Preto je veľmi dôležité, aby sme v~ňom vedeli zaznamenať všetko to, čo vieme zapísať v~katalógu.
+
+Pri predstavení formátu nepostupujeme tak ako pri opise katalógu. Niektoré veci sme na ňom nemenili a~tie sú už opísané vyššie, takže v~duchu tejto práce nebudeme informácie duplikovať. Namiesto toho vychádzame z~toho, že katalóg vo formáte JSON mechanicky prepíšeme do formátu YAML~\cite{jsonlint}. To znamená, že odstránime zbytočné zložené zátvorky, čiarky a~úvodzovky. Všetko, čo nespomenieme a~o~čom nebudeme v~nasledujúcich sekciách hovoriť, zostáva rovnaké ako v~katalógu. Patria sem napríklad základné informácie, ktoré sú aj bez znakov vyžadovaných formátom JSON veľmi čisté a~prehľadné; zmeny by v~tejto časti boli skôr na škodu ako na úžitok.
+
+Musíme pamätať na to, že meniť veci nasilu je na škodu z~dvoch dôvodov. Predpokladáme, že náš nástroj budú používať ľudia, ktorí narábali aj s~katalógmi, a~nechceme im zbytočne sťažovať prácu učením sa nových vecí, keď to nie je potrebné. Zároveň platí, že čím viac vecí zmeníme, tým komplikovanejší bude prevod YAML~$\rightarrow$~JSON.
+
+\section{Presunutie volieb medzi požiadavky}
+
+Ako sme už povedali, naším cieľom je urobiť nový formát čo najprehľadnejší a~najintuitívnejší. Hlavná vec, ktorá sa nám na katalógoch nepáčila, bola časť s~voľbami predmetov. Všetky voľby sú zapísané v~jednej časti katalógu a~zoznamy požiadaviek sa na ne iba odkazujú. Pre strojové generovanie stránky je takýto prístup úplne v~poriadku, pre človeka je však absolútne nepraktický, a~preto sme ho chceli prerobiť tak, aby sa informácie čítali plynulejšie.
+
+Voľby sú vo svojej podstate veľmi podobné predmetom alebo textom, a~práve preto sme ich v~opise katalógu zahrnuli do jednej kategórie. Ponúka sa teda vziať jednotlivé voľby a~vložiť ich priamo medzi požiadavky štúdia. Tým sa celej jednej časti katalógu zbavíme: zoznamy požiadaviek sa na voľby neodkazujú, ale priamo ich obsahujú. Vedie to k~ľahšiemu čítaniu aj k~jednoduchšej úprave formátu. Tak ako pri predmetoch, aj pri voľbách platí, že niektoré sa vzťahujú na celý študijný program a~niektoré treba splniť len v~konkrétnej špecializácii.
+
+Odkaz na voľbu z~formátu napriek tomu úplne nemizne. Zostáva pre dva prípady: keď tá istá voľba patrí do viacerých blokov a~keď je jedna voľba vnorená v~zozname inej.
+
+\section{Zmena kľúča v požiadavkách}
+
+Už sme si povedali, že v~požiadavkách sa môžu objaviť tri rôzne druhy položiek: predmet, voľba alebo text. V~katalógu sa každá požiadavka zapisuje ako slovník a~podľa jeho obsahu sa dá rozoznať, o~ktorý druh ide. Ak slovník obsahuje kľúčové slovo \texttt{code}, je to predmet, ak \texttt{choice}, je to voľba, a~\texttt{textCZ} spolu s~\texttt{textEN} označujú text. My sme sa rozhodli kľúčovú informáciu vytiahnuť pred slovník. Pre lepšiu predstavu: namiesto \lstinline|{"code": "IB000", "profile": "Z"}| máme \lstinline|IB000: {"profile": "Z"}|. Typovo sa tým celý zoznam požiadaviek zmení z~\texttt{List[Dict]} na \texttt{List[Dict[str, Dict]]}. Typovo si to teda komplikujeme, no prehľadnosťou je nová podoba o~dosť lepšia. Napríklad nájsť očami, či sa nejaký predmet v~štúdiu nachádza, je v~novej verzii oveľa jednoduchšie, keďže je táto informácia na začiatku riadku.
+
+Presunutím kódu na začiatok riadku však vzniká nový problém. Nesmieme zabudnúť, že náš formát musí byť čitateľný aj pre program, nielen pre človeka. Keď zo slovníka odstránime kľúčové slová \texttt{code} a~\texttt{choice}, ako program zistí, o~ktorý druh požiadavky ide? Rozhodujeme sa podľa toho, čo položka obsahuje. Text spoznáme podľa kľúčov \texttt{textCZ} a~\texttt{textEN}, ktoré sme nechali bez zmeny. Voľbu spoznáme podľa toho, že jej hodnota obsahuje niektorý z~kľúčov, ktoré má len voľba, teda \texttt{list}, \texttt{type}, \texttt{refnCZ} alebo \texttt{refnEN}. Samostatný odkaz na inú voľbu je slovník s~jediným kľúčom \texttt{choice}. Všetko ostatné je predmet, takže predmet bez ďalších údajov sa dá zapísať aj ako holý kód.
+
+%% TODO: ak ma byt rozlisovanie podla velkosti prveho pismena zavazne pravidlo pre generator,
+%% treba ho doplnit do rozober() vo functions/yaml_to_json.py -- zatial je to len zvyklost.
+Popri tom sme zaviedli aj zvyklosť, ktorá formát sprehľadňuje pre človeka: kódy predmetov sa začínajú veľkým písmenom a~názvy volieb malým. V~čase písania práce to platí vo všetkých súboroch -- zo 441 predmetov je jedinou výnimkou zástupný kód \texttt{*:CORE*} a~z~81 volieb sa veľkým písmenom nezačína ani jedna. Predmety Fakulty informatiky sa začínajú veľkým písmenom a~predmety iných fakúlt skratkou fakulty, ktorá sa tiež píše s~veľkým začiatočným písmenom. Keby v~budúcnosti vznikol predmet, ktorého kód sa začína malým písmenom, formát to nerozbije, pretože generátor sa riadi obsahom položky; čitateľ by však o~túto pomôcku prišiel. Obísť sa to dá tak, že kód napíšeme veľkými písmenami alebo pred neho pridáme skratku našej fakulty.
+
+\section{Nahradenie odporúčaného plánu}
+% Prvou zo zmien chceme vyriesit duplicity povinnosti. Tie sa v~katalógu vyskytujú dvakrát, raz medzi požiadavkami na ukončenie a~druhý raz v~odporúčanom pláne. Pri ručnej úprave katalógu tak treba každú zmenu urobiť na minimalne dvoch miestach a~nič neupozorní na to, že sa na jedno z~nich zabudlo. Práve tieto časti katalógu musí náš formát vedieť opísať, a~zároveň sa duplicity zbaviť; ako sme to urobili, ukážeme v~nasledujúcej kapitole.
+
+Prvá hlavná zmena, ktorú sme urobili, sa týka odporúčaného plánu jednotlivých špecializácií. Keď sa na plán pozrieme podrobnejšie, zistíme, že je to kópia požiadaviek na ukončenie rozdelená do jednotlivých semestrov. Neplatí to vždy: môže sa stať, že predmet uvedený v~pláne nie je v~zozname požiadaviek, prípadne naopak. Niekedy je to chyba, ktorá sa neodhalila, inokedy zámer. Sú to však ojedinelé prípady, ktorými sa tu nezaoberáme a~vrátime sa k~nim neskôr. V~tejto sekcii teda predpokladáme, že predmet uvedený medzi požiadavkami patrí automaticky aj do plánu.
+%% TODO: odkaz na sekciu o `nobase:`, ked bude napisana
+
+Do každej požiadavky preto pridávame kľúč \texttt{sem}, ktorého hodnotou je číslo semestra -- v~bakalárskom programe 1~až~6, v~magisterskom 1~až~4. Číslo hovorí, do ktorého semestra plánu sa má požiadavka zaradiť. Treba pamätať na to, že požiadavky sú zapísané vo všeobecnom zozname aj v~zoznamoch jednotlivých špecializácií, zatiaľ čo plán má len špecializácia. Dáva to zmysel, pretože nikto nemôže študovať samotný program bez toho, aby jeho štúdium patrilo do niektorej špecializácie. Riešenie sa ponúka samo: požiadavka zo všeobecného zoznamu sa zaradí do plánu každej špecializácie a~požiadavka zo zoznamu konkrétnej špecializácie len do plánu tejto špecializácie.
+
+Niektoré požiadavky treba rozdeliť do viacerých semestrov. Najčastejšie sa to robí so záverečnými prácami, ktoré sa vždy rozdeľujú do posledného roka štúdia. Častá je táto prax aj pri voľbách, z~ktorých treba úspešne ukončiť viac než jeden predmet. V~katalógu takéto rozdelenie vyzerá tak, že požiadavka je v~pláne uvedená v~dvoch rôznych semestroch a~pri každom z~nich je zadaný počet kreditov, ktoré je v~danom semestri vhodné získať. V~našom formáte sa tá istá informácia zapíše do kľúča \texttt{sem} v~tvare $s_1,s_2,\dots,s_n/k_1,k_2,\dots,k_n$. Zápis vyjadruje, že v~semestri $s_1$ treba splniť $k_1$ kreditov, v~semestri $s_2$ $k_2$ kreditov a~tak ďalej. Častý zápis v~bakalárskych programoch je \texttt{SBAPR: \{sem: "5,6/5,5"\}}. Znamená to, že predmet SBAPR si majú študenti zapísať v~piatom semestri za 5~kreditov a~v~šiestom semestri za ďalších 5~kreditov.
+
+Pre požiadavky zapísané v~špecializácii je tým problém vyriešený. Čo však v~prípade, že je požiadavka vo všeobecnom zozname a~jednotlivým špecializáciám chceme priradiť rôzne semestre? Samozrejme, môžeme ju zo všeobecného zoznamu odstrániť, uviesť ju samostatne v~každej špecializácii a~v~každej z~nich nastaviť želané semestre. To je však dosť zbytočného kopírovania, a~preto sme aj pre takýto prípad zaviedli vlastný zápis. Pre každú špecializáciu v~ňom uvedieme jej názov, dvojbodku a~semester, pričom jednotlivé dvojice oddelíme medzerou. Príkladom zo skutočného súboru je \texttt{VV035: \{sem: "gra:3 img:3 grd:1 gam:1"\}}. Znamená to, že predmet VV035 sa v~špecializáciách \texttt{gra} a~\texttt{img} odporúča v~treťom semestri a~v~špecializáciách \texttt{grd} a~\texttt{gam} v~prvom.
+
+Oba zápisy, ktoré sme si ukázali, sa dajú skombinovať. Na jednom mieste tak vieme pre každú jednu špecializáciu presne povedať, v~ktorých semestroch má byť daný predmet. Pekným príkladom je diplomová práca v~programe Teoretická informatika, ktorá je v~našom formáte zapísaná ako \texttt{SDIPR: \{sem: "fai:3,4/5,15 dam:3,4/10,10 faps:3,4/10,10 ppj:3,4/5,15"\}}. Zápis nemení semestre, v~ktorých si má študent predmet zapísať, no mení počet kreditov pre jednotlivé špecializácie.
+
+Pridaním jedného kľúča do požiadavky sme sa úplne zbavili nutnosti písať všetky plány a~zmenšili sme množstvo údajov v~súbore. Tým, že sme informácie sústredili na jedno miesto, sme si zjednodušili aj kontrolu správnosti, ktorej sa venujeme v~nasledujúcej kapitole.
+
+% Vyriesili sme teda problem toho aky format budeme pouzivat. Dalsou castou bolo navrhnut ako budeme yaml pouzivat. Pouzivanie yamlu niektore veci zjednodusilo dostatocne ze sme ich ani nemuseli menit. Zakladne popisne informacie
+
+\chapter{Kontrola správnosti}
+
+Základnú časť máme splnenú. Vytvorili sme nový formát, vďaka ktorému sme zlepšili a~zjednodušili vytváranie a~úpravu študijných programov na Fakulte informatiky. Buďme však úprimní. Vytváranie nových študijných programov sme určite veľmi zjednodušili, no to sa nedeje až tak často. Najčastejšie sa študijné programy iba upravujú a~najčastejšie zmeny sú v~povinných predmetoch. Pridá sa nový, zmení sa odporúčané ukončenie alebo sa predmet prehodí do iného semestra. S~existujúcimi katalógmi to síce nebolo príjemné, ale ani nič, čo by zabralo veľa času. Keď máme takto pekne informácie na jednom mieste, ponúka sa vytvoriť kontrolu správnosti. Tá je podľa nášho názoru ešte potrebnejšia a~užitočnejšia než zjednodušenie prístupu. Prvým zjavným dôvodom, ktorý napadne asi každého, je to, že pri zmene programu človek dostane informáciu o~tom, či je danú zmenu možné urobiť. Je to pravda, no pár zmien, ktoré robí, si vie overiť aj sám a~nezaberie mu to veľa času. Podľa nás nie až tak zjavnou, no zato o~dosť užitočnejšou funkciou je kontrola programov každý rok. Predmety a~ich parametre sa totiž rôzne menia: môže sa zmeniť semester, v~ktorom sa predmet vypisuje (\texttt{podzim}/\texttt{jaro}), jeho možné ukončenia, prípadne sa môže prestať vypisovať úplne. Skontrolovať ručne všetky predmety by bolo veľmi časovo náročné, zatiaľ čo automatická kontrola na chyby vzniknuté zmenami predmetov upozorní hneď.
+
+
+\section{Zdroj pravdy}
+Na overovanie informácií zadaných v~YAMLe sme ich potrebovali s~niečím porovnávať. Na vytvorenie takzvaného zdroja pravdy \cite{sourceoftruth} sme využili nástroj v~IS~MU s~názvom Prezentátor \cite{prezentator}. Je to nástroj, ktorý na základe vloženej šablóny umožňuje získať zo systému rôznorodé informácie. Využili sme ho na získanie všetkých predmetov vypísaných na univerzite spolu s~tými informáciami o~nich, ktoré sme na kontrolu potrebovali. Podobou našej šablóny sa tu nebudeme zaoberať. Stačí vedieť, že po jej vložení do Prezentátora dostaneme súbor vo formáte XML. Ten sme ešte upravili regulárnymi výrazmi. Výraz \lstinline|<.*?>| z~neho odstráni značky XML, po čom má súbor nasledovnú podobu:
+
+\begin{verbatim}
+{
+  "fi": {
+    "IB000": {
+        "nazev": "Matematické základy informatiky",
+        "kr": "4",
+        "semester": "podzim 2026",
+        "pravidelnost": "jednou ročně",
+        "vypsan": "Ano",
+        "vsechna_ukonceni": "zk z",
+        "doporucene_konceni": zk,
+        "doporucene_kr": 4+2,
+    }
+  }
+}
+\end{verbatim}
+
+Zostáva doplniť úvodzovky hodnotám, ktoré ich v~exporte nemajú (\texttt{doporucene\_konceni}, \texttt{doporucene\_kr} a~\texttt{vypsan}), a~výrazom \lstinline|,\s*([}\]])| odstrániť čiarky na konci slovníkov a~zoznamov. Po tomto vyčistení sa súbor dá načítať ako JSON.
+
+Každý predmet obsahuje:
+
+\begin{itemize}
+  \item \texttt{nazev} -- názov predmetu
+  \item \texttt{kr} -- počet kreditov za daný predmet
+  \item \texttt{semester} -- obdobie, v~ktorom bol daný predmet vypísaný, podrobnejšie opísané nižšie
+  \item \texttt{pravidelnost} -- určenie, ako často sa daný predmet vypisuje; možnými hodnotami sú \texttt{jednou ročně}, \texttt{každý semestr}, \texttt{jednou za dva roky}, \texttt{jednou za tři roky}, \texttt{jednorázově}, \texttt{naposledy} a \texttt{již není vypisováno}, prípadne nie je uvedená žiadna
+  \item \texttt{vypsan} -- či je predmet v~danom semestri vypísaný
+  \item \texttt{vsechna\_ukonceni} -- všetky možné ukončenia, ktoré daný predmet môže mať
+  \item \texttt{doporucene\_konceni} -- odporúčané ukončenie daného predmetu
+  \item \texttt{doporucene\_kr} -- odporúčaný počet kreditov, teda základ plus kredity za odporúčané ukončenie
+\end{itemize}
+
+Najdôležitejšou a~najzaujímavejšou je informácia o~semestri daného predmetu. Predmety sa vypisujú väčšinou raz za rok, niektoré dokonca každý semester, takže nie je na prvý pohľad jasné, aká hodnota na toto miesto patrí. Šablónu sme nastavili tak, aby prehľadávala len obdobia, ktoré sme jej zadali. Predpokladáme, že to budú semestre aktuálneho a~nasledujúceho akademického roka. Obdobia prechádza zostupne vzhľadom na dátum. Ďalšie dve zadané podmienky sú, aby prechádzala len vypísané predmety a~aby každý predmet zapísala najviac raz. To znamená, že hodnotou kľúča \texttt{semester} je prvé obdobie, v~ktorom sa daný predmet vypisuje, keď zadané obdobia prehľadávame zostupne.
+
+\section{Overovanie informácií}
+
+Za použitia nášho zoznamu predmetov môžeme overiť niekoľko vecí.
+
+Vieme zistiť, či je zadaný predmet odporúčaný v~semestri, v~ktorom sa vypisuje. Nie je to priamo napísané v~informáciách, ktoré sme zadali, ale dá sa to z~nich pekne vyvodiť. Prvá vec, ktorú si musíme ujasniť, je korelácia odporúčaného semestra zadaného v~YAMLe číslom (1--6) a~obdobia výpisu v~zozname predmetov (\texttt{jaro}/\texttt{podzim}). Každý jeden katalóg ráta s~nástupom študenta po konci prázdnin, teda prvým semestrom každého jedného katalógu by mal byť \texttt{podzim}. Z~toho sa dá ľahko vyvodiť, že ak je predmet odporúčaný v~nepárnom semestri, mal by byť vypísaný v~období \texttt{podzim}, a~ak v~párnom, tak v~\texttt{jaro}. Túto kontrolu vieme jednoducho urobiť. Prejdeme každý jeden predmet v~YAMLe, vytiahneme zo zoznamu informáciu o~období, a~ak máme kombináciu 1, 3, 5 a~\texttt{podzim} alebo 2, 4, 6 a~\texttt{jaro}, je všetko v~poriadku. Ak nie, vypíše sa chyba \texttt{VB000: sem 3 nesedí: predmet je jednou ročně v období jaro (párne semestre)}. Vo výpise chybovej hlášky je aj pravidelnosť výpisu. Je to preto, že existuje jedna výnimka, a~tou je výpis predmetu každý semester. V~takom prípade netreba nič kontrolovať, pretože predmet môžeme zaradiť do ktoréhokoľvek semestra.
+
+Takisto za pomoci obdobia a~frekvencie výpisu predmetu vieme zistiť, či sa predmet náhodou neprestal vypisovať. Zoberme si príklad, že sme nastavili hľadanie predmetov v~nasledujúcich štyroch obdobiach: \texttt{podzim 2025}, \texttt{jaro 2026}, \texttt{podzim 2026} a~\texttt{jaro 2027}. Ak sa dostaneme k~predmetu, akým je VB000, ktorý má nastavené vypisovanie každý semester, potom musí byť obdobie zapísané v~informáciách o~predmete \texttt{jaro 2027}. Pri vypisovaní raz ročne to musí byť \texttt{jaro 2027} alebo \texttt{podzim 2026} a~pri výpise raz za dva roky to môže byť čokoľvek. Ak nájdeme predmet, ktorý bude mať výpis len jednorazovo, automaticky to vnímame ako chybu. Ak na túto chybu narazíme, vypíše sa nasledovná chybová hláška: \texttt{predmet je jednou ročně, mal by byť vypísaný v podzim 2026 alebo jaro 2027, ale naposledy bol vypísaný v podzim 2025}. Na to, aby tieto kontroly správne fungovali, je potrebné mať pri vytváraní zoznamu predmetov nastavené najnovšie semestre. Ak sa však predmet nevypisoval ani v~jednom zo zadaných semestrov, do zoznamu sa vôbec nedostane. Tým pádom máme problematickú situáciu, keď predmet v~YAMLe máme, no v~zozname predmetov nie je. Nevieme určiť, či sa daný predmet už dlho nevypisuje, alebo neexistuje. Je to vec, ktorá sa nedá rozlíšiť, no podľa nás to nie je až taký problém. Z~pohľadu človeka narábajúceho so študijným programom je to funkčne to isté. Bez ohľadu na to, či je predmet neexistujúci alebo starý, nemôže ho použiť. Zároveň je o~tejto nejasnosti informovaný varovaním \texttt{VB000: predmet nie je vypísaný v zadaných obdobiach alebo neexistuje}.
+
 %% Konverzia, vyhľadávanie predmetu.
 
-\chapter{Overenie a diskusia}
+\chapter{Podporné funkcie}
 
-\section{Spôsob overenia}
-%% Porovnanie s referenčnými katalógmi.
+\chapter{Webová aplikácia}
 
-\section{Výsledky}
-%% 9 zo 16 programov presne, 17 rozdielov.
-
-\section{Diskusia a obmedzenia}
-%% Kategórie rozdielov, zrušené generovanie CSV šablón.
 
 \chapter*{Záver}
 \markright{\textsc{Záver}}

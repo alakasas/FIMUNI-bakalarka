@@ -209,6 +209,10 @@ def zachovaj_vyber():
 
 
 def main():
+
+    
+
+
     st.set_page_config(layout="wide")
     st.session_state.setdefault("vypis", [])
     novy_beh()

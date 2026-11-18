@@ -3,21 +3,33 @@
 \contentsline {chapter}{\numberline {1}\bfseries Súčasný stav a možnosti riešenia}{2}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Prehľad a kontext}{2}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Možné formáty}{3}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Výber formátu}{6}{section.1.3}%
-\contentsline {chapter}{\numberline {2}\bfseries Návrh formátu}{7}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Štruktúra súboru}{7}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Predmety a voľby}{7}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Zápisy semestrov a požiadaviek}{7}{section.2.3}%
-\contentsline {chapter}{\numberline {3}\bfseries Implementácia a funkcionality}{8}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Generovanie katalógu}{8}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Grafické rozhranie}{8}{section.3.2}%
-\contentsline {chapter}{\numberline {4}\bfseries Overenie a diskusia}{9}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Spôsob overenia}{9}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Výsledky}{9}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Diskusia a obmedzenia}{9}{section.4.3}%
-\contentsline {chapter}{Záver}{10}{chapter*.9}%
-\contentsline {chapter}{Bibliografia}{11}{chapter*.10}%
+\contentsline {section}{\numberline {1.3}Štruktúra katalógu}{6}{section.1.3}%
+\contentsline {chapter}{\numberline {2}\bfseries Návrh formátu YAML}{10}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Presunutie volieb medzi požiadavky}{10}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Zmena kľúča v požiadavkách}{11}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Nahradenie odporúčaného plánu}{12}{section.2.3}%
+\contentsline {chapter}{\numberline {3}\bfseries Kontrola správnosti}{14}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Zdroj pravdy}{14}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Overovanie informácií}{16}{section.3.2}%
+\contentsline {chapter}{\numberline {4}\bfseries Podporné funkcie}{18}{chapter.4}%
+\contentsline {chapter}{\numberline {5}\bfseries Webová aplikácia}{19}{chapter.5}%
+\contentsline {chapter}{Záver}{20}{chapter*.9}%
+\contentsline {chapter}{Bibliografia}{21}{chapter*.10}%
 \babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
@@ -71,9 +83,35 @@
 \babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
 \babel@toc {slovak}{}\relax 

@@ -2,7 +2,9 @@
 Toto je sablona pre vypis vsetkych vypisanych predmetov na MUNI podla fakult
 Najde vypisane predmety a do vypisu ulozi prvu instanciu najdeneho predmetu zestupne podle obdobi
 Teda ak je predmet vypsan v obdobich podzim 2026 a take jaro 2027 ulozi sa do vypisu instancia z jaro 2027
-Zmente obdobia a fakulty na riadku 22 na skolske roky podla potrieb !Treba dodrzat medzeri tak ako su teraz!
+
+NAVOD
+Zmente obdobia a fakulty na riadku 23 na skolske roky podla potrieb !Treba dodrzat medzeri tak ako su teraz!
 chodte na https://is.muni.cz/auth/prezentator/
 Vyhladajte tento subor, zadajte vystup do souboru a vystup v XML
 Spracovanie moze trvat aj niekolko minut !!!

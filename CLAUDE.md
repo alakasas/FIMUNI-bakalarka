@@ -264,6 +264,85 @@ Z YAMLov boli zahodené údaje, ktoré čítali len CSV generátory: `ukonceni:`
 `name_sablona_kontrolni:`, `name_sekce_program:`, `name_sekce_specializace:`, `akreditCZ:`,
 `akreditEN:`. Sú v git histórii — `git show 9c3adf9:yamls/nmgr/nmgr_swing_cz.yaml`.
 
+## Písomná časť (`pisomna_cast/`)
+
+Text práce je jediný súbor `fi-pdflatex.tex` (šablóna `fithesis4`, `main=slovak`), bibliografia
+`literatura.bib`. Preklad: `latexmk` alebo `pdflatex` v tomto priečinku (TeX Live je na
+`D:\texlive\2026`). Pomocné súbory (`.aux`, `.pdf`, `.toc` …) sú trackované, takže sa pri commite
+menia aj ony. Pri úprave `.tex` **vždy over, že sa to preloží** — kontrola skončí na prvej chybe a
+PDF vôbec nevznikne; prekladať sa dá na kópii v scratchpade (stačí `.tex`, `fithesis4.cls`,
+`literatura.bib`, `latexmkrc`).
+
+`python pisomna_cast/normostrany.py` vypíše rozsah textu v normostranách (1 800 znakov s
+medzerami) celkovo aj po kapitolách. Počíta telo od `\chapter*{Úvod}` po `\printbibliography`,
+takže bez titulky, vyhlásenia, zhrnutia, obsahu, zoznamov a bibliografie; ukážky kódu
+(`verbatim`, `lstlisting`) vypisuje zvlášť a do rozsahu textu ich nepridáva.
+
+**`listings` padá na UTF-8 vnútri ukážky** (`ročně` → `Invalid UTF-8 byte`), preto je ukážka
+exportu z prezentátora v `verbatim`. Keď bude treba `lstlisting` s českým textom, do `\lstset`
+treba doplniť `literate` mapovanie pre písmená s diakritikou.
+
+### Členenie, na ktoré text smeruje (stav 2026-11-17)
+
+1. **Súčasný stav a možnosti riešenia** — prehľad a kontext, možné formáty, popis katalógu JSON
+   (presunutý sem z neskoršej kapitoly)
+2. **Návrh formátu YAML** — formát v rozsahu, v akom je potrebný na prevod do JSON
+3. **Kontroly** — ako overujeme správnosť a odhaľujeme chyby
+4. **Implementácia a aplikácia** — generátor, Streamlit GUI, editor
+
+Rozdelenie je zmysluplné (*čo ukladáme → ako overujeme, že je to správne → ako to človek
+používa*). Kapitoly 3 a 4 v `.tex` ešte stoja v starej podobe („Implementácia a funkcionality“,
+„Overenie a diskusia“) — prepísať ich zostáva.
+
+### Nezhody textu s implementáciou
+
+`pisomna_cast/nezhody_s_kodom.md` je zoznam miest, kde text tvrdí niečo iné než kód. **Vedome sa
+neopravujú priebežne** — praktická časť sa môže ešte zmeniť a na konci sa rozhodne, či sa upraví
+text alebo kód. Keď pri kontrole textu nájdeš ďalšiu takú nezhodu, dopíš ju tam (a text nemeň).
+
+### Otvorené úpravy textu (nie sú urobené, čaká sa na ne)
+
+- V 1. kapitole dať **popis katalógu pred sekciu „Možné formáty“** — porovnanie formátov sa už na
+  štruktúru katalógu odvoláva a popis nesie motiváciu, ktorá má stáť pred výberom.
+- V 1. kapitole **odkomentovať odstavec zavádzajúci termín *špecializácia*** (zastrešuje
+  `specializations`/`focs`/`variants`). 2. kapitola na tom termíne stojí, inak nie je zavedený.
+- V 2. kapitole dať **„Štruktúra súboru“ pred „Nahradenie odporúčaného plánu“** — čitateľ inak
+  narazí na `base` a bloky špecializácií skôr, než vie, ako YAML vyzerá. Sekcia „Zápisy semestrov
+  a požiadaviek“ sa s plánom prekrýva: mini-jazyk `sem` je už opísaný tam, nechať v nej len `type`.
+- **`nobase:`** patrí do 2. kapitoly (ovplyvňuje prevod), **`only_warning`** do 3. (je to vlastnosť
+  kontrol). Výnimky „predmet v pláne, ktorý nie je v `base`“ a `SKIPBASE` tiež do 2. kapitoly —
+  sekcia o pláne ich zjednodušuje a odkazuje na ne komentárom `%% TODO`.
+- 3. kapitola musí oddeliť **kontrolu údajov** (`kontroly.py`, druhy zistení, `only_warning`, CI) od
+  **overenia nástroja** (porovnanie s referenčnými katalógmi, testy). Výsledky a diskusia odchýlok
+  patria na koniec práce, nie do návrhu.
+- V sekcii „Zmena kľúča v požiadavkách“ je zvyklosť *veľké písmeno = predmet, malé = voľba*
+  opísaná len ako pomôcka pre čitateľa, lebo generátor ju nepoužíva — `rozober()` rozhoduje podľa
+  obsahu položky. Ak má byť záväzná, treba ju doplniť do `functions/yaml_to_json.py`; v `.tex` je
+  na to `%% TODO`.
+- Komentár v `\section{Výsledky}` má zastarané čísla. Aktuálne: **21 programov, 16 presne,
+  6 akceptovaných rozdielov** (`tests/run_tests.py`).
+
+### Konvencie textu
+
+- **Autorský plurál** („urobili sme“, „pridávame“), nikdy druhá osoba; minulý čas pre rozhodnutia,
+  prítomný pre opis formátu.
+- Termíny: **špecializácia** (nie podprogram/podzameranie/zameranie), **plán** (nie rozvrh — sedí to
+  s kľúčom `plan`), **referenčné katalógy** pre exporty v `jsons/`.
+- `~` ako nezlomiteľná medzera po jednoslovných predložkách a v `IS~MU`, `FI~MUNI`.
+- Kódy a kľúče v `\texttt{}`; dlhšie ukážky YAMLu majú k dispozícii `listings`.
+
+### Pasce LaTeXu, na ktoré text už narazil
+
+- **`_` mimo matematického režimu je fatálna chyba** (`! Missing $ inserted`). Všeobecný tvar zápisu
+  písať matematicky: `$s_1,s_2,\dots,s_n/k_1,k_2,\dots,k_n$`.
+- **Zložené zátvorky sa bez escapovania nevytlačia** — YAML ukážka musí byť
+  `\texttt{SBAPR: \{sem: "5,6/5,5"\}}`, inak sa `{ }` stratí.
+- **Dvojitá úvodzovka pred písmenom je v `babel`-slovak skratka pre prehlásku** — z `"IB000"` sa
+  vysádza `ÏB000`. Pred číslicou je neškodná. Úryvky JSON/YAML s úvodzovkami okolo slov písať cez
+  `\lstinline|...|`; dlhý úryvok nechať v `\texttt{}` — ten sa smie zalomiť v medzere, `\lstinline` nie.
+- Odkazy: `\label{kap:yaml}`, `\label{kap:overenie}`, `\label{sec:formaty}`. Na kapitolu, ktorá ešte
+  neexistuje, radšej „v nasledujúcej kapitole“ než nedefinované `\ref`.
+
 ## Pasce
 
 - Výstupný adresár `generated_jsons/` je v `.gitignore` a `main.py` si ho vytvára sám.
