@@ -1,12 +1,13 @@
 # Fdb version 4
-["biber fi-pdflatex"] 1795034495.09872 "fi-pdflatex.bcf" "fi-pdflatex.bbl" "fi-pdflatex" 1795039538.99885 0
-  "fi-pdflatex.bcf" 1795039538 109214 df1ccd1b3d869b023cbd4f30af621465 "pdflatex"
+["biber fi-pdflatex"] 1795034495.09872 "fi-pdflatex.bcf" "fi-pdflatex.bbl" "fi-pdflatex" 1795073879.9982 0
+  "fi-pdflatex.bcf" 1795073879 109214 df1ccd1b3d869b023cbd4f30af621465 "pdflatex"
   "literatura.bib" 1795034247 4085 8c4b1bbe6f8a41d074f69b030a8c0abd ""
   (generated)
   "fi-pdflatex.bbl"
   "fi-pdflatex.blg"
   (rewritten before read)
-["pdflatex"] 1795039528.5763 "fi-pdflatex.tex" "fi-pdflatex.pdf" "fi-pdflatex" 1795039538.99995 0
+["pdflatex"] 1795073870.68831 "d:/MUNI/bakalarka/pisomna_cast/fi-pdflatex.tex" "fi-pdflatex.pdf" "fi-pdflatex" 1795073879.99917 0
+  "d:/MUNI/bakalarka/pisomna_cast/fi-pdflatex.tex" 1795039493 41870 6010fe5ce023c1cbf433c22dbba4931b ""
   "d:/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1790716406 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "d:/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1790717830 2375 baa924870cfb487815765f9094cf3728 ""
   "d:/texlive/2026/texmf-dist/fonts/enc/dvips/tex-gyre/q-ec-sc.enc" 1790719762 2881 8e2aef9e38084b946e7656b60672fedb ""
@@ -284,14 +285,14 @@
   "d:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1790720756 5655996 1397ab79e8fddf31634fdd3693a98911 ""
   "d:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1790720887 3668395 96bec1d4d682bd5ad62d76f88a350152 ""
   "d:/texlive/2026/texmf.cnf" 1790720643 713 e69b156964470283e0530f5060668171 ""
-  "fi-pdflatex.aux" 1795039537 6738 ee4afd3a2074c81e1ea0f985affec0b0 "pdflatex"
+  "fi-pdflatex.aux" 1795073879 6738 ee4afd3a2074c81e1ea0f985affec0b0 "pdflatex"
   "fi-pdflatex.bbl" 1795034500 20242 ad430b024583650ed32c9ef05df695c5 "biber fi-pdflatex"
-  "fi-pdflatex.lof" 1795039538 3050 e07817021f96f4dea3da97e9fe588d0c "pdflatex"
-  "fi-pdflatex.lot" 1795039538 3050 e07817021f96f4dea3da97e9fe588d0c "pdflatex"
-  "fi-pdflatex.out" 1795039538 1564 e63fa3b27e9d952b126fe310bad4eb97 "pdflatex"
-  "fi-pdflatex.run.xml" 1795039538 2684 4bb11207a75cdffd071cab77db0962df "pdflatex"
+  "fi-pdflatex.lof" 1795073879 3050 e07817021f96f4dea3da97e9fe588d0c "pdflatex"
+  "fi-pdflatex.lot" 1795073879 3050 e07817021f96f4dea3da97e9fe588d0c "pdflatex"
+  "fi-pdflatex.out" 1795073879 1564 e63fa3b27e9d952b126fe310bad4eb97 "pdflatex"
+  "fi-pdflatex.run.xml" 1795073879 2684 4bb11207a75cdffd071cab77db0962df "pdflatex"
   "fi-pdflatex.tex" 1795039493 41870 6010fe5ce023c1cbf433c22dbba4931b ""
-  "fi-pdflatex.toc" 1795039538 4227 8e317effa29b97c5d8ee0c82148d8cc2 "pdflatex"
+  "fi-pdflatex.toc" 1795073879 4227 8e317effa29b97c5d8ee0c82148d8cc2 "pdflatex"
   "fithesis4.cls" 1790715300 18667 fd28f37d7f240540a97ff025d6e7d653 ""
   (generated)
   "fi-pdflatex.aux"
