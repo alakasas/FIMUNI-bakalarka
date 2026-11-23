@@ -33,3 +33,6 @@ pisomna_cast/_markdown_*/
 
 # vystup tex kompilacie (LaTeX Workshop outDir)
 pisomna_cast/build/
+
+# vygenerovane YAMLy - vyrabaju sa z jsons/ cez tests/test_json_to_yaml.py
+generated_yamls/

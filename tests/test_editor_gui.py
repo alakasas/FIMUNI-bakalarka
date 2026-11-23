@@ -567,9 +567,15 @@ def s_sablony_a_hladanie(koren):
 
     spusti("Konverzia")
     at.checkbox(key="prepisat").check()
-    at.button(key="convert_to_json").click()
-    spusti("Konverzia")
-    assert "CHYBA" not in at.session_state["vystup_convert"], at.session_state["vystup_convert"]
+    konverzie = []
+    for kluc, cakane in (("convert_to_json", "yaml_json"), ("convert_to_yaml", "json_yaml")):
+        at.button(key=kluc).click()
+        spusti("Konverzia")
+        vysledok = at.session_state["vysledok_konverzie"]
+        assert vysledok["smer"] == cakane and not vysledok["chyby"], f"{kluc}: {vysledok}"
+        assert vysledok["nove"] + vysledok["zmenene"] + vysledok["nezmenene"], f"{kluc}: nic sa nepreviedlo"
+        konverzie.append(f"{kluc}: {vysledok['nove']} novych, {vysledok['zmenene']} zmenenych, "
+                         f"{vysledok['nezmenene']} bez zmeny")
 
     # rovnaky nazov v inom priecinku by mal rovnaky katalog (generated_jsons/<nazov>.json) - nevytvori sa
     sablona = koren / "sablony_yaml" / "nmgr_specializations.yaml"
@@ -583,7 +589,7 @@ def s_sablony_a_hladanie(koren):
     assert not (koren / "yamls" / "nmgr" / "bc_inf_cz.yaml").exists(), "vznikol subor s nazvom, ktory uz je v bc/"
     assert any("bc_inf_cz" in e.value for e in at.error), "rovnaky nazov v inom priecinku bez chyby"
     return [f"sablony: {', '.join(sablony)}", f"hladanie IB002: {vystup.splitlines()[0]}",
-            "rovnaky nazov v inom priecinku odmietnuty"]
+            *konverzie, "rovnaky nazov v inom priecinku odmietnuty"]
 
 
 def s_hromadne_only_warning(koren):
@@ -994,7 +1000,7 @@ def main() -> int:
             continue
         with tempfile.TemporaryDirectory() as adresar:
             koren = Path(adresar)
-            for cast in ("main.py", "functions", "yamls", "subjects", "sablony_yaml"):
+            for cast in ("main.py", "functions", "yamls", "subjects", "sablony_yaml", "jsons"):
                 zdroj = ZAKLAD / cast
                 (shutil.copytree if zdroj.is_dir() else shutil.copy)(zdroj, koren / cast)
             try:

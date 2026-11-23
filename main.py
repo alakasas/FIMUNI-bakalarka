@@ -11,8 +11,9 @@ from datetime import datetime
 from functions.editor_yaml import zalozka_editor, moznosti_vyberu, novy_beh
 from functions.zalozka_kontrola import zalozka_kontrola, KLUC_DRUHU
 from functions.zalozka_novy import zalozka_novy, prepni_na_editor, ZALOZKY, KLUC_ZALOZIEK
+from functions.zalozka_konverzia import zalozka_konverzia
 from functions.porovnanie import nacitaj_studia, popis_studia, porovnaj as porovnaj_studia, najpodobnejsi_priechod
-from functions.yaml_to_json import yaml_to_json, preskakuje_base, SKIPBASE
+from functions.yaml_to_json import preskakuje_base, SKIPBASE
 
 logging.getLogger("streamlit.runtime.scriptrunner_utils.script_run_context").setLevel(logging.ERROR)
 
@@ -133,37 +134,6 @@ def porovnaj():
         print("\n".join(porovnaj_studia(studia[a], studia[b])))
 
 
-def convert():
-    yaml_dir = yaml_path
-    json_dir = json_path
-    prepisat = st.session_state["prepisat"]
-
-    zmenene = []
-    for yaml_subor in sorted(yaml_dir.rglob("*")):
-        if yaml_subor.is_file() and yaml_subor.suffix.lower() in {".yaml", ".yml"}:
-            ciel = json_dir / yaml_subor.with_suffix(".json").name
-            if ciel.exists() and not prepisat:
-                continue
-            predtym = ciel.read_bytes() if ciel.exists() else None
-            try:
-                yaml_to_json(yaml_subor, ciel)
-            except Exception as chyba:
-                st.toast(f"Chyba pri {yaml_subor.name}: {chyba}")
-                print(f"CHYBA pri {yaml_subor.name}: {chyba}")
-                continue
-            if ciel.read_bytes() != predtym:
-                zmenene.append(ciel.name)
-
-    if zmenene:
-        st.session_state["convert_warning"] = None
-        print("Zmenene alebo nove JSONy: " + ", ".join(zmenene))
-    else:
-        varovanie = "WARNING: ziadny JSON sa nezmenil" + (
-            "" if prepisat else " (existujuce JSONy sa neprepisuju - zaskrtni Prepisat)")
-        st.session_state["convert_warning"] = varovanie
-        print(varovanie)
-
-
 def log(text):
     cas = datetime.now().strftime("%H:%M:%S")
     st.session_state.vypis.append(f"[{cas}] {text}")
@@ -225,12 +195,7 @@ def main():
 
     if zalozka_convert.open:
         with zalozka_convert:
-            st.checkbox("Prepísať existujúce JSON súbory", value=False, key="prepisat")
-            st.button("CONVERT", key="convert_to_json", on_click=spusti,
-                      args=("vystup_convert", convert))
-            if st.session_state.get("convert_warning"):
-                st.warning(st.session_state["convert_warning"])
-            zobraz_historiu("convert")
+            zalozka_konverzia(yaml_path.parent)
 
     if zalozka_hladanie.open:
         with zalozka_hladanie:

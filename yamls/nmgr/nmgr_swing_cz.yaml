@@ -57,7 +57,7 @@ reqs: [TXT_120KR,TXT_MASTER,TXT_ALLCOURSESSPEC,TXT_SPECCHOICE,TXT_NMGRINTERNREQ_
 specializations: ["dev","ops"]
 
 base:
-- PA017: {p: P, sem: 3}
+- PA017: {p: P, sem: 3, completion: k, only_warning: true}
 - PV157: {p: Z, sem: 1}
 - PA053: {p: P, sem: 4}
 - SOBHA: {sem: 4}

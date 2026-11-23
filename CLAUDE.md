@@ -18,11 +18,12 @@ sekciu „Čo zostalo po CSV šablónach“ na konci.
 ## Príkazy
 
 ```bash
-python main.py             # spusti Streamlit GUI (konvertovanie yamls/ -> generated_jsons/, vyhladavanie predmetu)
+python main.py             # spusti Streamlit GUI (konverzia oboma smermi, vyhladavanie predmetu, editor)
 python tests/run_tests.py  # vygeneruje katalogy (yaml_to_json) a porovna ich s referenciami
 python tests/run_tests.py -v   # + vypis jednotlivych rozdielov
 python tests/test_jsons.py     # len porovnanie, bez generovania
 python tests/test_yaml_to_json.py   # generator vs. nezavisla implementacia pravidiel (presna zhoda)
+python tests/test_json_to_yaml.py   # opacny prevod: katalog -> YAML -> katalog (3 casti, -v vypise rozdiely)
 python tests/test_ulozenie.py [pocet] [seed]   # nahodne upravy ako v editore -> ulozenie -> katalog
 python tests/test_only_warning.py   # only_warning: kontroly, katalog, editor, skripty CI na kopii projektu
 python tests/test_editor_gui.py [filter] [-nPOCET -sSEED]   # klikanie v editore (AppTest), kopia projektu
@@ -44,10 +45,48 @@ yamls/{bc,nmgr}/*.yaml  ── yaml_to_json() ──→  generated_jsons/<progra
 ```
 
 Jeden YAML = jeden program = jeden JSON katalóg. `main.py` je Streamlit GUI okolo
-orchestrácie: po kliknutí na „CONVERT“ prejde oba adresáre a pri každom súbore zavolá
-`yaml_to_json()`. Výnimku chytá pri každom súbore zvlášť (vypíše jej text cez `st.toast`,
-nie traceback), aby jeden pokazený YAML nezhodil celý beh — keď niečo záhadne chýba,
-zavolaj generátor priamo.
+orchestrácie; samotná záložka je `functions/zalozka_konverzia.py` a má **obe tlačidlá**
+(`SMERY`): „YAML → JSON“ (`yamls/` → `generated_jsons/`) a „JSON → YAML“ (`jsons/` →
+`generated_yamls/`). Prejde všetky súbory v zdrojovom priečinku, výnimku chytá pri každom
+zvlášť (do `vysledok["chyby"]`), aby jeden pokazený súbor nezhodil celý beh — keď niečo
+záhadne chýba, zavolaj generátor priamo.
+
+Výsledok **nie je výpis**: je to štvorica počtov (`st.metric`) — nové, zmenené, bez zmeny,
+chyby — v `st.session_state["vysledok_konverzie"]` (jeden pre oba smery, pod tlačidlami).
+Záložka tak nepíše do histórie „Výpis“, ktorú má hľadanie a porovnanie. Čo by sa z výpisu
+stratilo, má vlastné miesto pod počtami: chyby ako `st.error`, poznámky prevodu (záznam,
+ktorý sa do YAMLu zapísať nedal) ako `st.warning`. Zaškrtnutie „Prepísať existujúce súbory“
+(kľúč `prepisat`) platí pre oba smery; bez neho sa existujúce súbory počítajú ako „bez
+zmeny“ a napíše sa to pod počty.
+
+### Opačný prevod (JSON → YAML)
+
+`functions/json_to_yaml.py` robí opačný smer: z katalógu zloží YAML. V GUI je to tlačidlo
+„JSON → YAML“ v záložke Konverzia (`jsons/` → `generated_yamls/`), `json_to_yaml()` vracia
+zoznam záznamov, ktoré sa zapísať nedali — záložka ich ukáže ako upozornenie.
+
+Prevod nie je jednoznačný — ten istý katalóg sa dá zapísať viacerými YAMLmi, text sa teda
+nemá s čím porovnávať. Merítkom je spätný prevod: `yaml_to_json` nad vygenerovaným YAMLom
+musí dať **ten istý katalóg** (`tests/test_json_to_yaml.py`, porovnanie ako v `compare.py`).
+Hlavná práca je `plan`: v katalógu je rozbalený po špecializáciách, prevod ho zbiera naspäť
+do jedného `sem:` (rovnaká stopa vo všetkých špecializáciách → `sem: 1`, inak predpony
+`sem: "dev:2 ops:1"`), záznamy, ktoré neberie žiadna položka bloku, pridá ako `nobase: true`
+a špecializácii, ktorej plán položky z `base:` nepreberá, dá na začiatok bloku `SKIPBASE`.
+
+Z katalógu sa nedá prečítať `only_warning:` (nie je to údaj o programe, ale pokyn pre
+kontroly). A nedá sa zachovať naraz **zoznam špecializácií aj plán špecializácie, ktorá v ňom
+nie je** (`major` v bc_ucit, `alg` v nmgr_tei, `net` v nmgr_pskb_en): generátor dáva `plan` len
+špecializáciám zo zoznamu a zoznam kopíruje do katalógu nezmenený, takže taký katalóg nevyrobí
+žiadny YAML — ani s `nobase:`, ten rozhoduje len o tom, či položka ide do `base`. Prevod si
+preto vyberá plán a špecializáciu do zoznamu doplní (`_doplni_zoznam`): plán sú desiatky
+položiek, zoznam jedno slovo. Sú to tie isté 4 programy, čo má `run_tests.py`, len odchýlkou je
+slovo navyše v zozname namiesto chýbajúceho plánu. Záznam plánu s `completion`, ktorý nevyrobí
+žiadna položka, prevod nahlási (návratová hodnota `json_to_yaml`), nezahodí ho ticho.
+
+Test má tri časti: referenčné katalógy (`jsons/`, 4 akceptované odchýlky), katalógy, ktoré
+vyrobil generátor z `yamls/` (tie sú v obraze generátora, zhoda musí byť úplná) a umelé
+katalógy na zápisy, ktoré v referenciách nie sú. Každý vygenerovaný YAML navyše musí prejsť
+`kontrola_struktury`.
 
 ## Formát YAML
 
@@ -345,7 +384,8 @@ text alebo kód. Keď pri kontrole textu nájdeš ďalšiu takú nezhodu, dopí�
 
 ## Pasce
 
-- Výstupný adresár `generated_jsons/` je v `.gitignore` a `main.py` si ho vytvára sám.
+- Výstupné adresáre `generated_jsons/` a `generated_yamls/` sú v `.gitignore` a aplikácia si
+  ich vytvára sama (`generated_yamls/` píše aj `tests/test_json_to_yaml.py`).
 - `yamls/` je trackované, takže sa dá vrátiť (`git diff`, `git show <commit>:yamls/…`).
   Pri hromadnej úprave si aj tak urob kópiu a over ju porovnaním vygenerovaných
   katalógov pred a po zmene — to je jediná kontrola, ktorá zachytí, že sa YAML síce
