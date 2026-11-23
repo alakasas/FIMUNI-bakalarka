@@ -13,10 +13,12 @@ import streamlit as st
 
 from .editor_predmety import (STLPCE, ZASKRTAVACIE, predmety_bloku, do_riadku, zloz_blok, pridaj_predmet, presun,
                               volba_do_polozky, text_do_polozky, nepredmety, _prazdne)
+from .jazyk import preloz, t
 from .yaml_to_json import rozober, SKIPBASE
 
 # stlpce len na citanie, plnene z xml
-XML_STLPCE = ["pravidelnosť (XML)"]
+PRAVIDELNOST = "pravidelnost_xml"
+XML_STLPCE = [PRAVIDELNOST]
 # `nobase` v YAMLe - v editore sa ukazuje ako "len do rozvrhu"
 POPIS_NOBASE = ("Vkladať len do rozvrhu (v YAMLe `nobase`): položka nebude v zozname povinných predmetov, "
                 "iba v pláne podľa rozvrhu `sem` — bez neho by v katalógu nebola nikde.")
@@ -45,15 +47,16 @@ def _zadane_ine_nez_xml(index, riadky, navrhy, pocet):
     riadky_textu = []
     for i, riadok in zip(index, riadky):
         navrh = navrhy[i] if i < pocet else ("", "", "")
-        casti = [f"{nazov} {riadok[stlpec]} (doporučené {navrh[poradie] or '—'})"
-                 for stlpec, nazov, poradie in (("credits", "kredity", 0), ("completion", "ukončenie", 1))
+        casti = [t("{popis} {zadane} (doporučené {navrh})", popis=nazov, zadane=riadok[stlpec],
+                   navrh=navrh[poradie] or "—")
+                 for stlpec, nazov, poradie in (("credits", t("kredity"), 0), ("completion", t("ukončenie"), 1))
                  if riadok[stlpec]]
         if casti:
             kod = re.sub(r"([*_\\[\]`])", r"\\\1", str(riadok["kod"]))
             popis = ", ".join(casti).replace("[", "\\[").replace("]", "\\]")
             riadky_textu.append(f"- :orange[**{kod}**: {popis}]")
     if riadky_textu:
-        st.markdown("\n".join([":orange[**Iné než doporučené:**]", *riadky_textu]))
+        st.markdown("\n".join([f":orange[**{t('Iné než doporučené:')}**]", *riadky_textu]))
 
 
 def _markdown_kod(kod) -> str:
@@ -68,9 +71,9 @@ def _problemy_riadkov(riadky, kontrola_riadku, volba_only_warning=False):
         if not str(riadok["kod"]).strip():
             continue
         farba = "orange" if volba_only_warning or riadok.get("only_warning") else "red"
-        problemy[farba] += [f"- :{farba}[**{_markdown_kod(riadok['kod'])}**: {text}]"
+        problemy[farba] += [f"- :{farba}[**{_markdown_kod(riadok['kod'])}**: {preloz(text)}]"
                             for text in kontrola_riadku(riadok["kod"], riadok)]
-    for farba, nadpis in (("red", "Nesedí s XML:"), ("orange", "Nesedí s XML (only warning):")):
+    for farba, nadpis in (("red", t("Nesedí s XML:")), ("orange", t("Nesedí s XML (only warning):"))):
         if problemy[farba]:
             st.markdown("\n".join([f":{farba}[**{nadpis}**]", *problemy[farba]]))
 
@@ -103,7 +106,7 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyb
         zobrazene[stlpec] = [navrh[poradie] if not hodnota else hodnota
                              for navrh, hodnota in zip(navrhy, df[stlpec])]
     if z_xml:
-        zobrazene["pravidelnosť (XML)"] = [navrh[2] for navrh in navrhy]
+        zobrazene[PRAVIDELNOST] = [navrh[2] for navrh in navrhy]
     zobrazene.insert(0, PORADIE, [i + 1 for i, _ in predmety_bloku(zaklad)])
     upravene = st.data_editor(
         zobrazene, num_rows="delete", hide_index=True, width="stretch",
@@ -111,11 +114,12 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyb
         disabled=XML_STLPCE if z_xml else False,
         column_config={
             PORADIE: st.column_config.NumberColumn(PORADIE, min_value=1, max_value=max(len(zaklad), 1), step=1,
-                                                   format="%d", help="Pozícia v zozname; prepíš ju a predmet sa presunie"),
-            "kod": st.column_config.TextColumn("kód", required=True),
+                                                   format="%d", help=t("Pozícia v zozname; prepíš ju a predmet sa presunie")),
+            "kod": st.column_config.TextColumn(t("kód"), required=True),
+            PRAVIDELNOST: st.column_config.TextColumn(t("pravidelnosť (XML)")),
             "p": st.column_config.SelectboxColumn("p", options=["Z", "P"]),
-            "nobase": st.column_config.CheckboxColumn("len do rozvrhu", help=POPIS_NOBASE),
-            "only_warning": st.column_config.CheckboxColumn("only warning", help=POPIS_ONLY_WARNING),
+            "nobase": st.column_config.CheckboxColumn(t("len do rozvrhu"), help=t(POPIS_NOBASE)),
+            "only_warning": st.column_config.CheckboxColumn("only warning", help=t(POPIS_ONLY_WARNING)),
         })
     riadky = upravene.to_dict("records")
     for i, riadok in zip(upravene.index, riadky):
@@ -148,9 +152,10 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyb
     kluc_vyberu = f"pridaj::{kl_vyberu or kl}"
     stav["kluc_vyberu"] = kluc_vyberu
     vyber, tlacidlo = st.columns([5, 1], vertical_alignment="bottom")
-    vyber.selectbox("Pridať predmet (kód alebo názov)", list(moznosti), index=None, key=kluc_vyberu,
+    vyber.selectbox(t("Pridať predmet (kód alebo názov)"), list(moznosti), index=None, key=kluc_vyberu,
+                    placeholder=t("Vyber alebo napíš kód"),
                     accept_new_options=True, format_func=lambda k: moznosti.get(k, k))
-    tlacidlo.button("Pridať", key=f"tlacidlo::{kl}", width="stretch",
+    tlacidlo.button(t("Pridať"), key=f"tlacidlo::{kl}", width="stretch",
                     on_click=_pridaj_predmet, args=(kl, kluc_vyberu))
     return novy
 
@@ -175,49 +180,49 @@ def _odkazy_v_zozname(kl, zoznam):
         if rozober(polozka)[0] != "odkaz":
             continue
         pole, zmaz = st.columns([12, 1], vertical_alignment="bottom")
-        nazov = pole.text_input("odkaz na voľbu", value=_text(rozober(polozka)[1]),
+        nazov = pole.text_input(t("odkaz na voľbu"), value=_text(rozober(polozka)[1]),
                                 key=f"{kl}::odkaz{pozicia}::{stav['ver']}")
         zoznam[pozicia] = {"choice": nazov}
-        zmaz.button("🗑", key=f"{kl}::zmaz{pozicia}::{stav['ver']}", help="Zmazať odkaz",
+        zmaz.button("🗑", key=f"{kl}::zmaz{pozicia}::{stav['ver']}", help=t("Zmazať odkaz"),
                     on_click=_zmen_zoznam, args=(kl, lambda z, i=pozicia: z.pop(i)))
-    st.button("＋ Odkaz na voľbu", key=f"{kl}::novy_odkaz::{stav['ver']}",
+    st.button(t("＋ Odkaz na voľbu"), key=f"{kl}::novy_odkaz::{stav['ver']}",
               on_click=_zmen_zoznam, args=(kl, lambda z: z.append({"choice": ""})))
 
 
 def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_riadku=None, kl_vyberu=None):
     """Editor jednej polozky, ktora nie je predmet; vrati jej upravenu podobu (`kl_vyberu` ako v `edituj_zoznam`)."""
     if polozka == SKIPBASE:
-        st.markdown("**SKIPBASE** — špecializácia nepoužíva predmety z `base`")
+        st.markdown(t("**SKIPBASE** — špecializácia nepoužíva predmety z `base`"))
         return polozka
 
     druh, nazov, udaje = rozober(polozka)
 
     if druh == "text":
-        st.markdown("**Text**")
+        st.markdown(t("**Text**"))
         cz = st.text_area("textCZ", value=_text(udaje.get("textCZ")), key=f"{kl}::cz", height=68)
         en = st.text_area("textEN", value=_text(udaje.get("textEN")), key=f"{kl}::en", height=68)
         return text_do_polozky(polozka, cz, en)
 
     if druh == "odkaz":
-        st.markdown("**Odkaz na voľbu**")
-        cieľ = st.text_input("názov voľby", value=_text(nazov), key=f"{kl}::odkaz")
+        st.markdown(t("**Odkaz na voľbu**"))
+        cieľ = st.text_input(t("názov voľby"), value=_text(nazov), key=f"{kl}::odkaz")
         return {"choice": cieľ}
 
     # volba
-    st.markdown("**Voľba**")
+    st.markdown(t("**Voľba**"))
     # nazov a type su kratke (`lang`, `0:3`), sem byva dlhy (`4,5,6/3,3,3`, `dev:2 ops:1`)
     c1, c2, c3, c4, c5, c6, c7, c8 = st.columns([2, 1.5, 3, 1, 3, 3, 1, 1], vertical_alignment="bottom")
-    novy_nazov = c1.text_input("názov", value=_text(nazov), key=f"{kl}::nazov").strip() or nazov
+    novy_nazov = c1.text_input(t("názov"), value=_text(nazov), key=f"{kl}::nazov").strip() or nazov
     hodnoty = {
-        "type": c2.text_input("type (počet:kredity)", value=_text(udaje.get("type")), key=f"{kl}::type"),
+        "type": c2.text_input(t("type (počet:kredity)"), value=_text(udaje.get("type")), key=f"{kl}::type"),
         "sem": c3.text_input("sem", value=_text(udaje.get("sem")), key=f"{kl}::sem"),
         "credits": c4.text_input("credits", value=_text(udaje.get("credits")), key=f"{kl}::credits"),
         "refnCZ": c5.text_input("refnCZ", value=_text(udaje.get("refnCZ")), key=f"{kl}::refncz"),
         "refnEN": c6.text_input("refnEN", value=_text(udaje.get("refnEN")), key=f"{kl}::refnen"),
-        "nobase": c7.checkbox("len do rozvrhu", value=bool(udaje.get("nobase")), key=f"{kl}::nobase",
-                              help=POPIS_NOBASE),
+        "nobase": c7.checkbox(t("len do rozvrhu"), value=bool(udaje.get("nobase")), key=f"{kl}::nobase",
+                              help=t(POPIS_NOBASE)),
         "only_warning": c8.checkbox("only warning", value=bool(udaje.get("only_warning")), key=f"{kl}::only_warning",
-                                    help=POPIS_ONLY_WARNING),
+                                    help=t(POPIS_ONLY_WARNING)),
     }
 
     zoznam = edituj_zoznam(f"{kl}::list", udaje.get("list"), moznosti, z_xml, kontrola_riadku,

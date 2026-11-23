@@ -6,18 +6,24 @@ suborov tu nie je zamerne - pri 21 programoch je zaujimave len to, ci sa nieco
 zmenilo. Co by sa inak stratilo, ma vlastne miesto: chyby (subor sa nepreviedol)
 a poznamky prevodu (zaznam, ktory sa do YAMLu zapisat nedal) sa vypisuju pod
 poctami.
+
+Co sa ma stat so suborom, ktory v cielovom priecinku uz je, si clovek vyberie nad
+tlacidlami (preskocit / novy subor s cislom na konci nazvu / prepisat).
 """
 
 from datetime import datetime
 from pathlib import Path
 import streamlit as st
 
+from .jazyk import preloz_vsetky, sprava, t
 from .yaml_to_json import yaml_to_json
 from .json_to_yaml import json_to_yaml
 
 # vysledok poslednej konverzie (jeden pre oba smery, ukazuje sa pod tlacidlami)
 KLUC_VYSLEDKU = "vysledok_konverzie"
-KLUC_PREPISAT = "prepisat"
+# co so suborom, ktory uz existuje (jedno nastavenie pre oba smery; main.py ho zachovava pri prepnuti zalozky)
+KLUC_ZHODY = "pri_zhode"
+PRESKOCIT, PREMENOVAT, PREPISAT = "preskocit", "premenovat", "prepisat"
 
 SMERY = {
     "yaml_json": {"popis": "YAML → JSON", "zdroj": "yamls", "ciel": "generated_jsons",
@@ -29,25 +35,42 @@ SMERY = {
 }
 
 
+def volny_nazov(subor: Path) -> Path:
+    """Prva cesta `nazov_1`, `nazov_2`, ..., ktora este neexistuje."""
+    cislo = 1
+    while (novy := subor.with_name(f"{subor.stem}_{cislo}{subor.suffix}")).exists():
+        cislo += 1
+    return novy
+
+
 def konvertuj(smer: str, koren: Path) -> None:
     """Prevedie vsetky subory jednym smerom; vysledok ulozi do session (vykresli ho zalozka)."""
     nastavenie = SMERY[smer]
     zdroj, ciel_adresar = koren / nastavenie["zdroj"], koren / nastavenie["ciel"]
-    prepisat = bool(st.session_state.get(KLUC_PREPISAT))
+    pri_zhode = st.session_state.get(KLUC_ZHODY, PRESKOCIT)
     vysledok = {"smer": smer, "cas": datetime.now().strftime("%H:%M:%S"), "nove": 0, "zmenene": 0,
-                "nezmenene": 0, "preskocene": 0, "chyby": [], "poznamky": []}
+                "nezmenene": 0, "preskocene": 0, "premenovane": [], "chyby": [], "poznamky": []}
     st.session_state[KLUC_VYSLEDKU] = vysledok
 
     if not zdroj.is_dir():
-        vysledok["chyby"].append(f"priecinok {nastavenie['zdroj']}/ neexistuje")
+        vysledok["chyby"].append(sprava("priečinok {priecinok} neexistuje", priecinok=f"{nastavenie['zdroj']}/"))
         return
     ciel_adresar.mkdir(parents=True, exist_ok=True)
 
+    ciele = {}  # vystup -> subor, z ktoreho vznikol; podpriecinky zdroja sa do ciela neprenasaju
     for subor in sorted(zdroj.rglob("*")):
         if not subor.is_file() or subor.suffix.lower() not in nastavenie["pripony"]:
             continue
         ciel = ciel_adresar / subor.with_suffix(nastavenie["vystup"]).name
-        if ciel.exists() and not prepisat:
+        premenovany = False
+        if ciel.exists() and pri_zhode == PREMENOVAT:
+            ciel, premenovany = volny_nazov(ciel), True
+        elif ciel in ciele:  # inak by druhy subor prveho ticho prepisal (alebo sa ticho preskocil)
+            vysledok["chyby"].append(sprava("{subor}: {vystup} už vzniká z {iny}", subor=str(subor.relative_to(zdroj)),
+                                            vystup=ciel.name, iny=str(ciele[ciel].relative_to(zdroj))))
+            continue
+        ciele[ciel] = subor
+        if ciel.exists() and pri_zhode != PREPISAT:
             vysledok["preskocene"] += 1
             continue
         predtym = ciel.read_bytes() if ciel.exists() else None
@@ -57,7 +80,10 @@ def konvertuj(smer: str, koren: Path) -> None:
         except Exception as chyba:
             vysledok["chyby"].append(f"{subor.name}: {type(chyba).__name__}: {chyba}")
             continue
-        vysledok["poznamky"] += [f"{subor.name}: {poznamka}" for poznamka in poznamky]
+        vysledok["poznamky"] += [sprava("{subor}: {poznamka}", subor=subor.name, poznamka=poznamka)
+                                 for poznamka in poznamky]
+        if premenovany:
+            vysledok["premenovane"].append(ciel.name)
         if predtym is None:
             vysledok["nove"] += 1
         elif ciel.read_bytes() != predtym:
@@ -73,24 +99,31 @@ def _zobraz_vysledok(vysledok: dict) -> None:
 
     with st.container(border=True):
         st.caption(f"**{nastavenie['popis']}** · {nastavenie['zdroj']}/ → {nastavenie['ciel']}/ "
-                   f"· {spolu} súborov · {vysledok['cas']}")
+                   f"· {t('súborov: {pocet}', pocet=spolu)} · {vysledok['cas']}")
         for stlpec, (nazov, hodnota) in zip(st.columns(4), [
-                ("Nové", vysledok["nove"]), ("Zmenené", vysledok["zmenene"]),
-                ("Bez zmeny", bez_zmeny), ("Chyby", len(vysledok["chyby"]))]):
+                (t("Nové"), vysledok["nove"]), (t("Zmenené"), vysledok["zmenene"]),
+                (t("Bez zmeny"), bez_zmeny), (t("Chyby"), len(vysledok["chyby"]))]):
             stlpec.metric(nazov, hodnota)
 
         if vysledok["preskocene"] and not vysledok["chyby"]:
-            st.caption(f"{vysledok['preskocene']} existujúcich súborov sa preskočilo — "
-                       "prepísať ich dá zaškrtnutie nad tlačidlami.")
+            st.caption(t("Preskočené existujúce súbory: {pocet} — čo sa s nimi má stať, sa dá zmeniť nad tlačidlami.",
+                         pocet=vysledok["preskocene"]))
+        if vysledok.get("premenovane"):  # vysledok z predoslej verzie kodu ho nema
+            st.caption(t("Uložené pod novým názvom: {subory}",
+                         subory=", ".join(f"`{nazov}`" for nazov in vysledok["premenovane"])))
         if vysledok["chyby"]:
-            st.error("Nepreviedlo sa:\n" + "\n".join(f"- {chyba}" for chyba in vysledok["chyby"]))
+            st.error(t("Nepreviedlo sa:") + "\n" + "\n".join(f"- {x}" for x in preloz_vsetky(vysledok["chyby"])))
         if vysledok["poznamky"]:
-            st.warning("Do YAMLu sa nedalo zapísať:\n"
-                       + "\n".join(f"- {poznamka}" for poznamka in vysledok["poznamky"]))
+            st.warning(t("Do YAMLu sa nedalo zapísať:") + "\n"
+                       + "\n".join(f"- {x}" for x in preloz_vsetky(vysledok["poznamky"])))
 
 
 def zalozka_konverzia(koren: Path) -> None:
-    st.checkbox("Prepísať existujúce súbory", value=False, key=KLUC_PREPISAT)
+    moznosti = {PRESKOCIT: t("Preskočiť"), PREMENOVAT: t("Vytvoriť nový súbor (číslo na konci názvu)"),
+                PREPISAT: t("Prepísať")}
+    st.radio(t("Keď súbor s rovnakým názvom už existuje"), list(moznosti), key=KLUC_ZHODY, format_func=moznosti.get,
+             horizontal=True, help=t("Platí pre oba smery. Nový súbor dostane prvé voľné číslo, napr. `bc_prog_cz_1.yaml`; "
+                                     "pôvodný ostane bez zmeny."))
     for stlpec, (smer, nastavenie) in zip(st.columns(len(SMERY)), SMERY.items()):
         stlpec.button(nastavenie["popis"], key=nastavenie["kluc"], on_click=konvertuj,
                       args=(smer, koren), width="stretch",

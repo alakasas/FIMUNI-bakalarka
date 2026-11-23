@@ -47,6 +47,7 @@ from pathlib import Path
 import json
 import yaml
 
+from .jazyk import sprava
 from .yaml_to_json import HLAVICKA, POPIS_SPEC, UDAJE_VOLBY, SKIPBASE
 
 # kluc v katalogu -> kluc v YAMLe (opak `UDAJE_PREDMETU`)
@@ -142,7 +143,8 @@ class Prevod:
         if not chybaju:
             return
         if not self.kluc_zoznamu:  # bez kluca zoznamu je zoznam vzdy ["single"]
-            self.nedosiahnutelne += [f"spec/{s}: plan specializacie, ktora nie je v zozname" for s in chybaju]
+            self.nedosiahnutelne += [sprava("{miesto}: plan specializacie, ktora nie je v zozname", miesto=f"spec/{s}")
+                                     for s in chybaju]
             return
         self.zoznam += chybaju
         self.v_zozname = [s for s in self.spec if s in self.zoznam]
@@ -299,7 +301,8 @@ class Prevod:
             if miesta.get(nazov) == (blok, True):
                 return {"druh": "volba", "nazov": nazov}
             if nazov not in self.choices:
-                self.nedosiahnutelne.append(f"{blok}: odkaz na volbu '{nazov}', ktora v choices nie je")
+                self.nedosiahnutelne.append(sprava("{blok}: odkaz na volbu '{nazov}', ktora v choices nie je",
+                                                   blok=blok, nazov=nazov))
             return {"druh": "odkaz", "nazov": nazov}
         if "textCZ" in polozka or "textEN" in polozka:
             return {"druh": "text", "udaje": dict(polozka)}
@@ -351,7 +354,8 @@ class Prevod:
                 # planu iba svoj kod - zaznam s `completion` by sa dal vyrobit len zo
                 # zoznamu volby, ktory ho nema
                 self.nedosiahnutelne.append(
-                    f"plan {sorted(stopa)}: zaznam {identita} sa do planu nema odkial dostat")
+                    sprava("plan {specializacie}: zaznam {zaznam} sa do planu nema odkial dostat",
+                           specializacie=sorted(stopa), zaznam=identita))
                 continue
             v_dosahu = {s: vyskyty for s, vyskyty in stopa.items() if s in self.ciele}
             if len(v_dosahu) > 1:  # viac specializacii naraz unesie len zapis v `base:`
@@ -482,7 +486,7 @@ def json_to_yaml(input: Path, output: Path) -> list:
     program, nedosiahnutelne = program_z_katalogu(katalog)
     text = zapis_yaml(program)
     if yaml.safe_load(text) != program:
-        nedosiahnutelne.append("zapisany YAML sa necita naspat ako ten isty program")
+        nedosiahnutelne.append(sprava("zapisany YAML sa necita naspat ako ten isty program"))
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with open(output, "w", encoding="utf-8") as subor:

@@ -27,6 +27,7 @@ python tests/test_json_to_yaml.py   # opacny prevod: katalog -> YAML -> katalog 
 python tests/test_ulozenie.py [pocet] [seed]   # nahodne upravy ako v editore -> ulozenie -> katalog
 python tests/test_only_warning.py   # only_warning: kontroly, katalog, editor, skripty CI na kopii projektu
 python tests/test_editor_gui.py [filter] [-nPOCET -sSEED]   # klikanie v editore (AppTest), kopia projektu
+python tests/test_preklady.py          # kazdy text rozhrania ma cesky a anglicky preklad, nic nie je natvrdo
 python tests/test_streamlit_ci.py [pocet] [seed]   # chyby v aplikacii (editor, Kontrola) == chyby, na ktorych zlyha CI
 ```
 
@@ -34,8 +35,10 @@ Závislosti sú v `requirements.txt` (**PyYAML**, **streamlit**, **pandas**) —
 `python -m pip install -r requirements.txt`. `main.py` je teraz Streamlit appka — pri spustení
 bez bežiaceho streamlit runtime sa reštartuje sám cez `streamlit.web.cli` a otvorí GUI
 v prehliadači (preto ho `run_tests.py` nespúšťa, ale volá `yaml_to_json()` priamo). Tlačidlo „CONVERT“ v GUI zavolá `yaml_to_json()` pre každý súbor v zadanom
-priečinku; pole „subor na vyhladanie“ vypíše, v ktorých programoch/zameraniach sa daný
-predmet (kód) nachádza (`find_subject()`). Testy nie sú pytest, sú to obyčajné skripty —
+priečinku; záložka „Hľadanie predmetu“ (`functions/zalozka_hladanie.py`) ukáže, v ktorých programoch sa predmet
+nachádza: každý program je karta s **názvom programu ako nadpisom** (bc vľavo, nmgr vpravo), ako v ňom predmet je
+(povinný / voliteľný, zameranie, voľba), je pod ním malým písmom a predmety voľby až v nápovede. Počíta sa pri každom
+vykreslení zo súborov, do histórie „Výpis“ nepíše. Testy nie sú pytest, sú to obyčajné skripty —
 návratový kód 0 znamená úplnú zhodu s referenciami.
 
 ## Tok dát
@@ -47,17 +50,38 @@ yamls/{bc,nmgr}/*.yaml  ── yaml_to_json() ──→  generated_jsons/<progra
 Jeden YAML = jeden program = jeden JSON katalóg. `main.py` je Streamlit GUI okolo
 orchestrácie; samotná záložka je `functions/zalozka_konverzia.py` a má **obe tlačidlá**
 (`SMERY`): „YAML → JSON“ (`yamls/` → `generated_jsons/`) a „JSON → YAML“ (`jsons/` →
-`generated_yamls/`). Prejde všetky súbory v zdrojovom priečinku, výnimku chytá pri každom
+`generated_yamls/`). Podpriečinky zdroja sa do cieľa neprenášajú; dva súbory s rovnakým názvom sú chyba, aby jeden
+katalóg ticho neprepísal druhý (pri voľbe „nový súbor“ dostane druhý číslo). Prejde všetky súbory v zdrojovom priečinku, výnimku chytá pri každom
 zvlášť (do `vysledok["chyby"]`), aby jeden pokazený súbor nezhodil celý beh — keď niečo
 záhadne chýba, zavolaj generátor priamo.
 
 Výsledok **nie je výpis**: je to štvorica počtov (`st.metric`) — nové, zmenené, bez zmeny,
 chyby — v `st.session_state["vysledok_konverzie"]` (jeden pre oba smery, pod tlačidlami).
-Záložka tak nepíše do histórie „Výpis“, ktorú má hľadanie a porovnanie. Čo by sa z výpisu
+Záložka tak nepíše do histórie „Výpis“, ktorú má už len porovnanie. Čo by sa z výpisu
 stratilo, má vlastné miesto pod počtami: chyby ako `st.error`, poznámky prevodu (záznam,
-ktorý sa do YAMLu zapísať nedal) ako `st.warning`. Zaškrtnutie „Prepísať existujúce súbory“
-(kľúč `prepisat`) platí pre oba smery; bez neho sa existujúce súbory počítajú ako „bez
-zmeny“ a napíše sa to pod počty.
+ktorý sa do YAMLu zapísať nedal) ako `st.warning`. Čo so súborom, ktorý v cieli už je,
+určuje voľba nad tlačidlami (kľúč `pri_zhode`, platí pre oba smery): **preskočiť** (predvolené, počíta sa ako „bez
+zmeny“ a napíše sa to pod počty), **nový súbor** s prvým voľným číslom na konci názvu (`bc_prog_cz_1.yaml`; počíta
+sa ako nový, názvy sa vypíšu pod počty) alebo **prepísať**.
+
+### Jazyk rozhrania (čeština / angličtina)
+
+Aplikácia je po česky alebo anglicky, prepína sa vpravo hore; jazyk je aj v adrese (`?lang=en`), predvolená je
+čeština. **Texty v kóde sú slovenské** a sú zároveň kľúčmi prekladov (`functions/preklady.py`); mimo aplikácie (CI,
+skripty, testy funkcií) sa vypisujú slovensky, takže `functions/jazyk.py` nesmie používať streamlit. Texty v tomto
+súbore sa uvádzajú slovensky, v aplikácii sú preložené. Neprekladajú sa kľúče a hodnoty z YAMLov a XML, názvy
+priečinkov a výstupy zapísané v histórii „Výpis“ (ostanú v jazyku, v ktorom vznikli).
+
+- Nový text pre človeka ide cez `t("Uložené: {subor}", subor=…)` — doslovný text, nie f-string — a treba mu pridať
+  oba preklady. Hlásenie, ktoré vzniká v logike alebo sa ukladá do session (zistenia, výsledok konverzie), ide cez
+  `sprava(…)`, pamätá si šablónu a pri zobrazení ho `preloz()` vypíše v aktuálnom jazyku. Stráži to
+  `test_preklady.py` (chýbajúci / nadbytočný preklad, parametre, popis prvku natvrdo).
+- Popis prvku je v Streamlite súčasťou jeho identity, prvok s preloženým popisom by prišiel o hodnotu. Nový jazyk preto
+  začne platiť až na konci behu (`prepni` v `prepinac_jazyka.py`): beh v starom jazyku zachytí úpravy, potom dostane
+  editor novú generáciu kľúčov (načíta sa zo `stav["dict"]`) a ostatné výbery prežijú cez `ZACHOVANE`.
+- Hodnoty výberov (záložky, spôsob porovnania) sú slovenské konštanty, prekladá sa len zobrazenie; `format_func` má
+  brať hotové texty (slovník), nie volať `t()`. Stav záložiek je názov v jazyku rozhrania, `otvorena_zalozka()`
+  ho po prepnutí preloží — testy môžu nastavovať slovenský názov.
 
 ### Opačný prevod (JSON → YAML)
 
@@ -402,7 +426,7 @@ text alebo kód. Keď pri kontrole textu nájdeš ďalšiu takú nezhodu, dopí�
   poslal a prehliadač vykreslil za každý zoznam v bloku (zamrznutie na ~2 s).
 - `_slovniky()` (XML predmetov) je `st.cache_resource` — všetci volajúci dostanú **ten istý** objekt,
   nič doň nesmie zapisovať. (`cache_data` by pri každom volaní, teda za každý otvorený blok, kopírovala ~2,6 MB.)
-- Hľadanie predmetu (`find_subject` / `_najdi_v_subore` v `main.py`) chytá výnimku pri každom súbore zvlášť —
+- Hľadanie predmetu (`hladaj` v `zalozka_hladanie.py`) chytá výnimku pri každom súbore zvlášť —
   rozpracovaný YAML zo šablóny (prázdne `base:`) predtým zhodil hľadanie vo všetkých programoch.
 - V scenároch `test_editor_gui.py` neimportuj `functions` priamo: AppTest nechá v `sys.modules` moduly z kópie
   projektu, ktorú predošlý scenár zmazal (`FileNotFoundError` na `subjects/prezentator.xml` len v celom behu).

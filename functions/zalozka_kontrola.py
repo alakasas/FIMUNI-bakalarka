@@ -8,6 +8,7 @@ import yaml
 import streamlit as st
 
 from .editor_yaml import _slovniky
+from .jazyk import preloz, preloz_vsetky, t
 from .kontroly import (yaml_subory, kontrola_nazvov, kontrola_struktury, kontrola_obsahu, kontrola_upozorneni,
                        only_warning_struktury, only_warning_obsahu, DRUHY_STRUKTURY, DRUHY_OBSAHU, DRUHY_UPOZORNENI)
 from .oznacenie import oznac_chyby, odznac_vsetko, novy_text
@@ -17,6 +18,7 @@ from .ulozenie import rozdiel, zapis, NepodporovanaZmena
 KLUC_DRUHU = "kontrola_druh::"
 # checkbox pre zistenia poloziek s `only_warning` (na rozdiel od ostatnych upozorneni predvolene zapnuty)
 ONLY_WARNING = "only_warning"
+POPIS_ONLY_WARNING = "položky s only warning"
 
 
 def skontroluj_subor(subor: Path, slovniky, ine_chyby=()) -> dict:
@@ -53,15 +55,15 @@ def _skontroluj(yaml_dir: Path, vybrane: list[Path]):
 
 def _vyber_druhov() -> set[str]:
     """Checkboxy pre kazdy druh zistenia; chyby a only warning su predvolene zapnute, ostatne upozornenia vypnute."""
-    skupiny = [("Štruktúra", DRUHY_STRUKTURY, True), ("Obsah", DRUHY_OBSAHU, True),
-               ("Upozornenia", {ONLY_WARNING: "položky s only warning", **DRUHY_UPOZORNENI}, False)]
-    with st.expander("Čo kontrolovať"):
+    skupiny = [(t("Štruktúra"), DRUHY_STRUKTURY, True), (t("Obsah"), DRUHY_OBSAHU, True),
+               (t("Upozornenia"), {ONLY_WARNING: POPIS_ONLY_WARNING, **DRUHY_UPOZORNENI}, False)]
+    with st.expander(t("Čo kontrolovať")):
         for (nazov, druhy, predvolene), stlpec in zip(skupiny, st.columns(len(skupiny))):
             stlpec.markdown(f"**{nazov}**")
             for druh, popis in druhy.items():
                 # predvolena hodnota cez session, nie `value=` - kluc sa do session zapisuje aj v main.py
                 st.session_state.setdefault(KLUC_DRUHU + druh, predvolene or druh == ONLY_WARNING)
-                stlpec.checkbox(popis, key=KLUC_DRUHU + druh)
+                stlpec.checkbox(t(popis), key=KLUC_DRUHU + druh)
     return {druh for _, druhy, _ in skupiny for druh in druhy if st.session_state[KLUC_DRUHU + druh]}
 
 
@@ -72,7 +74,7 @@ def _zobraz(vysledky: dict, zapnute: set[str]):
     def upozornenia_suboru(v):
         """Ostatne upozornenia a zistenia poloziek s `only_warning` (tie maju vlastny checkbox, nie podla druhu)."""
         only_warning = v.get("only_warning", []) if ONLY_WARNING in zapnute else []
-        return viditelne(v["upozornenia"]) + [f"{z} (only warning)" for z in only_warning]
+        return viditelne(v["upozornenia"]) + [f"{preloz(z)} (only warning)" for z in only_warning]
 
     kluce = ("struktura", "obsah", "upozornenia", "only_warning")
     vsetky = sum(len(v.get(k, [])) for v in vysledky.values() for k in kluce)
@@ -83,10 +85,12 @@ def _zobraz(vysledky: dict, zapnute: set[str]):
     problemove = sum(1 for c, _ in pocty.values() if c)
     skryte = vsetky - chyby - upozornenia
     (st.error if problemove else st.success)(
-        f"Skontrolované: {len(vysledky)} · s chybami: {problemove} · chýb spolu: {chyby}"
-        + (f" · upozornení: {upozornenia}" if upozornenia else "") + (f" · skrytých: {skryte}" if skryte else ""))
+        t("Skontrolované: {pocet} · s chybami: {problemove} · chýb spolu: {chyby}", pocet=len(vysledky),
+          problemove=problemove, chyby=chyby)
+        + (t(" · upozornení: {pocet}", pocet=upozornenia) if upozornenia else "")
+        + (t(" · skrytých: {pocet}", pocet=skryte) if skryte else ""))
     if vysledky and not all(v["xml"] for v in vysledky.values()):
-        st.warning("XML so zoznamom predmetov sa nepodarilo načítať — obsah sa nekontroloval.")
+        st.warning(t("XML so zoznamom predmetov sa nepodarilo načítať — obsah sa nekontroloval."))
     for nazov, v in vysledky.items():
         pocet_chyb, pocet_upozorneni = pocty[nazov]
         ikona = "❌" if pocet_chyb else "⚠️" if pocet_upozorneni else "✅"
@@ -95,18 +99,18 @@ def _zobraz(vysledky: dict, zapnute: set[str]):
             struktura, obsah = viditelne(v["struktura"]), viditelne(v["obsah"])
             upozornenia = upozornenia_suboru(v)
             if struktura:
-                st.error("**Štruktúra:** YAML nie je v poriadku (obsah sa preto nekontroloval)")
-                st.code("\n".join(struktura), language=None)
+                st.error(t("**Štruktúra:** YAML nie je v poriadku (obsah sa preto nekontroloval)"))
+                st.code("\n".join(preloz_vsetky(struktura)), language=None)
             elif v["struktura"]:
-                st.caption("Štruktúra má skryté chyby, obsah sa preto nekontroloval.")
+                st.caption(t("Štruktúra má skryté chyby, obsah sa preto nekontroloval."))
             if obsah:
-                st.warning(f"**Obsah** ({len(obsah)})")
-                st.code("\n".join(obsah), language=None)
+                st.warning(t("**Obsah** ({pocet})", pocet=len(obsah)))
+                st.code("\n".join(preloz_vsetky(obsah)), language=None)
             if upozornenia:
-                st.info(f"**Upozornenia** ({len(upozornenia)})")
-                st.code("\n".join(upozornenia), language=None)
+                st.info(t("**Upozornenia** ({pocet})", pocet=len(upozornenia)))
+                st.code("\n".join(preloz_vsetky(upozornenia)), language=None)
             if not spolu and not v["struktura"]:
-                st.caption("Bez zistení.")
+                st.caption(t("Bez zistení."))
 
 
 KLUC_HROMADNE = "kontrola_hromadne"
@@ -162,60 +166,63 @@ def _zapis_hromadne(yaml_dir: Path):
 def _zobraz_hromadne(yaml_dir: Path):
     hromadne = st.session_state[KLUC_HROMADNE]
     navrh = hromadne["navrh"]
-    akcia = "označiť ako only warning" if hromadne["oznacit"] else "zrušiť only warning"
+    oznacit = hromadne["oznacit"]
     pocet = sum(z["pocet"] for z in navrh.values())
     with st.container(border=True):
         if navrh:
-            st.warning(f"**Návrh: {akcia}** — {pocet} položiek v {len(navrh)} súboroch. Zatiaľ sa nič nezapísalo.")
+            nadpis = t("Návrh: označiť ako only warning") if oznacit else t("Návrh: zrušiť only warning")
+            st.warning(f"**{nadpis}** — " + t("položiek: {pocet}, súborov: {subory}. Zatiaľ sa nič nezapísalo.",
+                                              pocet=pocet, subory=len(navrh)))
             for nazov, zmena in navrh.items():
                 with st.expander(f"{nazov} ({zmena['pocet']})"):
                     st.code(rozdiel(zmena["text"], zmena["novy"]), language="diff")
         else:
-            st.info(f"Nie je čo {akcia}.")
+            st.info(t("Nie je čo označiť ako only warning.") if oznacit else t("Nie je čo zrušiť."))
         if hromadne["zostali"]:
             spolu = sum(len(z) for z in hromadne["zostali"].values())
-            st.error(f"**Neoznačiteľné chyby** ({spolu}) — chyby celého programu, odkaz alebo text priamo v bloku, "
-                     "chyba, na ktorej padá generátor; ostanú chybami")
-            st.code("\n".join(f"{n}: {z}" for n, zoznam in hromadne["zostali"].items() for z in zoznam),
+            st.error(t("**Neoznačiteľné chyby** ({pocet}) — chyby celého programu, odkaz alebo text priamo v bloku, "
+                       "chyba, na ktorej padá generátor; ostanú chybami", pocet=spolu))
+            st.code("\n".join(f"{n}: {preloz(z)}" for n, zoznam in hromadne["zostali"].items() for z in zoznam),
                     language=None)
         if hromadne["chyby"]:
-            st.error("Tieto súbory sa nedajú upraviť:")
+            st.error(t("Tieto súbory sa nedajú upraviť:"))
             st.code("\n".join(hromadne["chyby"]), language=None)
         potvrdit, zrusit = st.columns(2)
-        if navrh and potvrdit.button(f"Zapísať ({len(navrh)} súborov)", key="kontrola_hromadne_zapis", type="primary",
+        if navrh and potvrdit.button(t("Zapísať (súborov: {pocet})", pocet=len(navrh)), key="kontrola_hromadne_zapis", type="primary",
                                      width="stretch"):
             _zapis_hromadne(yaml_dir)
             st.rerun()
-        if zrusit.button("Zrušiť" if navrh else "Zavrieť", key="kontrola_hromadne_zrus", width="stretch"):
+        if zrusit.button(t("Zrušiť") if navrh else t("Zavrieť"), key="kontrola_hromadne_zrus", width="stretch"):
             del st.session_state[KLUC_HROMADNE]
             st.rerun()
 
 
 def zalozka_kontrola(yaml_dir: Path):
     subory = yaml_subory(yaml_dir)
-    vybrane = st.multiselect("YAML na kontrolu (nič nevybrané = všetky)", subory, key="kontrola_subory",
+    vybrane = st.multiselect(t("YAML na kontrolu (nič nevybrané = všetky)"), subory, key="kontrola_subory",
+                             placeholder=t("Vyber možnosti"),
                              format_func=lambda s: str(s.relative_to(yaml_dir)))
     zapnute = _vyber_druhov()
-    popis = f"Skontrolovať vybrané ({len(vybrane)})" if vybrane else "Skontrolovať všetky"
+    popis = t("Skontrolovať vybrané ({pocet})", pocet=len(vybrane)) if vybrane else t("Skontrolovať všetky")
     spusti, oznac, odznac = st.columns([2, 2, 2])
     if spusti.button(popis, key="kontrola_spusti", type="primary", width="stretch"):
         _skontroluj(yaml_dir, vybrane)
     ciel = vybrane or subory
-    if oznac.button("Označiť chyby ako only warning", key="kontrola_oznac", width="stretch",
-                    help="Každej položke s chybou zapnutého druhu (checkboxy v „Čo kontrolovať“) vo vybraných "
-                         "súboroch pridá `only_warning: true`. Najprv ukáže návrh zmien."):
+    if oznac.button(t("Označiť chyby ako only warning"), key="kontrola_oznac", width="stretch",
+                    help=t("Každej položke s chybou zapnutého druhu (checkboxy v „Čo kontrolovať“) vo vybraných "
+                           "súboroch pridá `only_warning: true`. Najprv ukáže návrh zmien.")):
         _priprav_hromadne(yaml_dir, ciel, zapnute, True)
-    if odznac.button("Zrušiť všetky only warning", key="kontrola_odznac", width="stretch",
-                     help="Vo vybraných súboroch odstráni `only_warning` zo všetkých predmetov a volieb. "
-                          "Najprv ukáže návrh zmien."):
+    if odznac.button(t("Zrušiť všetky only warning"), key="kontrola_odznac", width="stretch",
+                     help=t("Vo vybraných súboroch odstráni `only_warning` zo všetkých predmetov a volieb. "
+                            "Najprv ukáže návrh zmien.")):
         _priprav_hromadne(yaml_dir, ciel, zapnute, False)
     vysledok = st.session_state.pop("kontrola_hromadne_vysledok", None)
     if vysledok:
         zapisane, zmenene = vysledok
         if zapisane:
-            st.success(f"Zapísané: {', '.join(zapisane)}")
+            st.success(t("Zapísané: {subory}", subory=", ".join(zapisane)))
         if zmenene:
-            st.error(f"Nezapísané — súbor sa medzitým zmenil na disku: {', '.join(zmenene)}")
+            st.error(t("Nezapísané — súbor sa medzitým zmenil na disku: {subory}", subory=", ".join(zmenene)))
     if KLUC_HROMADNE in st.session_state:
         _zobraz_hromadne(yaml_dir)
     if "kontrola_vysledky" in st.session_state:

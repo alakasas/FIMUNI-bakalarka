@@ -11,6 +11,8 @@ import re
 
 import yaml
 
+from .jazyk import t
+
 
 class NepodporovanaZmena(Exception):
     """Zmena, ktoru uprav_text zatial nevie zapisat."""
@@ -98,7 +100,7 @@ def _uprav_blok(riadky, kluc, povodny, novy):
     zaciatok, koniec = _najdi_kluc(riadky, kluc)
     if zaciatok is None:
         if povodny is not None or not novy:
-            raise NepodporovanaZmena(f"kluc {kluc} v subore nenajdeny")
+            raise NepodporovanaZmena(t("kluc {kluc} v subore nenajdeny", kluc=kluc))
         # blok, ktory v subore nebol (napr. `single`), sa prida na koniec
         koniec_obsahu = len(riadky)
         while koniec_obsahu and not riadky[koniec_obsahu - 1].strip():
@@ -110,11 +112,11 @@ def _uprav_blok(riadky, kluc, povodny, novy):
     vnutro = riadky[zaciatok + 1:koniec]
     prazdny_zoznam = re.match(rf"""^["']?{re.escape(kluc)}["']?\s*:\s*\[\s*\]\s*(#.*)?$""", hlavicka)
     if not prazdny_zoznam and not re.match(rf"""^["']?{re.escape(kluc)}["']?\s*:\s*(#.*)?$""", hlavicka):
-        raise NepodporovanaZmena(f"{kluc}: zoznam nie je zapisany ako `{kluc}:` s polozkami `- `")
+        raise NepodporovanaZmena(t("{kluc}: zoznam nie je zapisany ako `{kluc}:` s polozkami `- `", kluc=kluc))
 
     polozky, zvysok = ([], vnutro) if prazdny_zoznam else _polozky_textu(vnutro)
     if len(polozky) != len(povodny or []):
-        raise NepodporovanaZmena(f"{kluc}: nepodarilo sa priradit riadky k polozkam")
+        raise NepodporovanaZmena(t("{kluc}: nepodarilo sa priradit riadky k polozkam", kluc=kluc))
     if prazdny_zoznam and novy:
         hlavicka = re.sub(r"\s*\[\s*\]", "", hlavicka)
     elif not prazdny_zoznam and not novy:
@@ -175,7 +177,7 @@ def _zmaz_kluc(riadky, kluc):
     """Riadky bez kluca najvyssej urovne aj s jeho hodnotou (blok zmazanej specializacie)."""
     zaciatok, koniec = _najdi_kluc(riadky, kluc)
     if zaciatok is None:
-        raise NepodporovanaZmena(f"kluc {kluc} v subore nenajdeny")
+        raise NepodporovanaZmena(t("kluc {kluc} v subore nenajdeny", kluc=kluc))
     koniec = _bez_chvosta(riadky, zaciatok, koniec)
     # prazdny riadok za zmazanym blokom by po nom zostal navyse
     if koniec < len(riadky) and not riadky[koniec].strip() and (zaciatok == 0 or not riadky[zaciatok - 1].strip()):
@@ -231,7 +233,7 @@ def _uprav_spec(riadky, povodny, novy):
     """Riadky `spec:` so zmenenymi, pridanymi a zmazanymi specializaciami v poradi `novy`."""
     zaciatok, koniec = _najdi_kluc(riadky, "spec")
     if zaciatok is None:
-        raise NepodporovanaZmena("kluc spec v subore nenajdeny")
+        raise NepodporovanaZmena(t("kluc {kluc} v subore nenajdeny", kluc="spec"))
     if re.match(r"^spec\s*:\s*\{\s*\}\s*(#.*)?$", riadky[zaciatok]) and not povodny:
         # `spec: {}` (program bez specializacii) -> blok s polozkami
         riadky = riadky[:zaciatok] + ["spec:"] + riadky[zaciatok + 1:]
@@ -239,9 +241,9 @@ def _uprav_spec(riadky, povodny, novy):
     elif re.match(r"^spec\s*:\s*(#.*)?$", riadky[zaciatok]):
         odsadenie, predpona, polozky = _polozky_spec(riadky[zaciatok + 1:koniec])
     else:
-        raise NepodporovanaZmena("`spec:` nie je zapisany ako blok s polozkami")
+        raise NepodporovanaZmena(t("`spec:` nie je zapisany ako blok s polozkami"))
     if set(polozky) != set(povodny or {}):
-        raise NepodporovanaZmena("spec: nepodarilo sa priradit riadky k specializaciam")
+        raise NepodporovanaZmena(t("spec: nepodarilo sa priradit riadky k specializaciam"))
     if not novy:  # prazdny blok by YAML nacital ako None
         return riadky[:zaciatok] + ["spec: {}"] + predpona + riadky[koniec:]
     # nova polozka dostane rovnaky chvost ako ostatne (zvycajne prazdny riadok medzi nimi)
@@ -282,7 +284,7 @@ def _premenuj_kluce(riadky, povodny, premenovania):
                     break
             povodny = {(nove if k == stare else k): v for k, v in povodny.items()}
             povodny["spec"] = {(nove if k == stare else k): v for k, v in povodny["spec"].items()}
-    assert yaml.safe_load("\n".join(riadky)) == povodny, "premenovanie klucov zmenilo obsah"
+    assert yaml.safe_load("\n".join(riadky)) == povodny, t("premenovanie klucov zmenilo obsah")
     return riadky, povodny
 
 
@@ -307,16 +309,16 @@ def uprav_text(text: str, povodny: dict, novy: dict, premenovania: dict | None =
         elif isinstance(povodny.get(kluc), (list, type(None))) and isinstance(novy.get(kluc), list):
             riadky = _uprav_blok(riadky, kluc, povodny.get(kluc), novy[kluc])
         else:
-            raise NepodporovanaZmena(f"zmena kluca `{kluc}` sa zatial neda zapisat")
+            raise NepodporovanaZmena(t("zmena kluca `{kluc}` sa zatial neda zapisat", kluc=kluc))
 
     vysledok = "\n".join(riadky)
-    assert yaml.safe_load(vysledok) == novy, "upraveny text sa nerovna upravenemu programu"
+    assert yaml.safe_load(vysledok) == novy, t("upraveny text sa nerovna upravenemu programu")
     return vysledok
 
 
 def rozdiel(povodny: str, novy: str) -> str:
     return "\n".join(difflib.unified_diff(povodny.splitlines(), novy.splitlines(),
-                                          "povodny", "novy", lineterm="", n=1))
+                                          t("povodny"), t("novy"), lineterm="", n=1))
 
 
 def zapis(subor: Path, text: str) -> None:

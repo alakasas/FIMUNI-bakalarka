@@ -7,6 +7,8 @@ musia zmenit vsetky tieto miesta naraz.
 """
 import re
 
+from .jazyk import sprava
+
 # kluce so zoznamom specializacii - tri nazvy pre to iste (poradie ako v generatore)
 KLUCE_SPECIALIZACII = ["focs", "variants", "specializations"]
 # popis specializacie v `spec:` (poradie ako v existujucich YAMLoch)
@@ -23,11 +25,11 @@ def kluc_specializacii(yaml_dict) -> str | None:
 def chyba_nazvu(nazov: str, yaml_dict: dict) -> str | None:
     """Text chyby, ked `nazov` nemoze byt novym nazvom specializacie, inak None."""
     if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]*", nazov):
-        return "názov môže mať len písmená bez diakritiky, číslice, `_` a `-` a začínať písmenom"
+        return sprava("názov môže mať len písmená bez diakritiky, číslice, `_` a `-` a začínať písmenom")
     if nazov in REZERVOVANE:
-        return f"`{nazov}` je vyhradený kľúč programu"
+        return sprava("`{nazov}` je vyhradený kľúč programu", nazov=nazov)
     if nazov in yaml_dict or nazov in (yaml_dict.get("spec") or {}):
-        return f"`{nazov}` už v programe existuje"
+        return sprava("`{nazov}` už v programe existuje", nazov=nazov)
     return None
 
 

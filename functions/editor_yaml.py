@@ -7,6 +7,7 @@ import streamlit as st
 from .editor_predmety import (nepredmety, nazvy_volieb, nova_polozka, moznosti_predmetov, z_xml, presun,
                               bloky_s_volbou, obsahy_volieb, zjednot_volby)
 from .editor_prvky import edituj_zoznam, edituj_polozku
+from .jazyk import preloz, preloz_vsetky, t
 from .kontroly import (yaml_subory, nacitaj_xml, kontrola_struktury, kontrola_obsahu, semester_nesedi, ukoncenie_nesedi, chyba_kodu,
                        nevypisuje_sa, zoznam_obdobi, only_warning_struktury, only_warning_obsahu)
 from .ulozenie import HLAVICKA, uprav_text, rozdiel, zapis, NepodporovanaZmena
@@ -92,7 +93,7 @@ def _uprav_hlavicku(subor, stav, hlavicka):
         if kluc in DLHE_TEXTY:
             text = st.text_area(kluc, _text(povodna), key=kl, height=150)
         else:
-            text = st.text_input(kluc + (" (zoznam oddeleny ciarkami)" if kluc == "reqs" else ""),
+            text = st.text_input(kluc + (t(" (zoznam oddeleny ciarkami)") if kluc == "reqs" else ""),
                                  _text(povodna), key=kl)
         stav["dict"][kluc] = _hodnota_hlavicky(kluc, text, stav["povodny"][kluc])
 
@@ -115,9 +116,13 @@ def _slovniky():
 PONUKANE_SLOVNIKY = ["fi", "přf", "prf", "fsps", "fss", "ff", "esf"]
 
 
-@st.cache_data
 def moznosti_vyberu():
     """{kod: popis} pre vyber predmetu; len vypisane predmety, prazdne, ked sa xml neda nacitat."""
+    return _moznosti_vyberu(t("kr."))
+
+
+@st.cache_data
+def _moznosti_vyberu(kreditov):  # skratka kreditov je v argumente, nech sa vysledok pamata pre kazdy jazyk zvlast
     slovniky = _slovniky()
     if not slovniky:
         return {}
@@ -125,14 +130,14 @@ def moznosti_vyberu():
     return moznosti_predmetov({
         # predmety, ktore sa nevypisuju podla svojej pravidelnosti, sa neponukaju (rovnako ako v kontrole)
         nazov: {kod: u for kod, u in slovniky[nazov].items() if not nevypisuje_sa(u, obdobia)}
-        for nazov in PONUKANE_SLOVNIKY if nazov in slovniky})
+        for nazov in PONUKANE_SLOVNIKY if nazov in slovniky}, kreditov)
 
 
 def _problemy_riadku(kod, riadok, slovniky) -> list[str]:
     """Co v riadku tabulky predmetov nesedi s xml (to iste hlasi `kontrola_obsahu` pri ulozeni)."""
     kod = str(kod).strip()
     chyba = chyba_kodu(kod, slovniky)  # text zacina kodom, ten zoznam pod tabulkou uz ukazuje
-    problemy = [chyba.removeprefix(f"{kod}: ") if chyba else None,
+    problemy = [preloz(chyba).removeprefix(f"{kod}: ") if chyba else None,
                 semester_nesedi(kod, riadok["sem"], slovniky) if riadok["sem"] else None,
                 ukoncenie_nesedi(kod, riadok["completion"], slovniky)]
     return [p for p in problemy if p]
@@ -195,18 +200,18 @@ def _uprav_blok(subor, stav, blok):
                                                   # pozicia v kluci: po presune predmetu sa polozka posunie
                                                   # a stara hodnota pola by sa brala ako dalsi presun
                                                   key=f"poradie::{kl}::{poradie}::{pozicia}",
-                                                  help="Pozícia v zozname bloku (rovnaké číslovanie ako stĺpec # "
-                                                       "v tabuľke predmetov); prepíš ju a položka sa presunie")
+                                                  help=t("Pozícia v zozname bloku (rovnaké číslovanie ako stĺpec # "
+                                                         "v tabuľke predmetov); prepíš ju a položka sa presunie"))
             if nova_pozicia != pozicia + 1:
                 ciele[pozicia] = nova_pozicia - 1
-            ovladanie.button("🗑", key=f"zmaz::{kl}::{poradie}", help="Zmazať položku",
+            ovladanie.button("🗑", key=f"zmaz::{kl}::{poradie}", help=t("Zmazať položku"),
                              on_click=_zmaz_polozku, args=(stav, blok, poradie))
             with obsah:
                 if polozka != SKIPBASE and rozober(polozka)[0] == "volba":
                     ine = [b for b in bloky_s_volbou(stav["dict"], rozober(polozka)[1]) if b != blok]
                     if ine:
-                        st.caption(f"Voľba je aj v {', '.join(f'`{b}`' for b in ine)} — zmena obsahu "
-                                   "(okrem rozvrhu `sem`, „len do rozvrhu“ a „only warning“) sa prenesie aj tam.")
+                        st.caption(t("Voľba je aj v {bloky} — zmena obsahu (okrem rozvrhu `sem`, „len do rozvrhu“ "
+                                     "a „only warning“) sa prenesie aj tam.", bloky=", ".join(f"`{b}`" for b in ine)))
                 novy[pozicia] = edituj_polozku(f"{kl}::{poradie}", polozka, moznosti, z_xml_kod, kontrola_riadku,
                                                f"{kl_vyberu}::{poradie}")
     if ciele:
@@ -216,8 +221,8 @@ def _uprav_blok(subor, stav, blok):
         st.rerun()
 
     pridaj = st.columns(4)
-    for stlpec, (druh, popis) in zip(pridaj, [("volba", "＋ Voľba"), ("text", "＋ Text"),
-                                              ("odkaz", "＋ Odkaz na voľbu"), (SKIPBASE, "＋ SKIPBASE")]):
+    for stlpec, (druh, popis) in zip(pridaj, [("volba", t("＋ Voľba")), ("text", t("＋ Text")),
+                                              ("odkaz", t("＋ Odkaz na voľbu")), (SKIPBASE, "＋ SKIPBASE")]):
         stlpec.button(popis, key=f"nova::{druh}::{kl}", width="stretch",
                       disabled=druh == SKIPBASE and SKIPBASE in novy,
                       on_click=_pridaj_polozku, args=(stav, blok, druh))
@@ -230,8 +235,8 @@ def _uprav_blok(subor, stav, blok):
         stav["dict"].pop(blok, None)
 
 
-def _nova_generacia(stav):
-    """Strukturalna zmena specializacii: vsetky widgety a tabulky sa nacitaju z `stav["dict"]` znova."""
+def nova_generacia(stav):
+    """Strukturalna zmena specializacii alebo iny jazyk rozhrania: vsetky widgety a tabulky sa nacitaju z `stav["dict"]` znova."""
     stav["gen"] += 1
     stav["zaklad"], stav["ver"] = {}, {}
 
@@ -239,21 +244,21 @@ def _nova_generacia(stav):
 def _premenuj_spec(stav, stare, nove):
     yaml_dict = stav["dict"]
     if stare == "single" and not kluc_specializacii(yaml_dict):
-        return "`single` bez zoznamu špecializácií sa premenovať nedá — najprv pridaj ďalšiu špecializáciu"
+        return t("`single` bez zoznamu špecializácií sa premenovať nedá — najprv pridaj ďalšiu špecializáciu")
     chyba = editor_spec.chyba_nazvu(nove, yaml_dict)
     if chyba:
         return chyba
     stav["dict"] = editor_spec.premenuj(yaml_dict, stare, nove)
     editor_spec.zloz_premenovania(stav.setdefault("premenovania", {}), stare, nove, stav["povodny"].get("spec") or {})
     stav["otvorene"] = nove
-    _nova_generacia(stav)
+    nova_generacia(stav)
     return None
 
 
 def _zmaz_spec(stav, nazov):
     editor_spec.zmaz(stav["dict"], nazov)
     editor_spec.zabudni_premenovanie(stav.setdefault("premenovania", {}), nazov)
-    _nova_generacia(stav)
+    nova_generacia(stav)
 
 
 def _uprav_popis_spec(subor, stav, blok, kluc_zoznamu):
@@ -264,16 +269,16 @@ def _uprav_popis_spec(subor, stav, blok, kluc_zoznamu):
     kl = f"spec::{subor}::{stav['gen']}::{blok}"
 
     nazov, premenuj, zmaz = st.columns([4, 1, 1], vertical_alignment="bottom")
-    novy_nazov = nazov.text_input("Kľúč špecializácie (názov v YAMLe)", value=blok, key=f"{kl}::kluc").strip()
-    if premenuj.button("Premenovať", key=f"{kl}::premenuj", width="stretch", disabled=novy_nazov == blok):
+    novy_nazov = nazov.text_input(t("Kľúč špecializácie (názov v YAMLe)"), value=blok, key=f"{kl}::kluc").strip()
+    if premenuj.button(t("Premenovať"), key=f"{kl}::premenuj", width="stretch", disabled=novy_nazov == blok):
         chyba = _premenuj_spec(stav, blok, novy_nazov)
         if chyba:
             st.error(chyba)
         else:
             st.rerun()
-    with zmaz.popover("🗑 Zmazať", width="stretch", disabled=len(vsetky) < 2):
-        st.markdown(f"Zmazať špecializáciu `{blok}` aj s jej predmetmi?")
-        if st.button("Áno, zmazať", key=f"{kl}::zmaz", type="primary"):
+    with zmaz.popover(t("🗑 Zmazať"), width="stretch", disabled=len(vsetky) < 2):
+        st.markdown(t("Zmazať špecializáciu `{blok}` aj s jej predmetmi?", blok=blok))
+        if st.button(t("Áno, zmazať"), key=f"{kl}::zmaz", type="primary"):
             _zmaz_spec(stav, blok)
             st.rerun()
 
@@ -287,11 +292,11 @@ def _uprav_popis_spec(subor, stav, blok, kluc_zoznamu):
                                                                   key=f"{kl}::{kluc}", height=100))
 
     ostatne = [n for n in vsetky if n != blok]
-    focs = st.multiselect("focs — podriadené špecializácie", ostatne,
+    focs = st.multiselect(t("focs — podriadené špecializácie"), ostatne, placeholder=t("Vyber možnosti"),
                           default=[n for n in popis.get("focs") or [] if n in ostatne], key=f"{kl}::focs")
     editor_spec.nastav_focs(popis, focs)
     if kluc_zoznamu:
-        v_zozname = st.checkbox(f"V zozname `{kluc_zoznamu}` (dostane vlastný plán)",
+        v_zozname = st.checkbox(t("V zozname `{zoznam}` (dostane vlastný plán)", zoznam=kluc_zoznamu),
                                 value=blok in (yaml_dict.get(kluc_zoznamu) or []), key=f"{kl}::v_zozname")
         editor_spec.nastav_v_zozname(yaml_dict, blok, v_zozname)
     if popis or vsetky[blok] is not None:
@@ -305,13 +310,14 @@ def _pridaj_spec(subor, stav):
     kluc_zoznamu = kluc_specializacii(yaml_dict)
     moznosti = ([("zoznam", kluc_zoznamu)] if kluc_zoznamu else [("zoznam", k) for k in reversed(KLUCE_SPECIALIZACII)])
     moznosti += [("focs", n) for n in (yaml_dict.get("spec") or {})]
-    popisy = {("zoznam", k): (f"do zoznamu `{k}`" if kluc_zoznamu else f"do nového zoznamu `{k}`")
+    popisy = {("zoznam", k): (t("do zoznamu `{zoznam}`", zoznam=k) if kluc_zoznamu
+                                 else t("do nového zoznamu `{zoznam}`", zoznam=k))
               for _, k in moznosti if _ == "zoznam"}
+    popisy.update({m: t("focs pod `{rodic}`", rodic=m[1]) for m in moznosti if m[0] == "focs"})
     nazov, kam, tlacidlo = st.columns([2, 2, 1], vertical_alignment="bottom")
-    novy = nazov.text_input("Kľúč novej špecializácie", key=f"{kl}::nazov", placeholder="napr. sec").strip()
-    miesto = kam.selectbox("Umiestnenie", moznosti, key=f"{kl}::kam",
-                           format_func=lambda m: popisy.get(m) or f"focs pod `{m[1]}`")
-    if tlacidlo.button("＋ Pridať", key=f"{kl}::pridaj", width="stretch", disabled=not novy):
+    novy = nazov.text_input(t("Kľúč novej špecializácie"), key=f"{kl}::nazov", placeholder=t("napr. sec")).strip()
+    miesto = kam.selectbox(t("Umiestnenie"), moznosti, key=f"{kl}::kam", format_func=popisy.get)
+    if tlacidlo.button(t("＋ Pridať"), key=f"{kl}::pridaj", width="stretch", disabled=not novy):
         chyba = editor_spec.chyba_nazvu(novy, yaml_dict)
         if chyba:
             st.error(chyba)
@@ -320,10 +326,10 @@ def _pridaj_spec(subor, stav):
         stav["dict"] = editor_spec.pridaj(yaml_dict, novy, rodic=ciel if druh == "focs" else None,
                                           novy_kluc=ciel if druh == "zoznam" else "specializations")
         stav["otvorene"] = novy
-        _nova_generacia(stav)
+        nova_generacia(stav)
         st.rerun()
     if not kluc_zoznamu:
-        st.caption("Program zatiaľ nemá zoznam špecializácií; vznikne s `single` a novou špecializáciou.")
+        st.caption(t("Program zatiaľ nemá zoznam špecializácií; vznikne s `single` a novou špecializáciou."))
 
 
 def _zobraz_blok(subor, stav, blok, kluc_zoznamu):
@@ -333,18 +339,18 @@ def _zobraz_blok(subor, stav, blok, kluc_zoznamu):
         zoznam = yaml_dict.get(kluc_zoznamu) or ["single"]
         rodic = rodicia_focs(yaml_dict).get(blok)
         if blok in zoznam:
-            popis_stavu = [f"zoznam `{kluc_zoznamu}`"]
+            popis_stavu = [t("zoznam `{zoznam}`", zoznam=kluc_zoznamu)]
         elif rodic:
-            popis_stavu = [f"focs pod `{rodic}` — samostatný plán sa nevygeneruje"]
+            popis_stavu = [t("focs pod `{rodic}` — samostatný plán sa nevygeneruje", rodic=rodic)]
         else:
-            popis_stavu = ["mimo zoznamu — plán sa nevygeneruje"]
+            popis_stavu = [t("mimo zoznamu — plán sa nevygeneruje")]
         if preskakuje_base(yaml_dict, blok):
-            popis_stavu.append(f"{SKIPBASE} — nepoužíva `base`")
+            popis_stavu.append(t("{znacka} — nepoužíva `base`", znacka=SKIPBASE))
         st.caption(" · ".join(popis_stavu))
         with st.container(border=True):
-            st.markdown("**Popis špecializácie**")
+            st.markdown(t("**Popis špecializácie**"))
             _uprav_popis_spec(subor, stav, blok, kluc_zoznamu)
-        st.markdown("**Predmety a voľby**")
+        st.markdown(t("**Predmety a voľby**"))
 
     _uprav_blok(subor, stav, blok)
 
@@ -352,11 +358,11 @@ def _zobraz_blok(subor, stav, blok, kluc_zoznamu):
 def _nazov_bloku(yaml_dict, blok, kluc_zoznamu):
     spec = (yaml_dict.get("spec") or {}).get(blok)
     if blok == "base":
-        return "base — spoločné pre celý program"
+        return t("base — spoločné pre celý program")
     popis = (spec or {}).get("nameCZ") or ""
     rodic = rodicia_focs(yaml_dict).get(blok)
     if rodic and blok not in (yaml_dict.get(kluc_zoznamu) or []):
-        return f"focs pod {rodic}: {blok} — {popis}"
+        return t("focs pod {rodic}: {blok} — {popis}", rodic=rodic, blok=blok, popis=popis)
     return f"{kluc_zoznamu or 'spec'}: {blok} — {popis}"
 
 
@@ -408,12 +414,12 @@ def _skontroluj(stav, text):
 
 def _zapis(subor, kluc_stavu, stav, text):
     if subor.read_text(encoding="utf-8") != stav["text"]:
-        st.error("Súbor sa na disku zmenil od načítania. Zahoď zmeny a načítaj ho znova.")
+        st.error(t("Súbor sa na disku zmenil od načítania. Zahoď zmeny a načítaj ho znova."))
         return
     zapis(subor, text)
     st.session_state[f"editor_gen::{subor}"] = stav["gen"] + 1
     del st.session_state[kluc_stavu]
-    st.toast(f"Uložené: {subor.name}")
+    st.toast(t("Uložené: {subor}", subor=subor.name))
     st.rerun()
 
 
@@ -421,7 +427,7 @@ def _uloz(subor, kluc_stavu, stav):
     try:
         text = uprav_text(stav["text"], stav["povodny"], stav["dict"], stav.get("premenovania"))
     except (NepodporovanaZmena, AssertionError) as chyba:
-        st.error(f"Zmenu sa nepodarilo zapísať, súbor zostal nezmenený: {chyba}")
+        st.error(t("Zmenu sa nepodarilo zapísať, súbor zostal nezmenený: {chyba}", chyba=str(chyba)))
         return
     struktura, obsah, stare, xml = _skontroluj(stav, text)
     if not struktura and not obsah and not stare:
@@ -433,14 +439,14 @@ def _uloz(subor, kluc_stavu, stav):
 
 def _zobraz_only_warning(zistenia):
     if zistenia:
-        st.warning(f"**Upozornenia — only warning** ({len(zistenia)}): uloženie ani pipeline nezastavia")
-        st.code("\n".join(zistenia), language=None)
+        st.warning(t("**Upozornenia — only warning** ({pocet}): uloženie ani pipeline nezastavia", pocet=len(zistenia)))
+        st.code("\n".join(preloz_vsetky(zistenia)), language=None)
 
 
 def _zobraz_chyby(chyby):
     if chyby:
-        st.error(f"**Chyby** ({len(chyby)}): zastavia uloženie aj pipeline")
-        st.code("\n".join(chyby), language=None)
+        st.error(t("**Chyby** ({pocet}): zastavia uloženie aj pipeline", pocet=len(chyby)))
+        st.code("\n".join(preloz_vsetky(chyby)), language=None)
 
 
 def _zobraz_cakajuce(subor, kluc_stavu, stav):
@@ -451,33 +457,34 @@ def _zobraz_cakajuce(subor, kluc_stavu, stav):
     if not cakajuce:
         return
     if cakajuce["struktura"]:
-        st.error("**Štruktúra:** YAML po úprave nie je v poriadku")
-        st.code("\n".join(cakajuce["struktura"]), language=None)
+        st.error(t("**Štruktúra:** YAML po úprave nie je v poriadku"))
+        st.code("\n".join(preloz_vsetky(cakajuce["struktura"])), language=None)
     if cakajuce["obsah"]:
-        st.warning(f"**Obsah — nové problémy** ({len(cakajuce['obsah'])}): vznikli touto úpravou")
-        st.code("\n".join(cakajuce["obsah"]), language=None)
+        st.warning(t("**Obsah — nové problémy** ({pocet}): vznikli touto úpravou", pocet=len(cakajuce["obsah"])))
+        st.code("\n".join(preloz_vsetky(cakajuce["obsah"])), language=None)
     if cakajuce["stare"]:
-        st.warning(f"**Obsah — už existujúce problémy** ({len(cakajuce['stare'])}): boli v súbore pred úpravou")
-        st.code("\n".join(cakajuce["stare"]), language=None)
+        st.warning(t("**Obsah — už existujúce problémy** ({pocet}): boli v súbore pred úpravou",
+                     pocet=len(cakajuce["stare"])))
+        st.code("\n".join(preloz_vsetky(cakajuce["stare"])), language=None)
     _zobraz_only_warning(cakajuce.get("only_warning"))
-    with st.expander("Zmeny v súbore"):
+    with st.expander(t("Zmeny v súbore")):
         st.code(rozdiel(stav["text"], cakajuce["text"]), language="diff")
     ulozit, zrusit = st.columns(2)
     if cakajuce["struktura"]:
         # z takeho YAMLu sa neda vygenerovat katalog (alebo by v nom cast ticho chybala) - neulozi sa
-        st.info("Štruktúru treba opraviť, inak sa súbor neuloží.")
+        st.info(t("Štruktúru treba opraviť, inak sa súbor neuloží."))
     else:
-        st.info("Uložiť zmeny napriek týmto problémom?")
-        if ulozit.button("Uložiť aj tak", key=f"uloz_aj_tak::{subor}", width="stretch"):
+        st.info(t("Uložiť zmeny napriek týmto problémom?"))
+        if ulozit.button(t("Uložiť aj tak"), key=f"uloz_aj_tak::{subor}", width="stretch"):
             _zapis(subor, kluc_stavu, stav, cakajuce["text"])
-    if zrusit.button("Späť k úpravám", key=f"zrusit::{subor}", width="stretch"):
+    if zrusit.button(t("Späť k úpravám"), key=f"zrusit::{subor}", width="stretch"):
         stav["cakajuce"] = None
         st.rerun()
 
 
 def zalozka_editor(yaml_dir: Path):
     subory = yaml_subory(yaml_dir)
-    subor = st.selectbox("YAML", subory, index=None, key="editor_subor",
+    subor = st.selectbox("YAML", subory, index=None, key="editor_subor", placeholder=t("Vyber možnosť"),
                          format_func=lambda s: str(s.relative_to(yaml_dir)))
     if subor is None:
         return
@@ -497,17 +504,18 @@ def zalozka_editor(yaml_dir: Path):
 
     # obsah expanderov sa vykresli, len ked su otvorene (on_change="rerun" -> `.open`); kazdy blok ma
     # tabulky a vyber zo vsetkych predmetov, vsetky naraz by sa posielali do prehliadaca pri kazdom behu
-    st.subheader("Hlavička")
-    hlavicka = st.expander("Upraviť hlavičku", key=f"expander::{subor}::hlavicka", on_change="rerun")
+    st.subheader(t("Hlavička"))
+    hlavicka = st.expander(t("Upraviť hlavičku"), key=f"expander::{subor}::hlavicka", on_change="rerun")
     if hlavicka.open:
         with hlavicka:
             _uprav_hlavicku(subor, stav, {k: v for k, v in _hlavicka(yaml_dict, spec_bloky, kluc_zoznamu).items()
                                           if k in HLAVICKA})
 
     if kluc_zoznamu:
-        st.markdown(f"**Zoznam podoborov** (`{kluc_zoznamu}`): {_text(yaml_dict[kluc_zoznamu])}")
+        st.markdown(t("**Zoznam podoborov** (`{zoznam}`): {obsah}", zoznam=kluc_zoznamu,
+                      obsah=_text(yaml_dict[kluc_zoznamu])))
     else:
-        st.markdown("**Zoznam podoborov:** chýba (použije sa `single`)")
+        st.markdown(t("**Zoznam podoborov:** chýba (použije sa `single`)"))
 
     # predmety su v `base:` a v blokoch podla kluca `spec:`
     for blok in ["base"] + spec_bloky:
@@ -519,7 +527,7 @@ def zalozka_editor(yaml_dir: Path):
             with expander:
                 _zobraz_blok(subor, stav, blok, kluc_zoznamu)
 
-    nova_spec = st.expander("＋ Nová špecializácia", key=f"expander::{subor}::nova_spec", on_change="rerun")
+    nova_spec = st.expander(t("＋ Nová špecializácia"), key=f"expander::{subor}::nova_spec", on_change="rerun")
     if nova_spec.open:
         with nova_spec:
             _pridaj_spec(subor, stav)
@@ -536,10 +544,10 @@ def zalozka_editor(yaml_dir: Path):
             stav["cakajuce"] = None  # po dalsej uprave uz kontrola neplati
         zmenene = yaml_dict != stav["povodny"]
         hore, zahod, uloz = st.columns([4, 1, 1], vertical_alignment="center")
-        hore.caption("Neuložené zmeny" if zmenene else "Bez zmien")
-        if zahod.button("Zahodiť zmeny", key=f"zahod::{subor}", disabled=not zmenene, width="stretch"):
+        hore.caption(t("Neuložené zmeny") if zmenene else t("Bez zmien"))
+        if zahod.button(t("Zahodiť zmeny"), key=f"zahod::{subor}", disabled=not zmenene, width="stretch"):
             _zahod(subor, kluc_stavu)
-        if uloz.button("Uložiť", key=f"uloz::{subor}", disabled=not zmenene, type="primary", width="stretch"):
+        if uloz.button(t("Uložiť"), key=f"uloz::{subor}", disabled=not zmenene, type="primary", width="stretch"):
             _uloz(subor, kluc_stavu, stav)
         if stav["cakajuce"]:
             _zobraz_cakajuce(subor, kluc_stavu, stav)

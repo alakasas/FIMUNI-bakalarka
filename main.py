@@ -1,5 +1,4 @@
 import sys
-import yaml
 from pathlib import Path
 import logging
 import streamlit as st
@@ -8,12 +7,15 @@ import io
 from contextlib import redirect_stdout
 from datetime import datetime
 
-from functions.editor_yaml import zalozka_editor, moznosti_vyberu, novy_beh
+from functions.editor_yaml import zalozka_editor, nova_generacia, novy_beh
+from functions.jazyk import t
+from functions.prepinac_jazyka import priprav_jazyk, prepni, zobraz_prepinac
+from functions.zalozka_hladanie import zalozka_hladanie as zobraz_hladanie, KLUC_PREDMETU
 from functions.zalozka_kontrola import zalozka_kontrola, KLUC_DRUHU
-from functions.zalozka_novy import zalozka_novy, prepni_na_editor, ZALOZKY, KLUC_ZALOZIEK
-from functions.zalozka_konverzia import zalozka_konverzia
+from functions.zalozka_novy import (zalozka_novy, otvorena_zalozka, prepni_na_editor, ZALOZKY, KLUC_ZALOZIEK,
+                                    KLUC_NAZVU_NOVEHO, KLUC_PRIECINKA_NOVEHO)
+from functions.zalozka_konverzia import zalozka_konverzia, KLUC_ZHODY
 from functions.porovnanie import nacitaj_studia, popis_studia, porovnaj as porovnaj_studia, najpodobnejsi_priechod
-from functions.yaml_to_json import preskakuje_base, SKIPBASE
 
 logging.getLogger("streamlit.runtime.scriptrunner_utils.script_run_context").setLevel(logging.ERROR)
 
@@ -23,102 +25,8 @@ sablony_path = Path(__file__).resolve().parent / "sablony_yaml"
 
 json_path.mkdir(parents=True, exist_ok=True)
 
-def obsahuje(zoznam, string):
-    return any(x == string or (isinstance(x, dict) and string in x) for x in zoznam)
-
-def _najdi_v_subore(yaml_subor, subject):
-    """Vyskyty predmetu v jednom YAMLe: [(nameCZ, nameZameranieCZ, volba, type, okrem, bc/nmgr)]."""
-    result = []
-    with open(yaml_subor, "r", encoding="utf-8") as file:
-        yaml_dict = yaml.safe_load(file) or {}
-    spec = yaml_dict.get("spec") or {}
-    nazov_programu = yaml_dict.get("nameCZ") or yaml_subor.name
-    if yaml_dict.get("lang") and yaml_dict.get("lang") != "CZ":  # anglicka verzia ma rovnaky nazov ako ceska
-        nazov_programu += f" ({yaml_dict['lang']})"
-    typ = yaml_dict.get("type")
-
-    def nazov_spec(nazov):
-        return (spec.get(nazov) or {}).get("nameCZ") or nazov
-
-    # zamerania so SKIPBASE nepocitaju base - predmety z base v nich neplatia
-    okrem = ", ".join(nazov_spec(nazov) for nazov in spec if preskakuje_base(yaml_dict, nazov))
-
-    def prejdi(zoznam, zameranie, okrem_base):
-        for line in zoznam or []:
-            if line == SKIPBASE:
-                continue
-            if isinstance(line, str):  # predmet bez udajov
-                if line == subject:
-                    result.append((nazov_programu, zameranie, "", "", okrem_base, typ))
-                continue
-            for key, value in line.items():
-                if key == subject:
-                    result.append((nazov_programu, zameranie, "", "", okrem_base, typ))
-                if str(key)[:1].islower() and isinstance(value, dict) and obsahuje(value.get("list") or [], subject):
-                    result.append((nazov_programu, zameranie, value["list"], value.get("type", ""), okrem_base, typ))
-
-    prejdi(yaml_dict.get("base"), "", okrem)
-
-    specializations = []
-    for kluc in ("specializations", "focs", "variants"):
-        specializations += yaml_dict.get(kluc) or []
-    for info in spec.values():
-        specializations += (info or {}).get("focs") or []
-    for specialization in dict.fromkeys(specializations):  # blok, ktory je v dvoch zoznamoch, len raz
-        prejdi(yaml_dict.get(specialization), nazov_spec(specialization), "")
-    return result
-
-
-def find_subject():
-
-    if not st.session_state.get("subject_find"):
-        return
-    subject = str(st.session_state["subject_find"]).strip()
-    result = []
-    #(nameCZ, nameZameranieCZ, volba, type, SKIPBASE, bc/nmgr)
-
-
-    for yaml_subor in sorted(yaml_path.rglob("*")):
-        if yaml_subor.is_file() and yaml_subor.suffix.lower() in {".yaml", ".yml"}:
-            # jeden pokazeny / rozpracovany YAML (napr. novy zo sablony s prazdnym `base:`) nesmie zhodit hladanie
-            try:
-                result += _najdi_v_subore(yaml_subor, subject)
-            except Exception as chyba:
-                print(f"CHYBA v {yaml_subor.name}: {type(chyba).__name__}: {chyba}")
-
-    #vypis
-    if result == []:
-        print(f"Predmet {subject} sa nenasiel v ziadnom zamerani")
-    else:
-        print(f"Predmet {subject} je v zameraniach:")
-        for nameCZ, nameZameranieCZ, volba, type, okrem, bc_or_nmgr in result:
-            if okrem:
-                nameCZ = f"{nameCZ} (okrem {okrem}, ktore base nepocita)"
-            if nameZameranieCZ == "" and volba == "" and type == "":
-                print(f"({bc_or_nmgr}) povinny v {nameCZ} ")
-            elif volba == "" and type == "":
-                print(f"({bc_or_nmgr}) povinny v {nameCZ} - {nameZameranieCZ}")
-            elif volba != "" and type != "":
-                nazvy = []
-                for prvok in volba:
-                    if isinstance(prvok, dict):
-                        nazvy.extend(prvok.keys())
-                    else:
-                        nazvy.append(prvok)
-
-                type_split = type.split(":",1)
-                if type_split[0] != "0":
-                    vyber_str = f"povinne {type_split[0]} predmetov zo zoznamu"
-                else:
-                    vyber_str = f"povinne {type_split[1]} kreditov zo zoznamu"
-
-                if nameZameranieCZ == "":
-                    print(f"({bc_or_nmgr}) volitelny v {nameCZ}, na vyber z {nazvy}, {vyber_str}")
-                else:
-                    print(f"({bc_or_nmgr}) volitelny v {nameCZ} - {nameZameranieCZ}, na vyber z {nazvy}, {vyber_str}")
-
-
-
+# sposoby porovnania - hodnoty vyberu, ukazuju sa prelozene
+SPOLOCNE = "Spoločné a samostatné"
 NAJPODOBNEJSI = "Najpodobnejší priechod"
 
 
@@ -126,7 +34,7 @@ def porovnaj():
     studia = {popis_studia(s): s for s in nacitaj_studia(yaml_path)}
     a, b = st.session_state.get("studium_a"), st.session_state.get("studium_b")
     if not a or not b or a == b:
-        print("Vyber dve rozne studia")
+        print(t("Vyber dve rozne studia"))
         return
     if st.session_state.get("sposob_porovnania") == NAJPODOBNEJSI:
         print("\n".join(najpodobnejsi_priechod(studia[a], studia[b])))
@@ -138,24 +46,24 @@ def log(text):
     cas = datetime.now().strftime("%H:%M:%S")
     st.session_state.vypis.append(f"[{cas}] {text}")
 
-def spusti(kluc, funkcia, *args):
-    """Zavola funkciu, jej vystup ulozi pod `kluc` (zobrazi ho zalozka) a do historie."""
+def spusti(kluc, nazov, funkcia, *args):
+    """Zavola funkciu, jej vystup ulozi pod `kluc` (zobrazi ho zalozka) a s nadpisom `nazov` do historie."""
     buffer = io.StringIO()
     try:
         with redirect_stdout(buffer):
             funkcia(*args)
     except Exception as e:
-        print(f"CHYBA: {e}", file=buffer)
+        print(t("CHYBA: {chyba}", chyba=str(e)), file=buffer)
     vystup = buffer.getvalue().strip()
     if kluc:
         st.session_state[kluc] = vystup
-    log(f"{funkcia.__name__}\n{vystup}")
+    log(f"{t(nazov)}\n{vystup}")
 
 def zobraz_historiu(zalozka):
     """Historia vystupov; zobrazuje sa len v zalozkach, ktore do nej pisu."""
     hlavicka, vymaz = st.columns([3, 1], vertical_alignment="bottom")
-    hlavicka.subheader("Výpis")
-    if vymaz.button("Vymazať", key=f"vymaz_historiu::{zalozka}", width="stretch"):
+    hlavicka.subheader(t("Výpis"))
+    if vymaz.button(t("Vymazať"), key=f"vymaz_historiu::{zalozka}", width="stretch"):
         st.session_state.vypis = []
     with st.container(border=True, height=500):
         for riadok in reversed(st.session_state.vypis):
@@ -167,14 +75,14 @@ def zobraz_vystup(kluc):
         st.code(vystup, language=None)
 
 # vyber vo widgetoch; widgety skrytej zalozky sa nevykresluju a Streamlit by ich hodnoty zahodil
-ZACHOVANE = {"prepisat", "subject_find", "studium_a", "studium_b", "sposob_porovnania", "editor_subor",
+ZACHOVANE = {KLUC_ZHODY, KLUC_PREDMETU, "studium_a", "studium_b", "sposob_porovnania", "editor_subor",
              "kontrola_subory", "novy_sablona"}
 
 
 def zachovaj_vyber():
     """Priradenie do session prevezme hodnotu widgetu ako vlastnu - prezije beh, v ktorom sa widget nevykreslil."""
     for kluc in list(st.session_state):
-        if kluc in ZACHOVANE or str(kluc).startswith(("expander::", KLUC_DRUHU)):
+        if kluc in ZACHOVANE or str(kluc).startswith(("expander::", KLUC_DRUHU, KLUC_PRIECINKA_NOVEHO, KLUC_NAZVU_NOVEHO)):
             st.session_state[kluc] = st.session_state[kluc]
 
 
@@ -185,13 +93,16 @@ def main():
 
     st.set_page_config(layout="wide")
     st.session_state.setdefault("vypis", [])
+    priprav_jazyk()
     novy_beh()
 
     prepni_na_editor()
+    otvorena_zalozka()
     zachovaj_vyber()
+    zobraz_prepinac()
     # vykresli sa len otvorena zalozka (on_change="rerun" -> `.open`); inak by kazdy beh kreslil vsetky
     zalozka_convert, zalozka_hladanie, zalozka_porovnanie, zalozka_editor_yaml, zalozka_kontrolna, zalozka_novy_yaml = st.tabs(
-        ZALOZKY, key=KLUC_ZALOZIEK, on_change="rerun")
+        [t(zalozka) for zalozka in ZALOZKY], key=KLUC_ZALOZIEK, on_change="rerun")
 
     if zalozka_convert.open:
         with zalozka_convert:
@@ -199,27 +110,23 @@ def main():
 
     if zalozka_hladanie.open:
         with zalozka_hladanie:
-            moznosti = moznosti_vyberu()
-            # rovnaky vyber ako pri pridavani predmetu v editore YAML
-            st.selectbox("Predmet na vyhľadanie (kód alebo názov)", list(moznosti), index=None, key="subject_find",
-                         accept_new_options=True, format_func=lambda k: moznosti.get(k, k),
-                         on_change=spusti, args=("vystup_hladanie", find_subject))
-            zobraz_historiu("hladanie")
+            zobraz_hladanie(yaml_path)
 
     if zalozka_porovnanie.open:
         with zalozka_porovnanie:
             studia = nacitaj_studia(yaml_path)
             nazvy = [popis_studia(s) for s in studia]
             sa, sb, tlacidlo = st.columns([3, 3, 1], vertical_alignment="bottom")
-            sa.selectbox("Štúdium 1", nazvy, index=None, key="studium_a")
-            sb.selectbox("Štúdium 2", nazvy, index=None, key="studium_b")
-            st.radio("Spôsob porovnania", ["Spoločné a samostatné", NAJPODOBNEJSI], key="sposob_porovnania",
-                     horizontal=True, help="Najpodobnejší priechod vyberá z volieb predmety, ktoré sa dajú "
-                     "zapísať v oboch štúdiách, do spoločného zoznamu a voľby o ne zníži.")
-            tlacidlo.button("POROVNAJ", key="porovnaj_studia", on_click=spusti,
-                            args=("vystup_porovnanie", porovnaj), width="stretch")
-            with st.expander("Zoznam všetkých štúdií"):
-                st.dataframe([{"program": s["program"], "zameranie": s["zameranie"], "subor": s["subor"]}
+            sa.selectbox(t("Štúdium 1"), nazvy, index=None, key="studium_a", placeholder=t("Vyber možnosť"))
+            sb.selectbox(t("Štúdium 2"), nazvy, index=None, key="studium_b", placeholder=t("Vyber možnosť"))
+            sposoby = {sposob: t(sposob) for sposob in (SPOLOCNE, NAJPODOBNEJSI)}
+            st.radio(t("Spôsob porovnania"), list(sposoby), key="sposob_porovnania", format_func=sposoby.get,
+                     horizontal=True, help=t("Najpodobnejší priechod vyberá z volieb predmety, ktoré sa dajú "
+                     "zapísať v oboch štúdiách, do spoločného zoznamu a voľby o ne zníži."))
+            tlacidlo.button(t("POROVNAJ"), key="porovnaj_studia", on_click=spusti,
+                            args=("vystup_porovnanie", "Porovnanie štúdií", porovnaj), width="stretch")
+            with st.expander(t("Zoznam všetkých štúdií")):
+                st.dataframe([{t("program"): s["program"], t("zameranie"): s["zameranie"], t("súbor"): s["subor"]}
                               for s in studia], width="stretch", height=250)
             zobraz_historiu("porovnanie")
 
@@ -234,6 +141,8 @@ def main():
     if zalozka_novy_yaml.open:
         with zalozka_novy_yaml:
             zalozka_novy(sablony_path, yaml_path)
+
+    prepni(nova_generacia)
 
 
 if st.runtime.exists():

@@ -147,14 +147,14 @@ def pridaj_predmet(zoznam, kod: str) -> list:
     return zloz_blok(zoznam, riadky + [(None, {"kod": kod})])
 
 
-def moznosti_predmetov(slovniky: dict) -> dict[str, str]:
-    """{kod tak, ako sa pise v YAMLe: popis pre vyber} zo vsetkych slovnikov xml."""
+def moznosti_predmetov(slovniky: dict, kreditov: str = "kr.") -> dict[str, str]:
+    """{kod tak, ako sa pise v YAMLe: popis pre vyber} zo vsetkych slovnikov xml; `kreditov` je skratka za poctom."""
     moznosti = {}
     for slovnik, predmety in slovniky.items():
         predpona = "" if slovnik == "fi" else PREDPONY.get(slovnik, slovnik) + ":"
         for kod, udaje in predmety.items():
             kr = udaje.get("kr")
-            moznosti[predpona + kod] = f"{predpona}{kod} — {udaje.get('nazev', '')}" + (f" ({kr} kr.)" if kr else "")
+            moznosti[predpona + kod] = f"{predpona}{kod} — {udaje.get('nazev', '')}" + (f" ({kr} {kreditov})" if kr else "")
     return moznosti
 
 

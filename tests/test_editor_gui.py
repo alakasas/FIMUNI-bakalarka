@@ -180,7 +180,7 @@ class Scenar:
             raise AssertionError(f"ulozeny subor sa nerovna ocakavanemu: {rozdiel(self.ocak, nacitany)}")
         # katalog cez tlacidlo CONVERT v aplikacii (s prepisanim existujucich JSONov)
         self._spusti("Konverzia")
-        self.at.checkbox(key="prepisat").check()
+        self.at.radio(key="pri_zhode").set_value("prepisat")
         self._spusti("Konverzia")
         self.at.button(key="convert_to_json").click()
         self._spusti("Konverzia")
@@ -554,8 +554,28 @@ def s_sablony_a_hladanie(koren):
     spusti("Hľadanie predmetu")
     at.selectbox(key="subject_find").set_value("IB002")
     spusti("Hľadanie predmetu")
-    vystup = at.session_state["vystup_hladanie"]
-    assert "CHYBA" not in vystup and "povinny v" in vystup, f"hladanie so subormi zo sablon: {vystup[:300]}"
+    nadpisy = [n.value for n in at.subheader]
+    assert "Informatika" in nadpisy and not at.warning, f"hladanie so subormi zo sablon: {nadpisy}, {at.warning}"
+    assert any(c.value.startswith("povinný") for c in at.caption), [c.value for c in at.caption]
+    assert not at.text and not any(b.key and b.key.startswith("vymaz_historiu") for b in at.button), "ostalo okno Vypis"
+    vsetky_yamly = "".join(p.read_text(encoding="utf-8") for p in (koren / "yamls").rglob("*.yaml"))
+    kody = (moznost.split(" — ")[0] for moznost in at.selectbox(key="subject_find").options)
+    nepouzity = next(kod for kod in kody if kod not in vsetky_yamly and kod.isalnum())
+    at.selectbox(key="subject_find").set_value(nepouzity)
+    spusti("Hľadanie predmetu")
+    assert not at.subheader and any(nepouzity in i.value for i in at.info), "nenajdeny predmet"
+    rozbity = koren / "yamls" / "bc" / "rozbity.yaml"
+    rozbity.write_text("- a\n", encoding="utf-8")
+    at.selectbox(key="subject_find").set_value("IB002")
+    spusti("Hľadanie predmetu")
+    assert [n.value for n in at.subheader] == nadpisy and any("rozbity" in w.value for w in at.warning), "pokazeny YAML"
+    rozbity.unlink()
+    inf = koren / "yamls" / "bc" / "bc_inf_cz.yaml"
+    povodny = inf.read_text(encoding="utf-8")
+    inf.write_text(povodny.replace("nameCZ: Informatika\n", "nameCZ: Nova *inf* [x]\n", 1), encoding="utf-8")
+    spusti("Hľadanie predmetu")  # zmena suboru sa prejavi, znaky markdownu ostanu textom
+    assert r"Nova \*inf\* \[x\]" in [n.value for n in at.subheader], [n.value for n in at.subheader]
+    inf.write_text(povodny, encoding="utf-8")
 
     spusti("Porovnanie štúdií")
     nazvy = at.selectbox(key="studium_a").options
@@ -563,10 +583,10 @@ def s_sablony_a_hladanie(koren):
     at.selectbox(key="studium_b").set_value(nazvy[-1])
     at.button(key="porovnaj_studia").click()
     spusti("Porovnanie štúdií")
-    assert at.session_state["vystup_porovnanie"].startswith("Spolocne:"), at.session_state["vystup_porovnanie"][:300]
+    assert at.session_state["vystup_porovnanie"].startswith("Společné:"), at.session_state["vystup_porovnanie"][:300]
 
     spusti("Konverzia")
-    at.checkbox(key="prepisat").check()
+    at.radio(key="pri_zhode").set_value("prepisat")
     konverzie = []
     for kluc, cakane in (("convert_to_json", "yaml_json"), ("convert_to_yaml", "json_yaml")):
         at.button(key=kluc).click()
@@ -588,8 +608,232 @@ def s_sablony_a_hladanie(koren):
     spusti("Vytvor nový")
     assert not (koren / "yamls" / "nmgr" / "bc_inf_cz.yaml").exists(), "vznikol subor s nazvom, ktory uz je v bc/"
     assert any("bc_inf_cz" in e.value for e in at.error), "rovnaky nazov v inom priecinku bez chyby"
-    return [f"sablony: {', '.join(sablony)}", f"hladanie IB002: {vystup.splitlines()[0]}",
+    return [f"sablony: {', '.join(sablony)}", f"hladanie IB002: {', '.join(nadpisy)}",
             *konverzie, "rovnaky nazov v inom priecinku odmietnuty"]
+
+
+def s_konverzia_zhoda(koren):
+    """Konverzia, ked vystup uz existuje: preskocit (predvolene), novy subor s cislom, prepisat - oba smery."""
+    at = AppTest.from_file(str(koren / "main.py"), default_timeout=120)
+
+    def spusti(zalozka="Konverzia"):
+        at.session_state["hlavne_zalozky"] = zalozka
+        at.run()
+        if at.exception:
+            raise AssertionError(f"vynimka v zalozke {zalozka}: {at.exception[0].value}")
+
+    def preved(tlacidlo, pri_zhode=None):
+        if pri_zhode:
+            at.radio(key="pri_zhode").set_value(pri_zhode)
+        at.button(key=tlacidlo).click()
+        spusti()
+        v = at.session_state["vysledok_konverzie"]
+        assert not v["chyby"], v["chyby"]
+        return v["nove"], v["zmenene"], v["nezmenene"], v["preskocene"], len(v["premenovane"])
+
+    def obsah(priecinok):
+        return {p.name: p.read_bytes() for p in (koren / priecinok).iterdir()}
+
+    spusti()
+    zdroje = {p: p.read_bytes() for cast in ("yamls", "jsons") for p in (koren / cast).rglob("*.*")}
+    assert at.radio(key="pri_zhode").value == "preskocit", "predvolene sa ma preskocit"
+    assert not at.text_input, "v zalozke ostal vyber priecinka"
+    for tlacidlo, zdroj, ciel, pripona in (("convert_to_json", "yamls", "generated_jsons", ".json"),
+                                           ("convert_to_yaml", "jsons", "generated_yamls", ".yaml")):
+        pocet = sum(1 for p in zdroje if p.relative_to(koren).parts[0] == zdroj)
+        assert preved(tlacidlo, "preskocit") == (pocet, 0, 0, 0, 0), "prvy prevod ma vytvorit vsetko"
+        spravne = obsah(ciel)
+        prog = f"bc_prog_cz{pripona}"
+
+        (koren / ciel / prog).write_text("moje", encoding="utf-8")
+        (koren / ciel / f"bc_inf_cz{pripona}").unlink()
+        assert preved(tlacidlo) == (1, 0, 0, pocet - 1, 0) and (koren / ciel / prog).read_text() == "moje"
+
+        # novy subor: povodne ostanu, cislo je prve volne
+        pred = obsah(ciel)
+        assert preved(tlacidlo, "premenovat") == (pocet, 0, 0, 0, pocet)
+        po = obsah(ciel)
+        assert {n: b for n, b in po.items() if n in pred} == pred, "novy nazov zmenil existujuci subor"
+        assert {n: b for n, b in po.items() if n not in pred} == {
+            f"{Path(n).stem}_1{pripona}": b for n, b in spravne.items()}, sorted(set(po) - set(pred))
+        assert any(f"`bc_prog_cz_1{pripona}`" in c.value for c in at.caption), "novy nazov sa neukazal"
+        (koren / ciel / f"bc_prog_cz_1{pripona}").unlink()
+        (koren / ciel / f"bc_inf_cz{pripona}").unlink()
+        assert preved(tlacidlo) == (pocet, 0, 0, 0, pocet - 1)  # bc_inf uz v ciele nie je - vznikne pod svojim nazvom
+        assert (koren / ciel / f"bc_prog_cz_1{pripona}").exists() and not (koren / ciel / f"bc_prog_cz_2{pripona}").exists()
+        assert (koren / ciel / f"bc_bio_cz_2{pripona}").exists() and (koren / ciel / f"bc_inf_cz{pripona}").exists()
+
+        spusti("Hľadanie predmetu")  # vyber prezije inu zalozku
+        spusti()
+        assert at.radio(key="pri_zhode").value == "premenovat", "vyber neprezil prepnutie zalozky"
+        assert preved(tlacidlo, "prepisat") == (0, 1, pocet - 1, 0, 0)
+        assert {n: b for n, b in obsah(ciel).items() if n in spravne} == spravne
+
+    # rovnaky nazov v dvoch podpriecinkoch zdroja: ziadny katalog sa ticho nestrati
+    shutil.copy(koren / "yamls/bc/bc_bio_cz.yaml", koren / "yamls/nmgr/bc_inf_cz.yaml")
+    at.button(key="convert_to_json").click()
+    spusti()
+    v = at.session_state["vysledok_konverzie"]
+    assert len(v["chyby"]) == 1 and "bc_inf_cz" in v["chyby"][0], v
+    assert (koren / "generated_jsons/bc_inf_cz.json").read_bytes() != (koren / "generated_jsons/bc_bio_cz.json").read_bytes()
+    (koren / "yamls/nmgr/bc_inf_cz.yaml").unlink()
+    assert zdroje == {p: p.read_bytes() for p in zdroje}, "konverzia zmenila zdrojove subory"
+    return ["preskocit, novy nazov a prepisat v oboch smeroch; rovnake nazvy v zdroji hlasene ako chyba"]
+
+
+def s_jazyk(koren):
+    """Prepinac jazyka: texty vo vsetkych zalozkach, rozpracovane upravy a vybery prepnutie prezije."""
+    from functions.preklady import PREKLADY
+    s = Scenar(koren, "bc/bc_prog_cz.yaml")
+    at = s.at
+
+    def texty():
+        """Vsetko, co clovek v zalozke vidi: popisy, napovedy a obsah prvkov."""
+        for prvok in at.main:
+            for atribut in ("label", "help", "placeholder", "value"):
+                hodnota = getattr(prvok, atribut, None)
+                if isinstance(hodnota, str) and hodnota and not (prvok.type == "radio" and atribut == "value"):
+                    yield hodnota
+            if prvok.type in ("radio", "selectbox") and len(prvok.options) < 50:
+                yield from prvok.options  # `value` je vnutorna hodnota, clovek vidi moznosti
+        for stlpce in at.main.get("arrow_data_frame"):
+            yield from (text for text in json.loads(stlpce.proto.columns or "{}").values()
+                        for text in (text.get("label"), text.get("help")) if text)
+
+    def cudzie(kod):
+        """Texty v inom jazyku nez `kod` (cele texty bez parametrov)."""
+        ine = {x for text, p in PREKLADY.items() for x in (text, *p.values()) if x != p[kod] and "{" not in x}
+        ine -= {p[kod] for p in PREKLADY.values()} | {"credits", "completion"}  # kluce z YAMLu sa neprekladaju
+        return sorted(ine & set(texty()))
+
+    def prepni(kod, zalozka="Editor YAML"):
+        at.button_group(key="jazyk_vyber").set_value(kod)
+        if zalozka == "Editor YAML":
+            s._spusti()
+        else:
+            at.session_state["hlavne_zalozky"] = zalozka
+            at.run()
+        s._chyby_behu()
+        assert at.session_state["jazyk"] == kod, f"jazyk sa neprepol na {kod}"
+
+    def spusti(zalozka):
+        at.session_state["hlavne_zalozky"] = zalozka
+        at.run()
+        s._chyby_behu()
+
+    assert at.session_state["jazyk"] == "cs" and at.button(key=f"uloz::{s.subor}").label == "Uložit", "predvolena je cestina"
+    assert not cudzie("cs"), f"v ceskom rozhrani: {cudzie('cs')}"
+
+    # rozpracovana uprava prezije prepnutie - aj ta, ktora pride v tom istom behu ako kliknutie na jazyk
+    i = next(i for i, p in enumerate(s.ocak["base"]) if _je_predmet(p))
+    s.bunka(f"{s.kl('base')}::predmety", 0, "credits", "11")
+    s.ocak["base"][i] = _s_udajmi(s.ocak["base"][i], {**_udaje(s.ocak["base"][i]), "credits": 11})
+    s.over("uprava pred prepnutim")
+    kluc = f"hl::{s.subor}::{s.stav['gen']}::nameEN"
+    at.text_input(key=kluc).input("Renamed")
+    tabulka = f"tabulka::{s.kl('base')}::predmety::{at.session_state[f'ez::' + s.kl('base') + '::predmety']['ver']}"
+    s.upravy_tabuliek[tabulka][0]["completion"] = "k"
+    prepni("en")
+    s.upravy_tabuliek.clear()
+    s.ocak["nameEN"] = "Renamed"
+    s.ocak["base"][i] = _s_udajmi(s.ocak["base"][i], {**_udaje(s.ocak["base"][i]), "completion": "k"})
+    s.over("uprava spolu s prepnutim")
+    assert at.session_state["hlavne_zalozky"] == "YAML editor", "po prepnuti nie je otvorena ta ista zalozka"
+    assert at.button(key=f"uloz::{s.subor}").label == "Save" and at.query_params["lang"] in ("en", ["en"])
+    assert not cudzie("en"), f"v anglickom rozhrani editora: {cudzie('en')}"
+
+    # dalsie upravy v novom jazyku; hlasenia v otvorenom dialogu ulozenia sa prelozia
+    s.bunka(f"{s.kl('base')}::predmety", 0, "sem", "7")
+    s.tlacidlo(f"uloz::{s.subor}")
+    assert any("is not in the plan" in c.value for c in at.code), [c.value for c in at.code]
+    prepni("cs")
+    s.upravy_tabuliek.clear()  # tabulky maju nove kluce
+    assert any("není v plánu" in c.value for c in at.code) and not any("is not in" in c.value for c in at.code)
+    assert any(b.key == f"zrusit::{s.subor}" for b in at.button), "prepnutie zavrelo dialog ulozenia"
+    s.tlacidlo(f"zrusit::{s.subor}")
+    s.bunka(f"{s.kl('base')}::predmety", 0, "sem", "1")
+    # zaklad tabulky mal po prepnuti `sem: "7"` (ako po zatvoreni bloku), povodny typ cisla uz nepozna
+    s.ocak["base"][i] = _s_udajmi(s.ocak["base"][i], {**_udaje(s.ocak["base"][i]), "sem": "1"})
+    s.over("uprava po prepnuti spat")
+
+    # ostatne zalozky: ziadny text v inom jazyku, vybery ostanu, ulozene vysledky sa prelozia
+    spusti("Hľadanie predmetu")
+    at.selectbox(key="subject_find").set_value("IB002")
+    spusti("Hľadanie predmetu")
+    nadpisy = [n.value for n in at.subheader]
+    prepni("en", "Hľadanie predmetu")
+    assert at.selectbox(key="subject_find").value == "IB002" and [n.value for n in at.subheader] == nadpisy
+    assert any(c.value.startswith("compulsory") for c in at.caption), [c.value for c in at.caption]
+    spusti("Porovnanie štúdií")
+    nazvy = at.selectbox(key="studium_a").options
+    at.selectbox(key="studium_a").set_value(nazvy[0])
+    at.selectbox(key="studium_b").set_value(nazvy[-1])
+    at.radio(key="sposob_porovnania").set_value("Najpodobnejší priechod")
+    at.button(key="porovnaj_studia").click()
+    spusti("Porovnanie štúdií")
+    assert at.session_state["vystup_porovnanie"].startswith("Common:"), at.session_state["vystup_porovnanie"][:200]
+    prepni("cs", "Porovnanie štúdií")
+    assert at.radio(key="sposob_porovnania").value == "Najpodobnejší priechod" and at.selectbox(key="studium_b").value == nazvy[-1]
+
+    spusti("Konverzia")
+    at.radio(key="pri_zhode").set_value("premenovat")
+    (koren / "jsons").rename(koren / "jsons_inde")
+    at.button(key="convert_to_yaml").click()
+    spusti("Konverzia")
+    assert any("složka jsons/ neexistuje" in e.value for e in at.error), [e.value for e in at.error]
+    prepni("en", "Konverzia")
+    assert any("folder jsons/ does not exist" in e.value for e in at.error), [e.value for e in at.error]
+    assert at.radio(key="pri_zhode").value == "premenovat", "vyber neprezil prepnutie jazyka"
+    (koren / "jsons_inde").rename(koren / "jsons")
+    assert [m.label for m in at.metric] == ["New", "Changed", "Unchanged", "Errors"]
+
+    pokazeny = koren / "yamls" / "bc" / "bc_inf_cz.yaml"
+    povodny = pokazeny.read_text(encoding="utf-8")
+    pokazeny.write_text("- a\n", encoding="utf-8")
+    spusti("Kontrola")
+    at.button(key="kontrola_spusti").click()
+    spusti("Kontrola")
+    assert any("not a mapping" in c.value for c in at.code)
+    at.checkbox(key="kontrola_druh::sem").uncheck()
+    prepni("cs", "Kontrola")
+    assert any("není mapa" in c.value for c in at.code) and not at.checkbox(key="kontrola_druh::sem").value
+
+    pokazeny.write_text(povodny, encoding="utf-8")
+
+    spusti("Vytvor nový")
+    sablona = koren / "sablony_yaml" / "bc_single.yaml"
+    at.selectbox(key="novy_sablona").set_value(sablona)
+    spusti("Vytvor nový")
+    at.text_input(key=f"novy_nazov::{sablona}").input("rozpisany")
+    at.selectbox(key=f"novy_priecinok::{sablona}").set_value(koren / "yamls" / "nmgr")
+    prepni("en", "Vytvor nový")
+    assert at.text_input(key=f"novy_nazov::{sablona}").value == "rozpisany"
+    assert at.selectbox(key=f"novy_priecinok::{sablona}").value == koren / "yamls" / "nmgr"
+
+    for kod in ("en", "cs"):
+        for zalozka in ("Konverzia", "Hľadanie predmetu", "Porovnanie štúdií", "Kontrola", "Vytvor nový"):
+            spusti(zalozka)
+            if at.session_state["jazyk"] != kod:
+                prepni(kod, zalozka)
+            assert not cudzie(kod), f"{kod}, {zalozka}: {cudzie(kod)}"
+    s._spusti()
+    s.over("editor po prechode vsetkymi zalozkami")
+
+    # ulozeny subor a katalog nezavisia od jazyka; jazyk z adresy plati pre novu relaciu
+    spusti("Konverzia")
+    prepni("en", "Konverzia")
+    s._spusti()
+    s.uloz()
+    nova = AppTest.from_file(str(koren / "main.py"), default_timeout=120)
+    nova.query_params["lang"] = "en"
+    nova.run()
+    assert not nova.exception and nova.session_state["jazyk"] == "en" and nova.button(key="convert_to_json").label == "YAML → JSON"
+    assert nova.radio(key="pri_zhode").options[0] == "Skip"
+    zla = AppTest.from_file(str(koren / "main.py"), default_timeout=120)
+    zla.query_params["lang"] = "xx"
+    zla.run()
+    assert not zla.exception and zla.session_state["jazyk"] == "cs", "neznamy jazyk v adrese"
+    return s
 
 
 def s_hromadne_only_warning(koren):
@@ -638,7 +882,7 @@ def s_hromadne_only_warning(koren):
     spusti()
     at.button(key="kontrola_hromadne_zapis").click()
     spusti()
-    assert any("Zapísané" in x.value for x in at.success), "chyba hlasenie o zapisani"
+    assert any("Zapsáno" in x.value for x in at.success), "chyba hlasenie o zapisani"
     stav = at.session_state[f"editor_stav::{s.subor}"] if f"editor_stav::{s.subor}" in at.session_state else None
     assert chyby() == 0, f"po oznaceni vsetkych druhov ostali chyby: {chyby()}"
     # editor bez rozpracovanych zmien sa nacita znova - ukazuje oznaceny subor
@@ -673,8 +917,8 @@ def s_chyby_v_editore(koren):
     s = Scenar(koren, "bc/bc_plin_cz.yaml")
     assert not any("Chyby" in e.value for e in s.at.error), "bc_plin nema chyby, editor ich hlasi"
     s.bunka(f"{s.kl('base')}::predmety", 0, "completion", "asdf")
-    assert v_paneli(s, "ukončenie asdf"), "neponukane ukoncenie sa v paneli neukazalo pred ulozenim"
-    assert pod_tabulkou(s, "ukončenie asdf"), "neponukane ukoncenie nie je cerveno pod tabulkou"
+    assert v_paneli(s, "ukončení asdf"), "neponukane ukoncenie sa v paneli neukazalo pred ulozenim"
+    assert pod_tabulkou(s, "ukončení asdf"), "neponukane ukoncenie nie je cerveno pod tabulkou"
     s.bunka(f"{s.kl('base')}::predmety", 0, "completion", "")
     assert not any("Chyby" in e.value for e in s.at.error), "po oprave chyba v paneli ostala"
     return ["neexistujuci predmet po otvoreni v paneli aj pod tabulkou", "completion asdf hned, po oprave zmizne"]
@@ -707,7 +951,7 @@ def s_only_warning(koren):
     s._spusti()
     assert any("only warning" in w.value for w in s.at.warning), "editor neukazal upozornenie only warning"
     assert any("styri" in c.value for c in s.at.code), "editor nevypisal zistenie only warning"
-    assert not any("Štruktúra" in e.value for e in s.at.error), "only warning sa v editore ukazal ako chyba"
+    assert not any("Struktura" in e.value for e in s.at.error), "only warning sa v editore ukazal ako chyba"
 
     # zalozka Kontrola: subor nema chybu struktury, zistenia su v skupine Upozornenia
     s._spusti("Kontrola")
@@ -987,7 +1231,8 @@ def s_nahodne(koren, pocet=int(next((a[2:] for a in sys.argv if a.startswith("-n
 
 
 SCENARE = [s_bunky_a_presuny, s_volby, s_zatvorenie, s_hlavicka_a_zmazanie, s_rovnomenne_volby, s_single, s_specializacie,
-           s_specializacie_sprava, s_zle_hodnoty, s_chyby_v_editore, s_sablony_a_hladanie, s_hromadne_only_warning, s_only_warning,
+           s_specializacie_sprava, s_zle_hodnoty, s_chyby_v_editore, s_sablony_a_hladanie, s_konverzia_zhoda, s_jazyk,
+           s_hromadne_only_warning, s_only_warning,
            s_nahodne]
 
 

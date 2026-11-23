@@ -13,6 +13,7 @@ import tempfile
 
 import yaml
 
+from .jazyk import Sprava, spoj, sprava
 from .yaml_to_json import rozober, yaml_to_json, UDAJE_VOLBY, SKIPBASE
 from .editor_predmety import z_xml
 
@@ -25,16 +26,17 @@ SABLONY_DIR = ROOT / "sablony_yaml"
 
 # --- druhy zisteni ---
 
-class Zistenie(str):
+class Zistenie(Sprava):
     """Text chyby, ktory si pamata svoj druh (kluc z `DRUHY`) - zalozka Kontrola podla neho filtruje.
 
-    Inak je to obycajny str, takze ho ostatne miesta (editor, CI) pouzivaju ako doteraz.
+    Inak je to obycajny str, takze ho ostatne miesta (editor, CI) pouzivaju ako doteraz. Ked je `text` `sprava(...)`,
+    aplikacia ho vypise v jazyku rozhrania (`preloz`); v CI ostava slovensky.
     `only_warning` = zistenie patri polozke s `only_warning: true`, hlasi sa len ako upozornenie.
     `polozka` = cesta k polozke, ktorej `only_warning` zistenie umlci: `(blok, i)` v bloku, `(blok, i, j, ...)`
     v zozname volby (kazdy dalsi index ide do `list` volby); None, ked sa zistenie oznacit neda.
     """
     def __new__(cls, text, druh="ine", only_warning=False, polozka=None):
-        zistenie = super().__new__(cls, text)
+        zistenie = super().__new__(cls, text, getattr(text, "sablona", None), getattr(text, "parametre", None))
         zistenie.druh = druh
         zistenie.only_warning = only_warning
         zistenie.polozka = polozka
@@ -129,7 +131,7 @@ def kontrola_yaml_text(text: str) -> list[str]:
     except yaml.YAMLError as e:
         return [Zistenie(str(e), "yaml")]
     if not isinstance(obsah, dict):
-        return [Zistenie("YAML nie je mapa (jeden program)", "yaml")]
+        return [Zistenie(sprava("YAML nie je mapa (jeden program)"), "yaml")]
     return []
 
 
@@ -162,9 +164,10 @@ def kontrola_volieb(yaml_dict: dict) -> list[str]:
     for blok in ["base"] + list(yaml_dict.get("spec") or {}):
         prejdi(yaml_dict.get(blok), (blok,))
 
-    chyby += [Zistenie(f"volba '{n}' je v programe viackrat s roznym obsahom", "volba_obsah", n in oznacene, prve[n])
+    chyby += [Zistenie(sprava("volba '{nazov}' je v programe viackrat s roznym obsahom", nazov=n), "volba_obsah",
+                       n in oznacene, prve[n])
               for n, o in obsahy.items() if any(x != o[0] for x in o)]
-    chyby += [Zistenie(f"odkaz na neexistujucu volbu '{o}'", "odkaz", only_warning, polozka)
+    chyby += [Zistenie(sprava("odkaz na neexistujucu volbu '{nazov}'", nazov=o), "odkaz", only_warning, polozka)
               for o, only_warning, polozka in odkazy if o not in obsahy]
     return chyby
 
@@ -179,11 +182,13 @@ def kontrola_specializacii(yaml_dict: dict) -> list[str]:
     for kluc in ("focs", "variants", "specializations"):
         for nazov in yaml_dict.get(kluc) or []:
             if nazov not in spec and nazov != "single":
-                chyby.append(Zistenie(f"{kluc}: specializacia '{nazov}' nema popis v spec", "spec_popis"))
+                chyby.append(Zistenie(sprava("{miesto}: specializacia '{nazov}' nema popis v spec",
+                                             miesto=kluc, nazov=nazov), "spec_popis"))
     for nazov, popis in spec.items():
         for podriadena in (popis or {}).get("focs") or []:
             if podriadena not in spec:
-                chyby.append(Zistenie(f"spec/{nazov}/focs: specializacia '{podriadena}' nema popis v spec", "spec_popis"))
+                chyby.append(Zistenie(sprava("{miesto}: specializacia '{nazov}' nema popis v spec",
+                                             miesto=f"spec/{nazov}/focs", nazov=podriadena), "spec_popis"))
 
     def kruh(nazov, cesta):
         for podriadena in ((spec.get(nazov) or {}).get("focs") or []):
@@ -195,7 +200,7 @@ def kontrola_specializacii(yaml_dict: dict) -> list[str]:
         return None
 
     kruhy = {tuple(sorted(set(k))): k for k in (kruh(n, [n]) for n in spec) if k}
-    chyby += [Zistenie(f"focs tvoria kruh: {' -> '.join(k)}", "focs_kruh") for k in kruhy.values()]
+    chyby += [Zistenie(sprava("focs tvoria kruh: {kruh}", kruh=" -> ".join(k)), "focs_kruh") for k in kruhy.values()]
     return chyby
 
 
@@ -207,7 +212,8 @@ def kontrola_generovania(text: str) -> list[str]:
         try:
             yaml_to_json(vstup, vystup)
         except Exception as chyba:
-            return [Zistenie(f"generovanie katalogu zlyhalo: {type(chyba).__name__}: {chyba}", "generovanie")]
+            return [Zistenie(sprava("generovanie katalogu zlyhalo: {typ}: {chyba}", typ=type(chyba).__name__,
+                                    chyba=str(chyba)), "generovanie")]
     return []
 
 
@@ -229,7 +235,7 @@ def kontrola_nazvov(subory: list[Path], adresar: Path = YAML_DIR) -> dict[Path, 
     for rovnake in podla_nazvu.values():
         for subor in rovnake if len(rovnake) > 1 else []:
             ine = ", ".join(str(s.relative_to(adresar)) for s in rovnake if s != subor)
-            chyby[subor] = [Zistenie(f"rovnaký názov ako {ine} - katalógy by sa prepisovali", "nazov")]
+            chyby[subor] = [Zistenie(sprava("rovnaký názov ako {ine} - katalógy by sa prepisovali", ine=ine), "nazov")]
     return chyby
 
 
@@ -253,7 +259,7 @@ def obdobia_zo_sablony(path: Path = SABLONA_XML_PATH) -> str:
         zhoda = re.search(r'<!ENTITY\s+obdobi\s+"([^"]*)"', path.read_text(encoding="utf-8"))
     except OSError:
         zhoda = None
-    return zhoda.group(1) if zhoda else "zo sablony na generovanie xml"
+    return zhoda.group(1) if zhoda else sprava("zo sablony na generovanie xml")
 
 
 # poradie obdobi v jednom kalendarnom roku
@@ -306,22 +312,25 @@ def chyba_kodu(kod: str, slovniky: dict) -> str | None:
     prefix, _, cislo = kod.rpartition(":")
     slovnik_name = (prefix or "fi").lower()  # bez predpony sa hlada vo fi
     if slovnik_name not in slovniky:
-        return Zistenie(f"{kod}: slovnik '{slovnik_name}' v xml neexistuje", "slovnik")
+        return Zistenie(sprava("{kod}: slovnik '{slovnik}' v xml neexistuje", kod=kod, slovnik=slovnik_name), "slovnik")
     udaje = slovniky[slovnik_name].get(cislo)
     if udaje is None:
-        return Zistenie(f"{kod}: predmet nie je na fakulte '{slovnik_name}' alebo neexistuje", "neexistuje")
+        return Zistenie(sprava("{kod}: predmet nie je na fakulte '{slovnik}' alebo neexistuje",
+                               kod=kod, slovnik=slovnik_name), "neexistuje")
     obdobia = zoznam_obdobi()
     if nevypisuje_sa(udaje, obdobia):
         if udaje.get("vypsan", "Ano") != "Ano":
-            return Zistenie(f'{kod}: predmet sa v obdobiach "{obdobia_zo_sablony()}" nevypisuje', "nevypisuje")
+            return Zistenie(sprava('{kod}: predmet sa v obdobiach "{obdobia}" nevypisuje', kod=kod,
+                                   obdobia=obdobia_zo_sablony()), "nevypisuje")
         if udaje.get("pravidelnost") in KONCIACE:
-            posledne = f" (naposledy v {udaje['semester']})" if udaje.get("semester") else ""
-            return Zistenie(f"{kod}: predmet má pravidelnosť „{udaje['pravidelnost']}“{posledne} - "
-                            "ďalej sa už nebude vypisovať", "nevypisuje")
-        pravidelnost = udaje.get("pravidelnost") or "bez pravidelnosti (berie sa jednou ročně)"
-        return Zistenie(f"{kod}: predmet je {pravidelnost}, mal by byť vypísaný v "
-                        f"{' alebo '.join(ocakavane_obdobia(udaje, obdobia))}, "
-                        f"ale naposledy bol vypísaný v {udaje['semester']}", "nevypisuje")
+            posledne = sprava(" (naposledy v {semester})", semester=udaje["semester"]) if udaje.get("semester") else ""
+            return Zistenie(sprava("{kod}: predmet má pravidelnosť „{pravidelnost}“{posledne} - ďalej sa už nebude "
+                                   "vypisovať", kod=kod, pravidelnost=udaje["pravidelnost"], posledne=posledne),
+                            "nevypisuje")
+        pravidelnost = udaje.get("pravidelnost") or sprava("bez pravidelnosti (berie sa jednou ročně)")
+        return Zistenie(sprava("{kod}: predmet je {pravidelnost}, mal by byť vypísaný v {obdobia}, ale naposledy bol "
+                               "vypísaný v {semester}", kod=kod, pravidelnost=pravidelnost, semester=udaje["semester"],
+                               obdobia=spoj(sprava(" alebo "), ocakavane_obdobia(udaje, obdobia))), "nevypisuje")
     return None
 
 
@@ -338,7 +347,7 @@ def kontrola_predmetov(yaml_dict: dict, slovniky: dict) -> list[str]:
         for kod, only_warning, cesta in kody_predmetov(yaml_dict.get(blok), cesta=(blok,)):
             chyba = chyba_kodu(kod, slovniky)
             if chyba:
-                chyby.append(Zistenie(f"{blok}/{chyba}", chyba.druh, only_warning, cesta))
+                chyby.append(Zistenie(sprava("{blok}/{chyba}", blok=blok, chyba=chyba), chyba.druh, only_warning, cesta))
     return chyby
 
 
@@ -375,8 +384,10 @@ def semester_nesedi(kod: str, sem, slovniky: dict) -> str | None:
     zle = [c for c in semestre_z_textu(sem) if (c % 2 == 1) != (obdobie == "podzim")]
     if not zle:
         return None
-    return (f"sem {', '.join(map(str, zle))} nesedí: predmet je {udaje.get('pravidelnost') or 'jednou ročně (neuvedené)'} "
-            f"v období {obdobie} ({'nepárne' if obdobie == 'podzim' else 'párne'} semestre)")
+    pravidelnost = udaje.get("pravidelnost") or sprava("jednou ročně (neuvedené)")
+    return sprava("sem {sem} nesedí: predmet je {pravidelnost} v období {obdobie} ({parita} semestre)",
+                  sem=", ".join(map(str, zle)), pravidelnost=pravidelnost, obdobie=obdobie,
+                  parita=sprava("nepárne") if obdobie == "podzim" else sprava("párne"))
 
 
 def kontrola_semestrov(yaml_dict: dict, slovniky: dict) -> list[str]:
@@ -390,7 +401,8 @@ def kontrola_semestrov(yaml_dict: dict, slovniky: dict) -> list[str]:
             if druh == "predmet" and udaje.get("sem") is not None:
                 problem = semester_nesedi(str(nazov), udaje["sem"], slovniky)
                 if problem:
-                    chyby.append(Zistenie(f"{blok}/{nazov}: {problem}", "semester", only_warning, cesta + (i,)))
+                    chyby.append(Zistenie(sprava("{miesto}: {problem}", miesto=f"{blok}/{nazov}", problem=problem),
+                                          "semester", only_warning, cesta + (i,)))
             elif druh == "volba":
                 prejdi(blok, udaje.get("list"), cesta + (i,), only_warning)
 
@@ -415,7 +427,8 @@ def ukoncenie_nesedi(kod: str, completion, slovniky: dict) -> str | None:
     ponukane = ponukane_ukoncenia(kod, slovniky)
     if completion in (None, "") or not ponukane or str(completion).strip() in ponukane:
         return None
-    return f"ukončenie {completion} predmet neponúka (ponúka {', '.join(ponukane)})"
+    return sprava("ukončenie {ukoncenie} predmet neponúka (ponúka {ponukane})", ukoncenie=completion,
+                  ponukane=", ".join(ponukane))
 
 
 def kontrola_ukoncenia(yaml_dict: dict, slovniky: dict) -> list[str]:
@@ -431,7 +444,8 @@ def kontrola_ukoncenia(yaml_dict: dict, slovniky: dict) -> list[str]:
             if druh == "predmet":
                 problem = ukoncenie_nesedi(str(nazov), udaje.get("completion"), slovniky)
                 if problem:
-                    chyby.append(Zistenie(f"{blok}/{nazov}: {problem}", "ukoncenie", only_warning, cesta + (i,)))
+                    chyby.append(Zistenie(sprava("{miesto}: {problem}", miesto=f"{blok}/{nazov}", problem=problem),
+                                          "ukoncenie", only_warning, cesta + (i,)))
             elif druh == "volba":
                 prejdi(blok, udaje.get("list"), cesta + (i,), only_warning)
 
@@ -449,30 +463,31 @@ def chyba_sem(sem, yaml_dict: dict) -> str | None:
     zahodi (predpona neznamej specializacie, kredity navyse) - preto sa to kontroluje tu.
     """
     if isinstance(sem, bool) or not isinstance(sem, (int, str)):
-        return f"sem {sem!r}: ma byt cislo alebo text"
+        return sprava("sem {sem!r}: ma byt cislo alebo text", sem=sem)
     semestre = {str(i) for i in range(1, 7 if yaml_dict.get("type") == "bc" else 5)}
     text = str(sem)
     if ":" in text:
         casti = [kus.split(":") for kus in text.split(" ")]
         if any(len(cast) != 2 for cast in casti):
-            return f"sem {text!r}: zapis pre specializacie je `nazov:semester` oddelene jednou medzerou"
+            return sprava("sem {sem!r}: zapis pre specializacie je `nazov:semester` oddelene jednou medzerou", sem=text)
         nazvy = {"base", *(yaml_dict.get("spec") or {})}
         nezname = [nazov for nazov, _ in casti if nazov not in nazvy]
         if nezname:
-            return f"sem {text!r}: specializacia {', '.join(nezname)} neexistuje"
+            return sprava("sem {sem!r}: specializacia {nazvy} neexistuje", sem=text, nazvy=", ".join(nezname))
     else:
         casti = [(None, text)]
     for _, cast in casti:
         sem_cast, lomka, kredity = cast.partition("/")
         zle = [s for s in sem_cast.split(",") if s not in semestre]
         if zle:
-            return f"sem {text!r}: semester {', '.join(map(repr, zle))} nie je v plane (platne su {min(semestre)}-{max(semestre)})"
+            return sprava("sem {sem!r}: semester {zle} nie je v plane (platne su {od}-{do})", sem=text,
+                          zle=", ".join(map(repr, zle)), od=min(semestre), do=max(semestre))
         if lomka:
             kredity = kredity.split(",")
             if not all(k.isdigit() for k in kredity):
-                return f"sem {text!r}: kredity za `/` musia byt cele cisla"
+                return sprava("sem {sem!r}: kredity za `/` musia byt cele cisla", sem=text)
             if len(kredity) != len(sem_cast.split(",")):
-                return f"sem {text!r}: pocet kreditov za `/` nesedi s poctom semestrov"
+                return sprava("sem {sem!r}: pocet kreditov za `/` nesedi s poctom semestrov", sem=text)
     return None
 
 
@@ -480,16 +495,18 @@ def kontrola_hodnot(yaml_dict: dict) -> list[str]:
     """`sem`, `type` volby, `credits`, `p` a kody predmetov maju tvar, ktory generator pozna."""
     chyby = []
     if yaml_dict.get("type") not in ("bc", "nmgr"):
-        chyby.append(Zistenie(f"type programu {yaml_dict.get('type')!r}: ma byt bc alebo nmgr", "type_programu"))
+        chyby.append(Zistenie(sprava("type programu {typ!r}: ma byt bc alebo nmgr", typ=yaml_dict.get("type")),
+                              "type_programu"))
 
     def skontroluj(cesta, udaje, only_warning, polozka):
         if "sem" in udaje:
             problem = chyba_sem(udaje["sem"], yaml_dict)
             if problem:
-                chyby.append(Zistenie(f"{cesta}: {problem}", "sem", only_warning, polozka))
+                chyby.append(Zistenie(sprava("{miesto}: {problem}", miesto=cesta, problem=problem), "sem",
+                                      only_warning, polozka))
         if "credits" in udaje and (isinstance(udaje["credits"], bool) or not isinstance(udaje["credits"], int)):
-            chyby.append(Zistenie(f"{cesta}: credits {udaje['credits']!r} ma byt cele cislo", "credits", only_warning,
-                                  polozka))
+            chyby.append(Zistenie(sprava("{miesto}: credits {kredity!r} ma byt cele cislo", miesto=cesta,
+                                         kredity=udaje["credits"]), "credits", only_warning, polozka))
 
     def prejdi(cesta, zoznam, miesto, rodic=False):
         for i, polozka in enumerate(zoznam or []):
@@ -501,19 +518,19 @@ def kontrola_hodnot(yaml_dict: dict) -> list[str]:
             if druh == "predmet":
                 # medzery su povolene: zoznam volby moze mat aj slovny popis (`free` v nmgr_ucit)
                 if not isinstance(nazov, str) or not nazov.strip():
-                    chyby.append(Zistenie(f"{cesta}: kod predmetu {nazov!r} ma byt neprazdny text", "kod", only_warning,
-                                          oznacit))
+                    chyby.append(Zistenie(sprava("{miesto}: kod predmetu {kod!r} ma byt neprazdny text", miesto=cesta,
+                                                 kod=nazov), "kod", only_warning, oznacit))
                 if "p" in udaje and udaje["p"] not in ("Z", "P"):
-                    chyby.append(Zistenie(f"{cesta}/{nazov}: p {udaje['p']!r} ma byt Z alebo P", "p", only_warning,
-                                          oznacit))
+                    chyby.append(Zistenie(sprava("{miesto}: p {p!r} ma byt Z alebo P", miesto=f"{cesta}/{nazov}",
+                                                 p=udaje["p"]), "p", only_warning, oznacit))
                 skontroluj(f"{cesta}/{nazov}", udaje, only_warning, oznacit)
             elif druh == "text":
                 skontroluj(f"{cesta}/text", udaje, only_warning, oznacit)
             elif druh == "volba":
                 typ = udaje.get("type")
                 if typ is not None and not re.fullmatch(r"\d+:\d+", str(typ)):
-                    chyby.append(Zistenie(f"{cesta}/{nazov}: type {typ!r} ma byt `pocet:kredity` (napr. 1:0)",
-                                          "type_volby", only_warning, oznacit))
+                    chyby.append(Zistenie(sprava("{miesto}: type {typ!r} ma byt `pocet:kredity` (napr. 1:0)",
+                                                 miesto=f"{cesta}/{nazov}", typ=typ), "type_volby", only_warning, oznacit))
                 skontroluj(f"{cesta}/{nazov}", udaje, only_warning, oznacit)
                 prejdi(f"{cesta}/{nazov}", udaje.get("list"), miesto + (i,), only_warning)
 
@@ -542,7 +559,8 @@ def kontrola_struktury(text: str) -> list[str]:
     try:
         zistenia = _zistenia_struktury(obsah)
     except Exception as chyba:  # program je tak pokazeny, ze ho kontroly nevedia prejst
-        return generovanie or [Zistenie(f"kontrola struktury zlyhala: {type(chyba).__name__}: {chyba}", "generovanie")]
+        return generovanie or [Zistenie(sprava("kontrola struktury zlyhala: {typ}: {chyba}",
+                                               typ=type(chyba).__name__, chyba=str(chyba)), "generovanie")]
     chyby = [z for z in zistenia if not z.only_warning]
     # generator pada aj na chybach, ktore kontroly popisu presnejsie (`sem: 7` -> KeyError: '7')
     return chyby or (generovanie + zistenia if generovanie else [])
@@ -587,10 +605,11 @@ def kontrola_rozvrhu(yaml_dict: dict) -> list[str]:
                 continue
             if druh == "volba" and nazov in odkazy:
                 continue
-            popis = f"text '{str(udaje.get('textCZ') or '')[:40]}'" if druh == "text" else nazov
-            dosledok = ("v katalogu bude len v `choices`, nic ju nepouzije" if druh == "volba"
-                        else "v katalogu nebude nikde")
-            chyby.append(Zistenie(f"{blok}/{popis}: je len do rozvrhu, ale nema rozvrh (sem) - {dosledok}", "rozvrh",
+            popis = sprava("text '{text}'", text=str(udaje.get("textCZ") or "")[:40]) if druh == "text" else nazov
+            dosledok = (sprava("v katalogu bude len v `choices`, nic ju nepouzije") if druh == "volba"
+                        else sprava("v katalogu nebude nikde"))
+            chyby.append(Zistenie(sprava("{blok}/{popis}: je len do rozvrhu, ale nema rozvrh (sem) - {dosledok}",
+                                         blok=blok, popis=popis, dosledok=dosledok), "rozvrh",
                                   _only_warning(druh, udaje), _oznacitelna((blok, i), druh)))
     return chyby
 
@@ -627,15 +646,17 @@ def kontrola_upozorneni(yaml_dict: dict, slovniky: dict) -> list[str]:
             if druh != "predmet" or "*" in str(nazov):
                 continue
             doporucene = z_xml(str(nazov), slovniky)[:2]
-            for kluc, popis, druh_zistenia, navrh in (("credits", "kredity", "ine_kredity", doporucene[0]),
-                                                      ("completion", "ukončenie", "ine_ukoncenie", doporucene[1])):
+            for kluc, popis, druh_zistenia, navrh in (
+                    ("credits", sprava("kredity"), "ine_kredity", doporucene[0]),
+                    ("completion", sprava("ukončenie"), "ine_ukoncenie", doporucene[1])):
                 zadane = udaje.get(kluc)
                 # predmet, ktory v xml nie je, nema doporucenu hodnotu - to hlasi kontrola_predmetov
                 if zadane in (None, "") or not navrh or str(zadane).strip() == navrh:
                     continue
                 if kluc == "completion" and ukoncenie_nesedi(str(nazov), zadane, slovniky):
                     continue  # neponukane ukoncenie je chyba (`kontrola_ukoncenia`), nie upozornenie
-                upozornenia.append(Zistenie(f"{blok}/{nazov}: {popis} {zadane} (doporučené {navrh})", druh_zistenia))
+                upozornenia.append(Zistenie(sprava("{miesto}: {popis} {zadane} (doporučené {navrh})", popis=popis,
+                                                   miesto=f"{blok}/{nazov}", zadane=zadane, navrh=navrh), druh_zistenia))
 
     for blok in ["base"] + list(yaml_dict.get("spec") or {}):
         prejdi(blok, yaml_dict.get(blok))
