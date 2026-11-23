@@ -557,6 +557,20 @@ def s_sablony_a_hladanie(koren):
     nadpisy = [n.value for n in at.subheader]
     assert "Informatika" in nadpisy and not at.warning, f"hladanie so subormi zo sablon: {nadpisy}, {at.warning}"
     assert any(c.value.startswith("povinný") for c in at.caption), [c.value for c in at.caption]
+    at.selectbox(key="subject_find").set_value("PV080")
+    spusti("Hľadanie predmetu")
+    volby = [c.value for c in at.caption if c.value.startswith("volitelný")]
+    assert volby and all("PV080" in v.split("  \n")[1] for v in volby), f"zoznam volby nie je pod riadkom: {volby}"
+    assert not any(c.help for c in at.caption), "zoznam volby ostal v napovede"
+    # zameranie je mensi nadpis pod nazvom programu a nad riadkami, ktore k nemu patria
+    at.selectbox(key="subject_find").set_value("IA014")
+    spusti("Hľadanie predmetu")
+    prvky = [(p.type, p.value) for p in at.main if p.type in ("subheader", "markdown", "caption")]
+    nadpis = next(i for i, p in enumerate(prvky) if p == ("subheader", "Softwarové inženýrství"))
+    assert prvky[nadpis + 1] == ("markdown", "##### Návrh a vývoj softwarových systémů"), prvky[nadpis:nadpis + 4]
+    assert prvky[nadpis + 2][0] == "caption" and "IA014" in prvky[nadpis + 2][1], prvky[nadpis:nadpis + 4]
+    at.selectbox(key="subject_find").set_value("IB002")
+    spusti("Hľadanie predmetu")
     assert not at.text and not any(b.key and b.key.startswith("vymaz_historiu") for b in at.button), "ostalo okno Vypis"
     vsetky_yamly = "".join(p.read_text(encoding="utf-8") for p in (koren / "yamls").rglob("*.yaml"))
     kody = (moznost.split(" — ")[0] for moznost in at.selectbox(key="subject_find").options)

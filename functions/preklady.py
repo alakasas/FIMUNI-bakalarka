@@ -72,7 +72,6 @@ _TEXTY = {
     "nadväzujúce magisterské programy: {pocet}": (
         "navazující magisterské programy: {pocet}", "follow-up master's programmes: {pocet}"),
     "volitelny": ("volitelný", "elective"),
-    "zameranie: {nazvy}": ("zaměření: {nazvy}", "specialization: {nazvy}"),
     "okrem zamerania: {nazvy}": ("kromě zaměření: {nazvy}", "except specialization: {nazvy}"),
     "predmetov zo zoznamu: {pocet}": ("předmětů ze seznamu: {pocet}", "courses from the list: {pocet}"),
     "kreditov zo zoznamu: {pocet}": ("kreditů ze seznamu: {pocet}", "credits from the list: {pocet}"),

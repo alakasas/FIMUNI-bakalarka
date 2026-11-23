@@ -36,8 +36,8 @@ Závislosti sú v `requirements.txt` (**PyYAML**, **streamlit**, **pandas**) —
 bez bežiaceho streamlit runtime sa reštartuje sám cez `streamlit.web.cli` a otvorí GUI
 v prehliadači (preto ho `run_tests.py` nespúšťa, ale volá `yaml_to_json()` priamo). Tlačidlo „CONVERT“ v GUI zavolá `yaml_to_json()` pre každý súbor v zadanom
 priečinku; záložka „Hľadanie predmetu“ (`functions/zalozka_hladanie.py`) ukáže, v ktorých programoch sa predmet
-nachádza: každý program je karta s **názvom programu ako nadpisom** (bc vľavo, nmgr vpravo), ako v ňom predmet je
-(povinný / voliteľný, zameranie, voľba), je pod ním malým písmom a predmety voľby až v nápovede. Počíta sa pri každom
+nachádza: každý program je karta s **názvom programu ako nadpisom** (bc vľavo, nmgr vpravo), **zameranie** je menší
+nadpis pod ním a ako tam predmet je (povinný / voliteľný, voľba a pod ňou zoznam jej predmetov), je malým písmom. Počíta sa pri každom
 vykreslení zo súborov, do histórie „Výpis“ nepíše. Testy nie sú pytest, sú to obyčajné skripty —
 návratový kód 0 znamená úplnú zhodu s referenciami.
 
