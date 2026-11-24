@@ -77,8 +77,10 @@ _TEXTY = {
     "kreditov zo zoznamu: {pocet}": ("kreditů ze seznamu: {pocet}", "credits from the list: {pocet}"),
 
     # --- porovnanie studii ---
-    "Štúdium 1": ("Studium 1", "Study 1"),
-    "Štúdium 2": ("Studium 2", "Study 2"),
+    "Štúdium 1 — súbor": ("Studium 1 — soubor", "Study 1 — file"),
+    "Štúdium 1 — podobor": ("Studium 1 — specializace", "Study 1 — specialization"),
+    "Štúdium 2 — súbor": ("Studium 2 — soubor", "Study 2 — file"),
+    "Štúdium 2 — podobor": ("Studium 2 — specializace", "Study 2 — specialization"),
     "Spôsob porovnania": ("Způsob porovnání", "Comparison method"),
     "Spoločné a samostatné": ("Společné a samostatné", "Common and separate"),
     "Najpodobnejší priechod": ("Nejpodobnější průchod", "Most similar path"),

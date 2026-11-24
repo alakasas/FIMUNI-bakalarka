@@ -33,20 +33,34 @@ def nacitaj_studia(yaml_dir: Path) -> list[dict]:
         spec = yaml_dict.get("spec") or {}
 
         def nazov(kluc):
-            return (spec.get(kluc) or {}).get("nameCZ") or yaml_dict["nameCZ"]
+            # rozpracovany program (kopia sablony) nazvy este nema - podobor je potom poznat po kluci bloku
+            return (spec.get(kluc) or {}).get("nameCZ") or yaml_dict.get("nameCZ") or kluc
 
         for kluc in _kluce_specializacii(yaml_dict):
-            studia.append({"program": yaml_dict["nameCZ"], "zameranie": nazov(kluc),
+            studia.append({"program": yaml_dict.get("nameCZ"), "zameranie": nazov(kluc),
                            "subor": subor.name, "bloky": [kluc], "yaml": yaml_dict})
             for fok in (spec.get(kluc) or {}).get("focs") or []:
-                studia.append({"program": yaml_dict["nameCZ"],
+                studia.append({"program": yaml_dict.get("nameCZ"),
                                "zameranie": f"{nazov(kluc)} / {nazov(fok)}",
                                "subor": subor.name, "bloky": [kluc, fok], "yaml": yaml_dict})
     return studia
 
 
 def popis_studia(studium: dict) -> str:
-    return f"{studium['program']} - {studium['zameranie']} ({studium['subor']})"
+    return f"{studium['program'] or studium['subor']} - {studium['zameranie']} ({studium['subor']})"
+
+
+def popis_suboru(studium: dict) -> str:
+    """Prvy krok vyberu studia. Subor je na zaciatku - nazov programu maju ceska a anglicka verzia rovnaky."""
+    return f"{studium['subor']} - {studium['program']}" if studium["program"] else studium["subor"]
+
+
+def studia_podla_suboru(studia: list[dict]) -> dict[str, dict[str, dict]]:
+    """{popis suboru: {zameranie: studium}} - studium sa vybera najprv suborom, potom podoborom v nom."""
+    podla_suboru = {}
+    for studium in studia:
+        podla_suboru.setdefault(popis_suboru(studium), {})[studium["zameranie"]] = studium
+    return podla_suboru
 
 
 def _polozky_volby(zoznam):

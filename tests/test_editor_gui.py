@@ -592,9 +592,12 @@ def s_sablony_a_hladanie(koren):
     inf.write_text(povodny, encoding="utf-8")
 
     spusti("Porovnanie štúdií")
-    nazvy = at.selectbox(key="studium_a").options
-    at.selectbox(key="studium_a").set_value(nazvy[0])
-    at.selectbox(key="studium_b").set_value(nazvy[-1])
+    subory = at.selectbox(key="subor_a").options
+    at.selectbox(key="subor_a").set_value(subory[0])
+    at.selectbox(key="subor_b").set_value(subory[-1])
+    spusti("Porovnanie štúdií")  # podobory sa ponuknu az k vybranemu suboru
+    at.selectbox(key="studium_a").set_value(at.selectbox(key="studium_a").options[0])
+    at.selectbox(key="studium_b").set_value(at.selectbox(key="studium_b").options[-1])
     at.button(key="porovnaj_studia").click()
     spusti("Porovnanie štúdií")
     assert at.session_state["vystup_porovnanie"].startswith("Společné:"), at.session_state["vystup_porovnanie"][:300]
@@ -779,15 +782,20 @@ def s_jazyk(koren):
     assert at.selectbox(key="subject_find").value == "IB002" and [n.value for n in at.subheader] == nadpisy
     assert any(c.value.startswith("compulsory") for c in at.caption), [c.value for c in at.caption]
     spusti("Porovnanie štúdií")
-    nazvy = at.selectbox(key="studium_a").options
-    at.selectbox(key="studium_a").set_value(nazvy[0])
-    at.selectbox(key="studium_b").set_value(nazvy[-1])
+    subory = at.selectbox(key="subor_a").options
+    at.selectbox(key="subor_a").set_value(subory[0])
+    at.selectbox(key="subor_b").set_value(subory[-1])
+    spusti("Porovnanie štúdií")  # podobory sa ponuknu az k vybranemu suboru
+    podobory = at.selectbox(key="studium_b").options
+    at.selectbox(key="studium_a").set_value(at.selectbox(key="studium_a").options[0])
+    at.selectbox(key="studium_b").set_value(podobory[-1])
     at.radio(key="sposob_porovnania").set_value("Najpodobnejší priechod")
     at.button(key="porovnaj_studia").click()
     spusti("Porovnanie štúdií")
     assert at.session_state["vystup_porovnanie"].startswith("Common:"), at.session_state["vystup_porovnanie"][:200]
     prepni("cs", "Porovnanie štúdií")
-    assert at.radio(key="sposob_porovnania").value == "Najpodobnejší priechod" and at.selectbox(key="studium_b").value == nazvy[-1]
+    assert at.radio(key="sposob_porovnania").value == "Najpodobnejší priechod", "vyber neprezil prepnutie jazyka"
+    assert (at.selectbox(key="subor_b").value, at.selectbox(key="studium_b").value) == (subory[-1], podobory[-1])
 
     spusti("Konverzia")
     at.radio(key="pri_zhode").set_value("premenovat")

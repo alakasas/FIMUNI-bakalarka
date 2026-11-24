@@ -38,7 +38,10 @@ v prehliadači (preto ho `run_tests.py` nespúšťa, ale volá `yaml_to_json()` 
 priečinku; záložka „Hľadanie predmetu“ (`functions/zalozka_hladanie.py`) ukáže, v ktorých programoch sa predmet
 nachádza: každý program je karta s **názvom programu ako nadpisom** (bc vľavo, nmgr vpravo), **zameranie** je menší
 nadpis pod ním a ako tam predmet je (povinný / voliteľný, voľba a pod ňou zoznam jej predmetov), je malým písmom. Počíta sa pri každom
-vykreslení zo súborov, do histórie „Výpis“ nepíše. Testy nie sú pytest, sú to obyčajné skripty —
+vykreslení zo súborov, do histórie „Výpis“ nepíše. Štúdium (program + podobor) sa v záložke „Porovnanie štúdií“
+vyberá **v dvoch krokoch** — najprv súbor, potom podobor v ňom (`vyber_studia` v `main.py` nad
+`studia_podla_suboru` z `functions/porovnanie.py`); jediný podobor sa vyberie sám a po zmene súboru sa výber
+podoboru zahodí. Testy nie sú pytest, sú to obyčajné skripty —
 návratový kód 0 znamená úplnú zhodu s referenciami.
 
 ## Tok dát

@@ -15,7 +15,8 @@ from functions.zalozka_kontrola import zalozka_kontrola, KLUC_DRUHU
 from functions.zalozka_novy import (zalozka_novy, otvorena_zalozka, prepni_na_editor, ZALOZKY, KLUC_ZALOZIEK,
                                     KLUC_NAZVU_NOVEHO, KLUC_PRIECINKA_NOVEHO)
 from functions.zalozka_konverzia import zalozka_konverzia, KLUC_ZHODY
-from functions.porovnanie import nacitaj_studia, popis_studia, porovnaj as porovnaj_studia, najpodobnejsi_priechod
+from functions.porovnanie import (nacitaj_studia, studia_podla_suboru, porovnaj as porovnaj_studia,
+                                  najpodobnejsi_priechod)
 
 logging.getLogger("streamlit.runtime.scriptrunner_utils.script_run_context").setLevel(logging.ERROR)
 
@@ -30,16 +31,36 @@ SPOLOCNE = "Spoločné a samostatné"
 NAJPODOBNEJSI = "Najpodobnejší priechod"
 
 
+def vybrane_studium(podla_suboru: dict, kluc: str) -> dict | None:
+    """Studium vybrane dvojicou vyberov (subor, podobor v nom)."""
+    podobory = podla_suboru.get(st.session_state.get(f"subor_{kluc}")) or {}
+    return podobory.get(st.session_state.get(f"studium_{kluc}"))
+
+
+def vyber_studia(podla_suboru: dict, kluc: str, stlpec, popisy) -> None:
+    """Dvojica vyberov jedneho studia pod sebou: najprv subor, pod nim podobor v nom (uzsi a odsadeny)."""
+    kluc_suboru, kluc_podoboru = f"subor_{kluc}", f"studium_{kluc}"
+    stlpec.selectbox(popisy[0], list(podla_suboru), index=None, key=kluc_suboru,
+                     placeholder=t("Vyber možnosť"))
+    podobory = podla_suboru.get(st.session_state.get(kluc_suboru)) or {}
+    # po zmene suboru podobor z predosleho medzi moznostami nie je; jediny podobor sa vyberie sam
+    if st.session_state.get(kluc_podoboru) not in podobory:
+        st.session_state[kluc_podoboru] = next(iter(podobory)) if len(podobory) == 1 else None
+    _, pod_suborom = stlpec.columns([2, 5])  # odsadenie: podobor patri k suboru nad nim
+    pod_suborom.selectbox(popisy[1], list(podobory), index=None, key=kluc_podoboru,
+                          placeholder=t("Vyber možnosť"), disabled=not podobory)
+
+
 def porovnaj():
-    studia = {popis_studia(s): s for s in nacitaj_studia(yaml_path)}
-    a, b = st.session_state.get("studium_a"), st.session_state.get("studium_b")
-    if not a or not b or a == b:
+    podla_suboru = studia_podla_suboru(nacitaj_studia(yaml_path))
+    a, b = (vybrane_studium(podla_suboru, kluc) for kluc in "ab")
+    if a is None or b is None or a is b:
         print(t("Vyber dve rozne studia"))
         return
     if st.session_state.get("sposob_porovnania") == NAJPODOBNEJSI:
-        print("\n".join(najpodobnejsi_priechod(studia[a], studia[b])))
+        print("\n".join(najpodobnejsi_priechod(a, b)))
     else:
-        print("\n".join(porovnaj_studia(studia[a], studia[b])))
+        print("\n".join(porovnaj_studia(a, b)))
 
 
 def log(text):
@@ -75,8 +96,8 @@ def zobraz_vystup(kluc):
         st.code(vystup, language=None)
 
 # vyber vo widgetoch; widgety skrytej zalozky sa nevykresluju a Streamlit by ich hodnoty zahodil
-ZACHOVANE = {KLUC_ZHODY, KLUC_PREDMETU, "studium_a", "studium_b", "sposob_porovnania", "editor_subor",
-             "kontrola_subory", "novy_sablona"}
+ZACHOVANE = {KLUC_ZHODY, KLUC_PREDMETU, "subor_a", "studium_a", "subor_b", "studium_b", "sposob_porovnania",
+             "editor_subor", "kontrola_subory", "novy_sablona"}
 
 
 def zachovaj_vyber():
@@ -115,14 +136,16 @@ def main():
     if zalozka_porovnanie.open:
         with zalozka_porovnanie:
             studia = nacitaj_studia(yaml_path)
-            nazvy = [popis_studia(s) for s in studia]
-            sa, sb, tlacidlo = st.columns([3, 3, 1], vertical_alignment="bottom")
-            sa.selectbox(t("Štúdium 1"), nazvy, index=None, key="studium_a", placeholder=t("Vyber možnosť"))
-            sb.selectbox(t("Štúdium 2"), nazvy, index=None, key="studium_b", placeholder=t("Vyber možnosť"))
+            podla_suboru = studia_podla_suboru(studia)
+            # studium sa vybera v dvoch krokoch (subor, podobor v nom); medzi studiami je medzera
+            prve, _, druhe = st.columns([6, 1, 6])
+            vyber_studia(podla_suboru, "a", prve, (t("Štúdium 1 — súbor"), t("Štúdium 1 — podobor")))
+            vyber_studia(podla_suboru, "b", druhe, (t("Štúdium 2 — súbor"), t("Štúdium 2 — podobor")))
             sposoby = {sposob: t(sposob) for sposob in (SPOLOCNE, NAJPODOBNEJSI)}
-            st.radio(t("Spôsob porovnania"), list(sposoby), key="sposob_porovnania", format_func=sposoby.get,
-                     horizontal=True, help=t("Najpodobnejší priechod vyberá z volieb predmety, ktoré sa dajú "
-                     "zapísať v oboch štúdiách, do spoločného zoznamu a voľby o ne zníži."))
+            sposob, tlacidlo = st.columns([3, 1], vertical_alignment="bottom")
+            sposob.radio(t("Spôsob porovnania"), list(sposoby), key="sposob_porovnania", format_func=sposoby.get,
+                         horizontal=True, help=t("Najpodobnejší priechod vyberá z volieb predmety, ktoré sa dajú "
+                         "zapísať v oboch štúdiách, do spoločného zoznamu a voľby o ne zníži."))
             tlacidlo.button(t("POROVNAJ"), key="porovnaj_studia", on_click=spusti,
                             args=("vystup_porovnanie", "Porovnanie štúdií", porovnaj), width="stretch")
             with st.expander(t("Zoznam všetkých štúdií")):
