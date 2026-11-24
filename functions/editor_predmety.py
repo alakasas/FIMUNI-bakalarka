@@ -158,10 +158,15 @@ def moznosti_predmetov(slovniky: dict, kreditov: str = "kr.") -> dict[str, str]:
     return moznosti
 
 
+def udaje_xml(kod: str, slovniky: dict) -> dict:
+    """Zaznam predmetu v xml (nemenit, je spolocny pre vsetkych); prazdny, ked tam predmet nie je."""
+    prefix, _, cislo = str(kod).strip().rpartition(":")
+    return (slovniky.get((prefix or "fi").lower()) or {}).get(cislo) or {}
+
+
 def z_xml(kod: str, slovniky: dict) -> tuple[str, str, str]:
     """(doporucene kredity, doporucene ukoncenie, pravidelnost) predmetu z xml; prazdne retazce, ked ich nie je."""
-    prefix, _, cislo = str(kod).strip().rpartition(":")
-    udaje = (slovniky.get((prefix or "fi").lower()) or {}).get(cislo) or {}
+    udaje = udaje_xml(kod, slovniky)
     kr, ukoncenie, pravidelnost = (("" if udaje.get(k) in (None, "") else str(udaje[k]))
                                    for k in ("doporucene_kr", "doporucene_konceni", "pravidelnost"))
     if re.fullmatch(r"\d+(\s*\+\s*\d+)+", kr):

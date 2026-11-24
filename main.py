@@ -90,6 +90,12 @@ def zobraz_historiu(zalozka):
         for riadok in reversed(st.session_state.vypis):
             st.text(riadok)
 
+def zobraz_zoznam_studii(studia):
+    """Tabulka vsetkych studii. Zamerne sa nevola - z Porovnania studii je zatial odlozena, moze sa este pouzit."""
+    with st.expander(t("Zoznam všetkých štúdií")):
+        st.dataframe([{t("program"): s["program"], t("zameranie"): s["zameranie"], t("súbor"): s["subor"]}
+                      for s in studia], width="stretch", height=250)
+
 def zobraz_vystup(kluc):
     vystup = st.session_state.get(kluc)
     if vystup:
@@ -148,9 +154,6 @@ def main():
                          "zapísať v oboch štúdiách, do spoločného zoznamu a voľby o ne zníži."))
             tlacidlo.button(t("POROVNAJ"), key="porovnaj_studia", on_click=spusti,
                             args=("vystup_porovnanie", "Porovnanie štúdií", porovnaj), width="stretch")
-            with st.expander(t("Zoznam všetkých štúdií")):
-                st.dataframe([{t("program"): s["program"], t("zameranie"): s["zameranie"], t("súbor"): s["subor"]}
-                              for s in studia], width="stretch", height=250)
             zobraz_historiu("porovnanie")
 
     if zalozka_editor_yaml.open:

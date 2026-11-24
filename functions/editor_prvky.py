@@ -18,7 +18,8 @@ from .yaml_to_json import rozober, SKIPBASE
 
 # stlpce len na citanie, plnene z xml
 PRAVIDELNOST = "pravidelnost_xml"
-XML_STLPCE = [PRAVIDELNOST]
+NAZOV = "nazov_xml"
+XML_STLPCE = [NAZOV, PRAVIDELNOST]
 # `nobase` v YAMLe - v editore sa ukazuje ako "len do rozvrhu"
 POPIS_NOBASE = ("Vkladať len do rozvrhu (v YAMLe `nobase`): položka nebude v zozname povinných predmetov, "
                 "iba v pláne podľa rozvrhu `sem` — bez neho by v katalógu nebola nikde.")
@@ -59,6 +60,29 @@ def _zadane_ine_nez_xml(index, riadky, navrhy, pocet):
         st.markdown("\n".join([f":orange[**{t('Iné než doporučené:')}**]", *riadky_textu]))
 
 
+def _info_predmetu(kod, udaje: dict, nazov="") -> str:
+    """Text bunky s nazvom predmetu: zaciatok (nazov) vidno v tabulke, cely sa ukaze v okne po dvojkliku na bunku.
+
+    V tabulke je to obycajny text s riadkami za sebou, preto bez znaciek markdownu okrem `--` pod nazvom (nadpis).
+    """
+    nazov = str(udaje.get("nazev") or nazov or "").replace("~", " ")  # v xml je `~` nezlomitelna medzera
+    if not udaje:
+        return nazov
+
+    def s_doporucenym(hodnota, doporucene):
+        if doporucene in (None, "") or str(doporucene) == str(hodnota):
+            return hodnota
+        return t("{hodnota} (doporučené {doporucene})", hodnota=hodnota, doporucene=doporucene)
+
+    riadky = [t("kód: {hodnota}", hodnota=kod),
+              t("kredity: {hodnota}", hodnota=s_doporucenym(udaje.get("kr") or "—", udaje.get("doporucene_kr"))),
+              t("ukončenie: {hodnota}", hodnota=s_doporucenym(udaje.get("vsechna_ukonceni") or "—",
+                                                              udaje.get("doporucene_konceni"))),
+              t("pravidelnosť: {hodnota}", hodnota=udaje.get("pravidelnost") or "—"),
+              t("posledné vypísanie: {hodnota}", hodnota=udaje.get("semester") or "—")]
+    return f"{nazov}\n--\n" + "  \n".join(riadky)  # dve medzery = zalomenie riadka v markdowne
+
+
 def _markdown_kod(kod) -> str:
     return re.sub(r"([*_\\[\]`])", r"\\\1", str(kod))
 
@@ -78,7 +102,8 @@ def _problemy_riadkov(riadky, kontrola_riadku, volba_only_warning=False):
             st.markdown("\n".join([f":{farba}[**{nadpis}**]", *problemy[farba]]))
 
 
-def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyberu=None, volba_only_warning=False):
+def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyberu=None, volba_only_warning=False,
+                  udaje_predmetu=None):
     """Tabulka predmetov zoznamu + vyber predmetu na pridanie; vrati upraveny zoznam.
 
     Polozky, ktore nie su predmety (volby, texty, odkazy), v nom ostavaju, kde su.
@@ -90,6 +115,7 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyb
     (bez neho `kl`): vyber nesie vsetky predmety z xml (~1 MB) a s novym klucom by ho Streamlit
     poslal a prehliadac vykreslil znova - pri kazdom pridani volby ci textu za kazdy zoznam v bloku.
     `volba_only_warning`: zoznam patri volbe s `only_warning`, ktore plati aj pre jej predmety.
+    `udaje_predmetu(kod)` dava zaznam predmetu z xml pre stlpec s nazvom a okno s informaciami.
     """
     stav = st.session_state.setdefault(f"ez::{kl}", {"zaklad": copy.deepcopy(list(zaklad or [])), "ver": 0})
     zaklad = stav["zaklad"]
@@ -107,6 +133,9 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyb
                              for navrh, hodnota in zip(navrhy, df[stlpec])]
     if z_xml:
         zobrazene[PRAVIDELNOST] = [navrh[2] for navrh in navrhy]
+    if udaje_predmetu:
+        zobrazene.insert(1, NAZOV, [_info_predmetu(kod, udaje_predmetu(kod), rozober(p)[2].get("nazevCZ"))
+                                    for kod, (_, p) in zip(df["kod"], predmety_bloku(zaklad))])
     zobrazene.insert(0, PORADIE, [i + 1 for i, _ in predmety_bloku(zaklad)])
     upravene = st.data_editor(
         zobrazene, num_rows="delete", hide_index=True, width="stretch",
@@ -116,6 +145,9 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyb
             PORADIE: st.column_config.NumberColumn(PORADIE, min_value=1, max_value=max(len(zaklad), 1), step=1,
                                                    format="%d", help=t("Pozícia v zozname; prepíš ju a predmet sa presunie")),
             "kod": st.column_config.TextColumn(t("kód"), required=True),
+            NAZOV: st.column_config.MarkdownColumn(
+                t("názov (XML)"), width="medium",
+                help=t("Dvojklikom na názov sa otvorí okno s informáciami o predmete z XML")),
             PRAVIDELNOST: st.column_config.TextColumn(t("pravidelnosť (XML)")),
             "p": st.column_config.SelectboxColumn("p", options=["Z", "P"]),
             "nobase": st.column_config.CheckboxColumn(t("len do rozvrhu"), help=t(POPIS_NOBASE)),
@@ -135,16 +167,18 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyb
     novy = zloz_blok(zaklad, nove)
     stav["aktualny"] = novy  # rovnaky objekt ako vysledok - dopisu sa don aj upravy poloziek
 
-    # presun alebo zmazanie predmetu zmeni cisla v stlpci `#` - tabulka sa nacita znova
+    # presun alebo zmazanie predmetu zmeni cisla v stlpci `#`, iny kod udaje z xml - tabulka sa nacita znova
     pozicie = iter(i for i, _ in predmety_bloku(novy))
-    ciele = {}
+    ciele, iny_kod = {}, False
     for i, riadok in zip(upravene.index, riadky):
         if _prazdne(riadok.get("kod")):
             continue  # z prazdneho riadku polozka nevznikla
         pozicia = next(pozicie)
         if i < pocet and not _prazdne(riadok[PORADIE]) and int(riadok[PORADIE]) != zobrazene[PORADIE][i]:
             ciele[pozicia] = int(riadok[PORADIE]) - 1
-    if ciele or len(upravene) < pocet:
+        if udaje_predmetu and i < pocet and str(riadok["kod"]).strip() != df["kod"][i].strip():
+            iny_kod = True
+    if ciele or iny_kod or len(upravene) < pocet:
         stav["zaklad"] = presun(novy, ciele)
         stav["ver"] += 1
         st.rerun()
@@ -189,8 +223,8 @@ def _odkazy_v_zozname(kl, zoznam):
               on_click=_zmen_zoznam, args=(kl, lambda z: z.append({"choice": ""})))
 
 
-def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_riadku=None, kl_vyberu=None):
-    """Editor jednej polozky, ktora nie je predmet; vrati jej upravenu podobu (`kl_vyberu` ako v `edituj_zoznam`)."""
+def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_riadku=None, kl_vyberu=None, udaje_predmetu=None):
+    """Editor jednej polozky, ktora nie je predmet; vrati jej upravenu podobu (`kl_vyberu` a ostatne ako v `edituj_zoznam`)."""
     if polozka == SKIPBASE:
         st.markdown(t("**SKIPBASE** — špecializácia nepoužíva predmety z `base`"))
         return polozka
@@ -226,6 +260,6 @@ def edituj_polozku(kl, polozka, moznosti, z_xml=None, kontrola_riadku=None, kl_v
     }
 
     zoznam = edituj_zoznam(f"{kl}::list", udaje.get("list"), moznosti, z_xml, kontrola_riadku,
-                           f"{kl_vyberu}::list" if kl_vyberu else None, hodnoty["only_warning"])
+                           f"{kl_vyberu}::list" if kl_vyberu else None, hodnoty["only_warning"], udaje_predmetu)
     _odkazy_v_zozname(f"{kl}::list", zoznam)
     return volba_do_polozky(novy_nazov, udaje, hodnoty, zoznam)

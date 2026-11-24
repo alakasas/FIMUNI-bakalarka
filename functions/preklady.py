@@ -213,6 +213,17 @@ _TEXTY = {
     "Pridať predmet (kód alebo názov)": ("Přidat předmět (kód nebo název)", "Add a course (code or name)"),
     "Pridať": ("Přidat", "Add"),
     "len do rozvrhu": ("jen do rozvrhu", "schedule only"),
+    "názov (XML)": ("název (XML)", "name (XML)"),
+    "Dvojklikom na názov sa otvorí okno s informáciami o predmete z XML": (
+        "Dvojklikem na název se otevře okno s informacemi o předmětu z XML",
+        "Double-click the name to open a window with information about the course from the XML"),
+    "kód: {hodnota}": ("kód: {hodnota}", "code: {hodnota}"),
+    "kredity: {hodnota}": ("kredity: {hodnota}", "credits: {hodnota}"),
+    "ukončenie: {hodnota}": ("ukončení: {hodnota}", "completion: {hodnota}"),
+    "pravidelnosť: {hodnota}": ("pravidelnost: {hodnota}", "periodicity: {hodnota}"),
+    "posledné vypísanie: {hodnota}": ("poslední vypsání: {hodnota}", "last offered: {hodnota}"),
+    "{hodnota} (doporučené {doporucene})": (
+        "{hodnota} (doporučené {doporucene})", "{hodnota} (recommended {doporucene})"),
     "pravidelnosť (XML)": ("pravidelnost (XML)", "periodicity (XML)"),
     "Vkladať len do rozvrhu (v YAMLe `nobase`): položka nebude v zozname povinných predmetov, "
     "iba v pláne podľa rozvrhu `sem` — bez neho by v katalógu nebola nikde.": (

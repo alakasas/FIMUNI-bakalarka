@@ -4,7 +4,7 @@ import json
 import yaml
 import streamlit as st
 
-from .editor_predmety import (nepredmety, nazvy_volieb, nova_polozka, moznosti_predmetov, z_xml, presun,
+from .editor_predmety import (nepredmety, nazvy_volieb, nova_polozka, moznosti_predmetov, z_xml, udaje_xml, presun,
                               bloky_s_volbou, obsahy_volieb, zjednot_volby)
 from .editor_prvky import edituj_zoznam, edituj_polozku
 from .jazyk import preloz, preloz_vsetky, t
@@ -189,9 +189,11 @@ def _uprav_blok(subor, stav, blok):
     moznosti = moznosti_vyberu()
     slovniky = _slovniky()
     z_xml_kod = (lambda kod: z_xml(kod, slovniky)) if slovniky else None
+    udaje_predmetu = (lambda kod: udaje_xml(kod, slovniky)) if slovniky else None
     kontrola_riadku = (lambda kod, riadok: _problemy_riadku(kod, riadok, slovniky)) if slovniky else None
 
-    novy = edituj_zoznam(f"{kl}::predmety", zaklad, moznosti, z_xml_kod, kontrola_riadku, f"{kl_vyberu}::predmety")
+    novy = edituj_zoznam(f"{kl}::predmety", zaklad, moznosti, z_xml_kod, kontrola_riadku, f"{kl_vyberu}::predmety",
+                         udaje_predmetu=udaje_predmetu)
     ciele = {}  # presuny volieb, textov a odkazov: {pozicia v bloku: nova pozicia}
     for poradie, (pozicia, polozka) in enumerate(nepredmety(novy)):
         with st.container(border=True):
@@ -213,7 +215,7 @@ def _uprav_blok(subor, stav, blok):
                         st.caption(t("Voľba je aj v {bloky} — zmena obsahu (okrem rozvrhu `sem`, „len do rozvrhu“ "
                                      "a „only warning“) sa prenesie aj tam.", bloky=", ".join(f"`{b}`" for b in ine)))
                 novy[pozicia] = edituj_polozku(f"{kl}::{poradie}", polozka, moznosti, z_xml_kod, kontrola_riadku,
-                                               f"{kl_vyberu}::{poradie}")
+                                               f"{kl_vyberu}::{poradie}", udaje_predmetu)
     if ciele:
         # az po editoroch poloziek, nech presun neprepise ich rozpracovane upravy
         stav["dict"][blok] = presun(novy, ciele)

@@ -268,6 +268,54 @@ def s_bunky_a_presuny(koren):
     return s
 
 
+def s_nazvy_predmetov(koren):
+    """bc_prog: stlpec s nazvom a informaciami o predmete z xml (aj vo volbe); po prepisani kodu sa nacita znova."""
+    import pyarrow as pa
+    s = Scenar(koren, "bc/bc_prog_cz.yaml")
+
+    def riadky(proto):
+        """Riadky tabulky tak, ako ich dostane prehliadac: {kod: riadok}."""
+        data = pa.ipc.open_stream(proto.arrow_data.data).read_pandas()
+        stlpce = json.loads(proto.columns)
+        assert stlpce["nazov_xml"]["disabled"] and stlpce["nazov_xml"]["type_config"]["type"] == "markdown", stlpce
+        assert list(data.columns)[:3] == ["#", "kod", "nazov_xml"], list(data.columns)
+        return {r["kod"]: r for r in data.to_dict("records")}
+
+    def tabulka(kl_zoznamu):
+        ver = s.at.session_state[f"ez::{kl_zoznamu}"]["ver"]
+        return riadky(next(e.proto for e in s.at.main.get("dataframe")
+                           if e.proto.id.endswith(f"tabulka::{kl_zoznamu}::{ver}")))
+
+    tab = f"{s.kl('base')}::predmety"
+    info = tabulka(tab)["IB002"]["nazov_xml"]
+    from functions.kontroly import nacitaj_xml
+    fi = nacitaj_xml(koren / "subjects" / "prezentator.xml")["fi"]
+    xml = fi["IB002"]
+    assert info.startswith(f"{xml['nazev']}\n--\n") and "kód: IB002" in info, info
+    for kluc in ("kr", "vsechna_ukonceni", "pravidelnost", "semester"):
+        assert str(xml[kluc]) in info, f"{kluc} chyba v informaciach: {info}"
+    s.over("nazov sa do programu nezapise")
+
+    # kod prepisany na iny predmet: nazov sa zmeni, ostatne udaje predmetu ostanu
+    base = s.ocak["base"]
+    s.bunka(tab, 1, "sem", "3")
+    s.bunka(tab, 1, "kod", "IB000")
+    base[1] = {"IB000": {**base[1]["IB002"], "sem": "3"}}
+    s.over("kod IB002 -> IB000")
+    assert tabulka(tab)["IB000"]["nazov_xml"].startswith(fi["IB000"]["nazev"])
+    # predmet, ktory v xml nie je, nazov nema
+    s.bunka(tab, 1, "kod", ZLY_KOD)
+    base[1] = {ZLY_KOD: base[1]["IB000"]}
+    s.over("neexistujuci kod")
+    assert not tabulka(tab)[ZLY_KOD]["nazov_xml"]
+
+    # zastupny kod vo volbe ma nazov z YAMLu
+    vo_volbe = [riadky(e.proto) for e in s.at.main.get("dataframe") if "::list::" in e.proto.id]
+    nazvy = {kod: r["nazov_xml"] for tabulky in vo_volbe for kod, r in tabulky.items()}
+    assert nazvy["FSpS:p9*"] == "Předměty povinné tělesné výchovy", nazvy
+    return [f"IB002: {info.splitlines()}"]
+
+
 def s_volby(koren):
     """bc_prog: polia volby, predmety v zozname volby (bunka, `#`, pridanie), nova volba, text, odkaz."""
     s = Scenar(koren, "bc/bc_prog_cz.yaml")
@@ -713,7 +761,7 @@ def s_jazyk(koren):
                     yield hodnota
             if prvok.type in ("radio", "selectbox") and len(prvok.options) < 50:
                 yield from prvok.options  # `value` je vnutorna hodnota, clovek vidi moznosti
-        for stlpce in at.main.get("arrow_data_frame"):
+        for stlpce in at.main.get("dataframe"):
             yield from (text for text in json.loads(stlpce.proto.columns or "{}").values()
                         for text in (text.get("label"), text.get("help")) if text)
 
@@ -1252,7 +1300,7 @@ def s_nahodne(koren, pocet=int(next((a[2:] for a in sys.argv if a.startswith("-n
     return vysledky
 
 
-SCENARE = [s_bunky_a_presuny, s_volby, s_zatvorenie, s_hlavicka_a_zmazanie, s_rovnomenne_volby, s_single, s_specializacie,
+SCENARE = [s_bunky_a_presuny, s_nazvy_predmetov, s_volby, s_zatvorenie, s_hlavicka_a_zmazanie, s_rovnomenne_volby, s_single, s_specializacie,
            s_specializacie_sprava, s_zle_hodnoty, s_chyby_v_editore, s_sablony_a_hladanie, s_konverzia_zhoda, s_jazyk,
            s_hromadne_only_warning, s_only_warning,
            s_nahodne]
