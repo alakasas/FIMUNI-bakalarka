@@ -101,6 +101,7 @@
   commentstyle    = \itshape\color{magenta},
   breaklines      = true,
 }
+\usepackage{graphicx} %% Obrázky
 \usepackage{floatrow} %% Putting captions above tables
 \floatsetup[table]{capposition=top}
 \usepackage[babel]{csquotes} %% Context-sensitive quotation marks
@@ -168,7 +169,7 @@ Zistili sme, že najlepšie bude zostať pri slovníkovom formáte, ktorý sa v~
 \end{itemize}
 
 \section{Štruktúra katalógu}
-Ako sme už povedali, katalógy sú vo formáte JSON. Pri tejto práci sme samotné katalógy nijako nemenili ani neupravovali. Aj napriek tomu považujeme za užitočné opísať ich štruktúru. Jednotlivé časti rozpisujeme pomerne podrobne, čitateľ však nemusí sledovať každý detail -- stačí, aby mal hrubú predstavu o~tom, ako je katalóg zostavený. Vďaka nej budú zrozumiteľnejšie rozhodnutia, ktoré sme urobili pri návrhu formátu YAML. Ukáže sa na nej aj to, prečo prerobenie správy katalógov nebolo vyslovene nevyhnutné, no určite praktické a~užitočné. Vychádzame z~katalógov aktuálneho akademického roka \cite{katalogfi}. Ďalej ich nazývame \emph{referenčné katalógy}, pretože s~nimi v~kapitole~\ref{kap:overenie} porovnávame výstup nášho generátora.
+Ako sme už povedali, katalógy sú vo formáte JSON. Pri tejto práci sme samotné katalógy nijako nemenili ani neupravovali. Aj napriek tomu považujeme za užitočné opísať ich štruktúru. Jednotlivé časti rozpisujeme pomerne podrobne, čitateľ však nemusí sledovať každý detail -- stačí, aby mal hrubú predstavu o~tom, ako je katalóg zostavený. Vďaka nej budú zrozumiteľnejšie rozhodnutia, ktoré sme urobili pri návrhu formátu YAML. Ukáže sa na nej aj to, prečo prerobenie správy katalógov nebolo vyslovene nevyhnutné, no určite praktické a~užitočné. Vychádzame z~katalógov aktuálneho akademického roka \cite{katalogfi}. Ďalej ich nazývame \emph{referenčné katalógy}, pretože s~nimi v~sekcii~\ref{sec:overenie} porovnávame výstup nášho generátora.
 
 % Jeden katalóg opisuje jeden študijný program. Program sa môže deliť na viacero častí, pre ktoré katalógy používajú tri rôzne kľúče: \texttt{specializations}, \texttt{focs} a~\texttt{variants}. V~práci pre tieto časti používame zastrešujúci názov \emph{špecializácia}, lebo tak sú pomenované aj v~samotnom katalógu (kľúč \texttt{spec}); keď hovoríme o~konkrétnom druhu, uvedieme ho názvom jeho kľúča.
 
@@ -266,6 +267,7 @@ Pridaním jedného kľúča do požiadavky sme sa úplne zbavili nutnosti písa�
 % Vyriesili sme teda problem toho aky format budeme pouzivat. Dalsou castou bolo navrhnut ako budeme yaml pouzivat. Pouzivanie yamlu niektore veci zjednodusilo dostatocne ze sme ich ani nemuseli menit. Zakladne popisne informacie
 
 \chapter{Kontrola správnosti}
+\label{kap:kontroly}
 
 Základnú časť máme splnenú. Vytvorili sme nový formát, vďaka ktorému sme zlepšili a~zjednodušili vytváranie a~úpravu študijných programov na Fakulte informatiky. Buďme však úprimní. Vytváranie nových študijných programov sme určite veľmi zjednodušili, no to sa nedeje až tak často. Najčastejšie sa študijné programy iba upravujú a~najčastejšie zmeny sú v~povinných predmetoch. Pridá sa nový, zmení sa odporúčané ukončenie alebo sa predmet prehodí do iného semestra. S~existujúcimi katalógmi to síce nebolo príjemné, ale ani nič, čo by zabralo veľa času. Keď máme takto pekne informácie na jednom mieste, ponúka sa vytvoriť kontrolu správnosti. Tá je podľa nášho názoru ešte potrebnejšia a~užitočnejšia než zjednodušenie prístupu. Prvým zjavným dôvodom, ktorý napadne asi každého, je to, že pri zmene programu človek dostane informáciu o~tom, či je danú zmenu možné urobiť. Je to pravda, no pár zmien, ktoré robí, si vie overiť aj sám a~nezaberie mu to veľa času. Podľa nás nie až tak zjavnou, no zato o~dosť užitočnejšou funkciou je kontrola programov každý rok. Predmety a~ich parametre sa totiž rôzne menia: môže sa zmeniť semester, v~ktorom sa predmet vypisuje (\texttt{podzim}/\texttt{jaro}), jeho možné ukončenia, prípadne sa môže prestať vypisovať úplne. Skontrolovať ručne všetky predmety by bolo veľmi časovo náročné, zatiaľ čo automatická kontrola na chyby vzniknuté zmenami predmetov upozorní hneď.
 
@@ -323,9 +325,459 @@ Dodržiavanie týchto pravidiel bolo treba aj nejako kontrolovať. Chceli sme ma
 Hlásenia kontroly však nie sú stopercentne spoľahlivé. Môže sa stať, že kontrola nahlási chybu aj tam, kde v~skutočnosti žiadna nie je, teda že vznikne takzvaný falošne pozitívny nález (\emph{false positive}). Takisto sa môže stať, že o~chybe vieme a~chceme ju v~programe ponechať. Hlavné slovo v~tom, čo v~katalógu môže a~nemôže byť, by mal mať predsa len človek, a~nie automatizovaná kontrola. Išlo by to aj bez ďalších úprav: pipeline je iba kontrola a~nič nevynucuje, takže človeku nič nebráni používať súbory, pri ktorých zlyhala, a~pokračovať v~práci s~nimi. Nie je to však dobrá zvyklosť, pretože sme chceli vždy dosiahnuť, aby bola pipeline zelená, teda aby skončila bez chyby. Preto sme pridali nový kľúč \texttt{only\_warning}. Má pravdivostnú hodnotu a~môžeme ho pridať ku ktorémukoľvek predmetu alebo voľbe. Ak to urobíme, automaticky sa tým povolí akýkoľvek problém, ktorý by daná položka spôsobovala. Pre automatizovanú kontrolu je to informácia, aby túto položku ignorovala. Zároveň slúži aj človeku, ktorý vďaka nemu bude v~budúcnosti vedieť, že s~touto časťou nie je niečo v~poriadku.
 
 
-\chapter{Webová aplikácia}
+\chapter{Implementácia a~aplikácia}
+\label{kap:aplikacia}
 
-Funkcionalne sme hotovy, 
+V~predchádzajúcich kapitolách sme opísali, čo chceme ukladať a~čo na uložených údajoch chceme
+overovať. Táto kapitola hovorí o~tom, ako sme to naprogramovali a~ako sa s~výsledkom pracuje.
+
+Celú praktickú časť sme napísali v~jazyku Python~\cite{python}. Prvým dôvodom bola dostupnosť
+knižníc. Formát YAML číta a~zapisuje knižnica PyYAML~\cite{pyyaml}, formát JSON a~regulárne výrazy
+sú súčasťou štandardnej knižnice, takže na prevod medzi oboma formátmi ani na vyčistenie exportu
+z~Prezentátora sme nepotrebovali nič ďalšie. Druhým dôvodom bolo prostredie, v~ktorom má nástroj
+bežať: kontroly spúšťa pipeline na fakultných runneroch, kde je Python k~dispozícii a~celá príprava
+prostredia je jediný príkaz, ktorý doinštaluje závislosti. Tretím dôvodom bolo, že prácu po nás
+pravdepodobne prevezme niekto iný. Python je na fakulte rozšírený a~kód v~ňom sa dá čítať aj bez
+toho, aby ho čitateľ niekedy písal; to je pri nástroji, ktorý má žiť dlhšie než jednu bakalársku
+prácu, podstatné.
+
+Knižnica PyYAML prevedie súbor na bežné dátové typy Pythonu: z~mapy sa stane slovník, zo zoznamu
+zoznam, z~hodnôt reťazce, celé čísla a~logické hodnoty. Program tak dostane presne tú štruktúru,
+ktorú vidí človek v~súbore, a~katalóg z~nej skladá priamym prepisom. Používame funkciu
+\texttt{safe\_load}, ktorá vytvára len tieto základné typy a~nedovolí súboru vyrobiť ľubovoľný
+objekt. Má to aj jednu nevýhodu, ktorá nás neskôr stála dosť práce: načítaním sa stratí všetko,
+čo nie je údaj, teda komentáre, poradie prázdnych riadkov aj spôsob zalomenia dlhých textov.
+Keby sme súbor po každej úprave zapísali späť knižnicou, prišli by sme o~ne. Ako sme to vyriešili,
+opisujeme v~sekcii~\ref{sec:editor}.
+
+Samotný formát sa dá upravovať v~ktoromkoľvek textovom editore a~prevod do katalógu by stačilo
+spúšťať z~príkazového riadka. Pre kontroly, vyhľadávanie a~porovnávanie to však neplatí: ich výstup
+je potrebné vidieť pri práci so súborom, nie až po jeho uložení. Chceli sme tiež, aby sa k~údajom
+dostal aj človek, ktorý s~YAMLom nikdy nepracoval. Preto sme nad celou funkcionalitou vytvorili
+grafické rozhranie vo frameworku Streamlit~\cite{streamlit}.
+
+Streamlit je knižnica na tvorbu webových aplikácií, v~ktorej sa celé rozhranie píše ako obyčajný
+skript v~Pythone. Tlačidlo, výber zo zoznamu alebo tabuľka sú volania funkcií
+(\texttt{st.button}, \texttt{st.selectbox}, \texttt{st.data\_editor}) a~ich návratovou hodnotou je
+to, čo používateľ zadal. Nepotrebovali sme teda písať HTML, JavaScript ani samostatný server.
+Model behu je ale nezvyčajný a~ovplyvnil podobu celej aplikácie: pri každej interakcii sa skript
+spustí odznova od prvého riadku a~rozhranie sa vykreslí nanovo. Nič si teda nepamätá samo od seba,
+všetko, čo má prežiť do ďalšieho behu, musí byť v~slovníku \texttt{st.session\_state}.
+
+Aplikáciu spúšťa skript \texttt{main.py}, ktorý vytvorí šesť záložiek a~vykreslí tú otvorenú.
+Logika je v~balíku \texttt{functions}, v~ktorom má každá záložka vlastný modul a~pod ním sú moduly
+so samotnými funkciami (prevod, kontroly, porovnanie, zápis do súboru). Zdrojové YAMLy sú
+v~priečinku \texttt{yaml/}, vygenerované katalógy v~\texttt{json/}, export z~Prezentátora
+v~\texttt{subjects/}, šablóny nových programov v~\texttt{sablony\_yaml/}. Testy sú v~priečinku
+\texttt{tests/} a~skripty, ktoré spúšťa pipeline, v~\texttt{pipeline\_tests/}.
+
+\section{Generátor katalógov}
+\label{sec:generator}
+
+Prevod YAML~$\rightarrow$~JSON je jadro celej práce a~všetko ostatné je postavené okolo neho.
+Robí ho funkcia \texttt{yaml\_to\_json}, ktorá dostane cestu k~zdrojovému súboru a~cestu
+k~výslednému katalógu. Jeden súbor je jeden študijný program, teda aj jeden katalóg.
+
+Najprv sa prekopírujú tie časti, ktoré sme v~návrhu formátu nemenili. Hlavička sa prepíše kľúč po
+kľúči v~pevnom poradí a~rovnako sa prekopíruje zoznam špecializácií. Ten sa hľadá postupne pod
+kľúčmi \texttt{focs}, \texttt{variants} a~\texttt{specializations}; ak nie je ani jeden z~nich,
+program má jedinú špecializáciu s~názvom \texttt{single}. Potom sa pre každú špecializáciu založí
+jej popis: prekopírujú sa texty, pripraví sa prázdny zoznam \texttt{base} a~prázdny plán. Plán
+dostanú len špecializácie zo zoznamu a~jeho kľúčmi sú semestre, teda \texttt{"1"} až \texttt{"6"}
+pri bakalárskom a~\texttt{"1"} až \texttt{"4"} pri magisterskom programe.
+
+Hlavná časť prevodu prejde zoznam \texttt{base} a~po ňom bloky jednotlivých špecializácií. Pri
+každej položke sa najprv rozhodne, o~ktorý druh požiadavky ide. Robí to funkcia
+\texttt{rozober} podľa pravidiel, ktoré sme opísali v~kapitole~\ref{kap:yaml}: položka,
+ktorá nie je mapa, je predmet zapísaný holým kódom; mapa s~kľúčom \texttt{textCZ} je text; mapa
+s~jediným kľúčom \texttt{choice} je odkaz na voľbu; a~ak hodnota obsahuje niektorý z~kľúčov
+\texttt{list}, \texttt{type}, \texttt{refnCZ} alebo \texttt{refnEN}, je to voľba. Všetko ostatné je
+predmet. Funkcia vráti trojicu \emph{druh, názov, údaje} a~zvyšok prevodu sa riadi ňou.
+
+Predmet sa do katalógu zapíše ako mapa s~kľúčom \texttt{code} a~s~tými údajmi, ktoré katalóg pozná.
+Kľúč \texttt{p} sa pritom premenuje na \texttt{profile}, ostatné (\texttt{credits},
+\texttt{completion} a~názvy zástupných kódov) si názov nechávajú. Kľúče, ktoré katalóg nepozná, sa
+ticho prehliadnu. Vďaka tomu v~súbore prežijú poznámky autora, ktoré do katalógu nepatria; cenou
+za to je, že preklep v~názve kľúča generátor nenahlási, len ho zahodí. Pri voľbe sa jej údaje
+zapíšu do časti \texttt{choices} pod jej názvom a~na miesto, kde bola, sa dá odkaz
+\lstinline|{"choice": "nazov"}|. Tým sme sa vrátili k~tvaru, ktorý katalóg očakáva --- rozbalenie
+volieb priamo medzi požiadavky, ktoré sme urobili kvôli čitateľnosti, je teda čisto vecou nášho
+formátu. Predmet v~zozname voľby, ktorý nemá žiadne ďalšie údaje, sa zapíše len ako reťazec s~jeho
+kódom, pretože tak ho uvádzajú aj referenčné katalógy.
+
+Zostáva plán. Každá položka, ktorá má kľúč \texttt{sem}, sa okrem zoznamu požiadaviek pridá aj do
+plánu, a~to funkciou \texttt{add\_to\_plan}. Tá najprv zistí, ktorých špecializácií sa zápis týka.
+Ak \texttt{sem} obsahuje dvojbodku, je to zápis s~predponami (\texttt{"dev:2 ops:1"}) a~každá
+dvojica platí pre jednu špecializáciu; predpona \texttt{base} znamená všetky. Inak platí zápis pre
+blok, v~ktorom je položka napísaná --- pri bloku špecializácie pre ňu samotnú, pri zozname
+\texttt{base} pre každú špecializáciu zo zoznamu. Samotné semestre a~kredity rozoberie funkcia
+\texttt{pars\_semester}: text pred lomkou sú semestre, text za ním kredity. Položka sa potom pridá
+do plánu každej cieľovej špecializácie a~do každého semestra, ktorý jej zápis uvádza. Pre
+\texttt{SDIPR: \{sem: "3,4/5,15"\}} teda vznikne záznam v~treťom semestri s~piatimi kreditmi
+a~záznam vo štvrtom semestri s~pätnástimi.
+
+Dve výnimky, ktoré sme opísali pri formáte, sú v~tomto mieste len niekoľko riadkov kódu. Položka
+s~\texttt{nobase: true} sa nepridá do zoznamu požiadaviek, do plánu však ide ako každá iná.
+A~špecializácia, ktorej blok sa začína značkou \texttt{SKIPBASE}, sa vynechá zo zoznamu cieľov pre
+položky zo spoločnej časti, takže do jej plánu sa dostanú len jej vlastné predmety. Výsledný
+slovník sa nakoniec zapíše funkciou \texttt{json.dump} s~odsadením a~bez prepisovania znakov mimo
+ASCII do únikových sekvencií.
+
+Jeden riadok YAMLu sa tak v~katalógu objaví na dvoch miestach naraz. Zápis
+\texttt{IB002: \{p: Z, sem: 1\}} v~zozname \texttt{base} vyrobí v~požiadavkách programu záznam
+\lstinline|{"code": "IB002", "profile": "Z"}| a~v~pláne prvého semestra každej špecializácie záznam
+\lstinline|{"code": "IB002"}|. Práve toto zdvojenie bolo pôvodným dôvodom, prečo sme sa do práce
+pustili, a~v~novom formáte je z~neho jeden kľúč navyše.
+
+\subsection{Opačný prevod}
+
+Prevod JSON~$\rightarrow$~YAML robí modul \texttt{json\_to\_yaml}. Potrebovali sme ho hneď
+z~dvoch dôvodov. Prvým bolo naplnenie formátu: všetkých 21~programov vzniklo z~existujúcich
+katalógov a~prepisovať ich ručne by bolo zdĺhavé a~chybové. Druhým je budúcnosť. Ak vznikne program
+mimo nášho nástroja alebo ak sa katalóg zmení niekde inde, je dobré vedieť sa k~formátu vrátiť bez
+toho, aby sa súbor písal nanovo.
+
+Tento smer nie je jednoznačný. Ten istý katalóg sa dá zapísať viacerými YAMLmi: predmet
+s~rovnakým semestrom vo všetkých špecializáciách sa dá napísať jedným \texttt{sem: 1} aj zápisom
+s~predponami, položku plánu, ktorá nie je medzi požiadavkami, vieme zapísať ako \texttt{nobase}
+v~spoločnej časti aj ako samostatnú položku v~každom bloku. Vygenerovaný text teda nemá s~čím
+porovnávať. Merítkom je preto spätný prevod: \texttt{yaml\_to\_json} nad vygenerovaným súborom musí
+dať ten istý katalóg, s~ktorým sa začínalo.
+
+Priamo sa dá prečítať hlavička, zoznam špecializácií, popisy v~\texttt{spec} aj zoznamy požiadaviek
+(voľby sa z~časti \texttt{choices} vložia na miesto odkazov). Hlavnú prácu dá plán, ktorý je
+v~katalógu už rozbalený --- ten istý predmet je zvlášť v~pláne každej špecializácie. Prevod ho
+zbiera naspäť: ku každej položke bloku nájde záznamy plánu, ktoré by vyrobila, a~porovná ich medzi
+špecializáciami. Ak je stopa všade rovnaká, zapíše \texttt{sem: 1}, inak zápis s~predponami.
+Záznamy plánu, ktoré neberie žiadna položka, pridá ako položky s~\texttt{nobase: true}
+a~špecializácii, ktorej plán položky zo spoločnej časti nepreberá, dá na začiatok bloku značku
+\texttt{SKIPBASE}.
+
+Dve veci sa z~katalógu prečítať nedajú. Prvou je \texttt{only\_warning}; nie je to údaj o~programe,
+ale pokyn pre naše kontroly, a~katalóg o~ňom nevie. Druhou je kombinácia zoznamu špecializácií
+a~plánu špecializácie, ktorá v~tomto zozname nie je. Generátor plán takej špecializácii nedáva
+a~zoznam kopíruje nezmenený, takže taký katalóg by nevyrobil žiadny YAML. Prevod si v~tomto prípade
+vyberie plán a~špecializáciu do zoznamu doplní --- plán sú desiatky položiek, zoznam jedno slovo.
+Sú to tie isté programy, ktoré uvádzame medzi odchýlkami v~sekcii~\ref{sec:overenie}.
+
+\section{Webová aplikácia}
+
+Aplikácia má šesť záložiek a~každej z~nich je venovaná jedna podsekcia. Skôr než sa k~nim
+dostaneme, uvedieme tri veci, ktoré platia pre celé rozhranie.
+
+Prvou je výkon. Streamlit posiela celý obsah stránky do prehliadača pri každom kliknutí, a~náš
+najväčší prvok, výber predmetu, nesie zoznam približne pätnástich tisíc predmetov. Keby sme
+vykresľovali všetko, každé kliknutie by znamenalo niekoľko desiatok megabajtov a~aplikácia by bola
+nepoužiteľná. Vykresľujeme preto len otvorenú záložku a~v~editore len otvorené bloky. Má to však
+dôsledok: hodnoty prvkov, ktoré sa v~danom behu nevykreslili, Streamlit zahodí. Výbery, ktoré majú
+prepnutie záložky prežiť, sa preto na začiatku každého behu prepisujú do session ako vlastné
+hodnoty a~blok editora, ktorý sa v~predošlom behu nevykreslil, si pri otvorení načíta aktuálny
+stav znova.
+
+Druhou je zoznam predmetov z~Prezentátora. Načítava sa raz a~drží sa v~pamäti medzi behmi, pretože
+má približne 2,6~MB a~používa ho skoro každá záložka. Všetci volajúci dostanú ten istý objekt,
+takže doň nikto nesmie zapisovať.
+
+Treťou je jazyk. Aplikácia je po česky alebo po anglicky a~prepína sa vpravo hore; obrázky
+v~tejto kapitole ukazujú české rozhranie. Texty v~kóde sú slovenské a~sú zároveň kľúčmi prekladov,
+takže mimo aplikácie --- v~pipeline a~v~testoch --- sa hlásenia vypisujú slovensky. Hlásenie, ktoré
+vzniká v~logike a~ukladá sa do session, si pamätá svoju šablónu a~prekladá sa až pri vykreslení.
+Vďaka tomu sa po prepnutí jazyka ten istý výsledok ukáže v~novom jazyku a~netreba ho počítať znova.
+
+\subsection{Konverzia}
+
+Prvá záložka je samotný prevod (obrázok~\ref{obr:konverzia}). Má dve tlačidlá, jedno pre každý
+smer: \texttt{yaml/}~$\rightarrow$~\texttt{json/} a~\texttt{json/}~$\rightarrow$~\texttt{yaml/}.
+Pod tlačidlom každého smeru sa dá vybrať, ktoré súbory sa majú previesť; keď nie je vybraný žiadny,
+prevedú sa všetky. Nad tlačidlami si človek vyberie, čo sa má stať so súborom, ktorý v~cieľovom
+priečinku už je: preskočiť ho, uložiť nový pod prvým voľným číslom, alebo ho prepísať.
+
+Výsledok nie je výpis riadkov, ale štyri počty: koľko súborov je nových, koľko sa zmenilo, koľko
+zostalo bez zmeny a~pri koľkých nastala chyba. Pri 21~programoch je totiž zaujímavé práve to, či sa
+niečo zmenilo. Čo by sa zo samotných počtov stratilo, má vlastné miesto pod nimi: chyby sa vypíšu
+červeno a~poznámky prevodu, teda záznamy, ktoré sa do YAMLu zapísať nedali, oranžovo. Výnimku
+chytáme pri každom súbore zvlášť, aby jeden pokazený súbor nezhodil celý beh.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{obrazky/konverzia.png}
+  \caption{Záložka Konverzia po prevode všetkých 21~programov do katalógov.}
+  \label{obr:konverzia}
+\end{figure}
+
+Jedna vec si zaslúži upozornenie. Podpriečinky zdroja sa do cieľa neprenášajú, takže dva súbory
+s~rovnakým názvom v~rôznych podpriečinkoch by vyrobili jeden výstup; takýto prípad hlásime ako
+chybu, aby jeden katalóg ticho neprepísal druhý. Opačný smer navyše zapisuje priamo do
+priečinka \texttt{yaml/}, teda medzi zdrojové súbory, a~vzniknuté súbory treba po takom prevode
+upratať.
+
+\subsection{Hľadanie predmetu}
+
+Druhá záložka odpovedá na otázku, v~ktorých študijných programoch sa daný predmet nachádza
+(obrázok~\ref{obr:hladanie}). Je to otázka, ktorá v~praxi vzniká často: pred zmenou semestra,
+pred zmenou ukončenia a~najmä predtým, než sa predmet prestane vypisovať. Bez nástroja znamená
+prejsť všetky súbory a~v~každom aj zoznamy volieb.
+
+Predmet sa vyberá z~rovnakého zoznamu ako v~editore, teda podľa kódu aj podľa názvu, prípadne sa
+dá kód napísať ručne. Výsledkom je karta pre každý program, v~ktorom predmet je; bakalárske
+programy sú v~ľavom stĺpci, nadväzujúce magisterské v~pravom. Najdôležitejší údaj, názov programu,
+je nadpisom karty, názov špecializácie je menší nadpis pod ním a~samotný spôsob, akým tam predmet
+je, je malým písmom. Pri povinnom predmete je to jediné slovo, pri voľbe sa vypíše jej názov,
+požiadavka a~pod ňou celý jej zoznam, takže je hneď vidieť, s~čím predmet súťaží. Ak je predmet
+povinný pre celý program okrem niektorej špecializácie, uvedie sa aj to. Anglické verzie programov
+majú rovnaký názov ako české, preto sa k~nim pripisuje jazyk.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{obrazky/hladanie.png}
+  \caption{Hľadanie predmetu MA010: v~bakalárskom programe je vo voľbe otvorenej informatiky,
+           v~magisterských programoch v~rôznych voľbách a~v~jednom z~nich je povinný.}
+  \label{obr:hladanie}
+\end{figure}
+
+Výsledok sa počíta pri každom vykreslení priamo zo súborov, takže ukazuje aj zmeny, ktoré sme
+práve uložili. Výnimku chytáme pri každom súbore zvlášť --- rozpracovaný program, ktorý ešte nie
+je platný, inak zhodil hľadanie vo všetkých ostatných.
+
+\subsection{Porovnanie štúdií}
+
+Tretia záložka porovná dve štúdiá (obrázok~\ref{obr:porovnanie}). Štúdiom pritom myslíme dvojicu
+program a~špecializácia, pretože obsah štúdia je daný až ňou. Vyberá sa v~dvoch krokoch: najprv
+súbor, potom špecializácia v~ňom. Ak je vybrané len jedno štúdium, nie je čo porovnávať a~tlačidlo
+namiesto porovnania vypíše jeho prehľad.
+
+Výpis má dva stĺpce vedľa seba a~dve sekcie. V~prvej je to, čo majú obe štúdiá spoločné, v~druhej
+to, čo má každé z~nich samostatne. Riadok spoločnej sekcie je jeden predmet v~oboch štúdiách,
+takže sa dajú porovnať aj dva ročníky toho istého programu. V~samostatnej sekcii stojí vedľa seba
+položka prvého a~položka druhého štúdia; nie sú to dve strany tej istej veci, ale dve rôzne
+položky, aby pod sebou nezostával prázdny blok. Voľba je orámovaná sekcia s~názvom a~požiadavkou
+v~hlavičke a~so svojím zoznamom, ktorého riadky sú v~oboch stĺpcoch zarovno.
+
+Farby sú tri: spoločné je neutrálne, prvé štúdium oranžové a~druhé modré. V~spoločnej sekcii sa
+zvýrazní len ten údaj, ktorý nesedí --- semester, ukončenie, kredity alebo profilácia --- a~riadok
+dostane v~ľavom stĺpci značku, pretože samotná farba sa v~dlhom výpise ľahko prehliadne.
+Za každou sekciou je súčet kreditov zvlášť za každú stranu. Predmet doň dá svoje kredity, voľba
+s~požiadavkou na kredity práve ich a~voľba s~požiadavkou na počet predmetov toľko kreditov, koľko
+dávajú najmenšie predmety z~jej zoznamu, teda najmenej, čo sa ňou dá získať. Za súčtom sú uvedené
+kódy, ktorých kredity nepoznáme a~do súčtu teda nejdú.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{obrazky/porovnanie.png}
+  \caption{Porovnanie dvoch bakalárskych štúdií. Rozdielne údaje sú zafarbené a~ich riadok je
+           označený značkou; pod spoločnou časťou je súčet kreditov za každé štúdium.}
+  \label{obr:porovnanie}
+\end{figure}
+
+Kredity a~ukončenie berieme z~Prezentátora, semester z~YAMLu. Kredity predmetu sú tie, ktoré dá za
+doporučené ukončenie. Ak má ale položka vlastné ukončenie a~iné, než XML doporučuje, doporučené
+kredity za ňu neplatia a~použije sa hodnota zadaná v~YAMLe. Vďaka tomu voľbu so šiestimi kreditmi
+nasýtia dva semináre po troch kreditoch, nie tri.
+
+Porovnať sa dá dvoma spôsobmi. Pri prvom je spoločné to, čo majú obe štúdiá rovnako zapísané,
+teda ten istý predmet, ten istý text alebo voľba s~rovnakým kľúčom. Druhý spôsob hľadá
+najpodobnejší priechod štúdiami: do spoločnej časti vyberie čo najviac predmetov, aj tých, ktoré
+sú v~jednom štúdiu povinné a~v~druhom len vo voľbe, a~voľby o~ne zníži. Prvý spôsob teda ukazuje,
+ako sú programy napísané, druhý to, nakoľko sa dajú študovať spoločne.
+
+\subsection{Editor YAML}
+\label{sec:editor}
+
+Editor je najrozsiahlejšia časť aplikácie (obrázok~\ref{obr:editor}). Po výbere súboru sa ukáže
+hlavička, zoznam špecializácií a~pod nimi jeden blok za spoločnú časť a~jeden za každú
+špecializáciu. Bloky sú rozbaľovacie, lebo každý z~nich nesie tabuľku aj výber predmetu.
+
+Predmety bloku sú v~tabuľke, v~ktorej je stĺpec za každý údaj, ktorý môže predmet mať: profilácia,
+semester, kredity, ukončenie a~dve zaškrtávacie políčka za \texttt{nobase} a~\texttt{only\_warning}.
+Prázdne bunky kreditov a~ukončenia ukazujú hodnotu doporučenú v~XML; kým ju človek neprepíše, do
+súboru sa nezapíše, takže sa v~ňom neobjavia údaje, ktoré tam nikto nenapísal. Posledný stĺpec je
+pravidelnosť vypisovania predmetu a~dá sa len čítať. Kód predmetu sa prepísať nedá a~kliknutie naň
+otvorí okno s~údajmi z~XML; predmet sa mení zmazaním riadku a~pridaním nového. Poradie položiek sa
+mení prepísaním čísla v~prvom stĺpci, pričom číslovanie je spoločné pre celý zoznam bloku, teda aj
+pre voľby a~texty, ktoré sú pod tabuľkou.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{obrazky/editor.png}
+  \caption{Editor YAML. Hore je panel so zisteniami aktuálneho stavu, pod ním hlavička a~tabuľka
+           predmetov spoločnej časti; čísla v~prvom stĺpci sú pozície v~celom zozname bloku.}
+  \label{obr:editor}
+\end{figure}
+
+Voľba sa upravuje ako samostatná orámovaná sekcia (obrázok~\ref{obr:editor_volba}): hore sú jej
+údaje, pod nimi tabuľka jej predmetov a~tlačidlá na pridanie predmetu alebo odkazu na inú voľbu.
+Rovnomenné voľby v~rôznych blokoch editor zjednocuje sám, pretože v~katalógu je voľba jedna a~dve
+rôzne definície by si odporovali; zmena obsahu sa teda prenesie do všetkých kópií, kým semester
+a~príznaky zostávajú pri každej vlastné.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{obrazky/editor_volba.png}
+  \caption{Úprava voľby: jej údaje, zoznam predmetov a~tlačidlá na pridanie ďalšej položky.}
+  \label{obr:editor_volba}
+\end{figure}
+
+Chyby editor ukazuje priebežne. Panel nad hlavičkou vypisuje zistenia aktuálneho, teda aj
+neuloženého stavu, a~pod tabuľkou sa červeno vypíše, čo v~nej nesedí s~XML; oranžovo to isté pri
+položkách označených ako \texttt{only\_warning}. Nie je preto potrebné ukladať, aby sa človek
+dozvedel, že predmet neexistuje alebo že semester nesedí s~pravidelnosťou jeho vypisovania.
+
+Ukladanie je miesto, kde sa prejavila nevýhoda knižnice spomenutá v~úvode kapitoly. YAML
+neprepisujeme celý --- v~pôvodnom texte súboru nahradíme iba tie položky zoznamov, ktoré sa
+zmenili, takže komentáre, poradie a~zalomenie dlhých textov zostanú bajt po bajte rovnaké.
+Výsledok potom načítame späť a~overíme, že sa rovná upravenému programu; ak sa nerovná alebo ak
+zmenu nevieme zapísať, súbor zostane nezmenený. Pred samotným zápisom sa ešte spustia tie isté
+kontroly, aké spúšťa pipeline. Keď niečo nájdu, uloženie sa zastaví a~ukáže sa dialóg
+(obrázok~\ref{obr:ulozenie}), v~ktorom sú oddelene vypísané problémy vzniknuté touto úpravou
+a~problémy, ktoré v~súbore boli už predtým, upozornenia a~rozdiel oproti pôvodnému textu. Obe
+skupiny sa dajú potvrdiť tlačidlom, chyby štruktúry však uloženie zastavia úplne --- z~takého
+súboru by sa katalóg nevygeneroval alebo by v~ňom časť ticho chýbala. Nakoniec overujeme, či sa
+súbor medzitým nezmenil na disku; ak áno, zápis sa neurobí.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{obrazky/ulozenie.png}
+  \caption{Uloženie zmeny v~súbore, ktorý už problémy obsahoval. Rozdiel ukazuje, že do textu
+           pribudol jediný riadok.}
+  \label{obr:ulozenie}
+\end{figure}
+
+Okrem predmetov, volieb a~textov sa dajú upravovať aj špecializácie: ich popisy, členstvo
+v~zozname, premenovanie, pridanie a~zmazanie. Premenovanie je pritom viac než zmena jedného kľúča,
+pretože názov špecializácie sa objavuje aj v~zozname, v~podriadených zameraniach a~v~predponách
+zápisu semestrov; editor ho preto mení na všetkých týchto miestach naraz.
+
+\subsection{Kontrola}
+
+Piata záložka spustí tie isté kontroly nad vybranými súbormi bez toho, aby sa čokoľvek upravovalo
+(obrázok~\ref{obr:kontrola}). Používa sa inak než panel v~editore: editor sleduje jeden súbor,
+ktorý práve meníme, zatiaľ čo táto záložka odpovedá na otázku, v~akom stave sú všetky programy.
+Práve to je kontrola, ktorú sme v~kapitole~\ref{kap:kontroly} označili za najužitočnejšiu --- po
+aktualizácii údajov z~Prezentátora ukáže, ktoré programy sa zmenou predmetov pokazili.
+
+Oproti editoru pribúdajú upozornenia, teda zadané kredity a~ukončenia, ktoré sa líšia od
+doporučených. Nie sú to chyby a~pipeline ich nepozná, pri ročnej kontrole sú však zaujímavé.
+Každé hlásenie pozná svoj druh a~v~paneli \enquote{Čo kontrolovať} sa dá výpis podľa druhov
+filtrovať; chyby sú predvolene zapnuté a~upozornenia vypnuté. Kontroluje sa vždy všetko a~filtruje
+sa až výpis, takže prepnutie políčka nevyžaduje nový beh kontrol. Výsledok je zoznam súborov,
+v~ktorom každý má svoju ikonu a~počet zistení, a~rozbalené sú tie s~nálezom.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{obrazky/kontrola.png}
+  \caption{Záložka Kontrola s~rozbaleným výberom druhov zistení. V~súbore sú dve chyby obsahu
+           a~šesť upozornení z~položiek označených ako \texttt{only\_warning}. Chyby sme do súboru
+           pridali zámerne, aby bolo vidieť oba druhy výstupu.}
+  \label{obr:kontrola}
+\end{figure}
+
+Záložka má aj dve hromadné tlačidlá. Prvé pridá \texttt{only\_warning} každej položke, ktorá má
+chybu zapnutého druhu, druhé naopak odstráni \texttt{only\_warning} zo všetkých predmetov
+a~volieb. Prvé z~nich sme využili pri prechode na nové referenčné katalógy, keď nám pribudlo
+viacero predmetov, ktoré Prezentátor nepozná. Aby označovanie nebolo nebezpečné, nezapisuje hneď:
+najprv ukáže návrh so zoznamom rozdielov v~každom súbore (obrázok~\ref{obr:oznacenie})
+a~zapisuje sa až po potvrdení. Zapisuje sa pritom tou istou funkciou ako v~editore, takže
+sa prepíšu len dotknuté položky, a~súbor, ktorý sa medzitým na disku zmenil, sa preskočí.
+Označiť sa nedá všetko: chyby celého programu, ako je neplatný YAML alebo chýbajúci popis
+špecializácie, zostávajú chybami, pretože nepatria žiadnej položke.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{obrazky/oznacenie.png}
+  \caption{Návrh hromadného označenia chýb ako \texttt{only\_warning}. Zatiaľ sa nič nezapísalo,
+           ukazuje sa len rozdiel oproti súboru.}
+  \label{obr:oznacenie}
+\end{figure}
+
+\subsection{Vytvorenie nového programu}
+
+Posledná záložka vytvorí nový program zo šablóny (obrázok~\ref{obr:novy}). Šablóny sú obyčajné
+YAMLy v~priečinku \texttt{sablony\_yaml/} a~líšia sa typom programu a~tým, či má špecializácie.
+Používateľ vyberie šablónu, priečinok a~názov súboru; priečinok sa predvyberie podľa typu programu
+v~šablóne. Po vytvorení sa aplikácia prepne do editora s~novým súborom, takže ďalšia práca
+pokračuje tam a~prázdnu kostru netreba otvárať v~textovom editore.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{obrazky/novy.png}
+  \caption{Vytvorenie nového programu zo šablóny.}
+  \label{obr:novy}
+\end{figure}
+
+Názov, ktorý už existuje v~inom podpriečinku, záložka odmietne. Katalóg sa totiž volá podľa názvu
+súboru a~pri prevode by jeden prepísal druhý. Rovnakú podmienku kontroluje aj pipeline, aby takéto
+dva súbory nevznikli ani mimo aplikácie. Samotné šablóny kontroluje pipeline tiež --- musí z~nich
+ísť vygenerovať katalóg, inak by nový program začínal chybou, ktorú nespôsobil jeho autor.
+
+\section{Overenie nástroja}
+\label{sec:overenie}
+
+Celá práca stojí na tvrdení, že z~našich YAMLov vzniknú tie isté katalógy, aké má fakulta dnes.
+To sa dá overiť priamo: vygenerujeme katalógy zo všetkých súborov a~porovnáme ich s~referenčnými
+katalógmi aktuálneho akademického roka.
+
+Porovnanie nie je porovnaním textov. JSON je slovníkový formát a~na poradí kľúčov v~ňom nezáleží,
+rovnako nás nezaujíma poradie položiek v~zozname pod tým istým uzlom --- zoznamy preto porovnávame
+ako multimnožiny, teda vrátane počtu výskytov. Okrem toho zahadzujeme prázdne hodnoty, takže
+chýbajúci a~prázdny kľúč sú pre nás to isté. Porovnanie vypíše každý rozdiel aj s~cestou, na ktorej
+je, takže sa dá dohľadať, čo ho spôsobilo.
+
+Z~21~programov sa 15 katalógov zhoduje s~referenciou úplne. V~zostávajúcich šiestich je spolu
+sedem rozdielov a~všetky sú vysvetliteľné; nie je ich teda čo opravovať.
+
+\begin{table}[htbp]
+  \caption{Rozdiely medzi vygenerovanými a~referenčnými katalógmi}
+  \label{tab:odchylky}
+  \centering
+  \small
+  \begin{tabular}{llc}
+    \hline
+    program & čo je rozdielne & počet \\
+    \hline
+    \texttt{bc\_ucit}, \texttt{nmgr\_ucit} & plán špecializácie mimo zoznamu & 2 \\
+    \texttt{nmgr\_tei} & plán špecializácie mimo zoznamu & 1 \\
+    \texttt{nmgr\_pskb\_en} & plán špecializácie mimo zoznamu & 1 \\
+    \texttt{nmgr\_bio}, \texttt{nmgr\_plin} & referencia má \texttt{type: bc} & 2 \\
+    \texttt{nmgr\_swing} & ukončenie zadané v~YAMLe navyše & 1 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Prvé štyri rozdiely majú spoločnú príčinu. V~referenčnom katalógu má plán aj špecializácia, ktorá
+nie je v~zozname špecializácií, hoci podľa zvyšku katalógu by ho mať nemala. Náš generátor dáva
+plán len špecializáciám zo zoznamu a~pri tom sme zostali; opačné rozhodnutie by znamenalo
+generovať plán niečomu, čo sa podľa katalógu študovať nedá. V~dvoch prípadoch je chyba
+v~referencii: magisterský program má uvedený typ \texttt{bc}, zatiaľ čo náš súbor má správne
+\texttt{nmgr}. Posledný rozdiel je vedomé rozhodnutie v~údajoch --- pri jednom predmete je v~YAMLe
+zadané ukončenie, ktoré referencia neuvádza a~ktoré predmet podľa Prezentátora ani neponúka, preto
+je označené ako \texttt{only\_warning}.
+
+Porovnanie s~referenciou je silná kontrola, no overuje len to, čo referencia obsahuje. Pravidlá,
+ktoré v~súčasných programoch nikto nepoužil, by takto zostali neoverené. Preto sme napísali druhý
+test, v~ktorom sú pravidlá z~kapitoly~\ref{kap:yaml} naprogramované ešte raz a~nezávisle od
+generátora, a~porovnávame ich výstup s~jeho výstupom. Tu už porovnávame presne, vrátane poradia.
+Pravdepodobnosť, že by sme tú istú chybu urobili dvakrát a~rovnako, je malá, takže zhoda na
+všetkých súboroch je dobrým dôkazom, že generátor robí to, čo sme opísali.
+
+Opačný prevod overujeme spätne, ako sme uviedli v~sekcii~\ref{sec:generator}: z~katalógu vyrobíme
+YAML, z~neho opäť katalóg a~ten musí byť rovnaký ako ten, s~ktorým sme začali. Test to robí
+s~referenčnými katalógmi, s~katalógmi, ktoré vyrobil náš generátor, aj s~umelými katalógmi na
+zápisy, ktoré v~referenciách nie sú. Každý vygenerovaný YAML musí navyše prejsť kontrolou
+štruktúry.
+
+Osobitnú skupinu tvoria testy editora, pretože pri ňom nejde len o~výsledok, ale aj o~to, že sa
+cestou k~nemu nič nestratí. Jeden test robí náhodné úpravy tými istými funkciami, aké volá
+rozhranie --- presuny, zmeny buniek, pridávanie a~mazanie položiek, úpravy hlavičky aj
+špecializácií --- a~po každej z~nich overí, že zápis do súboru zodpovedá upravenému programu
+a~že nezmenené časti textu zostali bajt po bajte rovnaké. Druhý test ovláda priamo aplikáciu
+pomocou nástroja, ktorý Streamlit na testovanie ponúka, a~porovnáva stav editora s~programom,
+ktorý si sám upravuje v~pamäti. Oba bežia na kópii projektu, aby sa zdrojové súbory nemenili.
+
+Posledné dva testy strážia vlastnosti, ktoré by sa inak ľahko rozišli. Prvý overuje, že to, čo
+aplikácia hlási ako chybu, naozaj zhodí pipeline --- teda že nová kontrola nezostane len
+v~rozhraní. Druhý kontroluje, že každý text rozhrania má český aj anglický preklad a~že v~kóde
+nie je text napísaný natvrdo. Všetky testy sú obyčajné skripty, ktoré sa dajú spustiť jedným
+príkazom; návratová hodnota nula znamená, že všetko sedí.
 
 
 \chapter*{Záver}

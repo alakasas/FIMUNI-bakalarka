@@ -1,0 +1,70 @@
+{
+    "nameCZ": "FF FNPLINpJ Počítačová lingvistika",
+    "nameEN": "FF FNPLINpJ Computational Linguistics",
+    "trace_status": "pro info",
+    "type": "nmgr",
+    "garantuco": "1996",
+    "garant": "prof. PhDr. Klára Osolsobě, Dr.",
+    "lang": "CZ",
+    "descCZ": "Jen výpis předmětů dodávaných z FI. Podrobně zde: https://is.muni.cz/auth/plan/24493/pocitacova-lingvistika",
+    "gradCZ": "",
+    "descEN": "",
+    "gradEN": "",
+    "reqs": [
+        "TXT_120KR",
+        "TXT_MASTER",
+        "TXT_ALLCOURSESSPEC"
+    ],
+    "base": [
+        {
+            "code": "PA153"
+        },
+        {
+            "code": "PA154"
+        },
+        {
+            "choice": "povin"
+        },
+        {
+            "choice": "inf"
+        }
+    ],
+    "choices": {
+        "povin": {
+            "type": "0:20",
+            "list": [
+                "FF:CJJ14",
+                "FF:CJJ60",
+                "IA161",
+                "IB110",
+                "FF:PLIN035",
+                "FF:PLIN064",
+                "FF:PLIN076",
+                "FF:PLIN082"
+            ],
+            "refnCZ": "Povinně volitelné",
+            "refnEN": "choice"
+        },
+        "inf": {
+            "type": "0:27",
+            "list": [
+                "PB029",
+                "PB112",
+                "PB138",
+                "PB007",
+                "FF:PLIN068",
+                "FF:PLIN069",
+                "FF:PLIN081",
+                "FF:PLIN086",
+                "PV056",
+                "PV061",
+                "PV173",
+                "PV251",
+                "PV277"
+            ],
+            "refnCZ": "Povinně volitelné",
+            "refnEN": "choice"
+        }
+    },
+    "spec": {}
+}
