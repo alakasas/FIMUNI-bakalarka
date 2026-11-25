@@ -2,7 +2,7 @@
 
 Zoznam miest, kde `fi-pdflatex.tex` tvrdí niečo iné, než robí kód. Vedome sa neriešia priebežne —
 praktická časť sa môže ešte zmeniť, takže sa na konci rozhodne, či sa upraví text alebo kód.
-Stav: 2026-11-24.
+Stav: 2026-11-25.
 
 ## Kapitola 3 „Kontrola správnosti“, sekcia „Overovanie informácií“
 
@@ -50,27 +50,23 @@ Stav: 2026-11-24.
 
 ## Mimo kapitoly 3
 
-9. **`\ref{kap:overenie}`** (riadok ~171, v odstavci o referenčných katalógoch) ukazuje na kapitolu,
-   ktorá bola zmazaná → v PDF sa vysádza `??`. Podľa konvencie v `CLAUDE.md` tam má byť zatiaľ
-   „v poslednej kapitole“ a `\ref` sa doplní, až keď kapitola vznikne.
-
-10. **Overfull hbox 17 pt v bibliografii** — dlhá URL v zázname `eriksson2011` prečnieva do okraja.
+9. **Overfull hbox 17 pt v bibliografii** — dlhá URL v zázname `eriksson2011` prečnieva do okraja.
     Rieši sa `\usepackage{xurl}` alebo nastavením lámania URL v `biblatex`.
 
 ## Kapitola 3, sekcia „GitLab pipeline“
 
-11. **Pipeline sa nespúšťa pri každom commite, ale po odoslaní zmien (`git push`).** `.gitlab-ci.yml`
+10. **Pipeline sa nespúšťa pri každom commite, ale po odoslaní zmien (`git push`).** `.gitlab-ci.yml`
     nemá `workflow`/`rules`, platí teda predvolené správanie GitLabu: viac commitov odoslaných naraz
     = jedna pipeline. Rovnako to opisuje aj citovaná stránka FI („following a git push“).
 
-12. **Nie vždy sa vypíšu všetky problémy naraz.** Do konca dobehne každý skript zvlášť, no keď
+11. **Nie vždy sa vypíšu všetky problémy naraz.** Do konca dobehne každý skript zvlášť, no keď
     zlyhá stage `validate` (štruktúra, šablóny, XML), joby `content-check` sa vôbec nespustia.
     Text tiež hovorí o jednom skripte — sú štyri (`viable_yaml.py`, `viable_sablony.py`,
     `viable_xml.py`, `obsah.py`) a `obsah.py` beží ako samostatný job pre každý druh chyby.
 
-13. **`only_warning` nepovolí akýkoľvek problém.** Neplatí, keď kvôli položke spadne generátor
+12. **`only_warning` nepovolí akýkoľvek problém.** Neplatí, keď kvôli položke spadne generátor
     (napr. `sem: 7`), a nedajú sa ním označiť chyby celého programu (`type_programu`, `spec_popis`,
     `focs_kruh`, neplatný YAML) ani odkaz na voľbu priamo v bloku.
 
-14. **Položka s `only_warning` sa neignoruje.** Kontroluje sa ako každá iná, nález sa len vypíše ako
+13. **Položka s `only_warning` sa neignoruje.** Kontroluje sa ako každá iná, nález sa len vypíše ako
     `WARNING` a job kvôli nemu nezlyhá; aplikácia ho ukazuje ako upozornenie.

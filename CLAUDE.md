@@ -348,8 +348,9 @@ uzlom nezáleží** — zoznamy sa porovnávajú ako multimnožiny (vrátane ná
 
 `python tests/run_tests.py` je zdroj pravdy. Referencie v `support_jsons/` sú **tohtoročné šablóny**
 (nahradené 2026-11-08; minuloročné sú v git histórii). YAMLy sa podľa nich prepísali tak, aby
-generátor vyrobil čo najpresnejšie to isté — aktuálne **6 rozdielov**, všetky **akceptované**
-(nie je ich čo opravovať v YAMLe):
+generátor vyrobil čo najpresnejšie to isté — aktuálne **7 rozdielov** v 6 súboroch, všetky
+**akceptované** (nie je ich čo opravovať v YAMLe); `run_tests.py` ich vypíše ako 8 riadkov, lebo
+nesediaca položka je raz CHYBA a raz NAVYŠE:
 
 | program | × | čo to je |
 |---|---|---|
@@ -357,6 +358,7 @@ generátor vyrobil čo najpresnejšie to isté — aktuálne **6 rozdielov**, v�
 | `nmgr_tei` | 1 | `plan` pre `alg`, ktorá nie je v `specializations` |
 | `nmgr_pskb_en` | 1 | `plan` pre `net`, ktorá nie je v `specializations` |
 | `nmgr_bio`, `nmgr_plin` | 1+1 | chybu má **referencia** (`type: bc`), YAML má správne `nmgr` |
+| `nmgr_swing` | 1 | `PA017` má v YAMLe `completion: k` navyše (XML ho neponúka, preto `only_warning`) |
 
 **Plán pre špecializáciu mimo zoznamu sa vedome negeneruje** — generátor dáva `plan` len
 špecializáciám zo zoznamu (`focs`/`variants`/`specializations`) a tak to ostane.
@@ -412,6 +414,13 @@ menia aj ony. Pri úprave `.tex` **vždy over, že sa to preloží** — kontrol
 PDF vôbec nevznikne; prekladať sa dá na kópii v scratchpade (stačí `.tex`, `fithesis4.cls`,
 `literatura.bib`, `latexmkrc`).
 
+Obrázky sú v `pisomna_cast/obrazky/` (9 screenshotov záložiek, `\includegraphics[width=\textwidth]`).
+Snímali sa z aplikácie spustenej nad **kópiou projektu** (aby klikanie nemenilo `yaml/`) cez Playwright
+v Edge: `--theme.baseFontSize 18`, viewport 1390 px, `device_scale_factor=2`, skrytý toolbar
+Streamlitu. Šírka a písmo sú kompromis — pri širšom okne je text v PDF nečitateľný, pri užšom sa
+orezáva prepínač jazyka. Chyby na obrázkoch `kontrola.png` a `ulozenie.png` sú do kópie pridané
+zámerne (`PV9999`, `PA053` so zlým semestrom), lebo skutočné YAMLy sú bez chýb.
+
 `python pisomna_cast/normostrany.py` vypíše rozsah textu v normostranách (1 800 znakov s
 medzerami) celkovo aj po kapitolách. Počíta telo od `\chapter*{Úvod}` po `\printbibliography`,
 takže bez titulky, vyhlásenia, zhrnutia, obsahu, zoznamov a bibliografie; ukážky kódu
@@ -430,8 +439,12 @@ treba doplniť `literate` mapovanie pre písmená s diakritikou.
 4. **Implementácia a aplikácia** — generátor, Streamlit GUI, editor
 
 Rozdelenie je zmysluplné (*čo ukladáme → ako overujeme, že je to správne → ako to človek
-používa*). Kapitoly 3 a 4 v `.tex` ešte stoja v starej podobe („Implementácia a funkcionality“,
-„Overenie a diskusia“) — prepísať ich zostáva.
+používa*). 3. kapitola sa volá „Kontrola správnosti“ a oddelenie kontroly údajov od overenia
+nástroja v nej ešte nie je urobené. 4. kapitola („Implementácia a~aplikácia“, napísaná 2026-11-25)
+má úvod o Pythone a Streamlite, sekciu o generátore (aj opačnom prevode), sekciu „Webová aplikácia“
+s podsekciou ku každej zo šiestich záložiek a sekciu „Overenie nástroja“ (porovnanie
+s referenčnými katalógmi a prehľad testov) — tá nesie `\label{sec:overenie}`, na ktorý sa odvoláva
+1. kapitola.
 
 ### Nezhody textu s implementáciou
 

@@ -399,6 +399,7 @@
       \strng{authornamehash}{027bc5975dc52d51e455131678ccf01e}
       \strng{authorfullhash}{027bc5975dc52d51e455131678ccf01e}
       \strng{authorfullhashraw}{027bc5975dc52d51e455131678ccf01e}
+      \field{extraname}{1}
       \field{sortinit}{9}
       \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
@@ -518,6 +519,165 @@
       \endverb
       \verb{url}
       \verb https://is.muni.cz/auth/prezentator/
+      \endverb
+    \endentry
+    \entry{gitlab}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=f1beeea59b5d05c17b7a8cfb2cb0a76c}{%
+           family={{GitLab Inc.}},
+           familyi={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
+      \strng{fullhash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
+      \strng{fullhashraw}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
+      \strng{bibnamehash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
+      \strng{authorbibnamehash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
+      \strng{authornamehash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
+      \strng{authorfullhash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
+      \strng{authorfullhashraw}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{GitLab}
+      \field{urlday}{24}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://about.gitlab.com/
+      \endverb
+      \verb{url}
+      \verb https://about.gitlab.com/
+      \endverb
+    \endentry
+    \entry{gitlabfi}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=027bc5975dc52d51e455131678ccf01e}{%
+           family={{Fakulta informatiky Masarykovy univerzity}},
+           familyi={F\bibinitperiod}}}%
+      }
+      \strng{namehash}{027bc5975dc52d51e455131678ccf01e}
+      \strng{fullhash}{027bc5975dc52d51e455131678ccf01e}
+      \strng{fullhashraw}{027bc5975dc52d51e455131678ccf01e}
+      \strng{bibnamehash}{027bc5975dc52d51e455131678ccf01e}
+      \strng{authorbibnamehash}{027bc5975dc52d51e455131678ccf01e}
+      \strng{authornamehash}{027bc5975dc52d51e455131678ccf01e}
+      \strng{authorfullhash}{027bc5975dc52d51e455131678ccf01e}
+      \strng{authorfullhashraw}{027bc5975dc52d51e455131678ccf01e}
+      \field{extraname}{2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{{GitLab} Continuous Integration}
+      \field{urlday}{24}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.fi.muni.cz/tech/unix/gitlab/ci.html.en
+      \endverb
+      \verb{url}
+      \verb https://www.fi.muni.cz/tech/unix/gitlab/ci.html.en
+      \endverb
+    \endentry
+    \entry{python}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=c7b5508dc5e59a2846d22617276cc27c}{%
+           family={{Python Software Foundation}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{c7b5508dc5e59a2846d22617276cc27c}
+      \strng{fullhash}{c7b5508dc5e59a2846d22617276cc27c}
+      \strng{fullhashraw}{c7b5508dc5e59a2846d22617276cc27c}
+      \strng{bibnamehash}{c7b5508dc5e59a2846d22617276cc27c}
+      \strng{authorbibnamehash}{c7b5508dc5e59a2846d22617276cc27c}
+      \strng{authornamehash}{c7b5508dc5e59a2846d22617276cc27c}
+      \strng{authorfullhash}{c7b5508dc5e59a2846d22617276cc27c}
+      \strng{authorfullhashraw}{c7b5508dc5e59a2846d22617276cc27c}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{subtitle}{Version 3.13}
+      \field{title}{The {Python} Language Reference}
+      \field{urlday}{25}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.python.org/3/reference/
+      \endverb
+      \verb{url}
+      \verb https://docs.python.org/3/reference/
+      \endverb
+    \endentry
+    \entry{pyyaml}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=86ebec103a5990f6fb18bb886d615e33}{%
+           family={Simonov},
+           familyi={S\bibinitperiod},
+           given={Kirill},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{86ebec103a5990f6fb18bb886d615e33}
+      \strng{fullhash}{86ebec103a5990f6fb18bb886d615e33}
+      \strng{fullhashraw}{86ebec103a5990f6fb18bb886d615e33}
+      \strng{bibnamehash}{86ebec103a5990f6fb18bb886d615e33}
+      \strng{authorbibnamehash}{86ebec103a5990f6fb18bb886d615e33}
+      \strng{authornamehash}{86ebec103a5990f6fb18bb886d615e33}
+      \strng{authorfullhash}{86ebec103a5990f6fb18bb886d615e33}
+      \strng{authorfullhashraw}{86ebec103a5990f6fb18bb886d615e33}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{{PyYAML} Documentation}
+      \field{urlday}{11}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://pyyaml.org/wiki/PyYAMLDocumentation
+      \endverb
+      \verb{url}
+      \verb https://pyyaml.org/wiki/PyYAMLDocumentation
+      \endverb
+    \endentry
+    \entry{streamlit}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=0713b5b673632d356a22e9aecbfffd57}{%
+           family={{Streamlit Inc.}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{fullhash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{fullhashraw}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{bibnamehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authorbibnamehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authornamehash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authorfullhash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{authorfullhashraw}{0713b5b673632d356a22e9aecbfffd57}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{Streamlit Documentation}
+      \field{urlday}{11}
+      \field{urlmonth}{10}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://docs.streamlit.io/
+      \endverb
+      \verb{url}
+      \verb https://docs.streamlit.io/
       \endverb
     \endentry
   \enddatalist

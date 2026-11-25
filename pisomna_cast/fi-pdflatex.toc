@@ -11,10 +11,20 @@
 \contentsline {chapter}{\numberline {3}\bfseries Kontrola správnosti}{14}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Zdroj pravdy}{14}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Overovanie informácií}{16}{section.3.2}%
-\contentsline {chapter}{\numberline {4}\bfseries Podporné funkcie}{18}{chapter.4}%
-\contentsline {chapter}{\numberline {5}\bfseries Webová aplikácia}{19}{chapter.5}%
-\contentsline {chapter}{Záver}{20}{chapter*.9}%
-\contentsline {chapter}{Bibliografia}{21}{chapter*.10}%
+\contentsline {section}{\numberline {3.3}GitLab pipeline}{17}{section.3.3}%
+\contentsline {chapter}{\numberline {4}\bfseries Implementácia a~aplikácia}{19}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Generátor katalógov}{20}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Opačný prevod}{22}{subsection.4.1.1}%
+\contentsline {section}{\numberline {4.2}Webová aplikácia}{23}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Konverzia}{23}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Hľadanie predmetu}{24}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Porovnanie štúdií}{25}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Editor YAML}{27}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Kontrola}{32}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Vytvorenie nového programu}{32}{subsection.4.2.6}%
+\contentsline {section}{\numberline {4.3}Overenie nástroja}{35}{section.4.3}%
+\contentsline {chapter}{Záver}{38}{chapter*.19}%
+\contentsline {chapter}{Bibliografia}{39}{chapter*.20}%
 \babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
@@ -114,4 +124,44 @@
 \babel@toc {czech}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 

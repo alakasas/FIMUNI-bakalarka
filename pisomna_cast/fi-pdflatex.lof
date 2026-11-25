@@ -3,7 +3,15 @@
 \addvspace {4\p@ }
 \addvspace {4\p@ }
 \addvspace {4\p@ }
-\addvspace {4\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Záložka Konverzia po prevode všetkých 21~programov do katalógov.}}{24}{figure.caption.9}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Hľadanie predmetu MA010: v~bakalárskom programe je vo voľbe otvorenej informatiky, v~magisterských programoch v~rôznych voľbách a~v~jednom z~nich je povinný.}}{26}{figure.caption.10}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Porovnanie dvoch bakalárskych štúdií. Rozdielne údaje sú zafarbené a~ich riadok je označený značkou; pod spoločnou časťou je súčet kreditov za každé štúdium.}}{28}{figure.caption.11}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Editor YAML. Hore je panel so zisteniami aktuálneho stavu, pod ním hlavička a~tabuľka predmetov spoločnej časti; čísla v~prvom stĺpci sú pozície v~celom zozname bloku.}}{29}{figure.caption.12}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Úprava voľby: jej údaje, zoznam predmetov a~tlačidlá na pridanie ďalšej položky.}}{30}{figure.caption.13}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Uloženie zmeny v~súbore, ktorý už problémy obsahoval. Rozdiel ukazuje, že do textu pribudol jediný riadok.}}{31}{figure.caption.14}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Záložka Kontrola s~rozbaleným výberom druhov zistení. V~súbore sú dve chyby obsahu a~šesť upozornení z~položiek označených ako \texttt {only\_warning}. Chyby sme do súboru pridali zámerne, aby bolo vidieť oba druhy výstupu.}}{33}{figure.caption.15}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Návrh hromadného označenia chýb ako \texttt {only\_warning}. Zatiaľ sa nič nezapísalo, ukazuje sa len rozdiel oproti súboru.}}{34}{figure.caption.16}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Vytvorenie nového programu zo šablóny.}}{35}{figure.caption.17}%
 \babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
@@ -103,4 +111,44 @@
 \babel@toc {czech}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
