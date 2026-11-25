@@ -18,8 +18,7 @@ from .yaml_to_json import rozober, SKIPBASE
 
 # stlpce len na citanie, plnene z xml
 PRAVIDELNOST = "pravidelnost_xml"
-NAZOV = "nazov_xml"
-XML_STLPCE = [NAZOV, PRAVIDELNOST]
+XML_STLPCE = [PRAVIDELNOST]
 # `nobase` v YAMLe - v editore sa ukazuje ako "len do rozvrhu"
 POPIS_NOBASE = ("Vkladať len do rozvrhu (v YAMLe `nobase`): položka nebude v zozname povinných predmetov, "
                 "iba v pláne podľa rozvrhu `sem` — bez neho by v katalógu nebola nikde.")
@@ -60,31 +59,38 @@ def _zadane_ine_nez_xml(index, riadky, navrhy, pocet):
         st.markdown("\n".join([f":orange[**{t('Iné než doporučené:')}**]", *riadky_textu]))
 
 
-def _info_predmetu(kod, udaje: dict, nazov="") -> str:
-    """Text bunky s nazvom predmetu: zaciatok (nazov) vidno v tabulke, cely sa ukaze v okne po dvojkliku na bunku.
+def _markdown_kod(kod) -> str:
+    return re.sub(r"([*_\\[\]`])", r"\\\1", str(kod))
 
-    V tabulke je to obycajny text s riadkami za sebou, preto bez znaciek markdownu okrem `--` pod nazvom (nadpis).
-    """
+
+def _info_predmetu(udaje: dict, nazov="") -> str:
+    """Informacie o predmete z xml do okna, ktore otvori klik na jeho kod (markdown)."""
     nazov = str(udaje.get("nazev") or nazov or "").replace("~", " ")  # v xml je `~` nezlomitelna medzera
     if not udaje:
-        return nazov
+        # predmet, ktory v xml nie je; nazov moze mat z YAMLu (zastupny kod `FSpS:p9*`)
+        return t("názov: {hodnota}", hodnota=nazov) if nazov else t("Predmet nie je v XML.")
 
     def s_doporucenym(hodnota, doporucene):
         if doporucene in (None, "") or str(doporucene) == str(hodnota):
             return hodnota
         return t("{hodnota} (doporučené {doporucene})", hodnota=hodnota, doporucene=doporucene)
 
-    riadky = [t("kód: {hodnota}", hodnota=kod),
+    riadky = [t("názov: {hodnota}", hodnota=nazov or "—"),
               t("kredity: {hodnota}", hodnota=s_doporucenym(udaje.get("kr") or "—", udaje.get("doporucene_kr"))),
               t("ukončenie: {hodnota}", hodnota=s_doporucenym(udaje.get("vsechna_ukonceni") or "—",
                                                               udaje.get("doporucene_konceni"))),
               t("pravidelnosť: {hodnota}", hodnota=udaje.get("pravidelnost") or "—"),
               t("posledné vypísanie: {hodnota}", hodnota=udaje.get("semester") or "—")]
-    return f"{nazov}\n--\n" + "  \n".join(riadky)  # dve medzery = zalomenie riadka v markdowne
+    return "  \n".join(riadky)  # dve medzery = zalomenie riadka v markdowne
 
 
-def _markdown_kod(kod) -> str:
-    return re.sub(r"([*_\\[\]`])", r"\\\1", str(kod))
+def _okno_predmetu(kod, udaje: dict, nazov="") -> None:
+    """Otvori okno s informaciami o predmete. Bublinu nad bunkou Streamlit z Pythonu nevie,
+    preto je kod tlacidlo (`ButtonColumn`) a okno vykresli beh, ktory jeho klik vyvolal."""
+    def obsah():
+        st.markdown(_info_predmetu(udaje, nazov))
+
+    st.dialog(t("Predmet {kod}", kod=kod))(obsah)()
 
 
 def _problemy_riadkov(riadky, kontrola_riadku, volba_only_warning=False):
@@ -115,7 +121,8 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyb
     (bez neho `kl`): vyber nesie vsetky predmety z xml (~1 MB) a s novym klucom by ho Streamlit
     poslal a prehliadac vykreslil znova - pri kazdom pridani volby ci textu za kazdy zoznam v bloku.
     `volba_only_warning`: zoznam patri volbe s `only_warning`, ktore plati aj pre jej predmety.
-    `udaje_predmetu(kod)` dava zaznam predmetu z xml pre stlpec s nazvom a okno s informaciami.
+    `udaje_predmetu(kod)` dava zaznam predmetu z xml do okna, ktore sa otvori klikom na kod.
+    Kod je `ButtonColumn`, takze sa neda prepisat - predmet sa meni zmazanim a pridanim.
     """
     stav = st.session_state.setdefault(f"ez::{kl}", {"zaklad": copy.deepcopy(list(zaklad or [])), "ver": 0})
     zaklad = stav["zaklad"]
@@ -133,10 +140,10 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyb
                              for navrh, hodnota in zip(navrhy, df[stlpec])]
     if z_xml:
         zobrazene[PRAVIDELNOST] = [navrh[2] for navrh in navrhy]
-    if udaje_predmetu:
-        zobrazene.insert(1, NAZOV, [_info_predmetu(kod, udaje_predmetu(kod), rozober(p)[2].get("nazevCZ"))
-                                    for kod, (_, p) in zip(df["kod"], predmety_bloku(zaklad))])
+    # popis tlacidla je markdown (`*:CORE*` by bola kurziva); kody sa po editore vratia z `df`
+    zobrazene["kod"] = [_markdown_kod(kod) for kod in df["kod"]]
     zobrazene.insert(0, PORADIE, [i + 1 for i, _ in predmety_bloku(zaklad)])
+    kluc_klikov = f"klik::{kl}::{stav['ver']}"
     upravene = st.data_editor(
         zobrazene, num_rows="delete", hide_index=True, width="stretch",
         key=f"tabulka::{kl}::{stav['ver']}",
@@ -144,17 +151,25 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyb
         column_config={
             PORADIE: st.column_config.NumberColumn(PORADIE, min_value=1, max_value=max(len(zaklad), 1), step=1,
                                                    format="%d", help=t("Pozícia v zozname; prepíš ju a predmet sa presunie")),
-            "kod": st.column_config.TextColumn(t("kód"), required=True),
-            NAZOV: st.column_config.MarkdownColumn(
-                t("názov (XML)"), width="medium",
-                help=t("Dvojklikom na názov sa otvorí okno s informáciami o predmete z XML")),
+            # kod je tlacidlo: v bunke je len kod a klik otvori okno s informaciami z xml (nedá sa prepisat)
+            "kod": st.column_config.ButtonColumn(
+                t("kód"), type="tertiary", alignment="left", key=kluc_klikov,
+                help=t("Kód sa nedá prepísať; klikom naň sa otvorí okno s informáciami o predmete z XML")),
             PRAVIDELNOST: st.column_config.TextColumn(t("pravidelnosť (XML)")),
             "p": st.column_config.SelectboxColumn("p", options=["Z", "P"]),
             "nobase": st.column_config.CheckboxColumn(t("len do rozvrhu"), help=t(POPIS_NOBASE)),
             "only_warning": st.column_config.CheckboxColumn("only warning", help=t(POPIS_ONLY_WARNING)),
         })
+    # klik na kod: hodnota je v session len v behu, ktory ho vyvolal, takze okno sa otvori raz
+    klik = st.session_state.get(kluc_klikov)
+    if klik is not None and 0 <= int(klik["row"]) < pocet:
+        kod = df["kod"][int(klik["row"])]
+        polozka = predmety_bloku(zaklad)[int(klik["row"])][1]
+        _okno_predmetu(kod, udaje_predmetu(kod) if udaje_predmetu else {}, rozober(polozka)[2].get("nazevCZ"))
+
     riadky = upravene.to_dict("records")
     for i, riadok in zip(upravene.index, riadky):
+        riadok["kod"] = df["kod"][i] if i < pocet else ""  # v bunke je kod escapovany pre markdown
         if i < pocet:
             for stlpec, poradie in (("credits", 0), ("completion", 1)):
                 if not df[stlpec][i] and str(riadok[stlpec]) == navrhy[i][poradie]:
@@ -167,18 +182,16 @@ def edituj_zoznam(kl, zaklad, moznosti, z_xml=None, kontrola_riadku=None, kl_vyb
     novy = zloz_blok(zaklad, nove)
     stav["aktualny"] = novy  # rovnaky objekt ako vysledok - dopisu sa don aj upravy poloziek
 
-    # presun alebo zmazanie predmetu zmeni cisla v stlpci `#`, iny kod udaje z xml - tabulka sa nacita znova
+    # presun alebo zmazanie predmetu zmeni cisla v stlpci `#` - tabulka sa nacita znova
     pozicie = iter(i for i, _ in predmety_bloku(novy))
-    ciele, iny_kod = {}, False
+    ciele = {}
     for i, riadok in zip(upravene.index, riadky):
         if _prazdne(riadok.get("kod")):
             continue  # z prazdneho riadku polozka nevznikla
         pozicia = next(pozicie)
         if i < pocet and not _prazdne(riadok[PORADIE]) and int(riadok[PORADIE]) != zobrazene[PORADIE][i]:
             ciele[pozicia] = int(riadok[PORADIE]) - 1
-        if udaje_predmetu and i < pocet and str(riadok["kod"]).strip() != df["kod"][i].strip():
-            iny_kod = True
-    if ciele or iny_kod or len(upravene) < pocet:
+    if ciele or len(upravene) < pocet:
         stav["zaklad"] = presun(novy, ciele)
         stav["ver"] += 1
         st.rerun()

@@ -8,13 +8,13 @@ from typing import *
 from .cores import NAZOV_SEKCIE
 
 NAZVY: Dict[str, str] = {
-    # KS26 7x a ASN26 4x maju male 's'; jsons/ maju velke
+    # KS26 7x a ASN26 4x maju male 's'; support_jsons/ maju velke
     "Volba Semináře": "Volba semináře",
-    # KS26 aj ASN26 maju male 'p'; jsons/ maju velke
+    # KS26 aj ASN26 maju male 'p'; support_jsons/ maju velke
     "Rozšířené Programování": "Rozšířené programování",
-    # jsons/ ma v nazve koncovu medzeru, obidve CSV referencie nie
+    # support_jsons/ ma v nazve koncovu medzeru, obidve CSV referencie nie
     "Automatické odvozování a verifikace ": "Automatické odvozování a verifikace",
-    # ASB26 aj ASN26 maju velke 'P'; jsons/ male
+    # ASB26 aj ASN26 maju velke 'P'; support_jsons/ male
     "předměty FI s prefixem I nebo P": "Předměty FI s prefixem I nebo P",
     # sablony maju sufix " - CORE předměty", JSON katalog nie
     "Společenskovědní a přírodovědní rozhled": NAZOV_SEKCIE,

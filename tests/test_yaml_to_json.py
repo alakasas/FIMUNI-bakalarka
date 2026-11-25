@@ -1,6 +1,6 @@
 """Overenie generatora YAML -> JSON nezavislou implementaciou pravidiel z CLAUDE.md.
 
-    python tests/test_yaml_to_json.py        # vsetky YAMLy v yamls/ + nahodne upravene
+    python tests/test_yaml_to_json.py        # vsetky YAMLy v yaml/ + nahodne upravene
 
 `ocakavany_katalog()` je napisany nanovo podla popisu formatu (nie skopirovany
 z `functions/yaml_to_json.py`), aby sa chyba generatora neschovala tym, ze ju
@@ -170,7 +170,7 @@ def rozdiel(ocakavany, skutocny, cesta=""):
 
 def main() -> int:
     chyby = 0
-    for subor in sorted((ZAKLAD / "yamls").rglob("*.yaml")):
+    for subor in sorted((ZAKLAD / "yaml").rglob("*.yaml")):
         program = yaml.safe_load(subor.read_text(encoding="utf-8"))
         try:
             r = rozdiel(ocakavany_katalog(program), vygeneruj(program))

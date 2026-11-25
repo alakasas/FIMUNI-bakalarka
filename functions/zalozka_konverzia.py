@@ -8,7 +8,10 @@ a poznamky prevodu (zaznam, ktory sa do YAMLu zapisat nedal) sa vypisuju pod
 poctami.
 
 Co sa ma stat so suborom, ktory v cielovom priecinku uz je, si clovek vyberie nad
-tlacidlami (preskocit / novy subor s cislom na konci nazvu / prepisat).
+tlacidlami (preskocit / premenovat - cislo na konci nazvu / prepisat).
+
+Ktore subory sa prevadzaju, sa vybera pod tlacidlom prislusneho smeru (vlastny vyber
+pre kazdy smer, nic nevybrane = vsetky subory zdrojoveho priecinka).
 """
 
 from datetime import datetime
@@ -26,13 +29,26 @@ KLUC_ZHODY = "pri_zhode"
 PRESKOCIT, PREMENOVAT, PREPISAT = "preskocit", "premenovat", "prepisat"
 
 SMERY = {
-    "yaml_json": {"popis": "YAML → JSON", "zdroj": "yamls", "ciel": "generated_jsons",
+    "yaml_json": {"popis": "YAML → JSON", "vstup": "YAML", "zdroj": "yaml", "ciel": "json",
                   "pripony": {".yaml", ".yml"}, "vystup": ".json", "funkcia": yaml_to_json,
-                  "kluc": "convert_to_json"},
-    "json_yaml": {"popis": "JSON → YAML", "zdroj": "jsons", "ciel": "generated_yamls",
+                  "kluc": "convert_to_json", "vyber": "konverzia_vyber_yaml"},
+    "json_yaml": {"popis": "JSON → YAML", "vstup": "JSON", "zdroj": "json", "ciel": "yaml",
                   "pripony": {".json"}, "vystup": ".yaml", "funkcia": json_to_yaml,
-                  "kluc": "convert_to_yaml"},
+                  "kluc": "convert_to_yaml", "vyber": "konverzia_vyber_json"},
 }
+# vyber suborov kazdeho smeru (main.py ich zachovava pri prepnuti zalozky)
+KLUCE_VYBERU = {nastavenie["vyber"] for nastavenie in SMERY.values()}
+# tenka svisla ciara medzi stlpcami smerov, aby bolo vidiet, ze su oddelene
+CIARA = '<div style="border-left: 1px solid rgba(128, 128, 128, .4); height: 100%; min-height: 6.5rem; width: 0; margin: 0 auto"></div>'
+
+
+def zdrojove_subory(smer: str, koren: Path) -> list[Path]:
+    """Subory zdrojoveho priecinka, ktore sa daju previest tymto smerom (ponuka vyberu = co prevedie `konvertuj`)."""
+    zdroj = koren / SMERY[smer]["zdroj"]
+    if not zdroj.is_dir():
+        return []
+    return [subor for subor in sorted(zdroj.rglob("*"))
+            if subor.is_file() and subor.suffix.lower() in SMERY[smer]["pripony"]]
 
 
 def volny_nazov(subor: Path) -> Path:
@@ -44,12 +60,14 @@ def volny_nazov(subor: Path) -> Path:
 
 
 def konvertuj(smer: str, koren: Path) -> None:
-    """Prevedie vsetky subory jednym smerom; vysledok ulozi do session (vykresli ho zalozka)."""
+    """Prevedie vybrane subory jednym smerom (nic nevybrane = vsetky); vysledok ulozi do session
+    (vykresli ho zalozka)."""
     nastavenie = SMERY[smer]
     zdroj, ciel_adresar = koren / nastavenie["zdroj"], koren / nastavenie["ciel"]
     pri_zhode = st.session_state.get(KLUC_ZHODY, PRESKOCIT)
-    vysledok = {"smer": smer, "cas": datetime.now().strftime("%H:%M:%S"), "nove": 0, "zmenene": 0,
-                "nezmenene": 0, "preskocene": 0, "premenovane": [], "chyby": [], "poznamky": []}
+    vybrane = sorted(st.session_state.get(nastavenie["vyber"]) or [])
+    vysledok = {"smer": smer, "cas": datetime.now().strftime("%H:%M:%S"), "vybrane": len(vybrane), "nove": 0,
+                "zmenene": 0, "nezmenene": 0, "preskocene": 0, "premenovane": [], "chyby": [], "poznamky": []}
     st.session_state[KLUC_VYSLEDKU] = vysledok
 
     if not zdroj.is_dir():
@@ -58,9 +76,7 @@ def konvertuj(smer: str, koren: Path) -> None:
     ciel_adresar.mkdir(parents=True, exist_ok=True)
 
     ciele = {}  # vystup -> subor, z ktoreho vznikol; podpriecinky zdroja sa do ciela neprenasaju
-    for subor in sorted(zdroj.rglob("*")):
-        if not subor.is_file() or subor.suffix.lower() not in nastavenie["pripony"]:
-            continue
+    for subor in vybrane or zdrojove_subory(smer, koren):
         ciel = ciel_adresar / subor.with_suffix(nastavenie["vystup"]).name
         premenovany = False
         if ciel.exists() and pri_zhode == PREMENOVAT:
@@ -98,8 +114,10 @@ def _zobraz_vysledok(vysledok: dict) -> None:
     spolu = vysledok["nove"] + vysledok["zmenene"] + bez_zmeny + len(vysledok["chyby"])
 
     with st.container(border=True):
+        pocty = (t("vybraných súborov: {pocet}", pocet=spolu) if vysledok.get("vybrane")
+                 else t("súborov: {pocet}", pocet=spolu))
         st.caption(f"**{nastavenie['popis']}** · {nastavenie['zdroj']}/ → {nastavenie['ciel']}/ "
-                   f"· {t('súborov: {pocet}', pocet=spolu)} · {vysledok['cas']}")
+                   f"· {pocty} · {vysledok['cas']}")
         for stlpec, (nazov, hodnota) in zip(st.columns(4), [
                 (t("Nové"), vysledok["nove"]), (t("Zmenené"), vysledok["zmenene"]),
                 (t("Bez zmeny"), bez_zmeny), (t("Chyby"), len(vysledok["chyby"]))]):
@@ -119,15 +137,21 @@ def _zobraz_vysledok(vysledok: dict) -> None:
 
 
 def zalozka_konverzia(koren: Path) -> None:
-    moznosti = {PRESKOCIT: t("Preskočiť"), PREMENOVAT: t("Vytvoriť nový súbor (číslo na konci názvu)"),
+    moznosti = {PRESKOCIT: t("Preskočiť"), PREMENOVAT: t("Premenovať"),
                 PREPISAT: t("Prepísať")}
     st.radio(t("Keď súbor s rovnakým názvom už existuje"), list(moznosti), key=KLUC_ZHODY, format_func=moznosti.get,
              horizontal=True, help=t("Platí pre oba smery. Nový súbor dostane prvé voľné číslo, napr. `bc_prog_cz_1.yaml`; "
                                      "pôvodný ostane bez zmeny."))
-    for stlpec, (smer, nastavenie) in zip(st.columns(len(SMERY)), SMERY.items()):
+    vlavo, stred, vpravo = st.columns([1, 0.08, 1])
+    stred.html(CIARA)
+    for stlpec, (smer, nastavenie) in zip((vlavo, vpravo), SMERY.items()):
         stlpec.button(nastavenie["popis"], key=nastavenie["kluc"], on_click=konvertuj,
                       args=(smer, koren), width="stretch",
                       help=f"{nastavenie['zdroj']}/ → {nastavenie['ciel']}/")
+        zdroj = koren / nastavenie["zdroj"]
+        stlpec.multiselect(t("Súbory {co} na prevod (nič nevybrané = všetky)", co=nastavenie["vstup"]),
+                           zdrojove_subory(smer, koren), key=nastavenie["vyber"], placeholder=t("Vyber možnosti"),
+                           format_func=lambda subor, zdroj=zdroj: str(subor.relative_to(zdroj)))
     vysledok = st.session_state.get(KLUC_VYSLEDKU)
     if vysledok:
         _zobraz_vysledok(vysledok)

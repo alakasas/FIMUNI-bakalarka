@@ -34,7 +34,7 @@ NEPRIAME = {*DRUHY_STRUKTURY.values(), *DRUHY_OBSAHU.values(), *DRUHY_UPOZORNENI
 MODULY = [ROOT / "main.py", *(ROOT / "functions" / f"{nazov}.py" for nazov in (
     "editor_predmety", "editor_prvky", "editor_spec", "editor_yaml", "json_to_yaml", "kontroly", "oznacenie",
     "porovnanie", "ulozenie", "yaml_to_json", "zalozka_hladanie", "zalozka_kontrola",
-    "zalozka_konverzia", "zalozka_novy"))]
+    "zalozka_konverzia", "zalozka_novy", "zalozka_porovnanie"))]
 # prvky, ktorych prvy argument (a `help`, `placeholder`, `label`) je text pre cloveka
 PRVKY = {"button", "caption", "checkbox", "code", "error", "expander", "info", "markdown", "metric", "multiselect",
          "number_input", "popover", "radio", "selectbox", "subheader", "success", "text", "text_area", "text_input",

@@ -1,0 +1,20 @@
+            first            second
+
+            ib000 zk P       ib000 zk P
+            ib111 zk P       ib111 z P
+
+            |--1:0----|        |---1:0---|        
+            |vb000eng k|      |vb000eng k|
+            |vb000 k|         |vb000 k|
+            |--------|      |--------|
+
+kr spolu         30              28
+
+
+
+            pb151 zk P
+
+
+                        pb152 zk P
+
+kr oddelene      52         36

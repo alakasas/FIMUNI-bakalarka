@@ -20,7 +20,7 @@ from .editor_predmety import z_xml
 ROOT = Path(__file__).resolve().parent.parent
 XML_PATH = ROOT / "subjects" / "prezentator.xml"
 SABLONA_XML_PATH = ROOT / "subjects" / "sablona_na_vygenerovani_predmetu.txt"
-YAML_DIR = ROOT / "yamls"
+YAML_DIR = ROOT / "yaml"
 SABLONY_DIR = ROOT / "sablony_yaml"
 
 
@@ -225,7 +225,7 @@ def yaml_subory(adresar: Path = YAML_DIR) -> list[Path]:
 def kontrola_nazvov(subory: list[Path], adresar: Path = YAML_DIR) -> dict[Path, list[str]]:
     """{subor: chyby} pre subory s rovnakym nazvom (bez pripony) ako iny subor.
 
-    Katalog sa vola podla nazvu suboru (`generated_jsons/<nazov>.json`), CONVERT by jeden prepisal
+    Katalog sa vola podla nazvu suboru (`json/<nazov>.json`), CONVERT by jeden prepisal
     druhym - preto ich zalozka "Vytvor nový" odmieta. Je to chyba celeho suboru (neoznacitelna).
     """
     podla_nazvu = {}

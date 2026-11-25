@@ -60,7 +60,7 @@ def _vytvor(subor: Path, ciel: Path, yaml_dir: Path):
     if ciel.exists():
         st.error(t("Súbor {subor} už existuje, nový ho neprepíše.", subor=ciel.name))
         return
-    # katalog sa vola podla nazvu suboru (`generated_jsons/<nazov>.json`) - rovnaky nazov v inom priecinku
+    # katalog sa vola podla nazvu suboru (`json/<nazov>.json`) - rovnaky nazov v inom priecinku
     # by pri CONVERT ticho prepisal katalog toho druheho
     rovnaky = next((s for s in yaml_subory(yaml_dir) if s.stem == ciel.stem), None) if yaml_dir.is_dir() else None
     if rovnaky:

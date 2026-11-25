@@ -1,4 +1,4 @@
-"""Porovna katalogy v generated_jsons/ s referencnymi v jsons/."""
+"""Porovna katalogy v json/ s referencnymi v support_jsons/."""
 
 import json
 import sys
@@ -8,8 +8,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from compare import normalizuj, rozdiely
 
 ZAKLAD = Path(__file__).resolve().parent.parent
-REFERENCIE = ZAKLAD / "jsons"
-VYGENEROVANE = ZAKLAD / "generated_jsons"
+REFERENCIE = ZAKLAD / "support_jsons"
+VYGENEROVANE = ZAKLAD / "json"
 
 
 def porovnaj_jsony(podrobne: bool = True) -> int:

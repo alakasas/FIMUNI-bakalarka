@@ -1,5 +1,5 @@
-# vygenerovane vystupy - vyrabaju sa z yamls/ cez main.py
-generated_jsons/
+# vygenerovane katalogy - vyrabaju sa z yaml/ cez main.py
+json/
 generated_csv_kontrloni/
 generaded_csv_akreditace/
 
@@ -34,5 +34,6 @@ pisomna_cast/_markdown_*/
 # vystup tex kompilacie (LaTeX Workshop outDir)
 pisomna_cast/build/
 
-# vygenerovane YAMLy - vyrabaju sa z jsons/ cez tests/test_json_to_yaml.py
+# vygenerovane YAMLy z referencnych katalogov - pise ich len tests/test_json_to_yaml.py
+# (zalozka Konverzia zapisuje JSON -> YAML do yaml/)
 generated_yamls/

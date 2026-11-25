@@ -23,7 +23,7 @@ def main() -> int:
     print("=== generovanie (yaml_to_json) ===")
     VYGENEROVANE.mkdir(parents=True, exist_ok=True)
     zlyhania = []
-    for yaml_subor in sorted((ZAKLAD / "yamls").rglob("*.yaml")):
+    for yaml_subor in sorted((ZAKLAD / "yaml").rglob("*.yaml")):
         ciel = VYGENEROVANE / yaml_subor.with_suffix(".json").name
         ciel.unlink(missing_ok=True)  # pri zlyhani nesmie ostat stary vystup
         try:
@@ -34,7 +34,7 @@ def main() -> int:
     if not zlyhania:
         print("    vsetky subory sa vygenerovali")
 
-    print("\n=== katalogy (jsons) ===")
+    print("\n=== katalogy (json) ===")
     v_jsonoch = porovnaj_jsony(podrobne)
 
     print(f"\n{'=' * 40}")

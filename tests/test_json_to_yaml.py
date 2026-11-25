@@ -7,9 +7,9 @@ v `tests/compare.py`).
 
 Testuje sa v troch castiach:
 
-1. **referencne katalogy** (`jsons/`) — ozajstne vstupy; sem patria aj 4 akceptovane
+1. **referencne katalogy** (`support_jsons/`) — ozajstne vstupy; sem patria aj 4 akceptovane
    odchylky (specializacia doplnena do zoznamu, aby sa zachoval jej plan)
-2. **katalogy, ktore vyrobil generator** z `yamls/` — tie su v obraze generatora,
+2. **katalogy, ktore vyrobil generator** z `yaml/` — tie su v obraze generatora,
    takze tu musi byt zhoda uplna, bez vynimiek
 3. **umele katalogy** na zapisy, ktore v referenciach nie su (zmesane kredity,
    volba v plane specializacie so `SKIPBASE`, zaznam planu, ktory sa zapisat neda)
@@ -37,8 +37,8 @@ from functions.yaml_to_json import yaml_to_json
 from functions.kontroly import kontrola_struktury
 
 ZAKLAD = Path(__file__).resolve().parent.parent
-REFERENCIE = ZAKLAD / "jsons"
-YAMLY = ZAKLAD / "yamls"
+REFERENCIE = ZAKLAD / "support_jsons"
+YAMLY = ZAKLAD / "yaml"
 VYGENEROVANE_YAMLY = ZAKLAD / "generated_yamls"
 
 # Referencia ma `plan` pre specializaciu, ktora nie je v zozname (`variants`,
@@ -158,7 +158,7 @@ def preved_a_porovnaj(podrobne: bool = True) -> int:
     referencne = [(r.stem, json.loads(r.read_text(encoding="utf-8")), 0, 0,
                    VYGENEROVANE_YAMLY / r.with_suffix(".yaml").name)
                   for r in sorted(REFERENCIE.glob("*.json"))]
-    neocakavane = _cast("referencne katalogy (jsons)", referencne, podrobne)
+    neocakavane = _cast("referencne katalogy (support_jsons)", referencne, podrobne)
 
     with tempfile.TemporaryDirectory() as adresar:
         vygenerovane = []
@@ -167,7 +167,7 @@ def preved_a_porovnaj(podrobne: bool = True) -> int:
             yaml_to_json(yaml_subor, katalog)
             vygenerovane.append((yaml_subor.stem, json.loads(katalog.read_text(encoding="utf-8")), 0, 0,
                                  Path(adresar) / f"{yaml_subor.stem}.yaml"))
-        neocakavane += _cast("katalogy vyrobene generatorom (yamls)", vygenerovane, podrobne)
+        neocakavane += _cast("katalogy vyrobene generatorom (yaml)", vygenerovane, podrobne)
 
         umele = [(nazov, katalog, hlasky, rozdielov, Path(adresar) / f"{nazov}.yaml")
                  for nazov, (katalog, hlasky, rozdielov) in UMELE.items()]

@@ -5,12 +5,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## O čo ide
 
 Bakalárska práca (Lukáš Mateička, FI MUNI). Informácie o študijných programoch FI sa dnes
-udržiavajú vo viacerých formátoch oddelene. Cieľom je uložiť ich **raz** do YAML (`yamls/`)
+udržiavajú vo viacerých formátoch oddelene. Cieľom je uložiť ich **raz** do YAML (`yaml/`)
 a formáty z nich generovať.
 
-Aktuálne nás zaujíma **jediná dvojica: YAML → JSON katalóg**. Súbory v `jsons/` sú
-**referencie** (exporty z ISu) — merítko, či generátor produkuje to, čo má. Nikdy ich
-needituj kvôli zhode s výstupom; opravuje sa YAML alebo generátor.
+Aktuálne nás zaujíma **jediná dvojica: YAML → JSON katalóg**. Priečinky sú dva: `yaml/`
+(zdrojové YAMLy, trackované) a `json/` (katalógy, ktoré z nich vznikli, v `.gitignore`) —
+konverzia beží medzi nimi v oboch smeroch. Súbory v `support_jsons/` sú
+**referencie** (exporty z ISu) — merítko, či generátor produkuje to, čo má; používajú ich už
+len testy. Nikdy ich needituj kvôli zhode s výstupom; opravuje sa YAML alebo generátor.
 
 Generovanie CSV šablón (kontrolné KS26, akreditačné ASB26/ASN26) bolo **zrušené** — pozri
 sekciu „Čo zostalo po CSV šablónach“ na konci.
@@ -38,33 +40,36 @@ v prehliadači (preto ho `run_tests.py` nespúšťa, ale volá `yaml_to_json()` 
 priečinku; záložka „Hľadanie predmetu“ (`functions/zalozka_hladanie.py`) ukáže, v ktorých programoch sa predmet
 nachádza: každý program je karta s **názvom programu ako nadpisom** (bc vľavo, nmgr vpravo), **zameranie** je menší
 nadpis pod ním a ako tam predmet je (povinný / voliteľný, voľba a pod ňou zoznam jej predmetov), je malým písmom. Počíta sa pri každom
-vykreslení zo súborov, do histórie „Výpis“ nepíše. Štúdium (program + podobor) sa v záložke „Porovnanie štúdií“
-vyberá **v dvoch krokoch** — najprv súbor, potom podobor v ňom (`vyber_studia` v `main.py` nad
-`studia_podla_suboru` z `functions/porovnanie.py`); jediný podobor sa vyberie sám a po zmene súboru sa výber
-podoboru zahodí. Testy nie sú pytest, sú to obyčajné skripty —
+vykreslení zo súborov. Štúdium (program + podobor) sa v záložke „Porovnanie štúdií“
+vyberá **v dvoch krokoch** — najprv súbor, potom podobor v ňom (`vyber_studia` a `studia_podla_suboru`
+v `functions/zalozka_porovnanie.py` nad `functions/porovnanie.py`); jediný podobor sa vyberie sám a po zmene
+súboru sa výber podoboru zahodí. Testy nie sú pytest, sú to obyčajné skripty —
 návratový kód 0 znamená úplnú zhodu s referenciami.
 
 ## Tok dát
 
 ```
-yamls/{bc,nmgr}/*.yaml  ── yaml_to_json() ──→  generated_jsons/<program>.json
+yaml/{bc,nmgr}/*.yaml  ── yaml_to_json() ──→  json/<program>.json
 ```
 
 Jeden YAML = jeden program = jeden JSON katalóg. `main.py` je Streamlit GUI okolo
 orchestrácie; samotná záložka je `functions/zalozka_konverzia.py` a má **obe tlačidlá**
-(`SMERY`): „YAML → JSON“ (`yamls/` → `generated_jsons/`) a „JSON → YAML“ (`jsons/` →
-`generated_yamls/`). Podpriečinky zdroja sa do cieľa neprenášajú; dva súbory s rovnakým názvom sú chyba, aby jeden
-katalóg ticho neprepísal druhý (pri voľbe „nový súbor“ dostane druhý číslo). Prejde všetky súbory v zdrojovom priečinku, výnimku chytá pri každom
+(`SMERY`): „YAML → JSON“ (`yaml/` → `json/`) a „JSON → YAML“ (`json/` → `yaml/`) — tá istá
+dvojica priečinkov, len opačne; medzi stĺpcami smerov je tenká svislá čiara (`CIARA`). Podpriečinky zdroja sa do cieľa neprenášajú; dva súbory s rovnakým názvom sú chyba, aby jeden
+katalóg ticho neprepísal druhý (pri voľbe „premenovať“ dostane druhý číslo). **Ktoré súbory sa prevádzajú**, sa vyberá
+v `st.multiselect` pod tlačidlom daného smeru (vlastný výber pre každý smer, kľúče `vyber` v `SMERY`; nič nevybrané =
+všetky súbory zdrojového priečinka, ponuku dáva `zdrojove_subory`) — stĺpce smerov oddeľuje tenká svislá čiara
+(`CIARA`). Výnimku chytá pri každom súbore
 zvlášť (do `vysledok["chyby"]`), aby jeden pokazený súbor nezhodil celý beh — keď niečo
 záhadne chýba, zavolaj generátor priamo.
 
 Výsledok **nie je výpis**: je to štvorica počtov (`st.metric`) — nové, zmenené, bez zmeny,
 chyby — v `st.session_state["vysledok_konverzie"]` (jeden pre oba smery, pod tlačidlami).
-Záložka tak nepíše do histórie „Výpis“, ktorú má už len porovnanie. Čo by sa z výpisu
+Čo by sa z výpisu
 stratilo, má vlastné miesto pod počtami: chyby ako `st.error`, poznámky prevodu (záznam,
 ktorý sa do YAMLu zapísať nedal) ako `st.warning`. Čo so súborom, ktorý v cieli už je,
 určuje voľba nad tlačidlami (kľúč `pri_zhode`, platí pre oba smery): **preskočiť** (predvolené, počíta sa ako „bez
-zmeny“ a napíše sa to pod počty), **nový súbor** s prvým voľným číslom na konci názvu (`bc_prog_cz_1.yaml`; počíta
+zmeny“ a napíše sa to pod počty), **premenovať** — prvé voľné číslo na konci názvu (`bc_prog_cz_1.yaml`; počíta
 sa ako nový, názvy sa vypíšu pod počty) alebo **prepísať**.
 
 ### Jazyk rozhrania (čeština / angličtina)
@@ -72,8 +77,8 @@ sa ako nový, názvy sa vypíšu pod počty) alebo **prepísať**.
 Aplikácia je po česky alebo anglicky, prepína sa vpravo hore; jazyk je aj v adrese (`?lang=en`), predvolená je
 čeština. **Texty v kóde sú slovenské** a sú zároveň kľúčmi prekladov (`functions/preklady.py`); mimo aplikácie (CI,
 skripty, testy funkcií) sa vypisujú slovensky, takže `functions/jazyk.py` nesmie používať streamlit. Texty v tomto
-súbore sa uvádzajú slovensky, v aplikácii sú preložené. Neprekladajú sa kľúče a hodnoty z YAMLov a XML, názvy
-priečinkov a výstupy zapísané v histórii „Výpis“ (ostanú v jazyku, v ktorom vznikli).
+súbore sa uvádzajú slovensky, v aplikácii sú preložené. Neprekladajú sa kľúče a hodnoty z YAMLov a XML a názvy
+priečinkov.
 
 - Nový text pre človeka ide cez `t("Uložené: {subor}", subor=…)` — doslovný text, nie f-string — a treba mu pridať
   oba preklady. Hlásenie, ktoré vzniká v logike alebo sa ukladá do session (zistenia, výsledok konverzie), ide cez
@@ -89,7 +94,8 @@ priečinkov a výstupy zapísané v histórii „Výpis“ (ostanú v jazyku, v 
 ### Opačný prevod (JSON → YAML)
 
 `functions/json_to_yaml.py` robí opačný smer: z katalógu zloží YAML. V GUI je to tlačidlo
-„JSON → YAML“ v záložke Konverzia (`jsons/` → `generated_yamls/`), `json_to_yaml()` vracia
+„JSON → YAML“ v záložke Konverzia (`json/` → `yaml/`; `tests/test_json_to_yaml.py` si píše
+do `generated_yamls/`, aby nesiahal na zdroje), `json_to_yaml()` vracia
 zoznam záznamov, ktoré sa zapísať nedali — záložka ich ukáže ako upozornenie.
 
 Prevod nie je jednoznačný — ten istý katalóg sa dá zapísať viacerými YAMLmi, text sa teda
@@ -110,8 +116,8 @@ položiek, zoznam jedno slovo. Sú to tie isté 4 programy, čo má `run_tests.p
 slovo navyše v zozname namiesto chýbajúceho plánu. Záznam plánu s `completion`, ktorý nevyrobí
 žiadna položka, prevod nahlási (návratová hodnota `json_to_yaml`), nezahodí ho ticho.
 
-Test má tri časti: referenčné katalógy (`jsons/`, 4 akceptované odchýlky), katalógy, ktoré
-vyrobil generátor z `yamls/` (tie sú v obraze generátora, zhoda musí byť úplná) a umelé
+Test má tri časti: referenčné katalógy (`support_jsons/`, 4 akceptované odchýlky), katalógy, ktoré
+vyrobil generátor z `yaml/` (tie sú v obraze generátora, zhoda musí byť úplná) a umelé
 katalógy na zápisy, ktoré v referenciách nie sú. Každý vygenerovaný YAML navyše musí prejsť
 `kontrola_struktury`.
 
@@ -208,6 +214,72 @@ programe so špecializáciou `single`; generátor ho kedysi ticho preskakoval).
 **Prefix fakulty** v kóde predmetu (`FSS:BSSb1203`, `PřF:C1170`) je v katalógoch súčasťou
 kódu, takže sa nikde neodrezáva — len treba kód dať do uvodzoviek, keď je kľúčom mapy.
 
+## Porovnanie štúdií (záložka v GUI)
+
+`functions/porovnanie.py` zistí obsah štúdia a porovná dve, `functions/zalozka_porovnanie.py` je záložka
+a vykreslenie. `porovnaj` / `najpodobnejsi_priechod` / `prehlad` **nevracajú text, ale štruktúru** („výpis“ — jej
+popis je v docstringu `porovnanie.py`); záložka z nej poskladá HTML a pošle ho cez `st.html`. Histórie „Výpis“ už
+niet, nepíše do nej žiadna záložka.
+
+**Jedno vybrané štúdium sa vypíše samo** — prehľad štúdia, nie porovnanie (`prehlad`): tlačidlo sa menuje
+„ZOBRAZIŤ“, všetko je na strane `a`, `oddelene` je prázdne a výpis sa vykreslí **v jednom stĺpci** (`pv-m1`)
+a bez farieb strán (`jedno` v `_bunka` / `_sekcia_html` / `_kredity_html`), so sekciou `Obsah štúdia` →
+`kr. celkom`. To isté štúdium v oboch výberoch je jedno štúdium (`vybrane_studia`). Koľko štúdií výpis má,
+povie dĺžka `hlavicka` — podľa nej sa rozhoduje aj vykreslenie.
+
+Výpis má **dva stĺpce vedľa seba** (vľavo 1. štúdium, vpravo 2.) a **dve sekcie**: `Spoločné` → `kr. spolu` →
+`Oddelené` → `kr. oddelene`. Riadok spoločnej časti je jeden predmet v oboch štúdiách, takže sa dajú porovnať
+aj **dva ročníky toho istého programu**. V sekcii `Oddelené` sú na jednom riadku položka 1. štúdia **aj** položka
+2. — nie sú to dve strany tej istej veci, ale dve samostatné položky vedľa seba, aby pod sebou nezostal prázdny
+blok (`_oddelene()`, páruje po druhoch, takže voľba nestojí proti jednému predmetu). Farby: spoločné neutrálne,
+1. štúdium oranžovo, 2. modro — v spoločnej časti sa zvýraznia **len údaje, ktoré nesedia** (`UDAJE_PREDMETU`:
+`sem`, `completion`, `credits`, `p`), v oddelenej je zafarbená celá strana. Riadok spoločnej časti, v ktorom niečo
+nesedí, má navyše **značku `≠` v ľavom stĺpci** (`_lisi_sa` v `zalozka_porovnanie.py`: iný údaj, položka len
+v jednom štúdiu, alebo taký riadok v zozname voľby — rozdiel vo voľbe sa tak ukáže na jej riadku). Samotná farba
+hodnoty sa v dlhom výpise prehliadne; v oddelenej sekcii a v prehľade jedného štúdia značka nie je (tam je
+rozdielom všetko, resp. nič). Samotný riadok teda nepovie, či sú jeho
+strany porovnaním, alebo dvoma položkami — vie to sekcia (`oddelene` v `_sekcia_html` / `_bunka`). Voľba je
+**orámovaná sekcia** s názvom a požiadavkou (`type`) v hlavičke a so svojím zoznamom; zoznam má riadky v oboch
+stĺpcoch zarovno (strana, ktorá položku nemá, drží prázdny riadok). Nový druh riadku treba pridať do `_bunka()`
+aj do `_oddelene()`, inak sa nevykreslí.
+
+**Kredity predmetu sú tie, čo dá za doporučené ukončenie** — `doporucene_kr` z XML, kde `2+1` znamená 2 kredity
+a 1 za ukončenie, teda 3 (sčíta ich `z_xml` z `editor_predmety.py`, to isté číslo ukazuje editor). Keď má ale
+položka vlastné `completion` a **iné, než XML doporučuje**, doporučené kredity za ňu neplatia: vtedy sa berie
+`credits` z YAMLu a až po ňom `kr` z XML (`_polozka`). Vďaka tomu voľbu `0:6` nasýtia **dva** semináre po `2+1`,
+nie tri. **Kredity uvedené v `sem` majú prednosť pred všetkým** (`SDIPR: {sem: "3,4/5,15"}` = 5 + 15 = 20) — je to,
+čo položka v tomto štúdiu dá. `completion` je z YAMLu, inak `doporucene_konceni`; `p` je len z YAMLu.
+
+**Semester** je z YAMLu a platí pre vybrané štúdium (`_plan` vracia semestre aj kredity): `sem: "5,6/5,5"` dá
+semestre `5,6` a 10 kreditov, `sem: "dev:2 ops:1"` semester bloku tohto štúdia (predpona `base` platí pre každé,
+aj pre `SKIPBASE` špecializáciu) a položka, ktorú generátor do plánu tejto špecializácie nedáva, nemá semester
+žiadny. Voľba má vlastný `sem` v hlavičke za požiadavkou, predmet v stĺpci za kódom.
+
+**Položky s `nobase: true` sú vo výpise s poznámkou „len do rozvrhu“** (rovnako ich menuje editor) — patria do
+plánu, nie medzi povinné predmety, takže majú v `obsah_studia` vlastné miesto (`plan` a `plan_volby`): neznižujú
+voľby (`_uprav_volbu`) ani nerozhodujú o najpodobnejšom priechode, len sa vypíšu (`_riadky_planu` ich pridá
+do spoločnej alebo samostatnej časti podľa kódu, resp. kľúča voľby). **Do kreditov ide taká položka len vtedy,
+keď jej ich dáva `sem`**: `SDIPR` svojich 20 áno, `MA018` v `nmgr_pskb` (`sem: "hw:1"`) nie — platí ju voľba,
+v ktorej je, a dvakrát sa počítať nemá; v stĺpci kreditov má potom `—`. Voľba `nobase` (`minorsem`, `connect`,
+`naval_bio`) sa vypíše s požiadavkou, ale do súčtu nejde — požaduje ju to, čo na ňu odkazuje. Položka, ktorá len
+pridáva semester predmetu, čo už povinný je (`SZB` v `bc_ucit`, `IB000` v bloku špecializácie), sa nevypíše
+druhý raz — pripíše sa k nemu ako ďalší semester (`1,4`).
+
+Kredity sekcie sú súčtom za každú stranu zvlášť: predmet dá svoje kredity, voľba `0:N` dá `N` a voľba `M:0`
+`M` najmenších zo svojho zoznamu (najmenej, čo sa ňou dá získať). Za súčtom sú **kódy, ktorých kredity
+nepoznáme** a do súčtu teda nejdú (`15+IA178`) — zostali na to len predmety, ktoré XML vôbec nepozná
+(`PV248`, `IA178` …).
+
+Spôsob porovnania sa vyberá radiom: **„Spoločné a samostatné“** (spoločné je, čo majú obe — predmet, text
+a voľba s rovnakým kľúčom; voľba len v jednom štúdiu príde o predmety, ktoré sú už medzi spoločnými povinnými,
+a požiadavka sa jej zníži) a **„Najpodobnejší priechod“** (do spoločných sa vyberie čo najviac predmetov, aj
+z volieb, a voľby sa o ne znížia; pri predmete je potom malým písmom, za čo sa započítal — bez poznámky je
+povinný).
+
+Výsledok je v `st.session_state["vysledok_porovnania"]` ako `{"vypis": …}` / `{"info": …}` / `{"chyba": …}`
+a **je bez jazyka** — poznámky vznikajú ako `sprava(…)`, nadpisy sa prekladajú až pri vykreslení, takže
+po prepnutí jazyka sa ten istý výsledok ukáže v novom jazyku.
+
 ## Editor YAML (záložka v GUI)
 
 `functions/editor_yaml.py` (UI), `editor_predmety.py` (tabuľka predmetov ↔ zoznam v YAMLe),
@@ -215,7 +287,7 @@ kódu, takže sa nikde neodrezáva — len treba kód dať do uvodzoviek, keď j
 špecializácie, **voľby** (aj ich zoznam predmetov), **texty**, **odkazy** na voľbu, hlavička a
 **špecializácie** (`functions/editor_spec.py`): popisy v `spec:`, `focs:`, členstvo v zozname,
 premenovanie, pridanie a zmazanie. Premenovanie zmení kľúč bloku aj v `spec:` na mieste a tiež
-zoznamy, `focs:` a predpony v `sem: "dev:2 ops:1"`; zmazanie odstráni aj tieto predpony. Pri kóde predmetu je stĺpec s názvom z XML (`NAZOV`, len na čítanie); dvojklik naň otvorí okno s kreditmi, ukončením a pravidelnosťou (`MarkdownColumn`, bublinu nad bunkou Streamlit z Pythonu nevie). Po prepísaní kódu sa tabuľka načíta znova, nech údaje z XML patria novému predmetu. Poradie položiek sa mení prepísaním pozície (stĺpec `#` v tabuľke predmetov, číslo `#` pri voľbe/texte/odkaze; jedno číslovanie pre celý zoznam bloku, resp. zoznam voľby) — `presun()` v `editor_predmety.py`. Zmenená položka sa v súbore prepíše celá. Ukladanie **neprepisuje celý
+zoznamy, `focs:` a predpony v `sem: "dev:2 ops:1"`; zmazanie odstráni aj tieto predpony. Kód predmetu je `MarkdownColumn` (`_info_predmetu`): v bunke je kód ako nadpis a dvojklik naň otvorí okno s názvom, kreditmi, ukončením, pravidelnosťou a posledným vypísaním z XML (bublinu nad bunkou Streamlit z Pythonu nevie). **Kód sa tým nedá prepísať** — predmet sa mení zmazaním riadku a pridaním nového; samostatný stĺpec s názvom z XML už nie je. V bunke je markdown, takže po `data_editor` sa kódy do riadkov vrátia z `df`. Poradie položiek sa mení prepísaním pozície (stĺpec `#` v tabuľke predmetov, číslo `#` pri voľbe/texte/odkaze; jedno číslovanie pre celý zoznam bloku, resp. zoznam voľby) — `presun()` v `editor_predmety.py`. Zmenená položka sa v súbore prepíše celá. Ukladanie **neprepisuje celý
 súbor** — v pôvodnom texte nahradí iba zmenené položky zoznamov (komentáre a zalomenie
 ostanú), výsledok overí `safe_load == upravený program`. Kontroly pri ukladaní sú v
 `functions/kontroly.py` (tie isté volá CI): najprv štruktúra (aj `kontrola_volieb` a `kontrola_specializacii` — každá špecializácia zo zoznamu a z `focs:` má popis v `spec:`, `focs:` netvoria kruh), potom obsah (existencia a vypísanosť predmetov — XML obsahuje len predmety vypísané v obdobiach zo šablóny a `semester` je najnovšie z nich (`jaro 2027`); `nevypisuje_sa` chce každý semester → najnovšie obdobie, raz ročne alebo neuvedené → posledné 2, raz za dva roky → posledné 4; pravidelnosť `naposledy` alebo `již není vypisováno` je chyba vždy — predmet sa už ďalej vypisovať nebude (a editor ho nepúšťa ani do výberu „Pridať predmet“); `kontrola_rozvrhu` — položka „len do rozvrhu“, v YAMLe `nobase: true`, musí mať `sem`, okrem voľby, na ktorú odkazuje iná voľba; v editore sa `nobase` ukazuje ako „len do rozvrhu“ — a `kontrola_semestrov` — `sem` predmetu musí sedieť s `pravidelnost`/`semester` z XML: raz za rok (aj neuvedená pravidelnosť) = nepárny semester v podzim, párny v jaro; `kontrola_ukoncenia` — zadané `completion` musí byť jedno z `vsechna_ukonceni` v XML, napr. `zk k z`; editor obe ukazuje aj červeno pod tabuľkou predmetov v zozname „Nesedí s XML“, spolu s neexistujúcim / nevypisovaným predmetom). Editor chyby ukazuje **priebežne**, nie až pri uložení: panel hore vypíše chyby aktuálneho, aj neuloženého stavu (`_aktualne_zistenia` — text sa tvorí zo slovníka, chyby samotného textu ukáže až uloženie). Pri uložení sa chyby vzniknuté úpravou
@@ -245,7 +317,7 @@ a chyby celého programu majú `None` (`_oznacitelna` v `kontroly.py`). Nové hl
 argument `Zistenie(text, druh, only_warning, polozka)`, inak ho tlačidlo neoznačí.
 
 Záložka „Vytvor nový“ (`functions/zalozka_novy.py`) vezme šablónu zo `sablony_yaml/`, nechá zadať
-priečinok a názov súboru a vytvorí jej kópiu; potom prepne do Editora YAML s týmto súborom. Názov, ktorý už je v inom priečinku `yamls/`, odmietne — katalóg sa volá podľa názvu súboru a CONVERT by jeden prepísal druhým. Šablóny kontroluje CI (`pipeline_tests/viable_sablony.py`, job `yaml-templates-check`).
+priečinok a názov súboru a vytvorí jej kópiu; potom prepne do Editora YAML s týmto súborom. Názov, ktorý už je v inom priečinku `yaml/`, odmietne — katalóg sa volá podľa názvu súboru a CONVERT by jeden prepísal druhým. Šablóny kontroluje CI (`pipeline_tests/viable_sablony.py`, job `yaml-templates-check`).
 
 **`only_warning`** (v editore checkbox „only warning“ pri predmete aj voľbe) je pre problémy, ktoré v programe majú zostať. `Zistenie` s `only_warning` vracajú `only_warning_struktury` / `only_warning_obsahu` namiesto `kontrola_struktury` / `kontrola_obsahu`, takže nezhodí CI ani nezastaví uloženie; CI ho vypíše ako `WARNING`, v aplikácii je to upozornenie: editor ho ukáže priebežne v paneli aj v dialógu pri uložení, oranžovo v zozname „Nesedí s XML“ pod tabuľkou, a záložka Kontrola v skupine Upozornenia (vlastný checkbox, predvolene zapnutý). Pri voľbe platí aj pre predmety a odkazy v jej zozname a pri rovnomenných voľbách stačí na jednej kópii (`volba_obsah`), inak je to pre každý výskyt zvlášť, ako `sem`. **Neplatí, keď spadne generátor** (`sem: 7`): katalóg by nevznikol, súbor teda neprejde. Neoznačiteľné zostávajú chyby celého programu (`type_programu`, `spec_popis`, `focs_kruh`, neplatný YAML) a odkaz priamo v bloku. Nové hlásenie o položke má dostať tretí argument `Zistenie(text, druh, only_warning)`, inak ho checkbox neovplyvní.
 
@@ -261,7 +333,7 @@ priečinok a názov súboru a vytvorí jej kópiu; potom prepne do Editora YAML 
   a ak kontrola zmenu pustí, katalóg = `ocakavany_katalog`. Plus `test_zle_hodnoty`: zlé `sem`,
   `type`, `credits`, `p` musí kontrola zastaviť.
 - `test_only_warning.py` — `only_warning` v kontrolách a funkciách editora, v katalógu (nesmie ho zmeniť), hromadné označenie / zrušenie (`test_hromadne`) a skripty CI na kópii projektu; na skutočných YAMLoch s označeným všetkým musia prejsť všetky joby.
-- `test_editor_gui.py` — Streamlit `AppTest` na kópii projektu (yamls/ sa nemenia): pevné
+- `test_editor_gui.py` — Streamlit `AppTest` na kópii projektu (yaml/ sa nemenia): pevné
   scenáre a `s_nahodne` (náhodné kombinácie akcií). Po každej akcii porovná stav editora
   s programom, ktorý si test upraví sám priamo v slovníku; po uložení súbor, zmenené riadky
   a katalóg. AppTest nepozná `data_editor` ani stav záložiek a expanderov — test ich posiela pri každom
@@ -274,7 +346,7 @@ uzlom nezáleží** — zoznamy sa porovnávajú ako multimnožiny (vrátane ná
 
 ## Stav a známe odchýlky
 
-`python tests/run_tests.py` je zdroj pravdy. Referencie v `jsons/` sú **tohtoročné šablóny**
+`python tests/run_tests.py` je zdroj pravdy. Referencie v `support_jsons/` sú **tohtoročné šablóny**
 (nahradené 2026-11-08; minuloročné sú v git histórii). YAMLy sa podľa nich prepísali tak, aby
 generátor vyrobil čo najpresnejšie to isté — aktuálne **6 rozdielov**, všetky **akceptované**
 (nie je ich čo opravovať v YAMLe):
@@ -289,7 +361,7 @@ generátor vyrobil čo najpresnejšie to isté — aktuálne **6 rozdielov**, v�
 **Plán pre špecializáciu mimo zoznamu sa vedome negeneruje** — generátor dáva `plan` len
 špecializáciám zo zoznamu (`focs`/`variants`/`specializations`) a tak to ostane.
 
-**Anglické verzie programov sú samostatné YAMLy** (`yamls/nmgr/nmgr_{pskb,rsss,umi,viz}_en.yaml`,
+**Anglické verzie programov sú samostatné YAMLy** (`yaml/nmgr/nmgr_{pskb,rsss,umi,viz}_en.yaml`,
 vznikli kópiou českej verzie). Sú to tie isté programy s `lang: EN` a s podmnožinou obsahu (bez
 predmetov vyučovaných len česky, `pskb_en` bez špecializácie `net` v zozname; `viz_en` sa líši len
 v `lang`). Zmenu, ktorá platí pre obe verzie, treba urobiť v oboch súboroch. `nameCZ` majú rovnaký
@@ -306,7 +378,7 @@ PV249, PV288 v piatich programoch) a mŕtve voľby (`chipprog`, `ekon`, `progsw`
 XML neaktualizuje alebo sa nálezy neoznačia ako `only_warning`.
 
 Referenčné katalógy obsahujú aj preklepy, ktoré generátor vedome reprodukuje, lebo sú
-v referencii (`Programing`, `Quality assuarance` v `jsons/nmgr_swing_cz.json`,
+v referencii (`Programing`, `Quality assuarance` v `support_jsons/nmgr_swing_cz.json`,
 `Volba Semináře` oproti podobe `Volba semináře` v CSV exportoch).
 
 ## Čo zostalo po CSV šablónach
@@ -328,7 +400,8 @@ Po nich ostalo na disku, nič z toho už `main.py` nepoužíva:
 Z YAMLov boli zahodené údaje, ktoré čítali len CSV generátory: `ukonceni:`, `min_kredit:`,
 `uzel_akreditace:`, `skip: ["kontrolni"]`, `faculty_code:`, `name_sablona_akreditace:`,
 `name_sablona_kontrolni:`, `name_sekce_program:`, `name_sekce_specializace:`, `akreditCZ:`,
-`akreditEN:`. Sú v git histórii — `git show 9c3adf9:yamls/nmgr/nmgr_swing_cz.yaml`.
+`akreditEN:`. Sú v git histórii — `git show 9c3adf9:yamls/nmgr/nmgr_swing_cz.yaml`
+(do premenovania priečinkov sa `yaml/` volalo `yamls/` a `support_jsons/` `jsons/`).
 
 ## Písomná časť (`pisomna_cast/`)
 
@@ -393,7 +466,7 @@ text alebo kód. Keď pri kontrole textu nájdeš ďalšiu takú nezhodu, dopí�
 - **Autorský plurál** („urobili sme“, „pridávame“), nikdy druhá osoba; minulý čas pre rozhodnutia,
   prítomný pre opis formátu.
 - Termíny: **špecializácia** (nie podprogram/podzameranie/zameranie), **plán** (nie rozvrh — sedí to
-  s kľúčom `plan`), **referenčné katalógy** pre exporty v `jsons/`.
+  s kľúčom `plan`), **referenčné katalógy** pre exporty v `support_jsons/`.
 - `~` ako nezlomiteľná medzera po jednoslovných predložkách a v `IS~MU`, `FI~MUNI`.
 - Kódy a kľúče v `\texttt{}`; dlhšie ukážky YAMLu majú k dispozícii `listings`.
 
@@ -411,9 +484,15 @@ text alebo kód. Keď pri kontrole textu nájdeš ďalšiu takú nezhodu, dopí�
 
 ## Pasce
 
-- Výstupné adresáre `generated_jsons/` a `generated_yamls/` sú v `.gitignore` a aplikácia si
-  ich vytvára sama (`generated_yamls/` píše aj `tests/test_json_to_yaml.py`).
-- `yamls/` je trackované, takže sa dá vrátiť (`git diff`, `git show <commit>:yamls/…`).
+- Výstupný adresár `json/` je v `.gitignore` a aplikácia si ho vytvára sama; `generated_yamls/`
+  (tiež v `.gitignore`) už píše len `tests/test_json_to_yaml.py`.
+- **„JSON → YAML“ zapisuje do trackovaného `yaml/`**, a to priamo doň (podpriečinky zdroja sa
+  neprenášajú) — vzniknú teda súbory s rovnakým názvom, aké sú v `yaml/{bc,nmgr}/`, čo
+  `kontrola_nazvov` hlási ako chybu a CONVERT ako „už vzniká z“. Predvolené „preskočiť“ ich
+  nezastaví (názov v koreni sa s názvom v podpriečinku nebije), takže po takom prevode treba
+  vzniknuté súbory z `yaml/` uprátať — `git status` ich ukáže.
+- `yaml/` je trackované, takže sa dá vrátiť (`git diff`, `git show <commit>:yaml/…`; pred
+  premenovaním priečinka `git show <commit>:yamls/…`).
   Pri hromadnej úprave si aj tak urob kópiu a over ju porovnaním vygenerovaných
   katalógov pred a po zmene — to je jediná kontrola, ktorá zachytí, že sa YAML síce
   naparsoval, ale znamená niečo iné.

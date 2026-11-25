@@ -322,9 +322,10 @@ Dodržiavanie týchto pravidiel bolo treba aj nejako kontrolovať. Chceli sme ma
 
 Hlásenia kontroly však nie sú stopercentne spoľahlivé. Môže sa stať, že kontrola nahlási chybu aj tam, kde v~skutočnosti žiadna nie je, teda že vznikne takzvaný falošne pozitívny nález (\emph{false positive}). Takisto sa môže stať, že o~chybe vieme a~chceme ju v~programe ponechať. Hlavné slovo v~tom, čo v~katalógu môže a~nemôže byť, by mal mať predsa len človek, a~nie automatizovaná kontrola. Išlo by to aj bez ďalších úprav: pipeline je iba kontrola a~nič nevynucuje, takže človeku nič nebráni používať súbory, pri ktorých zlyhala, a~pokračovať v~práci s~nimi. Nie je to však dobrá zvyklosť, pretože sme chceli vždy dosiahnuť, aby bola pipeline zelená, teda aby skončila bez chyby. Preto sme pridali nový kľúč \texttt{only\_warning}. Má pravdivostnú hodnotu a~môžeme ho pridať ku ktorémukoľvek predmetu alebo voľbe. Ak to urobíme, automaticky sa tým povolí akýkoľvek problém, ktorý by daná položka spôsobovala. Pre automatizovanú kontrolu je to informácia, aby túto položku ignorovala. Zároveň slúži aj človeku, ktorý vďaka nemu bude v~budúcnosti vedieť, že s~touto časťou nie je niečo v~poriadku.
 
-\chapter{Podporné funkcie}
 
 \chapter{Webová aplikácia}
+
+Funkcionalne sme hotovy, 
 
 
 \chapter*{Záver}

@@ -1,7 +1,7 @@
 """`only_warning: true` pri predmete a volbe: chyby sa vypisu ako upozornenie a nezhodia pipeline.
 
 Overuje kontroly, katalog (kluc do neho nesmie prejst), funkcie editora a skripty CI na kopii
-projektu (yamls/ sa nemenia). Vypise zlyhania, navratovy kod je ich pocet.
+projektu (yaml/ sa nemenia). Vypise zlyhania, navratovy kod je ich pocet.
 """
 import copy
 import json
@@ -221,7 +221,7 @@ def test_hromadne():
     over(s_udajmi["base"][0] == {"IB002": {"sem": 1}}, "zrusenie necha ostatne udaje predmetu")
 
     # skutocne YAMLy: po oznaceni nezostane ziadna chyba, katalog sa nezmeni, zrusenie vrati program
-    for subor in sorted((ZAKLAD / "yamls").rglob("*.yaml")):
+    for subor in sorted((ZAKLAD / "yaml").rglob("*.yaml")):
         text = subor.read_text(encoding="utf-8")
         povodny = yaml.safe_load(text)
         novy, _, ostali = oznac_chyby(povodny, slovniky, vsetky)
@@ -245,8 +245,8 @@ def test_ci():
         for nazov in ("functions", "pipeline_tests", "subjects"):
             shutil.copytree(ZAKLAD / nazov, koren / nazov, ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copy(ZAKLAD / ".gitlab-ci.yml", koren)  # viable_yaml.py porovnava maticu content-check s DRUHY_OBSAHU
-        (koren / "yamls").mkdir()
-        subor = koren / "yamls" / "test.yaml"
+        (koren / "yaml").mkdir()
+        subor = koren / "yaml" / "test.yaml"
 
         subor.write_text(yaml.safe_dump(program({ZLY_KOD: {"sem": 1}}), sort_keys=False), encoding="utf-8")
         kod, vystup = _skript(koren, "pipeline_tests/obsah.py", "neexistuje")
@@ -266,11 +266,11 @@ def test_ci():
 
         # rovnaky nazov v inom priecinku (katalogy by sa prepisovali) - zalozka "Vytvor nový" ho odmieta, CI tiez
         subor.write_text(yaml.safe_dump(program("IB002"), sort_keys=False), encoding="utf-8")
-        (koren / "yamls" / "bc").mkdir()
-        (koren / "yamls" / "bc" / "test.yaml").write_text(subor.read_text(encoding="utf-8"), encoding="utf-8")
+        (koren / "yaml" / "bc").mkdir()
+        (koren / "yaml" / "bc" / "test.yaml").write_text(subor.read_text(encoding="utf-8"), encoding="utf-8")
         kod, vystup = _skript(koren, "pipeline_tests/viable_yaml.py")
         over(kod == 1 and "rovnaký názov" in vystup, "CI struktura: rovnaky nazov suboru v inom priecinku job zhodi")
-        shutil.rmtree(koren / "yamls" / "bc")
+        shutil.rmtree(koren / "yaml" / "bc")
 
         ci = (koren / ".gitlab-ci.yml").read_text(encoding="utf-8")
         (koren / ".gitlab-ci.yml").write_text(ci.replace(", rozvrh]", "]"), encoding="utf-8")
@@ -281,14 +281,14 @@ def test_ci():
         # skutocne programy: po oznaceni vsetkych predmetov a volieb prejdu vsetky joby a katalogy sa nezmenia
         subor.unlink()
         rovnake = True
-        for povodny_subor in sorted((ZAKLAD / "yamls").rglob("*.yaml")):
+        for povodny_subor in sorted((ZAKLAD / "yaml").rglob("*.yaml")):
             prog = yaml.safe_load(povodny_subor.read_text(encoding="utf-8"))
             oznaceny = dict(prog)
             for blok in ["base", *(prog.get("spec") or {})]:
                 if blok in prog:
                     oznaceny[blok] = oznac_vsetko(prog[blok])
             rovnake = rovnake and katalog(prog) == katalog(oznaceny)
-            (koren / "yamls" / povodny_subor.name).write_text(
+            (koren / "yaml" / povodny_subor.name).write_text(
                 yaml.safe_dump(oznaceny, allow_unicode=True, sort_keys=False), encoding="utf-8")
         over(rovnake, "skutocne YAMLy: oznacenie vsetkeho nezmeni ani jeden katalog")
         for druh in DRUHY_OBSAHU:

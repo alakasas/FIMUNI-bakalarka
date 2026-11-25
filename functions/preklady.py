@@ -1,6 +1,6 @@
 """Preklady textov rozhrania: slovensky text v kode -> (cesky, anglicky). Pouziva ich `jazyk.py`.
 
-Nazvy klucov a priecinkov (`sem`, `nobase`, `focs`, `yamls/` ...) a hodnoty z YAMLov a XML sa neprekladaju.
+Nazvy klucov a priecinkov (`sem`, `nobase`, `focs`, `yaml/` ...) a hodnoty z YAMLov a XML sa neprekladaju.
 Parametre v zlozenych zatvorkach musia byt v kazdom preklade rovnake; uplnost strazi `tests/test_preklady.py`.
 """
 
@@ -17,8 +17,6 @@ _TEXTY = {
     "Vyber možnosť": ("Vyberte možnost", "Choose an option"),
     "Vyber možnosti": ("Vyberte možnosti", "Choose options"),
     "Vyber alebo napíš kód": ("Vyberte nebo napište kód", "Choose or type a code"),
-    "Výpis": ("Výpis", "Output"),
-    "Vymazať": ("Vymazat", "Clear"),
     "CHYBA: {chyba}": ("CHYBA: {chyba}", "ERROR: {chyba}"),
     "CHYBA v {subor}: {typ}: {chyba}": ("CHYBA v {subor}: {typ}: {chyba}", "ERROR in {subor}: {typ}: {chyba}"),
     "kr.": ("kr.", "cr."),
@@ -31,8 +29,7 @@ _TEXTY = {
     "Keď súbor s rovnakým názvom už existuje": (
         "Když soubor se stejným názvem už existuje", "When a file with the same name already exists"),
     "Preskočiť": ("Přeskočit", "Skip"),
-    "Vytvoriť nový súbor (číslo na konci názvu)": (
-        "Vytvořit nový soubor (číslo na konci názvu)", "Create a new file (number at the end of the name)"),
+    "Premenovať": ("Přejmenovat", "Rename"),
     "Prepísať": ("Přepsat", "Overwrite"),
     "Platí pre oba smery. Nový súbor dostane prvé voľné číslo, napr. `bc_prog_cz_1.yaml`; pôvodný ostane bez zmeny.": (
         "Platí pro oba směry. Nový soubor dostane první volné číslo, např. `bc_prog_cz_1.yaml`; původní zůstane beze změny.",
@@ -42,6 +39,9 @@ _TEXTY = {
     "Bez zmeny": ("Beze změny", "Unchanged"),
     "Chyby": ("Chyby", "Errors"),
     "súborov: {pocet}": ("souborů: {pocet}", "files: {pocet}"),
+    "vybraných súborov: {pocet}": ("vybraných souborů: {pocet}", "selected files: {pocet}"),
+    "Súbory {co} na prevod (nič nevybrané = všetky)": (
+        "Soubory {co} k převodu (nic nevybráno = všechny)", "{co} files to convert (nothing selected = all)"),
     "Preskočené existujúce súbory: {pocet} — čo sa s nimi má stať, sa dá zmeniť nad tlačidlami.": (
         "Přeskočené existující soubory: {pocet} — co se s nimi má stát, lze změnit nad tlačítky.",
         "Existing files skipped: {pocet} — what happens to them can be changed above the buttons."),
@@ -88,15 +88,29 @@ _TEXTY = {
         "Nejpodobnější průchod vybírá z voleb předměty, které lze zapsat v obou studiích, do společného seznamu a volby o ně sníží.",
         "The most similar path moves courses that count in both studies from choices to the common list and reduces the choices accordingly."),
     "POROVNAJ": ("POROVNAT", "COMPARE"),
-    "Zoznam všetkých štúdií": ("Seznam všech studií", "List of all studies"),
-    "program": ("program", "programme"),
-    "zameranie": ("zaměření", "specialization"),
-    "súbor": ("soubor", "file"),
-    "Vyber dve rozne studia": ("Vyberte dvě různá studia", "Choose two different studies"),
-    "Spolocne:": ("Společné:", "Common:"),
-    "Samostatne v {studium}:": ("Samostatně v {studium}:", "Only in {studium}:"),
+    "ZOBRAZIŤ": ("ZOBRAZIT", "SHOW"),
+    "Jedno vybrané štúdium sa vypíše samo ako prehľad.": (
+        "Jedno vybrané studium se vypíše samo jako přehled.",
+        "A single selected study is shown on its own as an overview."),
+    "Prehľad jedného štúdia: predmety, texty a voľby, ktoré doň patria.": (
+        "Přehled jednoho studia: předměty, texty a volby, které do něj patří.",
+        "Overview of one study: the courses, texts and choices it contains."),
+    "Vyber studium": ("Vyberte studium", "Choose a study"),
+    "Riadok, v ktorom niečo nesedí, je označený ≠. Spoločné je neutrálnou farbou, rozdiely v 1. štúdiu oranžovou a v 2. modrou. Predmet bez poznámky je v štúdiu povinný.": (
+        "Řádek, ve kterém něco nesedí, je označený ≠. Společné je neutrální barvou, rozdíly v 1. studiu "
+        "oranžovou a v 2. modrou. Předmět bez poznámky je ve studiu povinný.",
+        "A row with a mismatch is marked ≠. Common parts are in a neutral colour, differences in study 1 "
+        "in orange and in study 2 in blue. A course with no note is compulsory in that study."),
+    "Spoločné": ("Společné", "Common"),
+    "Obsah štúdia": ("Obsah studia", "Study content"),
+    "Oddelené": ("Odděleně", "Separate"),
+    "kr. spolu": ("kr. společně", "cr. common"),
+    "kr. oddelene": ("kr. odděleně", "cr. separate"),
+    "kr. celkom": ("kr. celkem", "cr. total"),
+    "profil": ("profil", "profile"),
+    "semester": ("semestr", "semester"),
+    "sem. {semester}": ("sem. {semester}", "sem. {semester}"),
     "(nic)": ("(nic)", "(nothing)"),
-    "predmety: {predmety}": ("předměty: {predmety}", "courses: {predmety}"),
     "volba {nazov}": ("volba {nazov}", "choice {nazov}"),
     "povinny": ("povinný", "compulsory"),
     "este treba {treba} z {pocet} predmetov": (
@@ -106,10 +120,9 @@ _TEXTY = {
     "minus {odpocet} kreditov za odstranene predmety {predmety}": (
         "odečtené kredity: {odpocet} za odstraněné předměty {predmety}",
         "credits deducted: {odpocet} for the removed courses {predmety}"),
-    " (kredity nie su v YAMLe pri: {predmety})": (
-        " (kredity nejsou v YAMLu u: {predmety})", " (no credits in YAML for: {predmety})"),
-    "kredity za {kod} nie su v YAMLe ani v XML": (
-        "kredity za {kod} nejsou v YAMLu ani v XML", "credits for {kod} are neither in YAML nor in XML"),
+    "kredity nie su v YAMLe ani v XML pri: {predmety}": (
+        "kredity nejsou v YAMLu ani v XML u: {predmety}",
+        "credits are neither in YAML nor in XML for: {predmety}"),
 
     # --- editor: panel a ukladanie ---
     "Neuložené zmeny": ("Neuložené změny", "Unsaved changes"),
@@ -213,11 +226,12 @@ _TEXTY = {
     "Pridať predmet (kód alebo názov)": ("Přidat předmět (kód nebo název)", "Add a course (code or name)"),
     "Pridať": ("Přidat", "Add"),
     "len do rozvrhu": ("jen do rozvrhu", "schedule only"),
-    "názov (XML)": ("název (XML)", "name (XML)"),
-    "Dvojklikom na názov sa otvorí okno s informáciami o predmete z XML": (
-        "Dvojklikem na název se otevře okno s informacemi o předmětu z XML",
-        "Double-click the name to open a window with information about the course from the XML"),
-    "kód: {hodnota}": ("kód: {hodnota}", "code: {hodnota}"),
+    "Kód sa nedá prepísať; klikom naň sa otvorí okno s informáciami o predmete z XML": (
+        "Kód nelze přepsat; kliknutím na něj se otevře okno s informacemi o předmětu z XML",
+        "The code cannot be rewritten; click it to open a window with information about the course from the XML"),
+    "Predmet {kod}": ("Předmět {kod}", "Course {kod}"),
+    "Predmet nie je v XML.": ("Předmět není v XML.", "The course is not in the XML."),
+    "názov: {hodnota}": ("název: {hodnota}", "name: {hodnota}"),
     "kredity: {hodnota}": ("kredity: {hodnota}", "credits: {hodnota}"),
     "ukončenie: {hodnota}": ("ukončení: {hodnota}", "completion: {hodnota}"),
     "pravidelnosť: {hodnota}": ("pravidelnost: {hodnota}", "periodicity: {hodnota}"),

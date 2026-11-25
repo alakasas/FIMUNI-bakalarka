@@ -4,7 +4,7 @@
     python tests/test_ulozenie.py 5000 7       # pocet pripadov, seed
     python tests/test_ulozenie.py -v           # vypis kazdeho zlyhania aj s krokmi
 
-Kazdy pripad vezme YAML z yamls/, urobi na nom 1-4 upravy funkciami editora
+Kazdy pripad vezme YAML z yaml/, urobi na nom 1-4 upravy funkciami editora
 (`presun`, `z_riadku`, `pridaj_predmet`, `volba_do_polozky`, `editor_spec` ...) a overi:
   1. `uprav_text` zmenu zapise a nacitany text sa rovna upravenemu programu,
   2. kluce najvyssej urovne, ktore sa nezmenili, ostali v texte bajt po bajte,
@@ -386,7 +386,7 @@ ZLE_INE = [("type", "abc"), ("type", "1"), ("type", "1:x"), ("credits", "abc"), 
 
 def test_zle_hodnoty() -> int:
     """Kazda zla hodnota v predmete / volbe musi zastavit ulozenie (a generator nesmie ticho prejst)."""
-    subor = ZAKLAD / "yamls" / "bc" / "bc_inf_cz.yaml"
+    subor = ZAKLAD / "yaml" / "bc" / "bc_inf_cz.yaml"
     text = subor.read_text(encoding="utf-8")
     povodny = yaml.safe_load(text)
     zlyhania = 0
@@ -433,7 +433,7 @@ def main() -> int:
     rnd = random.Random(int(argumenty[1]) if len(argumenty) > 1 else 0)
     podrobne = "-v" in sys.argv
 
-    subory = sorted((ZAKLAD / "yamls").rglob("*.yaml"))
+    subory = sorted((ZAKLAD / "yaml").rglob("*.yaml"))
     texty = {s: s.read_text(encoding="utf-8") for s in subory}
     problemy, pustene, zastavene = {}, 0, {}
     for cislo in range(pocet):

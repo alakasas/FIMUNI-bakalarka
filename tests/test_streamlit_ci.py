@@ -97,7 +97,7 @@ UPRAVY = tu.UPRAVY + [zla_uprava] * 8
 def main():
     pocet = int(sys.argv[1]) if len(sys.argv) > 1 else 500
     rnd = random.Random(int(sys.argv[2]) if len(sys.argv) > 2 else 0)
-    subory = sorted((ROOT / "yamls").rglob("*.yaml"))
+    subory = sorted((ROOT / "yaml").rglob("*.yaml"))
     texty = {s: s.read_text(encoding="utf-8") for s in subory}
     nesedi, statistika = [], {"st_chyba": 0, "pipeline_chyba": 0, "ok": 0, "nezapisatelne": 0}
     # 0) nezmenene subory: zalozka Kontrola vs pipeline

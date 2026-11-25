@@ -53,7 +53,7 @@ content-check:
   tags:
     - shared-fi
 
-# generate-jsons:
+# generate-json:
 #   stage: build
 #   script:
 #     - pip install pyyaml streamlit
@@ -62,5 +62,5 @@ content-check:
 #     - shared-fi
 #   artifacts:
 #     paths:
-#       - generated_jsons/
+#       - json/
 #     expire_in: 10 minutes
