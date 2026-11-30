@@ -2,11 +2,11 @@
 
 Zoznam miest, kde `fi-pdflatex.tex` tvrdí niečo iné, než robí kód. Vedome sa neriešia priebežne —
 praktická časť sa môže ešte zmeniť, takže sa na konci rozhodne, či sa upraví text alebo kód.
-Stav: 2026-11-27.
+Stav: 2026-11-30.
 
 ## Kapitola 3 „Kontrola správnosti“, sekcia „Overovanie informácií“
 
-1. **`jednorázově` nie je chyba.** Text: „Ak nájdeme predmet, ktorý bude mať výpis len jednorazovo,
+1. ~~**`jednorázově` nie je chyba.**~~ Veta z textu vypadla 2026-11-30 (úprava kap. 3), bod platí, len keby sa vracala. Text: „Ak nájdeme predmet, ktorý bude mať výpis len jednorazovo,
    automaticky to vnímame ako chybu.“ Kód: `KONCIACE = {"již není vypisováno"}`
    (`functions/kontroly.py`) — chybou vždy je len táto pravidelnosť (`naposledy` pozri bod 2). `jednorázově` v `POSLEDNYCH_OBDOBI`
    nie je, takže sa posudzuje ako `jednou ročně` (musí byť v posledných 2 obdobiach).
@@ -78,12 +78,12 @@ Stav: 2026-11-27.
     (`PLANOVE`, `oznacenie_programu` v `kontroly.py`). Dá sa tak umlčať napr. jednoodborové štúdium
     so zameraním Fundamenty matematiky v `bc_inf` bez major a minor.
 
-15. **Záložka Kontrola už nemá políčka pre chyby celého programu.** Text (kap. 4, záložka Kontrola):
+15. ~~**Záložka Kontrola už nemá políčka pre chyby celého programu.**~~ Veta z textu vypadla 2026-11-30 (zjednodušenie kap. 4). Text (kap. 4, záložka Kontrola):
     „Navrchu každého súboru sú navyše políčka pre chyby celého programu…“. Kód: chyba celého
     programu aj plánu sa prepína len tlačidlom pri samotnom zistení („→ only warning“ / „→ chyba“);
     políčka (garant) a výber štúdií (kredity, SUZ) ostali len v „Upraviť hlavičku“ v editore.
 
-16. **Hlavička v editore nemá tri políčka.** Text (kap. 4, editor): „Pri hlavičke sú aj tri zaškrtávacie
+16. ~~**Hlavička v editore nemá tri políčka.**~~ Text od 2026-11-30 (zjednodušenie kap. 4) počet políčok neuvádza. Text (kap. 4, editor): „Pri hlavičke sú aj tri zaškrtávacie
     políčka, ktorými sa chyby celého programu --- garant programu, kredity študijných plánov a SUZ ---
     znížia na upozornenie.“ Kód (`_uprav_only_warning` v `editor_yaml.py`): políčko je len pre garanta
     programu, kredity a SUZ majú výber štúdií, v ktorých sa hlásia len ako upozornenie (dnes 4 políčka celého

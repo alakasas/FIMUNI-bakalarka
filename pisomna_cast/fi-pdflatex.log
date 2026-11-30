@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.10.7)  28 NOV 2026 20:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.10.7)  30 NOV 2026 19:32
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -513,7 +513,9 @@ File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
 File: listings.cfg 2023/02/27 1.9 listings configuration
 ))
 Package: listings 2023/02/27 1.9 (Carsten Heinz)
- (/usr/share/texlive/texmf-dist/tex/latex/floatrow/floatrow.sty
+ (/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty
+Package: placeins 2005/04/18  v 2.2
+) (/usr/share/texlive/texmf-dist/tex/latex/floatrow/floatrow.sty
 Package: floatrow 2008/08/02 v0.3b floatrow: float package extension
  (/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
@@ -993,12 +995,12 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 \@linkdim=\dimen316
 \Hy@linkcounter=\count362
 \Hy@pagecounter=\count363
- (/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2024-01-20 v7.01h Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-)
-(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+) (/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count364
@@ -1312,8 +1314,8 @@ Package biblatex Info: ... and expl3
  (/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty
 Package: blx-case-expl3 2023/03/05 v3.19 expl3 case changing code for biblatex
 )))
-Package hyperref Info: Option `unicode' set `true' on input line 108.
-Package hyperref Info: Option `unicode' set `true' on input line 108.
+Package hyperref Info: Option `unicode' set `true' on input line 113.
+Package hyperref Info: Option `unicode' set `true' on input line 113.
  (/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 ) (/usr/share/texlive/texmf-dist/tex/generic/stringenc/se-pdfdoc.def
@@ -1324,26 +1326,26 @@ Package csquotes Info: ... found 'babel' package.
  (./fi-pdflatex.aux)
 \openout1 = `fi-pdflatex.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 108.
-LaTeX Font Info:    ... okay on input line 108.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 108.
-LaTeX Font Info:    ... okay on input line 108.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 108.
-LaTeX Font Info:    ... okay on input line 108.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 108.
-LaTeX Font Info:    ... okay on input line 108.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 108.
-LaTeX Font Info:    ... okay on input line 108.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 108.
-LaTeX Font Info:    ... okay on input line 108.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 108.
-LaTeX Font Info:    ... okay on input line 108.
-LaTeX Font Info:    Checking defaults for T2A/cmr/m/n on input line 108.
-LaTeX Font Info:    ... okay on input line 108.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 108.
-LaTeX Font Info:    ... okay on input line 108.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 108.
-LaTeX Font Info:    ... okay on input line 108.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 113.
+LaTeX Font Info:    ... okay on input line 113.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 113.
+LaTeX Font Info:    ... okay on input line 113.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 113.
+LaTeX Font Info:    ... okay on input line 113.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 113.
+LaTeX Font Info:    ... okay on input line 113.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 113.
+LaTeX Font Info:    ... okay on input line 113.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 113.
+LaTeX Font Info:    ... okay on input line 113.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 113.
+LaTeX Font Info:    ... okay on input line 113.
+LaTeX Font Info:    Checking defaults for T2A/cmr/m/n on input line 113.
+LaTeX Font Info:    ... okay on input line 113.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 113.
+LaTeX Font Info:    ... okay on input line 113.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 113.
+LaTeX Font Info:    ... okay on input line 113.
  (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count498
@@ -1376,22 +1378,22 @@ Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 )
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
-LaTeX Info: Redefining \microtypecontext on input line 108.
+LaTeX Info: Redefining \microtypecontext on input line 113.
 
 
-Package microtype Warning: Unable to apply patch `item' on input line 108.
+Package microtype Warning: Unable to apply patch `item' on input line 113.
 
-Package microtype Info: Applying patch `toc' on input line 108.
-Package microtype Info: Applying patch `eqnum' on input line 108.
-Package microtype Info: Applying patch `footnote' on input line 108.
-Package microtype Info: Applying patch `verbatim' on input line 108.
+Package microtype Info: Applying patch `toc' on input line 113.
+Package microtype Info: Applying patch `eqnum' on input line 113.
+Package microtype Info: Applying patch `footnote' on input line 113.
+Package microtype Info: Applying patch `verbatim' on input line 113.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 108.
+LaTeX Info: Redefining \showhyphens on input line 113.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -1399,7 +1401,7 @@ Package microtype Info: Redefining babel's language switching commands.
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-ppl.cfg
 File: mt-ppl.cfg 2005/11/16 v1.6 microtype config. file: Palatino (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 108.
+Package hyperref Info: Link coloring OFF on input line 113.
  (./fi-pdflatex.out) (./fi-pdflatex.out)
 \@outlinefile=\write8
 \openout8 = `fi-pdflatex.out'.
@@ -1468,43 +1470,43 @@ Package biblatex Info: Automatic encoding selection.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'fi-pdflatex.bbl' found.
  (./fi-pdflatex.bbl)
-Package biblatex Info: Reference section=0 on input line 108.
-Package biblatex Info: Reference segment=0 on input line 108.
+Package biblatex Info: Reference section=0 on input line 113.
+Package biblatex Info: Reference segment=0 on input line 113.
 \@logowidth=\skip104
 \@logoheight=\skip105
 <fithesis/logo/mu/fithesis-base-slovak.pdf, id=117, 202.7575pt x 52.195pt>
 File: fithesis/logo/mu/fithesis-base-slovak.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-base-slovak.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 108.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 113.
 (pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
 File: fithesis/logo/mu/fithesis-base-slovak.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-base-slovak.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 108.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 113.
 (pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
 File: fithesis/logo/mu/fithesis-base-slovak.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-base-slovak.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 108.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak.pdf  used on input line 113.
 (pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
-LaTeX Font Info:    Trying to load font information for T1+qhv on input line 108.
+LaTeX Font Info:    Trying to load font information for T1+qhv on input line 113.
  (/usr/share/texmf/tex/latex/tex-gyre/t1qhv.fd
 File: t1qhv.fd 2009/09/25 v1.2 font definition file for T1/qhv
 )
 LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
-(Font)              scaled to size 10.35608pt on input line 108.
+(Font)              scaled to size 10.35608pt on input line 113.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `qhv' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
-(Font)              scaled to size 12.42728pt on input line 108.
+(Font)              scaled to size 12.42728pt on input line 113.
 LaTeX Font Info:    Font shape `T1/qhv/b/n' will be
-(Font)              scaled to size 10.35608pt on input line 108.
+(Font)              scaled to size 10.35608pt on input line 113.
 LaTeX Font Info:    Font shape `T1/qhv/b/n' will be
-(Font)              scaled to size 21.4716pt on input line 108.
+(Font)              scaled to size 21.4716pt on input line 113.
 LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
-(Font)              scaled to size 14.91275pt on input line 108.
+(Font)              scaled to size 14.91275pt on input line 113.
 LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
-(Font)              scaled to size 17.89876pt on input line 108.
+(Font)              scaled to size 17.89876pt on input line 113.
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ec.enc} </usr/share/texlive/texmf-dist/tex/latex/fithesis/logo/mu/fithesis-base-slovak.pdf>]
@@ -1513,15 +1515,15 @@ LaTeX Font Info:    Font shape `T1/qhv/m/n' will be
 <fithesis/logo/mu/fithesis-base-slovak-color.pdf, id=126, 202.7575pt x 52.195pt>
 File: fithesis/logo/mu/fithesis-base-slovak-color.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-base-slovak-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 108.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 113.
 (pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
 File: fithesis/logo/mu/fithesis-base-slovak-color.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-base-slovak-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 108.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 113.
 (pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
 File: fithesis/logo/mu/fithesis-base-slovak-color.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-base-slovak-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 108.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used on input line 113.
 (pdftex.def)             Requested size: 182.48006pt x 46.97505pt.
  [1 </usr/share/texlive/texmf-dist/tex/latex/fithesis/logo/mu/fithesis-base-slovak-color.pdf>]
 \@logowidth=\skip108
@@ -1529,15 +1531,15 @@ Package pdftex.def Info: fithesis/logo/mu/fithesis-base-slovak-color.pdf  used o
 <fithesis/logo/mu/fithesis-fi-color.pdf, id=132, 291.0875pt x 291.0875pt>
 File: fithesis/logo/mu/fithesis-fi-color.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-fi-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 108.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 113.
 (pdftex.def)             Requested size: 276.53154pt x 276.53154pt.
 File: fithesis/logo/mu/fithesis-fi-color.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-fi-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 108.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 113.
 (pdftex.def)             Requested size: 276.53154pt x 276.53154pt.
 File: fithesis/logo/mu/fithesis-fi-color.pdf Graphic file (type pdf)
 <use fithesis/logo/mu/fithesis-fi-color.pdf>
-Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 108.
+Package pdftex.def Info: fithesis/logo/mu/fithesis-fi-color.pdf  used on input line 113.
 (pdftex.def)             Requested size: 276.53154pt x 276.53154pt.
  [2 </usr/share/texlive/texmf-dist/tex/latex/fithesis/logo/mu/fithesis-fi-color.pdf>] [3] [4] [5] (./fi-pdflatex.toc
 LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 4.
@@ -1591,7 +1593,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 \openout10 = `fi-pdflatex.lot'.
 
  [7] (./fi-pdflatex.lof
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 12.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 13.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1607,7 +1609,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 ]
 Kapitola 1.
-LaTeX Font Info:    Trying to load font information for TS1+qpl on input line 125.
+LaTeX Font Info:    Trying to load font information for TS1+qpl on input line 130.
 (/usr/share/texmf/tex/latex/tex-gyre/ts1qpl.fd
 File: ts1qpl.fd 2009/09/25 v1.2 font definition file for TS1/qpl
 ) [2{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ts1.enc}]
@@ -1615,7 +1617,7 @@ Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/qpl/m/sc/12'.
 (microtype)             Ignoring protrusion settings for this character.
  [3{/usr/share/texmf/fonts/enc/dvips/tex-gyre/q-ec-sc.enc}] [4] [5] [6]
-Overfull \hbox (0.95094pt too wide) in paragraph at lines 193--194
+Overfull \hbox (0.95094pt too wide) in paragraph at lines 200--201
 \T1/qpl/m/n/12 (-20) dia. Ok-rem jed-no-od-bo-ro-vého ²tu-dij-ného plánu má aj hlavný
  []
 
@@ -1623,127 +1625,114 @@ Overfull \hbox (0.95094pt too wide) in paragraph at lines 193--194
 Kapitola 2.
 [10] [11] [12{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}] [13]
 Kapitola 3.
-[14] [15]
-Overfull \hbox (1.87386pt too wide) in paragraph at lines 311--312
+[14]
+Overfull \hbox (1.87386pt too wide) in paragraph at lines 308--309
 []\T1/lmtt/m/n/12 doporucene_konceni \T1/qpl/m/n/12 (-20) -- od-po-rú-£ané ukon-£e-nie da-ného pred-metu 
  []
 
-[16]
-Overfull \hbox (2.3507pt too wide) in paragraph at lines 324--325
-\T1/lmtt/m/n/12 v podzim 2026 alebo jaro 2027, ale naposledy bol vypísaný v
+[15] [16]
+Overfull \hbox (6.05219pt too wide) in paragraph at lines 323--324
+[]\T1/qpl/m/n/12 (-20) „alej mô-ºeme ma´ pred-met s pra-vi-del-nos-´ou \T1/lmtt/m/n/12 jiº není vypisováno\T1/qpl/m/n/12 (-20) .
  []
 
-[17]
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 11.40997pt on input line 340.
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 8.33606pt on input line 340.
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 6.25204pt on input line 340.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 11.40997pt on input line 340.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 8.33606pt on input line 340.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 6.25204pt on input line 340.
 
-Underfull \vbox (badness 4036) has occurred while \output is active []
+Underfull \vbox (badness 4634) has occurred while \output is active []
 
- [18]
-Underfull \vbox (badness 2828) has occurred while \output is active []
-
- [19] [20] [21]
+ [17]
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 11.40997pt on input line 339.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 8.33606pt on input line 339.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 6.25204pt on input line 339.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 11.40997pt on input line 339.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 8.33606pt on input line 339.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 6.25204pt on input line 339.
+ [18] [19] [20]
 Kapitola 4.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [22] [23]
-Overfull \hbox (0.55031pt too wide) in paragraph at lines 470--481
-\T1/qpl/m/n/12 (-20) Ak \T1/lmtt/m/n/12 sem \T1/qpl/m/n/12 (-20) ob-sa-huje dvoj-bodku, je to zá-pis s pred-po-nami (\T1/lmtt/m/n/12 "dev:2 ops:1"\T1/qpl/m/n/12 (-20) )
+ [21] [22]
+Overfull \hbox (28.80573pt too wide) in paragraph at lines 413--414
+[]\T1/qpl/m/n/12 (-20) Niektoré veci sa z ka-ta-lógu pre-£í-ta´ ne-dajú. Je to na-prí-klad \T1/lmtt/m/n/12 only_warning\T1/qpl/m/n/12 (-20) ,
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [24] [25]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [26]
-<obrazky/konverzia.png, id=420, 2790.425pt x 1238.6275pt>
+[23]
+<obrazky/konverzia.png, id=402, 2790.425pt x 1238.6275pt>
 File: obrazky/konverzia.png Graphic file (type png)
 <use obrazky/konverzia.png>
-Package pdftex.def Info: obrazky/konverzia.png  used on input line 567.
+Package pdftex.def Info: obrazky/konverzia.png  used on input line 427.
 (pdftex.def)             Requested size: 361.34999pt x 160.38463pt.
-
-Underfull \vbox (badness 2221) has occurred while \output is active []
-
- [27 <./obrazky/konverzia.png (PNG copy)>]
-<obrazky/hladanie.png, id=426, 2790.425pt x 2686.035pt>
+<obrazky/hladanie.png, id=404, 2790.425pt x 2686.035pt>
 File: obrazky/hladanie.png Graphic file (type png)
 <use obrazky/hladanie.png>
-Package pdftex.def Info: obrazky/hladanie.png  used on input line 596.
+Package pdftex.def Info: obrazky/hladanie.png  used on input line 441.
 (pdftex.def)             Requested size: 361.34999pt x 347.8033pt.
- [28] [29 <./obrazky/hladanie.png (PNG copy)>]
-<obrazky/porovnanie.png, id=438, 2790.425pt x 3513.125pt>
+ [24 <./obrazky/konverzia.png (PNG copy)>]
+<obrazky/porovnanie.png, id=409, 2790.425pt x 3513.125pt>
 File: obrazky/porovnanie.png Graphic file (type png)
 <use obrazky/porovnanie.png>
-Package pdftex.def Info: obrazky/porovnanie.png  used on input line 631.
+Package pdftex.def Info: obrazky/porovnanie.png  used on input line 453.
 (pdftex.def)             Requested size: 361.34999pt x 454.89969pt.
- [30] [31 <./obrazky/porovnanie.png (PNG copy)>]
-<obrazky/editor.png, id=448, 2790.425pt x 3011.25pt>
+ [25 <./obrazky/hladanie.png (PNG copy)>] [26 <./obrazky/porovnanie.png (PNG copy)>]
+<obrazky/editor.png, id=419, 2790.425pt x 3011.25pt>
 File: obrazky/editor.png Graphic file (type png)
 <use obrazky/editor.png>
-Package pdftex.def Info: obrazky/editor.png  used on input line 666.
+Package pdftex.def Info: obrazky/editor.png  used on input line 473.
 (pdftex.def)             Requested size: 361.34999pt x 389.91402pt.
-<obrazky/editor_volba.png, id=450, 2352.79pt x 1027.84pt>
+<obrazky/editor_volba.png, id=421, 2352.79pt x 1027.84pt>
 File: obrazky/editor_volba.png Graphic file (type png)
 <use obrazky/editor_volba.png>
-Package pdftex.def Info: obrazky/editor_volba.png  used on input line 680.
+Package pdftex.def Info: obrazky/editor_volba.png  used on input line 485.
 (pdftex.def)             Requested size: 361.34999pt x 157.85498pt.
-<obrazky/ulozenie.png, id=453, 2790.425pt x 2368.85pt>
+ [27] [28 <./obrazky/editor.png (PNG copy)>]
+<obrazky/ulozenie.png, id=433, 2790.425pt x 2368.85pt>
 File: obrazky/ulozenie.png Graphic file (type png)
 <use obrazky/ulozenie.png>
-Package pdftex.def Info: obrazky/ulozenie.png  used on input line 706.
+Package pdftex.def Info: obrazky/ulozenie.png  used on input line 496.
 (pdftex.def)             Requested size: 361.34999pt x 306.73236pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [32] [33 <./obrazky/editor.png (PNG copy)>] [34 <./obrazky/editor_volba.png (PNG copy)>] [35 <./obrazky/ulozenie.png (PNG copy)>]
-Overfull \hbox (2.68613pt too wide) in paragraph at lines 735--743
-\T1/qpl/m/n/12 (-20) z chyby urobí upo-zor-ne-nie tak, ºe po-loºke pridá \T1/lmtt/m/n/12 only_warning\T1/qpl/m/n/12 (-20) , a z upo-
- []
-
-<obrazky/kontrola.png, id=473, 2790.425pt x 3301.33376pt>
+ [29 <./obrazky/editor_volba.png (PNG copy)>]
+<obrazky/kontrola.png, id=440, 2790.425pt x 2091.815pt>
 File: obrazky/kontrola.png Graphic file (type png)
 <use obrazky/kontrola.png>
-Package pdftex.def Info: obrazky/kontrola.png  used on input line 746.
-(pdftex.def)             Requested size: 361.34999pt x 427.47574pt.
-<obrazky/oznacenie.png, id=475, 2790.425pt x 1810.765pt>
+Package pdftex.def Info: obrazky/kontrola.png  used on input line 511.
+(pdftex.def)             Requested size: 361.34999pt x 270.86026pt.
+ [30 <./obrazky/ulozenie.png (PNG copy)>]
+Overfull \hbox (7.77592pt too wide) in paragraph at lines 521--522
+\T1/qpl/m/n/12 (-20) prog-ramu, za-pí²e \T1/lmtt/m/n/12 only_warning\T1/qpl/m/n/12 (-20) , a z upo-zor-ne-nia na-opak chybu. Zmena
+ []
+
+<obrazky/oznacenie.png, id=447, 2790.425pt x 1810.765pt>
 File: obrazky/oznacenie.png Graphic file (type png)
 <use obrazky/oznacenie.png>
-Package pdftex.def Info: obrazky/oznacenie.png  used on input line 765.
+Package pdftex.def Info: obrazky/oznacenie.png  used on input line 525.
 (pdftex.def)             Requested size: 361.34999pt x 234.46829pt.
-<obrazky/novy.png, id=477, 2790.425pt x 871.255pt>
+[31 <./obrazky/kontrola.png (PNG copy)>]
+<obrazky/novy.png, id=454, 2790.425pt x 888.31876pt>
 File: obrazky/novy.png Graphic file (type png)
 <use obrazky/novy.png>
-Package pdftex.def Info: obrazky/novy.png  used on input line 781.
-(pdftex.def)             Requested size: 361.34999pt x 112.81511pt.
-[36] [37 <./obrazky/kontrola.png (PNG copy)>] [38 <./obrazky/oznacenie.png (PNG copy)> <./obrazky/novy.png (PNG copy)>]
-Overfull \hbox (12.79628pt too wide) in paragraph at lines 814--825
+Package pdftex.def Info: obrazky/novy.png  used on input line 540.
+(pdftex.def)             Requested size: 361.34999pt x 115.02463pt.
+ [32 <./obrazky/oznacenie.png (PNG copy)>] [33 <./obrazky/novy.png (PNG copy)>]
+Overfull \hbox (12.79628pt too wide) in paragraph at lines 569--580
  [][] 
  []
 
-[39] [40] [41] [42]
-Overfull \hbox (17.10349pt too wide) in paragraph at lines 874--874
+[34] [35] [36]
+Overfull \hbox (17.10349pt too wide) in paragraph at lines 629--629
 \T1/qpl/m/n/12 (-20) stupné z [][]: []$\T1/lmtt/m/n/12 https : / / www . csc . kth . se / utbildning / kandidatexjobb /
  []
 
-[43]
-Overfull \hbox (18.79488pt too wide) in paragraph at lines 874--874
+[37]
+Overfull \hbox (18.79488pt too wide) in paragraph at lines 629--629
 \T1/qpl/m/n/12 (-20) 11]. [][]Do-stupné z [][]: []$\T1/lmtt/m/n/12 https : / / pyyaml . org / wiki / PyYAMLDocumentation$[]\T1/qpl/m/n/12 (-20) .[] 
  []
 
-[44] (./fi-pdflatex.aux)
+[38] (./fi-pdflatex.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2020/03/25>
@@ -1755,18 +1744,18 @@ Package logreq Info: Writing requests to 'fi-pdflatex.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 42299 strings out of 474222
- 818002 string characters out of 5748733
- 1948975 words of memory out of 5000000
- 63466 multiletter control sequences out of 15000+600000
+ 42312 strings out of 474222
+ 818477 string characters out of 5748733
+ 1944975 words of memory out of 5000000
+ 63485 multiletter control sequences out of 15000+600000
  637769 words of font info for 204 fonts, out of 8000000 for 9000
  1143 hyphenation exceptions out of 8191
- 100i,8n,103p,2382b,4920s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 100i,8n,103p,1479b,4920s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qhvb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qhvr.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplb.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplr.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplri.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on fi-pdflatex.pdf (53 pages, 2954767 bytes).
+Output written on fi-pdflatex.pdf (47 pages, 2699514 bytes).
 PDF statistics:
- 621 PDF objects out of 1000 (max. 8388607)
- 527 compressed objects within 6 object streams
- 127 named destinations out of 1000 (max. 500000)
+ 587 PDF objects out of 1000 (max. 8388607)
+ 500 compressed objects within 5 object streams
+ 117 named destinations out of 1000 (max. 500000)
  40249 words of extra memory for PDF output out of 42996 (max. 10000000)
 

@@ -2401,15 +2401,13 @@
     <bcf:citekey order="17" intorder="1">prezentator</bcf:citekey>
     <bcf:citekey order="18" intorder="1">checklist</bcf:citekey>
     <bcf:citekey order="19" intorder="1">smernica</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">checklist</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">smernica</bcf:citekey>
     <bcf:citekey order="21" intorder="1">smernica</bcf:citekey>
-    <bcf:citekey order="22" intorder="1">smernica</bcf:citekey>
-    <bcf:citekey order="23" intorder="1">smernica</bcf:citekey>
-    <bcf:citekey order="24" intorder="1">gitlab</bcf:citekey>
-    <bcf:citekey order="25" intorder="1">gitlabfi</bcf:citekey>
-    <bcf:citekey order="26" intorder="1">python</bcf:citekey>
-    <bcf:citekey order="27" intorder="1">pyyaml</bcf:citekey>
-    <bcf:citekey order="28" intorder="1">streamlit</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">gitlab</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">gitlabfi</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">python</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">pyyaml</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">streamlit</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

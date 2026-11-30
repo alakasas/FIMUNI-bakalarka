@@ -1,10 +1,36 @@
 # Bakalářská práce
 
-## Autor: Lukáš Mateička
+##  Lukáš Mateička
 
 Toto je návod k použití bakalářské práce.
 
-### Předměty
+### Složky a soubory pro uživatele
+- `README.md` je soubor se všemi informacemi potřebnými k zahájení práce s aplikací.
+- `main.py` je hlavní soubor v Pythonu, kterým se spouští celé webové rozhraní.
+- `requirements.txt` je seznam knihoven, které je třeba před prvním spuštěním nainstalovat (viz níže).
+- `yaml/` je místo, kde jsou studijní programy ve formátu YAML. Webové rozhraní i převod je načítají jen odsud.
+  Po každém odeslání změn je kontroluje také pipeline.
+- `json/` je místo, kam se vkládají katalogy k převodu do YAML a kde najdete katalogy převedené z YAML. Převod
+  je načítá jen odsud. Složka se nahrává do gitu spolu se zdrojovými YAML.
+- `sablony_yaml/` je místo, kde jsou šablony nových studijních programů ve formátu YAML. Můžete sem libovolně
+  přidávat vlastní šablony. Záložka „Vytvořit nový“ bere šablony jen odsud. I tuto složku kontroluje pipeline.
+- `pravidla/pravidla.yaml` je soubor s konkrétními hodnotami pravidel, podle kterých se programy kontrolují
+  (tituly garantů, kredity studijních plánů, SUZ). Můžete je měnit podle vlastních potřeb, například když se
+  změní směrnice. Strukturu souboru je třeba zachovat, jinak aplikace i pipeline ohlásí chybu.
+- `subjects/` je místo, kde je šablona pro vygenerování seznamu předmětů. Zároveň se sem vkládá vygenerovaný
+  seznam předmětů (viz níže). Kontroly ho načítají jen odsud.
+- `.gitlab-ci.yml` je nastavení pipeline, tedy kontrol, které GitLab spustí po každém odeslání změn
+  (`git push`). Nejdřív ověří, že jdou YAML načíst a vygenerovat z nich katalogy, šablony, seznam předmětů
+  a soubor pravidel. Když to projde, spustí kontroly obsahu, každý druh chyby jako samostatnou úlohu.
+- `pipeline_tests/` jsou skripty, které pipeline spouští. Stejné kontroly používá i webové rozhraní, takže co
+  aplikace hlásí jako chybu, shodí i pipeline.
+- `pisomna_cast/` je složka se soubory písemné části bakalářské práce. `fi-pdflatex.tex` je text práce
+  před přeložením, `fi-pdflatex.pdf` je samotná bakalářská práce a `literatura.bib` je seznam bibliografie.
+
+Všechny ostatní složky a soubory jsou pro uživatele nepodstatné.
+
+
+### Seznam předmětů
 
 Aby kontroly ve webovém rozhraní fungovaly správně, je potřeba mít výpis aktuálních předmětů fakulty. Získáte ho takto:
 

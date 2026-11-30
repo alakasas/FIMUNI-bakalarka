@@ -9,7 +9,7 @@ udržiavajú vo viacerých formátoch oddelene. Cieľom je uložiť ich **raz** 
 a formáty z nich generovať.
 
 Aktuálne nás zaujíma **jediná dvojica: YAML → JSON katalóg**. Priečinky sú dva: `yaml/`
-(zdrojové YAMLy, trackované) a `json/` (katalógy, ktoré z nich vznikli, v `.gitignore`) —
+(zdrojové YAMLy, trackované) a `json/` (katalógy, ktoré z nich vznikli, tiež trackované — README to tak používateľovi hovorí) —
 konverzia beží medzi nimi v oboch smeroch. Súbory v `support_jsons/` sú
 **referencie** (exporty z ISu) — merítko, či generátor produkuje to, čo má; používajú ich už
 len testy. Nikdy ich needituj kvôli zhode s výstupom; opravuje sa YAML alebo generátor.
@@ -496,8 +496,11 @@ Obrázky sú v `pisomna_cast/obrazky/` (9 screenshotov záložiek, `\includegrap
 Snímali sa z aplikácie spustenej nad **kópiou projektu** (aby klikanie nemenilo `yaml/`) cez Playwright
 v Edge: `--theme.baseFontSize 18`, viewport 1390 px, `device_scale_factor=2`, skrytý toolbar
 Streamlitu. Šírka a písmo sú kompromis — pri širšom okne je text v PDF nečitateľný, pri užšom sa
-orezáva prepínač jazyka. Chyby na obrázkoch `kontrola.png` a `ulozenie.png` sú do kópie pridané
-zámerne (`PV9999`, `PA053` so zlým semestrom), lebo skutočné YAMLy sú bez chýb.
+orezáva prepínač jazyka. Chyby na obrázku `ulozenie.png` sú do kópie pridané zámerne (`PV9999`, `PA053`
+so zlým semestrom). `kontrola.png` a `novy.png` (2026-11-30) sú snímané v Linuxe cez Playwright Chromium
+(`.venv`), s tými istými nastaveniami a so skrytou hlavičkou Streamlitu. Kontrola ukazuje skutočné chyby
+z kontrol smernice (`bc_ucit_cz` rozbalený, `nmgr_swing_cz` zbalený). Streamlit sa posúva vo vnútornom
+kontajneri, preto `full_page` nestačí: treba vysoký viewport a orezať biely spodok.
 
 `python pisomna_cast/normostrany.py` vypíše rozsah textu v normostranách (1 800 znakov s
 medzerami) celkovo aj po kapitolách. Počíta telo od `\chapter*{Úvod}` po `\printbibliography`,
@@ -578,13 +581,18 @@ text alebo kód. Keď pri kontrole textu nájdeš ďalšiu takú nezhodu, dopí�
 - **Dvojitá úvodzovka pred písmenom je v `babel`-slovak skratka pre prehlásku** — z `"IB000"` sa
   vysádza `ÏB000`. Pred číslicou je neškodná. Úryvky JSON/YAML s úvodzovkami okolo slov písať cez
   `\lstinline|...|`; dlhý úryvok nechať v `\texttt{}` — ten sa smie zalomiť v medzere, `\lstinline` nie.
+- **Obrázky utekali do ďalšej podsekcie** (porovnanie štúdií skončilo v Editore). Pred každou podsekciou záložiek
+  vo 4. kapitole je preto `\FloatBarrier` (balík `placeins`); novej podsekcii s obrázkom ho treba dať tiež.
+  Snímky sú vysoké (až 83 % strany), preto sú v preambule uvoľnené `\topfraction` a spol. a `figure` stojí v kóde
+  **pred** odsekom, ktorý naň odkazuje — za odsekom sa obrázok presunul až za celý text podsekcie.
 - Odkazy: `\label{kap:yaml}`, `\label{kap:overenie}`, `\label{sec:formaty}`. Na kapitolu, ktorá ešte
   neexistuje, radšej „v nasledujúcej kapitole“ než nedefinované `\ref`.
 
 ## Pasce
 
-- Výstupný adresár `json/` je v `.gitignore` a aplikácia si ho vytvára sama; `generated_yamls/`
-  (tiež v `.gitignore`) už píše len `tests/test_json_to_yaml.py`.
+- Výstupný adresár `json/` je **trackovaný** (nahráva sa do gitu so zdrojovými YAMLmi); cieľový priečinok si
+  prevod vytvorí sám, zdrojový musí existovať. `generated_yamls/` (v `.gitignore`) už píše len
+  `tests/test_json_to_yaml.py`.
 - **„JSON → YAML“ zapisuje do trackovaného `yaml/`**, a to priamo doň (podpriečinky zdroja sa
   neprenášajú) — vzniknú teda súbory s rovnakým názvom, aké sú v `yaml/{bc,nmgr}/`, čo
   `kontrola_nazvov` hlási ako chybu a CONVERT ako „už vzniká z“. Predvolené „preskočiť“ ich
