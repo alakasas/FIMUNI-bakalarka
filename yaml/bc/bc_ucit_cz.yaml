@@ -30,6 +30,7 @@ descEN: The aim of this bachelor's study program is to equip applicants with the
 gradEN: The graduate is ready to continue studying in a follow-up teaching program
   at MU or can work in various training centers with a focus on IT training.
 reqs: [TXT_180KR, TXT_BACHELOR, TXT_ALLCOURSESVARONLY]
+only_warning: ['kredity_planu:minor']
 variants: ["minor"]
 
 base: []

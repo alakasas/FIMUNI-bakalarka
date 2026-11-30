@@ -5,6 +5,8 @@ zoznam textov chyb, prazdny zoznam znamena, ze je vsetko v poriadku.
 
 Predmet alebo volba s `only_warning: true` nezhodi pipeline ani nezastavi ulozenie: jej zistenia
 `kontrola_struktury` a `kontrola_obsahu` nevratia, su v `only_warning_struktury` / `only_warning_obsahu`.
+Chyby celeho programu (`PROGRAMOVE`: garant programu) a chyby jedneho studijneho planu (`PLANOVE`: kredity planu,
+SUZ) znizi zoznam v hlavicke `only_warning: [garant_programu, "kredity_planu:uni+fundmat", "suz:major"]`.
 """
 from pathlib import Path
 import json
@@ -15,13 +17,20 @@ import yaml
 
 from .jazyk import Sprava, spoj, sprava
 from .yaml_to_json import rozober, yaml_to_json, UDAJE_VOLBY, SKIPBASE
-from .editor_predmety import z_xml
+from .editor_predmety import z_xml, udaje_xml
+from .porovnanie import _kredity_volby, _kluce_specializacii, obsah_studia, studia_programu
+from .pravidla import nacitaj_pravidla, zodpoveda
 
 ROOT = Path(__file__).resolve().parent.parent
-XML_PATH = ROOT / "subjects" / "prezentator.xml"
+SUBJECTS_DIR = ROOT / "subjects"
+# hlavne xml, ked je v `subjects/` xml suborov viac
+XML_NAZOV = "prezentator.xml"
 SABLONA_XML_PATH = ROOT / "subjects" / "sablona_na_vygenerovani_predmetu.txt"
 YAML_DIR = ROOT / "yaml"
 SABLONY_DIR = ROOT / "sablony_yaml"
+# pravidla zo smernice a checklistu (pravidla/pravidla.yaml): tituly garantov, SUZ, zaverecna praca, kredity planov;
+# funkcie ich citaju az pri volani, test ich moze vymenit
+PRAVIDLA = nacitaj_pravidla()
 
 
 # --- druhy zisteni ---
@@ -34,12 +43,14 @@ class Zistenie(Sprava):
     `only_warning` = zistenie patri polozke s `only_warning: true`, hlasi sa len ako upozornenie.
     `polozka` = cesta k polozke, ktorej `only_warning` zistenie umlci: `(blok, i)` v bloku, `(blok, i, j, ...)`
     v zozname volby (kazdy dalsi index ide do `list` volby); None, ked sa zistenie oznacit neda.
+    `plan` = studium (`"uni+fundmat"`, bloky spojene `+`), ktoreho sa tyka zistenie druhu z `PLANOVE`.
     """
-    def __new__(cls, text, druh="ine", only_warning=False, polozka=None):
+    def __new__(cls, text, druh="ine", only_warning=False, polozka=None, plan=None):
         zistenie = super().__new__(cls, text, getattr(text, "sablona", None), getattr(text, "parametre", None))
         zistenie.druh = druh
         zistenie.only_warning = only_warning
         zistenie.polozka = polozka
+        zistenie.plan = plan
         return zistenie
 
 
@@ -70,21 +81,73 @@ DRUHY_STRUKTURY = {
     "kod": "prázdny kód predmetu",
     "p": "p nie je Z/P",
     "type_volby": "type voľby nie je pocet:kredity",
+    "only_warning_programu": "only_warning programu nie je zoznam druhov",
     "nazov": "rovnaký názov súboru v inom priečinku",
 }
 DRUHY_OBSAHU = {
     "slovnik": "fakulta (slovník) v XML neexistuje",
-    "neexistuje": "predmet nie je na fakulte alebo neexistuje",
+    "neexistuje": "predmet bol naposledy vypísaný pred obdobiami šablóny alebo neexistuje",
     "nevypisuje": "predmet sa v zadaných obdobiach nevypisuje",
     "semester": "sem nesedí s pravidelnosťou",
     "ukoncenie": "ukončenie, ktoré predmet neponúka",
     "rozvrh": "len do rozvrhu, ale bez sem",
+    "garant_programu": "garant programu nemá požadovaný titul",
+    "garant_predmetu": "garant predmetu Z/P nemá požadovaný titul",
+    "kredity_planu": "kredity plánu mimo vymedzenia smernice",
+    "suz": "spoločný univerzitný základ (SUZ) neúplný",
+    "vedlajsi_plan": "vedľajší plán bez jednoodborového alebo hlavného",
+    "predmety_z": "študijný plán bez predmetu Z",
+    "preklad": "text len v jednom jazyku (CZ/EN)",
+    "garant_programov": "garant viacerých programov rovnakého typu",
 }
+# chyby, ktore sa daju znizit na upozornenie v zozname `only_warning:` hlavicky: garant celeho programu
+# (`garant_programu`) a chyby jedneho studijneho planu (`PLANOVE`), tie sa pisu so studiom - `"kredity_planu:uni+fundmat"`
+PROGRAMOVE = ("garant_programu", "vedlajsi_plan", "preklad", "garant_programov", "kredity_planu", "suz", "predmety_z")
+PLANOVE = ("kredity_planu", "suz", "predmety_z")
 # upozornenia nie su chyby - editor ich pri ulozeni nekontroluje a v zalozke su predvolene vypnute
 DRUHY_UPOZORNENI = {
     "ine_kredity": "kredity iné než doporučené v XML",
     "ine_ukoncenie": "ukončenie iné než doporučené v XML",
 }
+
+
+def oznacenie_programu(druh: str, plan: str | None = None) -> str | None:
+    """Polozka zoznamu `only_warning:` v hlavicke, ktora umlci zistenie druhu `druh` (pri `PLANOVE` v studiu `plan`);
+    None, ked sa taka chyba v hlavicke oznacit neda."""
+    if druh in PLANOVE:
+        return f"{druh}:{plan}" if plan else None
+    return druh if druh in PROGRAMOVE else None
+
+
+def zistenie_programu(zistenie) -> str | None:
+    """`oznacenie_programu` pre zistenie (chyba celeho programu alebo jedneho planu), inak None."""
+    return oznacenie_programu(getattr(zistenie, "druh", None), getattr(zistenie, "plan", None))
+
+
+def studia_v_hlavicke(yaml_dict: dict) -> list[str]:
+    """Studia, ktore sa daju zapisat do `only_warning:` hlavicky (`uni`, `uni+fundmat`, ...) - ako v `kontrola_kreditov`."""
+    return ["+".join(s["bloky"]) for s in studia_programu(yaml_dict)]
+
+
+def chyba_oznacenia_programu(polozka, yaml_dict: dict) -> bool:
+    """Je polozka zoznamu `only_warning:` hlavicky zla? Druh celeho programu, alebo `druh_planu:studium`, kde su
+    vsetky bloky studia specializacie programu (nie nutne zo zoznamu - po vyradeni zo zoznamu oznacenie len nic
+    neumlci)."""
+    if not isinstance(polozka, str):
+        return True
+    if polozka in PROGRAMOVE:
+        return polozka in PLANOVE  # kredity a SUZ sa oznacuju pre kazdy plan zvlast
+    druh, _, studium = polozka.partition(":")
+    bloky = {"single", *(yaml_dict.get("spec") or {})}
+    return druh not in PLANOVE or not studium or not all(b in bloky for b in studium.split("+"))
+
+
+def only_warning_programu(yaml_dict: dict) -> list[str]:
+    """Platne polozky zoznamu `only_warning:` v hlavicke (`garant_programu`, `"kredity_planu:uni+fundmat"`)."""
+    hodnota = yaml_dict.get("only_warning")
+    if not isinstance(hodnota, list):
+        return []
+    return [d for d in hodnota if not chyba_oznacenia_programu(d, yaml_dict)]
 
 
 # --- struktura ---
@@ -104,6 +167,9 @@ def nacitaj_xml_text(text: str) -> dict:
     text = re.sub(r'^(\s*"(?:doporucene_(?:konceni|kr)|vypsan)":\s*)([^",\s][^,\n]*?)(\s*,?\s*)$',
                   lambda m: m.group(1) + (m.group(2) if re.fullmatch(r"\d+|null", m.group(2)) else json.dumps(m.group(2)))
                   + m.group(3), text, flags=re.MULTILINE)
+    # `garant` je tiez bez uvodzoviek a v mene su ciarky (`Matyáš, M.Sc., Ph.D.`) - hodnota je cely zvysok riadku
+    text = re.sub(r'^(\s*"garant":)[ \t]*(.*?)[ \t]*$', lambda m: m.group(1) + " " + _hodnota_garanta(m.group(2)),
+                  text, flags=re.MULTILINE)
     text = re.sub(r",\s*([}\]])", r"\1", text)  # remove , at the end for json compatibility
     # nazvy predmetov maju niekedy neescapovane uvodzovky (`Syntetické metody "zelené" chemie`)
     text = re.sub(r'^(\s*"nazev":\s*")(.*)(",?\s*)$',
@@ -111,14 +177,42 @@ def nacitaj_xml_text(text: str) -> dict:
     return json.loads(text)
 
 
-def nacitaj_xml(path: Path = XML_PATH) -> dict:
-    with open(path, encoding="utf-8") as f:
+def _hodnota_garanta(hodnota: str) -> str:
+    """Zvysok riadku `"garant": ...` z exportu -> JSON hodnota (meno nekonci ciarkou, ciarka za nim oddeluje kluce)."""
+    if hodnota.startswith('"'):  # sablona ho uz dava do uvodzoviek
+        return hodnota
+    ciarka = "," if hodnota.endswith(",") else ""
+    meno = hodnota.removesuffix(",").strip()
+    return (json.dumps(meno, ensure_ascii=False) if meno else "null") + ciarka
+
+
+def najdi_xml(adresar: Path = SUBJECTS_DIR) -> Path:
+    """Xml so zoznamom predmetov: jediny `.xml` v `adresar`, a ked ich je viac, `prezentator.xml`.
+
+    Vyhodi FileNotFoundError, ked tam ziadne nie je, alebo ich je viac a ziadne sa nevola `prezentator.xml`.
+    """
+    subory = sorted(p for p in adresar.glob("*") if p.is_file() and p.suffix.lower() == ".xml")
+    if len(subory) == 1:
+        return subory[0]
+    hlavne = [p for p in subory if p.name.lower() == XML_NAZOV]
+    if hlavne:
+        return hlavne[0]
+    if not subory:
+        raise FileNotFoundError(f"v priecinku {adresar} nie je ziadny .xml subor so zoznamom predmetov")
+    raise FileNotFoundError(f"v priecinku {adresar} je viac .xml suborov ({', '.join(p.name for p in subory)}) "
+                            f"a ziadny sa nevola {XML_NAZOV} - hlavny treba premenovat na {XML_NAZOV}")
+
+
+def nacitaj_xml(path: Path | None = None) -> dict:
+    with open(path or najdi_xml(), encoding="utf-8") as f:
         return nacitaj_xml_text(f.read())
 
 
-def kontrola_xml(path: Path = XML_PATH) -> list[str]:
+def kontrola_xml(path: Path | None = None) -> list[str]:
     try:
         nacitaj_xml(path)
+    except OSError as e:
+        return [str(e)]
     except json.JSONDecodeError as e:
         return [f"Neplatny JSON: {e.msg} (riadok {e.lineno}, stlpec {e.colno})"]
     return []
@@ -281,10 +375,13 @@ def zoznam_obdobi(path: Path = SABLONA_XML_PATH) -> list[str]:
 
 
 # v kolkych poslednych obdobiach musi byt predmet vypisany podla pravidelnosti;
-# chybajuca (alebo ina) pravidelnost sa berie ako jednou ročně
-POSLEDNYCH_OBDOBI = {"každý semestr": 1, "jednou ročně": 2, "jednou za dva roky": 4, "jednou za tři roky": 6}
-# pravidelnost predmetu, ktory sa uz dalej vypisovat nebude (v programe by nemal byt)
-KONCIACE = {"naposledy", "již není vypisováno"}
+# chybajuca (alebo ina) pravidelnost sa berie ako jednou ročně.
+# `naposledy` = predmet sa vypisuje posledny raz: v poriadku je, kym je to v poslednych 2 obdobiach sablony
+POSLEDNYCH_OBDOBI = {"každý semestr": 1, "jednou ročně": 2, "jednou za dva roky": 4, "jednou za tři roky": 6,
+                     "naposledy": 2}
+NAPOSLEDY = "naposledy"
+# pravidelnost predmetu, ktory sa uz dalej vypisovat nebude (v programe by nemal byt) - chyba vzdy
+KONCIACE = {"již není vypisováno"}
 
 
 def nevypisuje_sa(udaje: dict, obdobia: list[str]) -> bool:
@@ -305,6 +402,17 @@ def ocakavane_obdobia(udaje: dict, obdobia: list[str]) -> list[str]:
     return obdobia[-POSLEDNYCH_OBDOBI.get(udaje.get("pravidelnost") or "", 2):]
 
 
+def nazov_predmetu(kod: str, slovniky: dict | None) -> str:
+    """`PB154 - Základy databázových systémů` - kod s nazvom z xml (do hlaseni); holy kod, ked ho xml nepozna."""
+    nazov = udaje_xml(kod, slovniky).get("nazev") if slovniky and "*" not in str(kod) else None
+    return f"{kod} - {nazov}" if nazov else str(kod)
+
+
+def miesto_predmetu(blok: str, kod: str, slovniky: dict | None) -> str:
+    """`base/PB154 - Základy databázových systémů` - kde je predmet, na zaciatok hlasenia o nom."""
+    return f"{blok}/{nazov_predmetu(kod, slovniky)}"
+
+
 def chyba_kodu(kod: str, slovniky: dict) -> str | None:
     """None, ked je predmet v slovniku a vypisuje sa podla svojej pravidelnosti, inak text chyby."""
     if "*" in kod:  # zastupny kod (`*:CORE*`, `FSpS:p9*`) - nie je to konkretny predmet
@@ -314,10 +422,13 @@ def chyba_kodu(kod: str, slovniky: dict) -> str | None:
     if slovnik_name not in slovniky:
         return Zistenie(sprava("{kod}: slovnik '{slovnik}' v xml neexistuje", kod=kod, slovnik=slovnik_name), "slovnik")
     udaje = slovniky[slovnik_name].get(cislo)
-    if udaje is None:
-        return Zistenie(sprava("{kod}: predmet nie je na fakulte '{slovnik}' alebo neexistuje",
-                               kod=kod, slovnik=slovnik_name), "neexistuje")
     obdobia = zoznam_obdobi()
+    if udaje is None:  # xml ma len predmety vypisane v obdobiach sablony - najskor sa dlho nevypisoval
+        if obdobia:
+            return Zistenie(sprava("{kod}: predmet bol naposledy vypísaný pred {obdobie} alebo neexistuje",
+                                   kod=kod, obdobie=obdobia[0]), "neexistuje")
+        return Zistenie(sprava("{kod}: predmet nie je v XML (nevypisuje sa alebo neexistuje)", kod=kod), "neexistuje")
+    kod = nazov_predmetu(kod, slovniky)  # hlasenia o predmete, ktory v xml je, maju aj jeho nazov
     if nevypisuje_sa(udaje, obdobia):
         if udaje.get("vypsan", "Ano") != "Ano":
             return Zistenie(sprava('{kod}: predmet sa v obdobiach "{obdobia}" nevypisuje', kod=kod,
@@ -327,6 +438,11 @@ def chyba_kodu(kod: str, slovniky: dict) -> str | None:
             return Zistenie(sprava("{kod}: predmet má pravidelnosť „{pravidelnost}“{posledne} - ďalej sa už nebude "
                                    "vypisovať", kod=kod, pravidelnost=udaje["pravidelnost"], posledne=posledne),
                             "nevypisuje")
+        if udaje.get("pravidelnost") == NAPOSLEDY:
+            return Zistenie(sprava("{kod}: predmet sa vypisoval naposledy v {semester}, to nie je v posledných "
+                                   "obdobiach {obdobia} - ďalej sa už nebude vypisovať", kod=kod,
+                                   semester=udaje["semester"],
+                                   obdobia=spoj(sprava(" alebo "), ocakavane_obdobia(udaje, obdobia))), "nevypisuje")
         pravidelnost = udaje.get("pravidelnost") or sprava("bez pravidelnosti (berie sa jednou ročně)")
         return Zistenie(sprava("{kod}: predmet je {pravidelnost}, mal by byť vypísaný v {obdobia}, ale naposledy bol "
                                "vypísaný v {semester}", kod=kod, pravidelnost=pravidelnost, semester=udaje["semester"],
@@ -401,7 +517,8 @@ def kontrola_semestrov(yaml_dict: dict, slovniky: dict) -> list[str]:
             if druh == "predmet" and udaje.get("sem") is not None:
                 problem = semester_nesedi(str(nazov), udaje["sem"], slovniky)
                 if problem:
-                    chyby.append(Zistenie(sprava("{miesto}: {problem}", miesto=f"{blok}/{nazov}", problem=problem),
+                    chyby.append(Zistenie(sprava("{miesto}: {problem}", miesto=miesto_predmetu(blok, nazov, slovniky),
+                                                 problem=problem),
                                           "semester", only_warning, cesta + (i,)))
             elif druh == "volba":
                 prejdi(blok, udaje.get("list"), cesta + (i,), only_warning)
@@ -444,7 +561,8 @@ def kontrola_ukoncenia(yaml_dict: dict, slovniky: dict) -> list[str]:
             if druh == "predmet":
                 problem = ukoncenie_nesedi(str(nazov), udaje.get("completion"), slovniky)
                 if problem:
-                    chyby.append(Zistenie(sprava("{miesto}: {problem}", miesto=f"{blok}/{nazov}", problem=problem),
+                    chyby.append(Zistenie(sprava("{miesto}: {problem}", miesto=miesto_predmetu(blok, nazov, slovniky),
+                                                 problem=problem),
                                           "ukoncenie", only_warning, cesta + (i,)))
             elif druh == "volba":
                 prejdi(blok, udaje.get("list"), cesta + (i,), only_warning)
@@ -452,6 +570,356 @@ def kontrola_ukoncenia(yaml_dict: dict, slovniky: dict) -> list[str]:
     for blok in ["base"] + list(yaml_dict.get("spec") or {}):
         prejdi(blok, yaml_dict.get(blok), (blok,))
     return chyby
+
+
+# --- garanti (checklist RVH, cast 3; tituly su v `garanti` v pravidla/pravidla.yaml) ---
+
+def tituly_garanta_programu(typ) -> list[str] | None:
+    """Tituly, z ktorych garant programu typu `typ` musi mat aspon jeden; None, ked pre typ pravidlo nie je."""
+    return (PRAVIDLA["garanti"].get("program") or {}).get(typ)
+
+
+def tituly_garanta_predmetu(typ, p) -> list[str] | None:
+    """Tituly garanta predmetu s profilom `p` v programe typu `typ`; None = titul nie je predpisany (`P` v bc)."""
+    return ((PRAVIDLA["garanti"].get("predmet") or {}).get(typ) or {}).get(p)
+
+
+LUBOVOLNY_TITUL = "*"
+
+
+def ma_titul(meno, tituly) -> bool:
+    """Ma meno (`prof. RNDr. Václav Matyáš, M.Sc., Ph.D.`) aspon jeden z titulov? Velkost pismen nerozhoduje.
+    `*` medzi titulmi = hocijaky garant (aj bez titulu)."""
+    if LUBOVOLNY_TITUL in tituly:
+        return True
+    slova = {slovo.lower() for slovo in re.split(r"[\s,]+", str(meno or "")) if slovo}
+    return any(titul.lower() in slova for titul in tituly)
+
+
+def kontrola_garanta_programu(yaml_dict: dict) -> list[str]:
+    """Ma garant programu (`garant:` v hlavicke) titul, ktory typ programu vyzaduje? Chyba celeho programu.
+
+    Prazdny garant sa nekontroluje - program zo sablony ho este nema vyplneny.
+    """
+    tituly = tituly_garanta_programu(yaml_dict.get("type"))
+    garant = str(yaml_dict.get("garant") or "").strip()
+    if tituly is None or not garant or ma_titul(garant, tituly):  # zly `type` programu hlasi `kontrola_hodnot`
+        return []
+    return [Zistenie(sprava("garant programu {garant} nemá titul {tituly}, ktorý {typ} program vyžaduje",
+                            garant=garant, tituly="/".join(tituly), typ=yaml_dict["type"]), "garant_programu")]
+
+
+def garant_nesedi(kod: str, p, typ, slovniky: dict) -> str | None:
+    """Text problemu, ked garant predmetu Z/P (`garant` z xml) nema titul, ktory program typu `typ` vyzaduje, inak None.
+
+    Predmet, ktory v xml nie je alebo nema garanta (export zo starsej sablony), sa overit neda.
+    """
+    tituly = tituly_garanta_predmetu(typ, p)
+    if tituly is None or "*" in str(kod):
+        return None
+    prefix, _, cislo = str(kod).strip().rpartition(":")
+    garant = ((slovniky.get((prefix or "fi").lower()) or {}).get(cislo) or {}).get("garant")
+    if not garant or ma_titul(garant, tituly):
+        return None
+    return sprava("garant {garant} nemá titul {tituly}, ktorý {typ} program vyžaduje pri predmete {p}", garant=garant,
+                  tituly="/".join(tituly), typ=typ, p=p)
+
+
+def kontrola_garantov_predmetov(yaml_dict: dict, slovniky: dict) -> list[str]:
+    """Maju garanti predmetov s `p: Z` / `p: P` (v bloku aj vo volbach) titul, ktory typ programu vyzaduje?"""
+    chyby = []
+
+    def prejdi(blok, zoznam, cesta, rodic=False):
+        for i, polozka in enumerate(zoznam or []):
+            if polozka == SKIPBASE:
+                continue
+            druh, nazov, udaje = rozober(polozka)
+            only_warning = _only_warning(druh, udaje, rodic)
+            if druh == "predmet":
+                problem = garant_nesedi(str(nazov), udaje.get("p"), yaml_dict.get("type"), slovniky)
+                if problem:
+                    chyby.append(Zistenie(sprava("{miesto}: {problem}", miesto=miesto_predmetu(blok, nazov, slovniky),
+                                                 problem=problem),
+                                          "garant_predmetu", only_warning, cesta + (i,)))
+            elif druh == "volba":
+                prejdi(blok, udaje.get("list"), cesta + (i,), only_warning)
+
+    for blok in ["base"] + list(yaml_dict.get("spec") or {}):
+        prejdi(blok, yaml_dict.get(blok), (blok,))
+    return chyby
+
+
+# --- kredity planov (smernica MU c. 1/2024, cl. 9-16; checklist RVH, cast 4; cisla su v `plany`, `suz`
+#     a `zaverecna_praca` v pravidla/pravidla.yaml) ---
+
+# typ planu urcuje kluc so zoznamom: `specializations` = plan so specializaciou, `variants` = jednoodborovy, hlavny
+# (`major`) a vedlajsi (`minor`). `focs` typ planu neurcuju - su to velke povinne volitelne skupiny, z ktorych treba
+# splnit aspon jednu; program s nimi (aj bez zoznamu) je jednoodborovy
+VARIANTY = {"major": "hlavny", "minor": "vedlajsi"}
+TYPY_PLANOV = {"jednoodborovy": sprava("jednoodborový"), "specializacia": sprava("so špecializáciou"),
+               "hlavny": sprava("hlavný"), "vedlajsi": sprava("vedľajší")}
+
+
+def typ_planu(yaml_dict: dict, kluc: str) -> str:
+    """Typ planu specializacie / varianty `kluc` (kluc z `TYPY_PLANOV`)."""
+    zoznam = next((k for k in ("focs", "variants", "specializations") if k in yaml_dict), None)
+    if zoznam == "specializations":
+        return "specializacia"
+    if zoznam == "variants":
+        return VARIANTY.get(kluc, "jednoodborovy")
+    return "jednoodborovy"
+
+
+def _casti_studia(obsah: dict) -> dict:
+    """{(druh, nazov): (kredity, kody s neznamymi kreditmi, kody predmetov)} toho, co studium pozaduje.
+
+    Povinne predmety, polozky planu s kreditmi v `sem` (`SDIPR` s `nobase`) a volby s kreditmi, ktore vyzaduju
+    (`_kredity_volby`) - rovnako ako sucet v porovnani studii.
+    """
+    casti = {}
+    for kod, predmet in obsah["predmety"].items():
+        casti[("predmet", kod)] = (predmet["credits"] or 0, [kod] if predmet["credits"] is None else [], [kod])
+    for kod, predmet in obsah["plan"].items():
+        if predmet["credits"] is not None:  # ostatne plati volba, v ktorej su
+            casti[("predmet", kod)] = (predmet["credits"], [], [kod])
+    for nazov, volba in obsah["volby"].items():
+        kredity, nezname = _kredity_volby(volba)
+        casti[("volba", nazov)] = (kredity, nezname, list(volba["predmety"]))
+    return casti
+
+
+def _suz(casti: dict) -> dict:
+    """{cast SUZ (kluc z `suz/casti` v pravidlach): kredity} z casti studia.
+
+    Predmet alebo volba patri do casti, ked vsetky jej predmety zodpovedaju vzorom casti (`lang` s VB035, VB036,
+    VV064 do zakladu); zarata sa do prvej takej casti.
+    """
+    casti_suz = PRAVIDLA["suz"]["casti"]
+    sucty = dict.fromkeys(casti_suz, 0)
+    for kredity, _, kody in casti.values():
+        cast = next((c for c, pravidlo in casti_suz.items() if kody and all(zodpoveda(k, pravidlo["predmety"])
+                                                                           for k in kody)), None)
+        if cast is not None:
+            sucty[cast] += kredity
+    return sucty
+
+
+def _nezname(casti) -> str:
+    kody = list(dict.fromkeys(kod for _, nezname, _ in casti for kod in nezname))
+    return sprava(" (bez predmetov s neznámymi kreditmi: {kody})", kody=", ".join(kody)) if kody else ""
+
+
+def kontrola_kreditov(yaml_dict: dict, slovniky: dict) -> list[str]:
+    """Sedia kredity kazdeho studia s kreditovym vymedzenim jeho typu planu (`plany` v pravidlach)?
+
+    Volitelne predmety v YAMLe nie su, takze sa overuje, ze povinne a povinne volitelne predmety sa do planu
+    zmestia a ze ich je dost. Studium s `focs` sa kontroluje s kazdou skupinou zvlast - student si moze vybrat
+    ktorukolvek. Spolocna cast planu so specializaciou je to, co maju vsetky specializacie zoznamu (nie len
+    `base:` - `SDIPR` byva v plane kazdej specializacie zvlast). Kredity textovych poziadaviek (`Získat celkem
+    66 kreditů ...`) sa spocitat nedaju; predmet s neznamymi kreditmi sa do suctu nepocita a hlasenie ho vymenuje.
+    """
+    typ = yaml_dict.get("type")
+    spec = yaml_dict.get("spec") or {}
+    studia = studia_programu(yaml_dict)
+    obsahy = {tuple(s["bloky"]): obsah_studia(s, slovniky) for s in studia}
+    casti = {bloky: _casti_studia(obsah) for bloky, obsah in obsahy.items()}
+    jednotlive = [c for bloky, c in casti.items() if len(bloky) == 1]
+    spolocne = set.intersection(*(set(c) for c in jednotlive)) if jednotlive else set()
+
+    zistenia = []
+    for bloky, casti_studia in casti.items():
+        if _bez_skupiny_focs(yaml_dict, bloky):
+            continue  # bez skupiny `focs` studium nie je - kontroluje sa s kazdou z nich
+        typ_pl = typ_planu(yaml_dict, bloky[0])
+        pravidla = (PRAVIDLA["plany"].get(typ) or {}).get(typ_pl)
+        if pravidla is None:  # zly `type` programu hlasi `kontrola_hodnot`
+            continue
+        studium, plan = "+".join(bloky), TYPY_PLANOV[typ_pl]
+
+        def zisti(text):
+            zistenia.append(Zistenie(text, "kredity_planu", plan=studium))
+
+        kredity = sum(kr for kr, _, _ in casti_studia.values())
+        if kredity > pravidla["spolu"]:
+            zisti(sprava("{studium}: povinné a povinne voliteľné predmety majú {kredity} kr., {plan} plán má spolu "
+                         "{spolu} kr.", studium=studium, kredity=kredity, plan=plan, spolu=pravidla["spolu"]))
+        if kredity < pravidla.get("min", 0):
+            zisti(sprava("{studium}: povinné a povinne voliteľné predmety majú {kredity} kr., {plan} plán ich vyžaduje "
+                         "aspoň {min} kr.{nezname}", studium=studium, kredity=kredity, plan=plan,
+                         min=pravidla["min"], nezname=_nezname(casti_studia.values())))
+        zaklad, kde = casti_studia, ""
+        if typ_pl == "specializacia":
+            zaklad = {k: v for k, v in casti_studia.items() if k in spolocne}
+            kde = sprava(" v spoločnej časti")
+            v_spolocnej = sum(kr for kr, _, _ in zaklad.values())
+            if v_spolocnej < pravidla["spolocne"]:
+                zisti(sprava("{studium}: spoločná časť má {kredity} kr. povinných a povinne voliteľných predmetov, "
+                             "treba aspoň {min} kr.{nezname}", studium=studium, kredity=v_spolocnej,
+                             min=pravidla["spolocne"], nezname=_nezname(zaklad.values())))
+            od, do = pravidla["specializacia"]
+            if not od <= kredity - v_spolocnej <= do:
+                ostatne = [v for k, v in casti_studia.items() if k not in spolocne]
+                zisti(sprava("{studium}: časť špecializácie má {kredity} kr., má mať {od}-{do} kr.{nezname}",
+                             studium=studium, kredity=kredity - v_spolocnej, od=od, do=do,
+                             nezname=_nezname(ostatne)))
+        if "praca" in pravidla:
+            praca = sum(kr for (druh, kod), (kr, _, _) in zaklad.items()
+                        if druh == "predmet" and kod in PRAVIDLA["zaverecna_praca"])
+            if praca < pravidla["praca"]:
+                zisti(sprava("{studium}: záverečná práca má{kde} {kredity} kr., treba aspoň {min} kr.",
+                             studium=studium, kde=kde, kredity=praca, min=pravidla["praca"]))
+        jazyky = [j.upper() for j in PRAVIDLA["suz"]["jazyky_programu"]]
+        if pravidla.get("suz") and str(yaml_dict.get("lang") or "CZ").upper() in jazyky:
+            for cast, kredity_suz in _suz(zaklad).items():
+                pravidlo = PRAVIDLA["suz"]["casti"][cast]
+                if kredity_suz < pravidlo["kredity"]:
+                    zistenia.append(Zistenie(sprava("{studium}: SUZ - {cast} má{kde} {kredity} kr., treba {min} kr.",
+                                                    studium=studium, cast=pravidlo["nazov"], kde=kde,
+                                                    kredity=kredity_suz, min=pravidlo["kredity"]), "suz",
+                                             plan=studium))
+    return zistenia
+
+
+def _bez_skupiny_focs(yaml_dict: dict, bloky) -> bool:
+    """Je studium variant, ktory ma vlastne `focs`, ale bez skupiny? Taky plan sam nie je - kontroluje sa s nimi."""
+    return len(bloky) == 1 and bool(((yaml_dict.get("spec") or {}).get(bloky[0]) or {}).get("focs"))
+
+
+def kontrola_vedlajsieho_planu(yaml_dict: dict) -> list[str]:
+    """Vedlajsi plan (minor) smie mat len program, ktory ma aj jednoodborovy alebo hlavny plan (smernica cl. 11
+    ods. 3, cl. 16 ods. 4; typy su vo `vedlajsi_plan_s` v pravidlach). Chyba celeho programu."""
+    zoznam = _kluce_specializacii(yaml_dict)
+    typy = {typ_planu(yaml_dict, kluc) for kluc in zoznam}
+    povolene = PRAVIDLA["vedlajsi_plan_s"]
+    if "vedlajsi" not in typy or typy & set(povolene):
+        return []
+    vedlajsie = [k for k in zoznam if typ_planu(yaml_dict, k) == "vedlajsi"]
+    kluc = next((k for k in ("focs", "variants", "specializations") if k in yaml_dict), "variants")
+    return [Zistenie(sprava("{plany}: vedľajší plán smie byť len v programe, ktorý má aj {typy} plán "
+                            "({kluc}: {zoznam})", plany=", ".join(vedlajsie), kluc=kluc, zoznam=", ".join(zoznam),
+                            typy=spoj(sprava(" alebo "), [TYPY_PLANOV[t] for t in povolene])), "vedlajsi_plan")]
+
+
+def kontrola_predmetov_z(yaml_dict: dict, slovniky: dict) -> list[str]:
+    """Ma kazdy studijny plan aspon jeden zakladny teoreticky predmet profilujuceho zakladu (`p: Z`)?
+
+    Plan vymedzuje predmety profilujuceho zakladu a ich zakladne teoreticke predmety (Rad kvality cl. 4 ods. 3
+    pism. n, checklist cast 4). Pocitaju sa povinne predmety a predmety volieb studia; chyba jedneho planu.
+    """
+    zistenia = []
+    for studium in studia_programu(yaml_dict):
+        if _bez_skupiny_focs(yaml_dict, studium["bloky"]):
+            continue
+        obsah = obsah_studia(studium, slovniky)
+        predmety = list(obsah["predmety"].values()) + [p for v in obsah["volby"].values() for p in v["predmety"].values()]
+        if not any(p.get("p") == "Z" for p in predmety):
+            plan = "+".join(studium["bloky"])
+            zistenia.append(Zistenie(sprava("{studium}: študijný plán nemá žiadny základný teoretický predmet "
+                                            "profilujúceho základu (p: Z)", studium=plan), "predmety_z", plan=plan))
+    return zistenia
+
+
+# dvojice textov, ktore maju byt v oboch jazykoch (charakteristika programu je v cestine aj anglictine - Rad kvality
+# cl. 4 ods. 1); pri volbe nazov, pri texte v zozname jeho znenie
+TEXTY_HLAVICKY = ("name", "desc", "grad")
+TEXTY_SPEC = ("name", "desc", "reco")
+
+
+def _prazdny(hodnota) -> bool:
+    return not str(hodnota or "").strip()
+
+
+def _len_jeden_jazyk(udaje: dict, zaklad: str) -> tuple[str, str] | None:
+    """(vyplneny, prazdny) kluc, ked je text `zaklad` (`desc`) vyplneny len v jednom jazyku; inak None."""
+    cz, en = zaklad + "CZ", zaklad + "EN"
+    if _prazdny(udaje.get(cz)) == _prazdny(udaje.get(en)):
+        return None
+    return (en, cz) if _prazdny(udaje.get(cz)) else (cz, en)
+
+
+def kontrola_prekladov(yaml_dict: dict) -> list[str]:
+    """Je kazdy text programu (hlavicka, popisy planov, nazvy volieb, texty v zoznamoch) v oboch jazykoch, alebo
+    v ziadnom? Text len v jednom jazyku chyba v katalogu druhej jazykovej verzie; prazdne oba (rozpracovany
+    program zo sablony) chybou nie su."""
+    zistenia = []
+
+    def zisti(miesto, dvojica, only_warning=False, polozka=None):
+        if dvojica:
+            zistenia.append(Zistenie(sprava("{miesto}: {vyplneny} je vyplnené, {prazdny} chýba", miesto=miesto,
+                                            vyplneny=dvojica[0], prazdny=dvojica[1]), "preklad", only_warning, polozka))
+
+    for zaklad in TEXTY_HLAVICKY:
+        zisti(sprava("hlavička"), _len_jeden_jazyk(yaml_dict, zaklad))
+    for nazov, popis in (yaml_dict.get("spec") or {}).items():
+        for zaklad in TEXTY_SPEC:
+            zisti(f"spec/{nazov}", _len_jeden_jazyk(popis or {}, zaklad))
+
+    def prejdi(miesto, zoznam, cesta, rodic=False):
+        for i, polozka in enumerate(zoznam or []):
+            if polozka == SKIPBASE:
+                continue
+            druh, nazov, udaje = rozober(polozka)
+            only_warning = _only_warning(druh, udaje, rodic)
+            if druh == "volba":
+                zisti(f"{miesto}/{nazov}", _len_jeden_jazyk(udaje, "refn"), only_warning, cesta + (i,))
+                prejdi(f"{miesto}/{nazov}", udaje.get("list"), cesta + (i,), only_warning)
+            elif druh == "text":
+                zisti(f"{miesto}/text", _len_jeden_jazyk(udaje, "text"), only_warning,
+                      _oznacitelna(cesta + (i,), druh))
+
+    for blok in ["base"] + list(yaml_dict.get("spec") or {}):
+        prejdi(blok, yaml_dict.get(blok), (blok,))
+    return zistenia
+
+
+def suhrn_garanta(yaml_dict, subor: str = "") -> dict | None:
+    """To, co z programu potrebuje `kontrola_garanta_programov`; None, ked to nie je program (pokazeny YAML)."""
+    if not isinstance(yaml_dict, dict):
+        return None
+    return {"subor": subor, "uco": str(yaml_dict.get("garantuco") or "").strip(),
+            "garant": str(yaml_dict.get("garant") or "").strip(), "type": yaml_dict.get("type"),
+            "nameCZ": str(yaml_dict.get("nameCZ") or "").strip()}
+
+
+def suhrny_garantov(subory) -> dict:
+    """{subor: `suhrn_garanta`} - kazdy subor sa nacita raz; pokazeny chyba (hlasi ho kontrola struktury)."""
+    suhrny = {}
+    for subor in subory:
+        try:
+            suhrn = suhrn_garanta(yaml.safe_load(Path(subor).read_text(encoding="utf-8")), Path(subor).name)
+        except (OSError, yaml.YAMLError):
+            continue
+        if suhrn:
+            suhrny[Path(subor)] = suhrn
+    return suhrny
+
+
+def ine_programy(subory, okrem=None, suhrny: dict | None = None) -> list[dict]:
+    """`suhrn_garanta` vsetkych suborov okrem `okrem` (ten sa kontroluje, mozno v neulozenom stave);
+    `suhrny` = uz nacitane `suhrny_garantov(subory)`."""
+    suhrny = suhrny_garantov(subory) if suhrny is None else suhrny
+    okrem = None if okrem is None else Path(okrem).resolve()
+    return [suhrn for subor, suhrn in suhrny.items() if okrem is None or subor.resolve() != okrem]
+
+
+def _kluc_garanta(suhrn: dict) -> str:
+    return suhrn["uco"] or suhrn["garant"]  # bez UCO aspon podla mena
+
+
+def kontrola_garanta_programov(yaml_dict: dict, ine: list[dict]) -> list[str]:
+    """Garantuje garant tohto programu aj iny program rovnakeho typu? Smie najviac jeden bakalarsky a jeden
+    magistersky program; jazykove mutacie (rovnaky `nameCZ` a typ, napr. `nmgr_viz_cz` a `nmgr_viz_en`) sa
+    nepocitaju (narizeni vlady 274/2016, Hlava II A.1; checklist cast 3). `ine` = `ine_programy(...)`."""
+    ja = suhrn_garanta(yaml_dict)
+    if not ja or not _kluc_garanta(ja):
+        return []
+    dalsie = sorted({f"{x['subor']} ({x['nameCZ']})" for x in ine
+                     if _kluc_garanta(x) == _kluc_garanta(ja) and x["type"] == ja["type"] and x["nameCZ"] != ja["nameCZ"]})
+    if not dalsie:
+        return []
+    return [Zistenie(sprava("garant programu {garant} garantuje aj {programy} - smie mať najviac jeden {typ} program "
+                            "(jazykové mutácie sa nerátajú)", garant=ja["garant"] or ja["uco"],
+                            programy=", ".join(dalsie), typ=ja["type"]), "garant_programov")]
 
 
 # --- hodnoty, ktore editor berie ako volny text ---
@@ -536,6 +1004,33 @@ def kontrola_hodnot(yaml_dict: dict) -> list[str]:
 
     for blok in ["base"] + list(yaml_dict.get("spec") or {}):
         prejdi(blok, yaml_dict.get(blok), (blok,))
+    chyby += _chyby_only_warning_programu(yaml_dict)
+    return chyby
+
+
+def _chyby_only_warning_programu(yaml_dict: dict) -> list[str]:
+    """Zle polozky zoznamu `only_warning:` hlavicky - kazda zvlast, s tym, ako sa ma napisat."""
+    if "only_warning" not in yaml_dict:
+        return []
+    hodnota = yaml_dict["only_warning"]
+    if not isinstance(hodnota, list):
+        return [Zistenie(sprava("only_warning v hlavičke {hodnota!r}: má byť zoznam, napr. [garant_programu, "
+                                "'kredity_planu:single']", hodnota=hodnota), "only_warning_programu")]
+    studia = studia_v_hlavicke(yaml_dict)
+    chyby = []
+    for polozka in hodnota:
+        if not chyba_oznacenia_programu(polozka, yaml_dict):
+            continue
+        druh = str(polozka).partition(":")[0]
+        if druh in PLANOVE:  # holy druh planu alebo neexistujuce studium
+            text = sprava("only_warning v hlavičke: {polozka!r} - {druh} sa označuje pre každé štúdium zvlášť, "
+                          "napr. {navrh}", polozka=polozka, druh=druh,
+                          navrh=", ".join(f"{druh}:{s}" for s in studia))
+        else:
+            text = sprava("only_warning v hlavičke: {polozka!r} nepoznáme - môže byť garant_programu, "
+                          "kredity_planu:štúdium a suz:štúdium (štúdiá: {studia})", polozka=polozka,
+                          studia=", ".join(studia))
+        chyby.append(Zistenie(text, "only_warning_programu"))
     return chyby
 
 
@@ -614,19 +1109,32 @@ def kontrola_rozvrhu(yaml_dict: dict) -> list[str]:
     return chyby
 
 
-def _zistenia_obsahu(yaml_dict: dict, slovniky: dict) -> list[str]:
-    return (kontrola_predmetov(yaml_dict, slovniky) + kontrola_semestrov(yaml_dict, slovniky)
-            + kontrola_ukoncenia(yaml_dict, slovniky) + kontrola_rozvrhu(yaml_dict))
+def _zistenia_obsahu(yaml_dict: dict, slovniky: dict, ine=None) -> list[str]:
+    programove = only_warning_programu(yaml_dict)
+    zistenia = (kontrola_predmetov(yaml_dict, slovniky) + kontrola_semestrov(yaml_dict, slovniky)
+                + kontrola_ukoncenia(yaml_dict, slovniky) + kontrola_rozvrhu(yaml_dict)
+                + kontrola_garanta_programu(yaml_dict) + kontrola_garantov_predmetov(yaml_dict, slovniky)
+                + kontrola_kreditov(yaml_dict, slovniky) + kontrola_vedlajsieho_planu(yaml_dict)
+                + kontrola_predmetov_z(yaml_dict, slovniky) + kontrola_prekladov(yaml_dict)
+                + (kontrola_garanta_programov(yaml_dict, ine) if ine is not None else []))
+    for zistenie in zistenia:  # chyby celeho programu a jednotlivych planov umlci `only_warning` v hlavicke
+        if zistenie_programu(zistenie) in programove:
+            zistenie.only_warning = True
+    return zistenia
 
 
-def kontrola_obsahu(yaml_dict: dict, slovniky: dict) -> list[str]:
-    """Obsah programu: existencia predmetov a semestre voci xml, rozvrh poloziek len do rozvrhu."""
-    return [z for z in _zistenia_obsahu(yaml_dict, slovniky) if not z.only_warning]
+def kontrola_obsahu(yaml_dict: dict, slovniky: dict, ine=None) -> list[str]:
+    """Obsah programu: existencia predmetov a semestre voci xml, rozvrh poloziek len do rozvrhu, tituly garantov,
+    kredity planov, vedlajsi plan, predmety Z a texty v oboch jazykoch podla smernice a Radu kvality.
+
+    `ine` = `ine_programy(...)` ostatnych suborov - len s nimi sa kontroluje, ci garant negarantuje viac programov.
+    """
+    return [z for z in _zistenia_obsahu(yaml_dict, slovniky, ine) if not z.only_warning]
 
 
-def only_warning_obsahu(yaml_dict: dict, slovniky: dict) -> list[str]:
+def only_warning_obsahu(yaml_dict: dict, slovniky: dict, ine=None) -> list[str]:
     """To iste ako `kontrola_obsahu`, ale pre polozky s `only_warning`."""
-    return [z for z in _zistenia_obsahu(yaml_dict, slovniky) if z.only_warning]
+    return [z for z in _zistenia_obsahu(yaml_dict, slovniky, ine) if z.only_warning]
 
 
 def kontrola_upozorneni(yaml_dict: dict, slovniky: dict) -> list[str]:
@@ -656,7 +1164,8 @@ def kontrola_upozorneni(yaml_dict: dict, slovniky: dict) -> list[str]:
                 if kluc == "completion" and ukoncenie_nesedi(str(nazov), zadane, slovniky):
                     continue  # neponukane ukoncenie je chyba (`kontrola_ukoncenia`), nie upozornenie
                 upozornenia.append(Zistenie(sprava("{miesto}: {popis} {zadane} (doporučené {navrh})", popis=popis,
-                                                   miesto=f"{blok}/{nazov}", zadane=zadane, navrh=navrh), druh_zistenia))
+                                                   miesto=miesto_predmetu(blok, nazov, slovniky), zadane=zadane,
+                                                   navrh=navrh), druh_zistenia))
 
     for blok in ["base"] + list(yaml_dict.get("spec") or {}):
         prejdi(blok, yaml_dict.get(blok))

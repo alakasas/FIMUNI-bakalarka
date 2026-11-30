@@ -604,7 +604,10 @@ def s_sablony_a_hladanie(koren):
         spusti("Vytvor nový")
         assert at.session_state["hlavne_zalozky"] == "Editor YAML", "po vytvoreni sa neprepol editor"
         spusti("Editor YAML")
-        assert not any("Chyby" in e.value for e in at.error), f"novy subor zo {sablona.name} ma chyby"
+        # sablona je rozpracovany program - chyby kreditov planu (a SUZ) a plan bez predmetu Z ma, ine nie
+        chyby = [riadok for c in at.code for riadok in c.value.splitlines()] if any("Chyby" in e.value for e in at.error) else []
+        assert all(" kr." in riadok or "(p: Z)" in riadok for riadok in chyby), \
+            f"novy subor zo {sablona.name} ma chyby: {chyby}"
 
     spusti("Hľadanie predmetu")
     at.selectbox(key="subject_find").set_value("IB002")
@@ -971,6 +974,10 @@ def s_jazyk(koren):
 def s_hromadne_only_warning(koren):
     """Kontrola: oznacit chyby ako only warning (podla filtra druhov), zapisat, zrusit vsetky only warning."""
     subory = sorted((koren / "yaml").rglob("*.yaml"))
+    # chyba druhu `neexistuje` do kopie: filter ho vypne, takze po oznaceni ma ostat nenulovy pocet chyb
+    # (skutocne YAMLy taku chybu mat nemusia - zavisi to od aktualneho XML)
+    bio = koren / "yaml" / "nmgr" / "nmgr_bio_cz.yaml"
+    bio.write_text(bio.read_text(encoding="utf-8").replace("\nbase:\n", "\nbase:\n- NEEXISTUJE1\n", 1), encoding="utf-8")
     s = Scenar(koren, "nmgr/nmgr_bio_cz.yaml")  # editor so suborom, ktory sa oznacenim zmeni
     at = s.at
 
@@ -1046,6 +1053,12 @@ def s_chyby_v_editore(koren):
     assert pod_tabulkou(s, f"**{ZLY_KOD}**"), "neexistujuci predmet nie je cerveno pod tabulkou bloku"
     subor.write_text(povodny, encoding="utf-8")
 
+    # bc_plin ma v yaml/ len chyby celeho programu a planu (predmety Z, preklady), v kopii sa oznacia ako only warning
+    plin = koren / "yaml" / "bc" / "bc_plin_cz.yaml"
+    text = plin.read_text(encoding="utf-8")
+    assert "only_warning: ['kredity_planu:single', 'suz:single']\n" in text, "bc_plin ma inu hlavicku - scenar upravit"
+    plin.write_text(text.replace("only_warning: ['kredity_planu:single', 'suz:single']\n", "only_warning: "
+                                 "['kredity_planu:single', 'suz:single', 'predmety_z:single', preklad]\n"), encoding="utf-8")
     s = Scenar(koren, "bc/bc_plin_cz.yaml")
     assert not any("Chyby" in e.value for e in s.at.error), "bc_plin nema chyby, editor ich hlasi"
     s.bunka(f"{s.kl('base')}::predmety", 0, "completion", "asdf")
@@ -1093,9 +1106,13 @@ def s_only_warning(koren):
     assert not vysledok["struktura"], f"kontrola hlasi only warning ako chybu: {vysledok['struktura']}"
     assert {z.druh for z in vysledok["only_warning"]} >= {"credits", "type_volby"}, vysledok["only_warning"]
     assert any("styri" in c.value and "(only warning)" in c.value for c in s.at.code), "kontrola nevypisala upozornenie"
-    s.at.checkbox(key="kontrola_druh::only_warning").uncheck()
+    s.at.toggle(key="kontrola_druh::varovania").set_value(False)
     s._spusti("Kontrola")
-    assert not any("styri" in c.value for c in s.at.code), "checkbox only warning zistenia neskryl"
+    assert not any("styri" in c.value for c in s.at.code), "prepinac varovani zistenia neskryl"
+    s.at.toggle(key="kontrola_druh::varovania").set_value(True)
+    s.at.checkbox(key="kontrola_druh::credits").uncheck()
+    s._spusti("Kontrola")
+    assert not any("styri" in c.value for c in s.at.code), "varovanie vypnuteho druhu sa vypisalo"
 
     # tabulka: semester nesedi - cerveny, po oznaceni volby oranzovy (plati aj pre predmety v jej zozname)
     # IA014 je len v jari - `sem: 1` (podzim) mu nesedi; do kopie suboru sa vlozi tu, nech test nezavisi od obsahu
@@ -1362,9 +1379,84 @@ def s_nahodne(koren, pocet=int(next((a[2:] for a in sys.argv if a.startswith("-n
     return vysledky
 
 
+def s_prepnutie_v_kontrole(koren):
+    """bc_prog: v Kontrole sa jedno zistenie (aj chyba celeho programu) prepne na only warning a spat, v hlavicke editora tiez."""
+    nazov = "bc/bc_prog_cz.yaml"
+    subor = koren / "yaml" / nazov
+    povodny = subor.read_text(encoding="utf-8")
+    assert "only_warning: ['suz:single']\n" in povodny, "bc_prog uz nema only_warning: ['suz:single'] - scenar treba upravit"
+    subor.write_text(povodny.replace("\nbase:\n", f"\nbase:\n- {ZLY_KOD}: {{sem: 1}}\n", 1), encoding="utf-8")
+    vlozeny = subor.read_text(encoding="utf-8")
+    at = AppTest.from_file(str(koren / "main.py"), default_timeout=120)
+
+    def spusti():
+        at.session_state["hlavne_zalozky"] = "Kontrola"
+        at.run()
+        if at.exception:
+            raise AssertionError(f"vynimka: {at.exception[0].value}")
+
+    def vysledok():
+        return at.session_state["kontrola_vysledky"][nazov]
+
+    def index(zoznam, text):
+        return next(i for i, z in enumerate(zoznam) if text in z)
+
+    spusti()
+    at.multiselect(key="kontrola_subory").set_value([subor])
+    spusti()
+    at.button(key="kontrola_spusti").click()
+    spusti()
+    i = index(vysledok()["obsah"], ZLY_KOD)
+    at.button(key=f"kontrola_prepni::{nazov}::obsah::{i}").click()
+    spusti()
+    assert f"- {ZLY_KOD}: {{sem: 1, only_warning: true}}\n" in subor.read_text(encoding="utf-8"), "only warning sa nezapisalo"
+    assert not any(ZLY_KOD in z for z in vysledok()["obsah"]) and any(ZLY_KOD in z for z in vysledok()["only_warning"]), \
+        "po prepnuti sa subor neskontroloval znova"
+    assert any(ZLY_KOD in c.value and "(only warning)" in c.value for c in at.code), "zistenie nie je medzi upozorneniami"
+    j = index(vysledok()["only_warning"], ZLY_KOD)
+    at.button(key=f"kontrola_prepni::{nazov}::only_warning::{j}").click()
+    spusti()
+    assert subor.read_text(encoding="utf-8") == vlozeny, "prepnutie spat nevratilo subor"
+    assert any(ZLY_KOD in z for z in vysledok()["obsah"]), "po prepnuti spat to nie je chyba"
+
+    # chyba planu: tlacidlo pri zisteni meni zoznam v hlavicke (checkboxy celeho programu v Kontrole uz nie su)
+    assert not any(c.key.startswith("kontrola_ow_programu::") for c in at.checkbox), "checkboxy celeho programu ostali"
+    k = index(vysledok()["only_warning"], "SUZ")
+    at.button(key=f"kontrola_prepni::{nazov}::only_warning::{k}").click()
+    spusti()
+    assert "\nonly_warning:" not in subor.read_text(encoding="utf-8"), "→ chyba pri SUZ nezmazalo kluc z hlavicky"
+    k = index(vysledok()["obsah"], "SUZ")
+    at.button(key=f"kontrola_prepni::{nazov}::obsah::{k}").click()
+    spusti()
+    assert subor.read_text(encoding="utf-8") == vlozeny, "tlacidlo pri chybe SUZ nevratilo hlavicku"
+    subor.write_text(povodny, encoding="utf-8")
+
+    # editor: checkboxy v hlavicke
+    s = Scenar(koren, nazov)
+    gen = s.stav["gen"]
+    s.at.multiselect(key=f"hl::{s.subor}::{gen}::only_warning::kredity_planu").set_value(["single"])
+    s._spusti()
+    s.ocak["only_warning"] = ["kredity_planu:single", "suz:single"]
+    s.over("only warning kredity planu v hlavicke")
+    s.uloz()
+    assert "only_warning: ['kredity_planu:single', 'suz:single']" in s.subor.read_text(encoding="utf-8"), \
+        "hlavicka sa nezapisala"
+    s._spusti()  # ulozenie skoncilo v zalozke Konverzia
+    s._spusti()
+    s.text, gen = s.subor.read_text(encoding="utf-8"), s.stav["gen"]
+    for druh in ("kredity_planu", "suz"):
+        s.at.multiselect(key=f"hl::{s.subor}::{gen}::only_warning::{druh}").set_value([])
+        s._spusti()
+    del s.ocak["only_warning"]
+    s.over("bez only warning v hlavicke")
+    s.uloz()  # chyba SUZ - ulozi sa az po potvrdeni
+    assert "\nonly_warning:" not in s.subor.read_text(encoding="utf-8"), "odznacene druhy ostali v subore"
+    return s
+
+
 SCENARE = [s_bunky_a_presuny, s_nazvy_predmetov, s_volby, s_zatvorenie, s_hlavicka_a_zmazanie, s_rovnomenne_volby, s_single, s_specializacie,
            s_specializacie_sprava, s_zle_hodnoty, s_chyby_v_editore, s_sablony_a_hladanie, s_konverzia_zhoda, s_jazyk,
-           s_hromadne_only_warning, s_only_warning,
+           s_hromadne_only_warning, s_only_warning, s_prepnutie_v_kontrole,
            s_nahodne]
 
 
@@ -1377,7 +1469,7 @@ def main() -> int:
             continue
         with tempfile.TemporaryDirectory() as adresar:
             koren = Path(adresar)
-            for cast in ("main.py", "functions", "yaml", "subjects", "sablony_yaml"):
+            for cast in ("main.py", "functions", "yaml", "subjects", "sablony_yaml", "pravidla"):
                 zdroj = ZAKLAD / cast
                 (shutil.copytree if zdroj.is_dir() else shutil.copy)(zdroj, koren / cast)
             try:

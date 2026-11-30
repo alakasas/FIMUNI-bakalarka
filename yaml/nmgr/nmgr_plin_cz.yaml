@@ -12,6 +12,7 @@ gradCZ: ''
 descEN: ''
 gradEN: ''
 reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC]
+only_warning: ['kredity_planu:single']
 base:
 - PA153
 - PA154

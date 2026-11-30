@@ -1,0 +1,297 @@
+{
+    "nameCZ": "Informatika ve vzdělávání",
+    "nameEN": "Informatics in Education",
+    "trace_status": "ready",
+    "type": "bc",
+    "garantuco": "4374",
+    "garant": "Mgr. Tomáš Foltýnek, Ph.D.",
+    "lang": "CZ",
+    "descCZ": "Cílem tohoto bakalářského studia je vybavit uchazeče nezbytnými odbornými znalostmi a nezbytným minimem psychologicko-pedagogických znalostí pro úspěšné působení ve vzdělávání v odborné oblasti informatiky. Studijní program je zároveň programem, který v kombinaci s navazujícím učitelským studijním programem na MU, připravuje absolventy pro výkon učitelské profese. Program je vypisován pouze ve studijní variantě minor ve spolupráci se studijními programy na Přírodovědecké fakultě MU. Závěrečnou práci je možné vypracovat a obhájit buď v rámci hlavního studijního programu, nebo si na FI zapsat úředmět SBAPR Bakalářská práce a domluvit si zadání práce u vedoucího na FI.",
+    "gradCZ": "Absolvent je připraven pro pokračování ve studiu v navazujícím učitelském studijním programu na MU nebo může působit v různých školících střediskách se zaměřením na školení v oblasti IT.",
+    "descEN": "The aim of this bachelor's study program is to equip applicants with the necessary professional knowledge and the necessary minimum of psychological-pedagogical knowledge for successful work in education in the field of informatics. The program is also a program that in combination with a follow-up teaching program at MU,  prepares graduates for the teaching profession. The degree is open only in the minor version in cooperation with the degrees of the Faculty of Science of Masaryk University. The final thesis can be prepared and defended either within the main study programme or by enrolling in the SBAPR Bachelor Thesis course at FI and arranging the assignment with the supervisor at FI.",
+    "gradEN": "The graduate is ready to continue studying in a follow-up teaching program at MU or can work in various training centers with a focus on IT training.",
+    "reqs": [
+        "TXT_180KR",
+        "TXT_BACHELOR",
+        "TXT_ALLCOURSESVARONLY"
+    ],
+    "base": [],
+    "choices": {
+        "free": {
+            "type": "0:14",
+            "list": [],
+            "refnCZ": "předměty FI s prefixem I nebo P",
+            "refnEN": "courses of FI prefixed with I or P"
+        },
+        "uci_choice": {
+            "type": "1:0",
+            "list": [
+                {
+                    "code": "DUCIT",
+                    "completion": "k",
+                    "credits": 4
+                },
+                "UB001"
+            ],
+            "refnCZ": "Informatická výuka",
+            "refnEN": "Informatics teching"
+        },
+        "apli": {
+            "type": "1:0",
+            "list": [
+                {
+                    "code": "PB138",
+                    "profile": "P"
+                },
+                "PV256"
+            ],
+            "refnCZ": "Vývoj aplikací",
+            "refnEN": "Application development"
+        }
+    },
+    "variants": [
+        "minor"
+    ],
+    "spec": {
+        "major": {
+            "nameCZ": "Major",
+            "nameEN": "Major",
+            "base": [
+                {
+                    "code": "IB000",
+                    "profile": "Z"
+                },
+                {
+                    "code": "IB110",
+                    "profile": "P"
+                },
+                {
+                    "code": "IB113",
+                    "profile": "P"
+                },
+                {
+                    "code": "IB114",
+                    "profile": "P"
+                },
+                {
+                    "code": "PB007",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PB112"
+                },
+                {
+                    "code": "PB168",
+                    "profile": "P"
+                },
+                {
+                    "code": "PB151"
+                },
+                {
+                    "code": "PB153",
+                    "profile": "P"
+                },
+                {
+                    "code": "PB156",
+                    "profile": "P"
+                },
+                {
+                    "code": "PV157",
+                    "profile": "Z"
+                },
+                {
+                    "choice": "uci_choice"
+                },
+                {
+                    "code": "VB000"
+                },
+                {
+                    "code": "VB001"
+                },
+                {
+                    "code": "VB035"
+                },
+                {
+                    "code": "VB036"
+                },
+                {
+                    "code": "PřF:XS020",
+                    "profile": "P"
+                },
+                {
+                    "code": "PřF:XS050",
+                    "profile": "P"
+                },
+                {
+                    "code": "PřF:XS060",
+                    "profile": "P"
+                },
+                {
+                    "code": "PřF:XS090"
+                },
+                {
+                    "code": "PřF:XS140",
+                    "profile": "P"
+                },
+                {
+                    "code": "PřF:XS220"
+                },
+                {
+                    "code": "SBPrip"
+                },
+                {
+                    "code": "SOBHA"
+                },
+                {
+                    "code": "SZB"
+                },
+                {
+                    "choice": "apli"
+                },
+                {
+                    "textCZ": "Získat celkem 66 kreditů z předmětů FI s prefixem I nebo P.",
+                    "textEN": "Collect at least 66 credits from courses taught at FI with prefixes I or P."
+                },
+                {
+                    "textCZ": "Splnit studijní variantu Minor jiného studijního programu zaměřeného na vzdělávání.",
+                    "textEN": "Fulfil the conditions of Minor study variant of another study program focused on Education."
+                }
+            ]
+        },
+        "minor": {
+            "nameCZ": "Minor",
+            "nameEN": "Minor",
+            "descCZ": "",
+            "recoCZ": "",
+            "descEN": "",
+            "recoEN": "",
+            "base": [
+                {
+                    "code": "IB000ext",
+                    "profile": "Z"
+                },
+                {
+                    "code": "IB110",
+                    "profile": "P"
+                },
+                {
+                    "code": "IB113",
+                    "profile": "P"
+                },
+                {
+                    "code": "IB114",
+                    "profile": "P"
+                },
+                {
+                    "code": "PB112"
+                },
+                {
+                    "code": "PB150",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PB153",
+                    "profile": "P"
+                },
+                {
+                    "code": "PB156",
+                    "profile": "P"
+                },
+                {
+                    "code": "PB168",
+                    "profile": "P"
+                },
+                {
+                    "code": "VB036"
+                },
+                {
+                    "code": "SBPrip"
+                },
+                {
+                    "textCZ": "Získat celkem 70 kreditů z předmětů FI s prefixem I nebo P.",
+                    "textEN": "Collect at least 70 credits from courses tought at FI with prefixes I or P.",
+                    "credits": 14
+                },
+                {
+                    "code": "PV157",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PB007",
+                    "profile": "Z"
+                },
+                {
+                    "choice": "uci_choice"
+                },
+                {
+                    "choice": "apli"
+                }
+            ],
+            "plan": {
+                "1": [
+                    {
+                        "code": "IB113"
+                    },
+                    {
+                        "code": "PB150"
+                    }
+                ],
+                "2": [
+                    {
+                        "code": "IB114"
+                    },
+                    {
+                        "code": "PB153"
+                    },
+                    {
+                        "code": "PB156"
+                    },
+                    {
+                        "code": "VB036"
+                    }
+                ],
+                "3": [
+                    {
+                        "code": "IB000ext"
+                    },
+                    {
+                        "code": "PV157"
+                    }
+                ],
+                "4": [
+                    {
+                        "code": "IB110"
+                    },
+                    {
+                        "code": "PB112"
+                    }
+                ],
+                "5": [
+                    {
+                        "code": "PB168"
+                    },
+                    {
+                        "code": "PB007"
+                    },
+                    {
+                        "choice": "uci_choice"
+                    }
+                ],
+                "6": [
+                    {
+                        "code": "SBPrip"
+                    },
+                    {
+                        "code": "SZB"
+                    },
+                    {
+                        "choice": "free"
+                    },
+                    {
+                        "choice": "apli"
+                    }
+                ]
+            }
+        }
+    }
+}

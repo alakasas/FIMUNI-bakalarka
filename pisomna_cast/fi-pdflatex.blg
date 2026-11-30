@@ -1,14 +1,14 @@
-[0] Config.pm:329> INFO - This is Biber 2.22
-[0] Config.pm:332> INFO - Logfile is 'fi-pdflatex.blg'
-[135] biber-MSWIN64:342> INFO - === 
-[174] Biber.pm:421> INFO - Reading 'fi-pdflatex.bcf'
-[311] Biber.pm:1002> INFO - Found 17 citekeys in bib section 0
-[329] Biber.pm:4487> INFO - Processing section 0
-[342] Biber.pm:4680> INFO - Looking for bibtex file 'literatura.bib' for section 0
-[397] bibtex.pm:1713> INFO - LaTeX decoding ...
-[424] bibtex.pm:1519> INFO - Found BibTeX data source 'literatura.bib'
-[555] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[555] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
-[555] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'sk-SK'
-[574] bbl.pm:676> INFO - Writing 'fi-pdflatex.bbl' with encoding 'UTF-8'
-[584] bbl.pm:779> INFO - Output to fi-pdflatex.bbl
+[0] Config.pm:307> INFO - This is Biber 2.19
+[0] Config.pm:310> INFO - Logfile is 'fi-pdflatex.blg'
+[52] biber:340> INFO - === Fri Nov 27, 2026, 23:55:17
+[63] Biber.pm:419> INFO - Reading 'fi-pdflatex.bcf'
+[106] Biber.pm:979> INFO - Found 19 citekeys in bib section 0
+[116] Biber.pm:4419> INFO - Processing section 0
+[123] Biber.pm:4610> INFO - Looking for bibtex file 'literatura.bib' for section 0
+[124] bibtex.pm:1713> INFO - LaTeX decoding ...
+[136] bibtex.pm:1519> INFO - Found BibTeX data source 'literatura.bib'
+[230] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
+[230] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[230] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'sk-SK'
+[240] bbl.pm:660> INFO - Writing 'fi-pdflatex.bbl' with encoding 'UTF-8'
+[245] bbl.pm:763> INFO - Output to fi-pdflatex.bbl

@@ -31,6 +31,7 @@ python tests/test_only_warning.py   # only_warning: kontroly, katalog, editor, s
 python tests/test_editor_gui.py [filter] [-nPOCET -sSEED]   # klikanie v editore (AppTest), kopia projektu
 python tests/test_preklady.py          # kazdy text rozhrania ma cesky a anglicky preklad, nic nie je natvrdo
 python tests/test_streamlit_ci.py [pocet] [seed]   # chyby v aplikacii (editor, Kontrola) == chyby, na ktorych zlyha CI
+python tests/test_garanti_kredity.py   # tituly garantov, garant z XML, kredity planov podla typu planu
 ```
 
 Závislosti sú v `requirements.txt` (**PyYAML**, **streamlit**, **pandas**) —
@@ -165,6 +166,16 @@ base:
 | `nobase: true` | položka sa **nezapíše do zoznamu `base`**, všetko ostatné platí |
 | `only_warning: true` | chyby položky sa len vypíšu ako upozornenie, nezhodia pipeline; do katalógu nejde (predmet a voľba) |
 
+V hlavičke je `only_warning: [garant_programu, 'kredity_planu:uni+fundmat', 'suz:single']` — **zoznam chýb celého
+programu a jednotlivých študijných plánov**, ktoré sa len vypíšu ako upozornenie (`PROGRAMOVE`). Celého programu sa
+týkajú `garant_programu`, `vedlajsi_plan`, `preklad` a `garant_programov`; kredity, SUZ a predmety Z (`PLANOVE`) sa
+píšu **so štúdiom** (`druh:bloky` spojené `+`, ako sa
+štúdium volá v hláške — `uni+fundmat` je jednoodborové so zameraním, `major` bez zamerania), takže sa dá umlčať jeden
+plán bez ostatných. Zistenie si plán pamätá (`Zistenie.plan`), položku hlavičky k nemu dá `zistenie_programu`.
+Holé `kredity_planu`/`suz`, iný druh alebo štúdium s blokom, ktorý nie je v `spec:`, je chyba štruktúry
+`only_warning_programu` (štúdium mimo zoznamu chybou nie je, len nič neumlčí); do katalógu nejde (generátor kopíruje
+len `HLAVICKA`). Premenovanie a zmazanie špecializácie v editore (`editor_spec`) upraví aj tieto štúdiá.
+
 **Predmet vs. voľba.** Oboje je mapa s jediným kľúčom. Voľbou je položka, ktorej hodnota
 má niektorý z kľúčov `list`, `type`, `refnCZ`, `refnEN`, `add_to_kontrolni_sablona`
 (`rozober()` v `functions/yaml_to_json.py`). Inak je to predmet a kľúč je jeho kód.
@@ -290,7 +301,7 @@ premenovanie, pridanie a zmazanie. Premenovanie zmení kľúč bloku aj v `spec:
 zoznamy, `focs:` a predpony v `sem: "dev:2 ops:1"`; zmazanie odstráni aj tieto predpony. Kód predmetu je `MarkdownColumn` (`_info_predmetu`): v bunke je kód ako nadpis a dvojklik naň otvorí okno s názvom, kreditmi, ukončením, pravidelnosťou a posledným vypísaním z XML (bublinu nad bunkou Streamlit z Pythonu nevie). **Kód sa tým nedá prepísať** — predmet sa mení zmazaním riadku a pridaním nového; samostatný stĺpec s názvom z XML už nie je. V bunke je markdown, takže po `data_editor` sa kódy do riadkov vrátia z `df`. Poradie položiek sa mení prepísaním pozície (stĺpec `#` v tabuľke predmetov, číslo `#` pri voľbe/texte/odkaze; jedno číslovanie pre celý zoznam bloku, resp. zoznam voľby) — `presun()` v `editor_predmety.py`. Zmenená položka sa v súbore prepíše celá. Ukladanie **neprepisuje celý
 súbor** — v pôvodnom texte nahradí iba zmenené položky zoznamov (komentáre a zalomenie
 ostanú), výsledok overí `safe_load == upravený program`. Kontroly pri ukladaní sú v
-`functions/kontroly.py` (tie isté volá CI): najprv štruktúra (aj `kontrola_volieb` a `kontrola_specializacii` — každá špecializácia zo zoznamu a z `focs:` má popis v `spec:`, `focs:` netvoria kruh), potom obsah (existencia a vypísanosť predmetov — XML obsahuje len predmety vypísané v obdobiach zo šablóny a `semester` je najnovšie z nich (`jaro 2027`); `nevypisuje_sa` chce každý semester → najnovšie obdobie, raz ročne alebo neuvedené → posledné 2, raz za dva roky → posledné 4; pravidelnosť `naposledy` alebo `již není vypisováno` je chyba vždy — predmet sa už ďalej vypisovať nebude (a editor ho nepúšťa ani do výberu „Pridať predmet“); `kontrola_rozvrhu` — položka „len do rozvrhu“, v YAMLe `nobase: true`, musí mať `sem`, okrem voľby, na ktorú odkazuje iná voľba; v editore sa `nobase` ukazuje ako „len do rozvrhu“ — a `kontrola_semestrov` — `sem` predmetu musí sedieť s `pravidelnost`/`semester` z XML: raz za rok (aj neuvedená pravidelnosť) = nepárny semester v podzim, párny v jaro; `kontrola_ukoncenia` — zadané `completion` musí byť jedno z `vsechna_ukonceni` v XML, napr. `zk k z`; editor obe ukazuje aj červeno pod tabuľkou predmetov v zozname „Nesedí s XML“, spolu s neexistujúcim / nevypisovaným predmetom). Editor chyby ukazuje **priebežne**, nie až pri uložení: panel hore vypíše chyby aktuálneho, aj neuloženého stavu (`_aktualne_zistenia` — text sa tvorí zo slovníka, chyby samotného textu ukáže až uloženie). Pri uložení sa chyby vzniknuté úpravou
+`functions/kontroly.py` (tie isté volá CI): najprv štruktúra (aj `kontrola_volieb` a `kontrola_specializacii` — každá špecializácia zo zoznamu a z `focs:` má popis v `spec:`, `focs:` netvoria kruh), potom obsah (existencia a vypísanosť predmetov — XML obsahuje len predmety vypísané v obdobiach zo šablóny a `semester` je najnovšie z nich (`jaro 2027`); predmet, ktorý v XML nie je, hlási `neexistuje` ako „naposledy vypísaný pred <prvé obdobie šablóny> alebo neexistuje“ (to prvé je pravdepodobnejšie, fakulta sa v hláške neuvádza); hlásenie o predmete, ktorý XML pozná, má za kódom aj jeho názov (`base/PB154 - Základy databázových systémů: …`, `miesto_predmetu` / `nazov_predmetu`; kontroly štruktúry XML nemajú, tam je len kód); `nevypisuje_sa` chce každý semester → najnovšie obdobie, raz ročne alebo neuvedené → posledné 2, raz za dva roky → posledné 4, `naposledy` → posledné 2 (predmet sa vypisuje posledný raz; kým je to v posledných dvoch obdobiach šablóny, je v poriadku, inak je to chyba s vlastnou hláškou); pravidelnosť `již není vypisováno` je chyba vždy (`KONCIACE`) — predmet sa už ďalej vypisovať nebude (a editor ho nepúšťa ani do výberu „Pridať predmet“, rovnako ako `naposledy` mimo posledných dvoch období); `kontrola_rozvrhu` — položka „len do rozvrhu“, v YAMLe `nobase: true`, musí mať `sem`, okrem voľby, na ktorú odkazuje iná voľba; v editore sa `nobase` ukazuje ako „len do rozvrhu“ — a `kontrola_semestrov` — `sem` predmetu musí sedieť s `pravidelnost`/`semester` z XML: raz za rok (aj neuvedená pravidelnosť) = nepárny semester v podzim, párny v jaro; `kontrola_ukoncenia` — zadané `completion` musí byť jedno z `vsechna_ukonceni` v XML, napr. `zk k z`; editor obe ukazuje aj červeno pod tabuľkou predmetov v zozname „Nesedí s XML“, spolu s neexistujúcim / nevypisovaným predmetom). Editor chyby ukazuje **priebežne**, nie až pri uložení: panel hore vypíše chyby aktuálneho, aj neuloženého stavu (`_aktualne_zistenia` — text sa tvorí zo slovníka, chyby samotného textu ukáže až uloženie). Pri uložení sa chyby vzniknuté úpravou
 vypisujú oddelene od tých, čo v súbore boli už predtým, no obe skupiny zastavia uloženie
 a človek potvrdí „Uložiť aj tak“. **Chyby štruktúry uloženie zastavia úplne** (tlačidlo
 „Uložiť aj tak“ sa neukáže) — z takého YAMLu sa nedá vygenerovať katalóg, alebo by v ňom
@@ -303,13 +314,75 @@ do ostatných, `sem` a `nobase` ostanú pri každej kópii vlastné. Zmazanie ri
 nechá ostatné predmety na ich miestach (`zloz_blok`); blok, ktorý v súbore nebol, po zmazaní
 poslednej položky zmizne.
 
-Záložka „Kontrola“ (`functions/zalozka_kontrola.py`) spustí tie isté kontroly nad vybranými YAMLmi a navyše `kontrola_upozorneni` (zadané `credits`/`completion` iné než doporučené v XML — neponúkané ukončenie je chyba `ukoncenie`, nie upozornenie; editor ich nekontroluje). Každé hlásenie je `Zistenie` — `str` s atribútom `druh` (kľúče v `DRUHY_STRUKTURY`, `DRUHY_OBSAHU`, `DRUHY_UPOZORNENI` v `kontroly.py`); checkboxy v záložke filtrujú výpis podľa druhu, chyby sú predvolene zapnuté, upozornenia vypnuté. Nové hlásenie v kontrolách treba vytvoriť ako `Zistenie(text, druh)`, inak sa v záložke neukáže.
+Záložka „Kontrola“ (`functions/zalozka_kontrola.py`) spustí tie isté kontroly nad vybranými YAMLmi a navyše `kontrola_upozorneni` (zadané `credits`/`completion` iné než doporučené v XML — neponúkané ukončenie je chyba `ukoncenie`, nie upozornenie; editor ich nekontroluje). Každé hlásenie je `Zistenie` — `str` s atribútom `druh` (kľúče v `DRUHY_STRUKTURY`, `DRUHY_OBSAHU`, `DRUHY_UPOZORNENI` v `kontroly.py`); checkboxy v „Čo kontrolovať“ filtrujú výpis podľa druhu (chyby predvolene zapnuté, upozornenia vypnuté) a **globálny prepínač „Hľadať aj varovania“** (`VAROVANIA`, predvolene zapnutý) platí pre všetky druhy: varovanie (zistenie s `only_warning` alebo upozornenie) sa vypíše, len keď je zapnutý jeho druh **aj** prepínač. **Každé zistenie sa dá hneď prepnúť** tlačidlom pri ňom — „→ only warning“ pri chybe, „→ chyba“ pri zistení s `only_warning` (`prepni` v `oznacenie.py`): zapíše sa do súboru cez `uprav_text` bez potvrdenia a súbor sa skontroluje znova; súbor zmenený od kontroly sa nezapíše, len skontroluje. Zrušenie (`odznac`) odstráni `only_warning` z položky, z volieb, v ktorých zozname je, aj z ich rovnomenných kópií — chyby ostatných položiek týchto volieb sa tým tiež vrátia. Chyby celého programu a plánov sa prepínajú tiež len tlačidlom pri zistení (do hlavičky, plán len pre svoje štúdium) —
+checkboxy celého programu záložka nemá. Nové hlásenie v kontrolách treba vytvoriť ako `Zistenie(text, druh)`, inak sa v záložke neukáže.
+
+**Pravidlá zo smernice a checklistu sú v `pravidla/pravidla.yaml`**, nie v kóde — keď sa smernica zmení, upravuje
+sa ten súbor: tituly garantov (`garanti`), predmety záverečnej práce (`zaverecna_praca`), časti SUZ s kreditmi
+a vzormi kódov (`suz`) a kreditové vymedzenie plánov podľa typu programu a typu plánu (`plany`). Načíta ho
+`functions/pravidla.py` (nezávisí od kontrol, overí tvar súboru a pri chybe vyhodí `ChybaPravidiel` so všetkými
+chybami) do `kontroly.PRAVIDLA`; funkcie kontrol ho čítajú až pri volaní, test ho môže vymeniť. Tvar overuje CI (job
+`rules-check`, `pipeline_tests/viable_pravidla.py`). Kópie projektu v testoch (`test_editor_gui`, `test_ci`
+v `test_only_warning`) musia priečinok `pravidla/` kopírovať. Vzory kódov sú `fnmatch` bez ohľadu na veľkosť písmen
+(`CORE*`, `FSpS:p9*`); kód s fakultou sa porovnáva celý.
+
+**Garanti** (checklist RVH, časť 3) sú chyby obsahu, teda v CI: `kontrola_garanta_programu` — `garant:` z hlavičky
+musí mať titul podľa `type` (`garanti/program`; je to chyba celého programu, prázdny garant sa nekontroluje — súbor
+zo šablóny ho ešte nemá a mal by byť bez chýb) a `kontrola_garantov_predmetov` — garant predmetu s `p: Z`/`P` podľa
+`garanti/predmet` (čo tam nie je, titul predpísaný nemá; `["*"]` = hocijaký garant, aj bez titulu — tak je P v bc,
+`LUBOVOLNY_TITUL` v `ma_titul`). Garant predmetu je kľúč `garant` v XML
+(šablóna ho vypisuje cez `F_PREDM_GARANT F_JMENA="longname"`, v rovnakom tvare ako `garant:` programu) — v exporte je
+**bez úvodzoviek a s čiarkami v mene**, preto ho `nacitaj_xml_text` berie ako celý zvyšok riadku (`_hodnota_garanta`).
+Predmet bez garanta v XML sa nekontroluje. Titul sa hľadá ako slovo mena (`ma_titul`), veľkosť písmen nerozhoduje —
+zahraničné tituly (`PhD` bez bodiek, `Dr.`, `Dr. rer. nat.`) sú iné slová, a kým nie sú v pravidlách, hlásia sa.
+
+**Kredity plánov** (smernica MU 1/2024 čl. 9–16, checklist RVH časť 4) sú chyby obsahu `kredity_planu` a `suz`, teda
+v CI. Smernica pripúšťa výnimky (Učiteľstvo, „primerane“) a súčet je pri textových požiadavkách len dolná hranica —
+plán, pre ktorý neplatia, ich zníži na upozornenie v hlavičke (`only_warning: ['kredity_planu:minor', 'suz:single']`;
+dnes ho majú `bc_kyber`, `bc_plin`, `bc_poin`, `bc_prog`, `bc_ucit`, `nmgr_bio`, `nmgr_diglin`, `nmgr_plin`, `nmgr_ucit`).
+Nový súbor zo šablóny ich má (je rozpracovaný), CI šablón kontroluje len štruktúru. Typ plánu určuje kľúč so zoznamom (`typ_planu`, v kóde — je to význam formátu YAML,
+nie smernica): `specializations` = plán so špecializáciou, `variants` = jednoodborový, `major` hlavný a `minor`
+vedľajší; **`focs` typ plánu neurčujú** — sú to veľké povinne voliteľné skupiny, z ktorých treba splniť aspoň jednu,
+takže program je jednoodborový a štúdium sa kontroluje s každou skupinou zvlášť (variant, ktorý má v `spec:` vlastné
+`focs`, sám nie). Kredity sú tie isté ako v porovnaní štúdií (`obsah_studia`, `_kredity_volby`): povinné predmety,
+voľby (čo vyžadujú) a položky `nobase` s kreditmi v `sem`. Voliteľné predmety v YAMLe nie sú, preto `plany` overujú,
+že povinné + PV sa do plánu zmestia (`spolu`) a že ich je dosť (`min` — v hlavnom pláne zvyšok najviac 25/20
+voliteľných, vo vedľajšom žiadny). **Spoločná časť** plánu so špecializáciou je prienik všetkých špecializácií
+zoznamu, nie `base:` (`SDIPR` býva v pláne každej špecializácie zvlášť); v nej musí byť záverečná práca aj SUZ.
+SUZ (`suz: true` v pláne, len programy v `jazyky_programu`) má tri časti ako v smernici (čl. 5 písm. l):
+**všeobecný prehľad** 9 kr. (CORE), **cudzí jazyk** 4 kr. (angličtina `VB035`/`VB036`/`VV064` za 3 a `VB001` English
+Exam za 1 — FI programy majú 15 kr. práve s `VB001`) a **telesná výchova** 2 kr. (`FSpS:p9*`); jazyk navyše
+telesnú výchovu nenahradí. Predmet alebo voľba patrí do časti, keď všetky jej predmety zodpovedajú vzorom
+časti (`_suz`). Názov časti (`nazov`) sa vypisuje, ako je (je to údaj, neprekladá sa). Na dnešných YAMLoch hlási
+napr. chýbajúce CORE v `bc_kyber`/`bc_prog` a programy iných fakúlt (`bc_plin`, `nmgr_plin`, `nmgr_bio`,
+`bc_poin`), ktorých YAML opisuje len časť od FI.
+
+**Ďalšie pravidlá zo smernice, Rádu kvality a nariadenia vlády 274/2016** (zdroje sú v `zdroje/`), všetko chyby
+obsahu, teda v CI:
+- `vedlajsi_plan` (`kontrola_vedlajsieho_planu`, smernica čl. 11 ods. 3 a čl. 16 ods. 4) — vedľajší plán smie mať len
+  program, ktorý má aj plán typu z `vedlajsi_plan_s` v pravidlách (jednoodborový alebo hlavný). Hlási `bc_ucit`
+  (`variants: [minor]` — blok `major` v zozname chýba, to je známa odchýlka; Učiteľstvo má aj výnimku čl. 29).
+- `predmety_z` (`kontrola_predmetov_z`, Rád kvality čl. 4 ods. 3 písm. n, checklist časť 4) — každý plán (štúdium ako
+  pri kreditoch) má aspoň jeden predmet `p: Z` medzi povinnými predmetmi alebo vo voľbách. Chyba plánu (`PLANOVE`).
+  Hlási programy, ktorých YAML opisuje len časť od FI, a `nmgr_diglin`; šablóna ju má tiež (je rozpracovaná).
+- `preklad` (`kontrola_prekladov`, Rád kvality čl. 4 ods. 1 — charakteristika je česky aj anglicky) — text vyplnený
+  len v jednom jazyku: hlavička (`name`, `desc`, `grad`), popisy plánov (`name`, `desc`, `reco`), názov voľby
+  (`refn`) a text v zozname. Prázdne oba nie sú chyba (program zo šablóny). Ako jediný druh celého programu má aj
+  zistenia s položkou: názov voľby a text v jej zozname sa označia pri voľbe, ostatné (hlavička, popisy, text
+  priamo v bloku) položkou `preklad` v hlavičke, ktorá umlčí všetky. Hromadné označenie preto dáva do hlavičky len
+  zistenia bez položky a „→ chyba“ zruší aj položku v hlavičke.
+- `garant_programov` (`kontrola_garanta_programov`, nariadenie Hlava II A.1, checklist časť 3) — garant (podľa
+  `garantuco`, bez neho podľa mena) smie mať najviac jeden program každého typu; jazykové mutácie (rovnaký `nameCZ`
+  a `type`) sa nerátajú. Jediná kontrola naprieč súbormi v obsahu: `kontrola_obsahu(…, ine)` ju robí, len keď dostane
+  `ine = ine_programy(subory, okrem=subor)` (súhrny ostatných programov, `suhrny_garantov` ich načíta raz) — tak to
+  volá `obsah.py`, záložka Kontrola, editor (`_ine_programy`, cache podľa času zmeny súborov) aj hromadné označenie.
 
 Tlačidlá **„Označiť chyby ako only warning“** a **„Zrušiť všetky only warning“** v záložke Kontrola
 (`functions/oznacenie.py`) pracujú nad vybranými súbormi (nič nevybrané = všetky). Označenie pridá
 `only_warning: true` položke každej chyby, ktorej druh je zapnutý v „Čo kontrolovať“ (upozornenia nie sú chyby,
-tie nie); opakuje sa, kým pribúdajú — po označení chýb štruktúry sa prvýkrat skontroluje obsah. Zrušenie odstráni
-`only_warning` zo všetkých predmetov a volieb (predmet bez ďalších údajov sa vráti na holý kód). Oboje najprv ukáže
+tie nie), chyby celého programu a plánov do zoznamu v hlavičke (`oznac_program`, kredity a SUZ so štúdiom); opakuje sa, kým pribúdajú —
+po označení chýb štruktúry sa prvýkrat skontroluje obsah. Zrušenie odstráni `only_warning` zo všetkých predmetov
+a volieb aj z hlavičky (predmet bez ďalších údajov sa vráti na holý kód). Oboje najprv ukáže
 návrh s diffom, zapisuje sa až po potvrdení cez `uprav_text` (ako editor — dotknutá položka sa prepíše celá) a súbor
 zmenený medzitým na disku sa preskočí. Ktorú položku označiť, vie hlásenie samo: `Zistenie.polozka` je cesta
 `(blok, i)` alebo `(blok, i, j, …)` do zoznamu voľby; text a odkaz vo voľbe označia voľbu, text a odkaz priamo v bloku
@@ -319,9 +392,10 @@ argument `Zistenie(text, druh, only_warning, polozka)`, inak ho tlačidlo neozna
 Záložka „Vytvor nový“ (`functions/zalozka_novy.py`) vezme šablónu zo `sablony_yaml/`, nechá zadať
 priečinok a názov súboru a vytvorí jej kópiu; potom prepne do Editora YAML s týmto súborom. Názov, ktorý už je v inom priečinku `yaml/`, odmietne — katalóg sa volá podľa názvu súboru a CONVERT by jeden prepísal druhým. Šablóny kontroluje CI (`pipeline_tests/viable_sablony.py`, job `yaml-templates-check`).
 
-**`only_warning`** (v editore checkbox „only warning“ pri predmete aj voľbe) je pre problémy, ktoré v programe majú zostať. `Zistenie` s `only_warning` vracajú `only_warning_struktury` / `only_warning_obsahu` namiesto `kontrola_struktury` / `kontrola_obsahu`, takže nezhodí CI ani nezastaví uloženie; CI ho vypíše ako `WARNING`, v aplikácii je to upozornenie: editor ho ukáže priebežne v paneli aj v dialógu pri uložení, oranžovo v zozname „Nesedí s XML“ pod tabuľkou, a záložka Kontrola v skupine Upozornenia (vlastný checkbox, predvolene zapnutý). Pri voľbe platí aj pre predmety a odkazy v jej zozname a pri rovnomenných voľbách stačí na jednej kópii (`volba_obsah`), inak je to pre každý výskyt zvlášť, ako `sem`. **Neplatí, keď spadne generátor** (`sem: 7`): katalóg by nevznikol, súbor teda neprejde. Neoznačiteľné zostávajú chyby celého programu (`type_programu`, `spec_popis`, `focs_kruh`, neplatný YAML) a odkaz priamo v bloku. Nové hlásenie o položke má dostať tretí argument `Zistenie(text, druh, only_warning)`, inak ho checkbox neovplyvní.
+**`only_warning`** (v editore checkbox „only warning“ pri predmete aj voľbe) je pre problémy, ktoré v programe majú zostať. `Zistenie` s `only_warning` vracajú `only_warning_struktury` / `only_warning_obsahu` namiesto `kontrola_struktury` / `kontrola_obsahu`, takže nezhodí CI ani nezastaví uloženie; CI ho vypíše ako `WARNING`, v aplikácii je to upozornenie: editor ho ukáže priebežne v paneli aj v dialógu pri uložení, oranžovo v zozname „Nesedí s XML“ pod tabuľkou, a záložka Kontrola v skupine Upozornenia (keď je zapnutý jeho druh aj prepínač „Hľadať aj varovania“). Pri voľbe platí aj pre predmety a odkazy v jej zozname a pri rovnomenných voľbách stačí na jednej kópii (`volba_obsah`), inak je to pre každý výskyt zvlášť, ako `sem`. **Neplatí, keď spadne generátor** (`sem: 7`): katalóg by nevznikol, súbor teda neprejde. Chyby celého programu z `PROGRAMOVE` sa označujú v hlavičke (v editore v „Upraviť hlavičku“ checkbox pre garanta
+a výber štúdií pre kredity a SUZ — `_uprav_only_warning`; nový kľúč hlavičky zapíše `uprav_text` za posledný kľúč hlavičky, prázdny zoznam kľúč zmaže). Neoznačiteľné zostávajú ostatné chyby celého programu (`type_programu`, `spec_popis`, `focs_kruh`, neplatný YAML) a odkaz priamo v bloku. Nové hlásenie o položke má dostať tretí argument `Zistenie(text, druh, only_warning)`, inak ho checkbox neovplyvní.
 
-**CI** (`.gitlab-ci.yml`) má dve stage. `validate` = čo rozbije funkcionalitu: štruktúra YAMLov (`viable_yaml.py` → `kontrola_struktury`, plus `kontrola_nazvov` — rovnaký názov súboru v inom priečinku, ktorý odmieta „Vytvor nový“, a zhoda matice `content-check` s `DRUHY_OBSAHU`), šablóny, XML; keď zlyhá, `content` sa nespustí. `content` = job `content-check` cez `parallel: matrix`, jeden pre každý kľúč `DRUHY_OBSAHU` (`pipeline_tests/obsah.py <druh>`); každý prejde všetky YAMLy a vypíše všetky nálezy naraz. Nový druh obsahu treba pridať aj do matice (inak zlyhá `viable_yaml.py`). **Čo aplikácia hlási ako chybu, musí zhodiť pipeline** — editor aj záložka Kontrola volajú tie isté funkcie z `kontroly.py`; overuje to `test_streamlit_ci.py`. Novú kontrolu preto nepíš len do GUI. Upozornenia (`DRUHY_UPOZORNENI`) v CI nie sú.
+**CI** (`.gitlab-ci.yml`) má dve stage. `validate` = čo rozbije funkcionalitu: štruktúra YAMLov (`viable_yaml.py` → `kontrola_struktury`, plus `kontrola_nazvov` — rovnaký názov súboru v inom priečinku, ktorý odmieta „Vytvor nový“, a zhoda matice `content-check` s `DRUHY_OBSAHU`), šablóny, XML, súbor pravidiel (`viable_pravidla.py`); keď zlyhá, `content` sa nespustí. `content` = job `content-check` cez `parallel: matrix`, jeden pre každý kľúč `DRUHY_OBSAHU` (`pipeline_tests/obsah.py <druh>`); každý prejde všetky YAMLy a vypíše všetky nálezy naraz. Nový druh obsahu treba pridať aj do matice (inak zlyhá `viable_yaml.py`). **Čo aplikácia hlási ako chybu, musí zhodiť pipeline** — editor aj záložka Kontrola volajú tie isté funkcie z `kontroly.py`; overuje to `test_streamlit_ci.py`. Novú kontrolu preto nepíš len do GUI. Upozornenia (`DRUHY_UPOZORNENI`) v CI nie sú.
 
 ## Testy
 
@@ -373,6 +447,10 @@ Prepisom podľa nových referencií sa vrátili aj minuloročné obsahové rozho
 referencia nemá (`PB154` v `bc_inf` znova v 1. semestri, `PV080` už nie je v `minor`, `IB000`
 v `bc_prog` bez `credits`/`completion`, `SDIPR` v `nmgr_rsss` znova `nobase`, `voluntary`
 v `bc_kyber` v pláne bez `credits: 0`).
+
+**XML so zoznamom predmetov** hľadá `najdi_xml` (`kontroly.py`): jediný `.xml` v `subjects/` s hocijakým názvom,
+a keď ich je viac, `prezentator.xml`; inak `FileNotFoundError` (CI ju v `viable_xml.py` vypíše ako chybu, aplikácia
+hlási, že XML sa nepodarilo načítať).
 
 Nové referencie obsahujú predmety, ktoré `subjects/prezentator.xml` nepozná (napr. PV248,
 PV249, PV288 v piatich programoch) a mŕtve voľby (`chipprog`, `ekon`, `progsw`, `gra`,
@@ -478,8 +556,16 @@ text alebo kód. Keď pri kontrole textu nájdeš ďalšiu takú nezhodu, dopí�
 
 - **Autorský plurál** („urobili sme“, „pridávame“), nikdy druhá osoba; minulý čas pre rozhodnutia,
   prítomný pre opis formátu.
-- Termíny: **špecializácia** (nie podprogram/podzameranie/zameranie), **plán** (nie rozvrh — sedí to
-  s kľúčom `plan`), **referenčné katalógy** pre exporty v `support_jsons/`.
+- Termíny podľa smernice MU 1/2024 (čl. 5–7, zavedené v 1. kapitole s `\cite{smernica}`):
+  **študijný program** sa skladá zo **študijných plánov** — tak sa volá každá položka `spec` (nie
+  podprogram, nie špecializácia); typy plánu: jednoodborový, **so špecializáciou** (`specializations`,
+  slovo *špecializácia* len pre ne), **hlavný/vedľajší** (`major`/`minor` vo `variants`). `focs` sú
+  **zamerania** — veľké povinné bloky, nie typ plánu. Kľúč `plan` je **odporúčaný priebeh štúdia**, nikdy
+  holé „plán“ (to je študijný plán). **Voľba** je zavedená raz ako povinný blok smernice s povinne
+  voliteľnými predmetmi, ďalej len *voľba*. Profil `P` = predmet profilujúceho základu, `Z` = základný
+  teoretický predmet profilujúceho základu. Záložka „Porovnanie štúdií“ porovnáva študijné plány.
+  **Referenčné katalógy** pre exporty v `support_jsons/`. Smernica a checklist RVH sú v bibliografii
+  ako `smernica` a `checklist`.
 - `~` ako nezlomiteľná medzera po jednoslovných predložkách a v `IS~MU`, `FI~MUNI`.
 - Kódy a kľúče v `\texttt{}`; dlhšie ukážky YAMLu majú k dispozícii `listings`.
 

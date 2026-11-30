@@ -36,6 +36,7 @@ gradEN: Graduates are able to immediately work as junior programmers, designers 
   members of a test team with fundamentals broad enough for following professional
   and career growth.
 reqs: ["TXT_180KR","TXT_BACHELOR","TXT_ALLCOURSES","TXT_BCINTERNREQ"]
+only_warning: ['suz:single']
 base:
 - IB000: {p: Z, sem: 1}
 - IB002: {p: Z, sem: 2}

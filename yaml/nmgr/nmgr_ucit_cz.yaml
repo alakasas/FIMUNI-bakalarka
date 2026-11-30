@@ -51,6 +51,7 @@ gradEN: Graduates of this master degree study program will primarily act as teac
   IT administration study plan, graduates will be able to operate in positions of
   IT administrators at secondary schools.
 reqs: [TXT_120KR, TXT_MASTER, TXT_VARIANTUCI, TXT_ALLCOURSESPROGVAR]
+only_warning: ['kredity_planu:solo', 'kredity_planu:minor']
 base:
 - PV004: {p: Z, sem: "solo:2 major:4 minor:4"}
 - PV094: {p: P, sem: 1}

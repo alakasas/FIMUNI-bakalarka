@@ -7,24 +7,25 @@
 \contentsline {chapter}{\numberline {2}\bfseries Návrh formátu YAML}{10}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Presunutie volieb medzi požiadavky}{10}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Zmena kľúča v požiadavkách}{11}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Nahradenie odporúčaného plánu}{12}{section.2.3}%
+\contentsline {section}{\numberline {2.3}Nahradenie odporúčaného priebehu štúdia}{12}{section.2.3}%
 \contentsline {chapter}{\numberline {3}\bfseries Kontrola správnosti}{14}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Zdroj pravdy}{14}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Overovanie informácií}{16}{section.3.2}%
-\contentsline {section}{\numberline {3.3}GitLab pipeline}{17}{section.3.3}%
-\contentsline {chapter}{\numberline {4}\bfseries Implementácia a~aplikácia}{19}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Generátor katalógov}{20}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Opačný prevod}{22}{subsection.4.1.1}%
-\contentsline {section}{\numberline {4.2}Webová aplikácia}{23}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Konverzia}{23}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Hľadanie predmetu}{24}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.2.3}Porovnanie štúdií}{25}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {4.2.4}Editor YAML}{27}{subsection.4.2.4}%
-\contentsline {subsection}{\numberline {4.2.5}Kontrola}{32}{subsection.4.2.5}%
-\contentsline {subsection}{\numberline {4.2.6}Vytvorenie nového programu}{32}{subsection.4.2.6}%
-\contentsline {section}{\numberline {4.3}Overenie nástroja}{35}{section.4.3}%
-\contentsline {chapter}{Záver}{38}{chapter*.19}%
-\contentsline {chapter}{Bibliografia}{39}{chapter*.20}%
+\contentsline {section}{\numberline {3.3}Pravidlá smernice}{18}{section.3.3}%
+\contentsline {section}{\numberline {3.4}GitLab pipeline}{20}{section.3.4}%
+\contentsline {chapter}{\numberline {4}\bfseries Implementácia a~aplikácia}{22}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Generátor katalógov}{23}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Opačný prevod}{25}{subsection.4.1.1}%
+\contentsline {section}{\numberline {4.2}Webová aplikácia}{26}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Konverzia}{27}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Hľadanie predmetu}{28}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Porovnanie štúdií}{28}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Editor YAML}{30}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Kontrola}{34}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}Vytvorenie nového programu}{36}{subsection.4.2.6}%
+\contentsline {section}{\numberline {4.3}Overenie nástroja}{39}{section.4.3}%
+\contentsline {chapter}{Záver}{42}{chapter*.20}%
+\contentsline {chapter}{Bibliografia}{43}{chapter*.21}%
 \babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
@@ -101,7 +102,7 @@
 \babel@toc {slovak}{}\relax 
 \babel@toc {czech}{}\relax 
 \babel@toc {slovak}{}\relax 
-\babel@toc {english}{}\relax 
+\babel@toc {czech}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
@@ -116,6 +117,10 @@
 \babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {czech}{}\relax 
 \babel@toc {slovak}{}\relax 

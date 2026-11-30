@@ -1,0 +1,386 @@
+{
+    "nameCZ": "Počítačové systémy a komunikace",
+    "nameEN": null,
+    "trace_status": "ready",
+    "type": "nmgr",
+    "garantuco": null,
+    "garant": "doc. RNDr. Zdeněk Matěj, Ph.D.",
+    "lang": "CZ",
+    "descCZ": null,
+    "gradCZ": null,
+    "descEN": null,
+    "gradEN": null,
+    "reqs": [
+        "TXT_120KR",
+        "TXT_MASTER",
+        "TXT_ALLCOURSESSPEC",
+        "TXT_SPECCHOICE",
+        "TXT_NMGRINTERNREQ_OUR"
+    ],
+    "base": [
+        {
+            "code": "PAxxx"
+        },
+        {
+            "code": "PA191"
+        },
+        {
+            "code": "PV198"
+        },
+        {
+            "code": "PA015"
+        },
+        {
+            "choice": "security"
+        },
+        {
+            "choice": "umela_inteligence"
+        },
+        {
+            "choice": "pocitacove_sys"
+        },
+        {
+            "choice": "mat_zak"
+        }
+    ],
+    "choices": {
+        "security": {
+            "type": "2:0",
+            "list": [
+                "IA174",
+                "PA192",
+                "PV286",
+                "PV079"
+            ],
+            "refnCZ": "bezpecnost",
+            "refnEN": "security"
+        },
+        "umela_inteligence": {
+            "type": "1:0",
+            "list": [
+                "PV021",
+                "PA230"
+            ],
+            "refnCZ": "ai",
+            "refnEN": "ai"
+        },
+        "pocitacove_sys": {
+            "type": "1:0",
+            "list": [
+                "PV284",
+                "PV197"
+            ],
+            "refnCZ": "sys",
+            "refnEN": "sys"
+        },
+        "mat_zak": {
+            "type": "2:0",
+            "list": [
+                "MA007",
+                "IA008",
+                "IA085",
+                "MA010",
+                "MA015",
+                "MA018",
+                "MV013",
+                "MA012",
+                "IV111",
+                "IA159",
+                "IA169",
+                "IA267",
+                "PA163"
+            ],
+            "refnCZ": "mat",
+            "refnEN": "mat"
+        },
+        "programovanie": {
+            "type": "1:0",
+            "list": [
+                "PV281",
+                {
+                    "choice": "cpp"
+                }
+            ],
+            "refnCZ": "prog",
+            "refnEN": "prog"
+        },
+        "cpp": {
+            "type": "2:0",
+            "list": [
+                "PV264",
+                "PV294"
+            ],
+            "refnCZ": "cpp",
+            "refnEN": "cpp"
+        },
+        "databazy": {
+            "type": "1:0",
+            "list": [
+                "PA195",
+                "PA152"
+            ],
+            "refnCZ": "prog",
+            "refnEN": "prog"
+        },
+        "digital_systems": {
+            "type": "1:0",
+            "list": [
+                "PA175",
+                "PA190"
+            ],
+            "refnCZ": "dig",
+            "refnEN": "dig"
+        }
+    },
+    "specializations": [
+        "sw",
+        "cipi",
+        "site"
+    ],
+    "spec": {
+        "sw": {
+            "nameCZ": null,
+            "nameEN": null,
+            "descCZ": null,
+            "recoCZ": null,
+            "descEN": null,
+            "recoEN": null,
+            "base": [
+                {
+                    "code": "IV003",
+                    "profile": "Z"
+                },
+                {
+                    "code": "IA010",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PA037",
+                    "profile": "P"
+                },
+                {
+                    "code": "PA236",
+                    "profile": "P"
+                },
+                {
+                    "code": "PV065",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PV258",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PA013",
+                    "profile": "P"
+                },
+                {
+                    "choice": "programovanie"
+                },
+                {
+                    "choice": "cpp"
+                },
+                {
+                    "choice": "databazy"
+                }
+            ],
+            "plan": {
+                "1": [
+                    {
+                        "code": "PV198"
+                    },
+                    {
+                        "choice": "security"
+                    },
+                    {
+                        "code": "IA010"
+                    },
+                    {
+                        "code": "PV065"
+                    },
+                    {
+                        "choice": "programovanie"
+                    }
+                ],
+                "2": [
+                    {
+                        "code": "PAxxx"
+                    },
+                    {
+                        "choice": "security"
+                    },
+                    {
+                        "choice": "mat_zak"
+                    },
+                    {
+                        "code": "IV003"
+                    },
+                    {
+                        "code": "PA037"
+                    },
+                    {
+                        "code": "PA013"
+                    }
+                ],
+                "3": [
+                    {
+                        "choice": "umela_inteligence"
+                    },
+                    {
+                        "choice": "pocitacove_sys"
+                    },
+                    {
+                        "choice": "mat_zak"
+                    },
+                    {
+                        "code": "PA236"
+                    },
+                    {
+                        "choice": "databazy"
+                    }
+                ],
+                "4": [
+                    {
+                        "code": "PV258"
+                    }
+                ]
+            }
+        },
+        "cipi": {
+            "nameCZ": null,
+            "nameEN": null,
+            "descCZ": null,
+            "recoCZ": null,
+            "descEN": null,
+            "recoEN": null,
+            "base": [
+                {
+                    "code": "PB170",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PB171",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PA121"
+                },
+                {
+                    "code": "PA122"
+                },
+                {
+                    "code": "PA174",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PA176",
+                    "profile": "Z"
+                },
+                {
+                    "code": "PV200",
+                    "profile": "P"
+                },
+                {
+                    "code": "PA221"
+                },
+                {
+                    "code": "PV191",
+                    "profile": "P"
+                },
+                {
+                    "code": "PřF:F8118"
+                },
+                {
+                    "choice": "digital_systems"
+                }
+            ],
+            "plan": {
+                "1": [
+                    {
+                        "code": "PA191"
+                    },
+                    {
+                        "code": "PV198"
+                    },
+                    {
+                        "choice": "umela_inteligence"
+                    }
+                ],
+                "2": [
+                    {
+                        "code": "PAxxx"
+                    },
+                    {
+                        "choice": "mat_zak"
+                    }
+                ],
+                "3": [
+                    {
+                        "code": "PA015"
+                    },
+                    {
+                        "choice": "security"
+                    },
+                    {
+                        "choice": "security"
+                    },
+                    {
+                        "choice": "pocitacove_sys"
+                    },
+                    {
+                        "choice": "mat_zak"
+                    }
+                ],
+                "4": []
+            }
+        },
+        "site": {
+            "nameCZ": null,
+            "nameEN": null,
+            "descCZ": null,
+            "recoCZ": null,
+            "descEN": null,
+            "recoEN": null,
+            "base": [],
+            "plan": {
+                "1": [
+                    {
+                        "code": "PA191"
+                    },
+                    {
+                        "code": "PV198"
+                    },
+                    {
+                        "code": "PA015"
+                    },
+                    {
+                        "choice": "security"
+                    },
+                    {
+                        "choice": "pocitacove_sys"
+                    }
+                ],
+                "2": [
+                    {
+                        "code": "PAxxx"
+                    },
+                    {
+                        "choice": "mat_zak"
+                    }
+                ],
+                "3": [
+                    {
+                        "choice": "security"
+                    },
+                    {
+                        "choice": "umela_inteligence"
+                    },
+                    {
+                        "choice": "mat_zak"
+                    }
+                ],
+                "4": []
+            }
+        }
+    }
+}

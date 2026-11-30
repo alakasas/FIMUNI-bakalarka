@@ -1,0 +1,79 @@
+# Pravidla, podla ktorych kontroly overuju studijne programy (functions/kontroly.py - CI aj zalozka Kontrola).
+#
+# Zdroje: Smernica MU c. 1/2024 Pravidla pre tvorbu studijnych programov (ucinna od 1. 9. 2025)
+#         a Checklist pre studijne programy na predkladanie navrhov na schvalenie RVH (verzia jul 2026).
+# Ked sa smernica alebo checklist zmeni, upravuje sa tento subor, nie kod. Jeho tvar overuje CI
+# (job `rules-check`, pipeline_tests/viable_pravidla.py) a kontroly so zlym suborom nespustia.
+#
+# Typ programu je `type` z YAMLu programu (bc / nmgr). Typ planu sa urcuje z YAMLu (functions/kontroly.py, typ_planu):
+#   specializations -> specializacia; variants -> jednoodborovy, major -> hlavny, minor -> vedlajsi;
+#   focs typ planu neurcuju (su to povinne volitelne skupiny, program je jednoodborovy).
+# Vzory kodov predmetov: `*` je lubovolny text, velkost pismen nerozhoduje; kod s fakultou sa pise `FSpS:p9*`.
+# Tituly sa hladaju ako samostatne slova mena garanta (`Ph.D.` v `RNDr. Jan Novák, Ph.D.`); `"*"` = hocijaky garant
+# (titul sa nevyzaduje, v YAMLe ho treba dat do uvodzoviek).
+# `PhD` (zahranicny zapis bez bodiek) a `Dr.` (zahranicny doktorat, `Dr. rer. nat.`, aj cesky Dr. z rokov 1990-1998)
+# platia ako ekvivalent `Ph.D.`.
+
+garanti:
+  # garant programu ma aspon jeden z titulov (checklist, cast 3) - chyba obsahu, zhodi CI
+  program:
+    bc: [prof., doc., Ph.D., PhD, Dr., CSc.]
+    nmgr: [prof., doc.]
+  # garant predmetu profilujuceho zakladu podla `p` predmetu (checklist, cast 3) - chyba obsahu, zhodi CI;
+  # co tu nie je, titul predpisany nema (rovnako ako `["*"]`)
+  predmet:
+    bc:
+      Z: [prof., doc., Ph.D., PhD, Dr., CSc.]
+      P: ["*"]
+    nmgr:
+      Z: [prof., doc.]
+      P: [prof., doc., Ph.D., PhD, Dr., CSc.]
+
+# predmety zamerane na pripravu zaverecnej prace (smernica cl. 9, 11, 14, 16) - ich kredity sa porovnavaju
+# s `praca` v `plany`
+zaverecna_praca: [SBAPR, SDIPR]
+
+# spolocny univerzitny zaklad, SUZ (smernica cl. 5 pism. l a cl. 8 ods. 3) - 15 kreditov: 9 CORE, 4 cudzi jazyk,
+# 2 telesna vychova; chyba obsahu ako `plany`
+suz:
+  # v programe v inom jazyku, distancnom a v spolupraci plati SUZ "primerane" - kontroluje sa len v tychto jazykoch
+  jazyky_programu: [CZ]
+  # cast SUZ = predmety a volby, ktorych vsetky predmety zodpovedaju niektoremu vzoru; `nazov` sa vypisuje v hlaseni
+  casti:
+    vseobecny_prehlad:
+      nazov: všeobecný prehľad (CORE)
+      kredity: 9
+      predmety: ["CORE*", "*:CORE*"]
+    # na FI volba anglictiny (VB035, VB036, VV064) za 3 kr. a English Exam VB001 za 1 kr.
+    jazyk:
+      nazov: cudzí jazyk (angličtina, VB001)
+      kredity: 4
+      predmety: [VB001, VB035, VB036, VV064]
+    telesna_vychova:
+      nazov: telesná výchova
+      kredity: 2
+      predmety: ["FSpS:p9*"]
+
+# kreditove vymedzenie studijnych planov (smernica cl. 9-16, checklist cast 4) - chyby obsahu (zhodia CI); plan,
+# pre ktory plati vynimka, ich znizi na upozornenie v hlavicke: `only_warning: ['kredity_planu:minor', 'suz:single']`
+#   spolu          rozsah planu; povinne a povinne volitelne predmety sa don musia zmestit
+#   min            najmenej kreditov povinnych a povinne volitelnych predmetov (zvysok su volitelne)
+#   spolocne       najmenej v spolocnej casti planu so specializaciou (co maju vsetky specializacie)
+#   specializacia  [od, do] - kredity casti specializacie (bez volitelnych predmetov)
+#   praca          najmenej kreditov za zaverecnu pracu (pri specializacii v spolocnej casti)
+#   suz            plan obsahuje SUZ (pri specializacii v spolocnej casti)
+# typy planov, popri ktorych smie byt v programe vedlajsi plan (smernica cl. 11 ods. 3, cl. 16 ods. 4) - program
+# s vedlajsim planom bez nich je chyba obsahu `vedlajsi_plan`
+vedlajsi_plan_s: [jednoodborovy, hlavny]
+
+plany:
+  bc:
+    jednoodborovy: {spolu: 180, min: 135, praca: 10, suz: true}          # cl. 9
+    specializacia: {spolu: 180, spolocne: 90, specializacia: [60, 90], praca: 10, suz: true}  # cl. 10
+    hlavny: {spolu: 120, min: 95, praca: 10, suz: true}                  # cl. 11: volitelne najviac 25
+    vedlajsi: {spolu: 60, min: 60}                                       # cl. 11: bez volitelnych
+  nmgr:
+    jednoodborovy: {spolu: 120, min: 90, praca: 20}                      # cl. 14
+    specializacia: {spolu: 120, spolocne: 60, specializacia: [40, 60], praca: 20}  # cl. 15
+    hlavny: {spolu: 80, min: 60, praca: 20}                              # cl. 16: volitelne najviac 20
+    vedlajsi: {spolu: 40, min: 40}                                       # cl. 16: bez volitelnych

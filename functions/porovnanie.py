@@ -56,20 +56,26 @@ def nacitaj_studia(yaml_dir: Path) -> list[dict]:
         if not (subor.is_file() and subor.suffix.lower() in {".yaml", ".yml"}):
             continue
         with open(subor, "r", encoding="utf-8") as file:
-            yaml_dict = yaml.safe_load(file)
-        spec = yaml_dict.get("spec") or {}
+            studia += studia_programu(yaml.safe_load(file), subor.name)
+    return studia
 
-        def nazov(kluc):
-            # rozpracovany program (kopia sablony) nazvy este nema - podobor je potom poznat po kluci bloku
-            return (spec.get(kluc) or {}).get("nameCZ") or yaml_dict.get("nameCZ") or kluc
 
-        for kluc in _kluce_specializacii(yaml_dict):
-            studia.append({"program": yaml_dict.get("nameCZ"), "zameranie": nazov(kluc),
-                           "subor": subor.name, "bloky": [kluc], "yaml": yaml_dict})
-            for fok in (spec.get(kluc) or {}).get("focs") or []:
-                studia.append({"program": yaml_dict.get("nameCZ"),
-                               "zameranie": f"{nazov(kluc)} / {nazov(fok)}",
-                               "subor": subor.name, "bloky": [kluc, fok], "yaml": yaml_dict})
+def studia_programu(yaml_dict: dict, subor: str = "") -> list[dict]:
+    """Studia jedneho programu (pozri `nacitaj_studia`) - aj z neulozeneho programu v editore."""
+    spec = yaml_dict.get("spec") or {}
+
+    def nazov(kluc):
+        # rozpracovany program (kopia sablony) nazvy este nema - podobor je potom poznat po kluci bloku
+        return (spec.get(kluc) or {}).get("nameCZ") or yaml_dict.get("nameCZ") or kluc
+
+    studia = []
+    for kluc in _kluce_specializacii(yaml_dict):
+        studia.append({"program": yaml_dict.get("nameCZ"), "zameranie": nazov(kluc),
+                       "subor": subor, "bloky": [kluc], "yaml": yaml_dict})
+        for fok in (spec.get(kluc) or {}).get("focs") or []:
+            studia.append({"program": yaml_dict.get("nameCZ"),
+                           "zameranie": f"{nazov(kluc)} / {nazov(fok)}",
+                           "subor": subor, "bloky": [kluc, fok], "yaml": yaml_dict})
     return studia
 
 

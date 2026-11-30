@@ -290,14 +290,58 @@ _TEXTY = {
     "Označiť chyby ako only warning": ("Označit chyby jako only warning", "Mark errors as only warning"),
     "Zrušiť všetky only warning": ("Zrušit všechny only warning", "Remove all only warning"),
     "Každej položke s chybou zapnutého druhu (checkboxy v „Čo kontrolovať“) vo vybraných súboroch pridá "
-    "`only_warning: true`. Najprv ukáže návrh zmien.": (
+    "`only_warning: true`, chyby celého programu (garant programu) a plánov (kredity, SUZ - pre každé štúdium "
+    "zvlášť) zapíše do `only_warning` v hlavičke. Najprv ukáže návrh zmien.": (
         "Každé položce s chybou zapnutého druhu (checkboxy v „Co kontrolovat“) ve vybraných souborech přidá "
-        "`only_warning: true`. Nejprve ukáže návrh změn.",
+        "`only_warning: true`, chyby celého programu (garant programu) a plánů (kredity, SUZ - pro každé studium "
+        "zvlášť) zapíše do `only_warning` v hlavičce. Nejprve ukáže návrh změn.",
         "Adds `only_warning: true` to every item with an error of an enabled kind (checkboxes in “What to check”) "
-        "in the selected files. Shows the proposed changes first."),
-    "Vo vybraných súboroch odstráni `only_warning` zo všetkých predmetov a volieb. Najprv ukáže návrh zmien.": (
-        "Ve vybraných souborech odstraní `only_warning` ze všech předmětů a voleb. Nejprve ukáže návrh změn.",
-        "Removes `only_warning` from all courses and choices in the selected files. Shows the proposed changes first."),
+        "in the selected files and writes errors of the whole programme (programme guarantor) and of plans "
+        "(credits, SUZ - for each study separately) to `only_warning` in the header. Shows the proposed changes "
+        "first."),
+    "Vo vybraných súboroch odstráni `only_warning` zo všetkých predmetov a volieb aj z hlavičky. Najprv ukáže "
+    "návrh zmien.": (
+        "Ve vybraných souborech odstraní `only_warning` ze všech předmětů a voleb i z hlavičky. Nejprve ukáže "
+        "návrh změn.",
+        "Removes `only_warning` from all courses and choices and from the header in the selected files. Shows the "
+        "proposed changes first."),
+    "Hľadať aj varovania": ("Hledat i varování", "Look for warnings too"),
+    "Platí pre všetky druhy: varovanie (only warning alebo upozornenie) sa vypíše, len keď je zapnutý aj jeho "
+    "druh v „Čo kontrolovať“.": (
+        "Platí pro všechny druhy: varování (only warning nebo upozornění) se vypíše, jen když je zapnutý i jeho "
+        "druh v „Co kontrolovat“.",
+        "Applies to all kinds: a warning (only warning or notice) is shown only when its kind is also enabled in "
+        "“What to check”."),
+    "→ only warning": ("→ only warning", "→ only warning"),
+    "→ chyba": ("→ chyba", "→ error"),
+    "Zapíše `only_warning` k tejto položke (chyby celého programu a plánu do hlavičky, pri pláne len pre toto "
+    "štúdium) - chyba sa bude hlásiť len ako upozornenie.": (
+        "Zapíše `only_warning` k této položce (chyby celého programu a plánu do hlavičky, u plánu jen pro toto "
+        "studium) - chyba se bude hlásit jen jako upozornění.",
+        "Writes `only_warning` to this item (errors of the whole programme and of a plan to the header, for a plan "
+        "only for this study) - the error will be reported only as a warning."),
+    "Odstráni `only_warning`, ktoré túto chybu umlčuje (pri voľbe aj z jej rovnomenných kópií) - znova zhodí CI.": (
+        "Odstraní `only_warning`, které tuto chybu umlčuje (u volby i z jejích stejnojmenných kopií) - znovu shodí CI.",
+        "Removes the `only_warning` that silences this error (for a choice also from its copies with the same name) "
+        "- it will fail CI again."),
+    "{subor}: súbor sa od kontroly zmenil na disku, nič sa nezapísalo - skontrolovaný znova": (
+        "{subor}: soubor se od kontroly na disku změnil, nic se nezapsalo - zkontrolován znovu",
+        "{subor}: the file has changed on disk since the check, nothing was written - checked again"),
+    "{subor}: nedá sa zapísať: {chyba}": ("{subor}: nelze zapsat: {chyba}", "{subor}: cannot be written: {chyba}"),
+    "{subor}: nie je čo zmeniť": ("{subor}: není co změnit", "{subor}: nothing to change"),
+    "{subor}: only warning zapísané, chyba ale ostala (generátor na nej padá alebo ju hlási aj iná položka)": (
+        "{subor}: only warning zapsáno, chyba ale zůstala (generátor na ní padá nebo ji hlásí i jiná položka)",
+        "{subor}: only warning written, but the error remains (the generator crashes on it or another item "
+        "reports it too)"),
+    "{subor}: zapísané only warning": ("{subor}: zapsáno only warning", "{subor}: only warning written"),
+    "{subor}: only warning zrušené, je to znova chyba": (
+        "{subor}: only warning zrušeno, je to znovu chyba", "{subor}: only warning removed, it is an error again"),
+    "**only warning** — tieto chyby sa vypíšu len ako upozornenie a nezhodia pipeline (v YAMLe "
+    "`only_warning: [...]` v hlavičke); chyby plánov pre každé štúdium zvlášť": (
+        "**only warning** — tyto chyby se vypíšou jen jako upozornění a neshodí pipeline (v YAMLu "
+        "`only_warning: [...]` v hlavičce); chyby plánů pro každé studium zvlášť",
+        "**only warning** — these errors are reported only as warnings and do not fail the pipeline "
+        "(`only_warning: [...]` in the YAML header); study plan errors for each study separately"),
     "Skontrolované: {pocet} · s chybami: {problemove} · chýb spolu: {chyby}": (
         "Zkontrolováno: {pocet} · s chybami: {problemove} · chyb celkem: {chyby}",
         "Checked: {pocet} · with errors: {problemove} · total errors: {chyby}"),
@@ -322,12 +366,12 @@ _TEXTY = {
         "items: {pocet}, files: {subory}. Nothing has been written yet."),
     "Nie je čo označiť ako only warning.": ("Není co označit jako only warning.", "There is nothing to mark as only warning."),
     "Nie je čo zrušiť.": ("Není co zrušit.", "There is nothing to remove."),
-    "**Neoznačiteľné chyby** ({pocet}) — chyby celého programu, odkaz alebo text priamo v bloku, "
+    "**Neoznačiteľné chyby** ({pocet}) — chyby štruktúry celého programu, odkaz alebo text priamo v bloku, "
     "chyba, na ktorej padá generátor; ostanú chybami": (
-        "**Neoznačitelné chyby** ({pocet}) — chyby celého programu, odkaz nebo text přímo v bloku, "
+        "**Neoznačitelné chyby** ({pocet}) — chyby struktury celého programu, odkaz nebo text přímo v bloku, "
         "chyba, na které padá generátor; zůstanou chybami",
-        "**Errors that cannot be marked** ({pocet}) — errors of the whole programme, a reference or text directly in a block, "
-        "an error that crashes the generator; they remain errors"),
+        "**Errors that cannot be marked** ({pocet}) — structure errors of the whole programme, a reference or text "
+        "directly in a block, an error that crashes the generator; they remain errors"),
     "Tieto súbory sa nedajú upraviť:": ("Tyto soubory nelze upravit:", "These files cannot be edited:"),
     "Zapísať (súborov: {pocet})": ("Zapsat (souborů: {pocet})", "Write (files: {pocet})"),
     "Zrušiť": ("Zrušit", "Cancel"),
@@ -338,7 +382,8 @@ _TEXTY = {
         "Not written — the file has changed on disk in the meantime: {subory}"),
 
     # --- zalozka Kontrola: druhy zisteni (DRUHY_* v kontroly.py) ---
-    "položky s only warning": ("položky s only warning", "items with only warning"),
+    "only_warning programu nie je zoznam druhov": (
+        "only_warning programu není seznam druhů", "programme only_warning is not a list of kinds"),
     "YAML sa nedá načítať / nie je mapa": ("YAML nelze načíst / není mapa", "YAML cannot be loaded / is not a mapping"),
     "generovanie katalógu zlyhalo": ("generování katalogu selhalo", "catalogue generation failed"),
     "rovnomenné voľby s rôznym obsahom": ("stejnojmenné volby s různým obsahem", "choices with the same name but different content"),
@@ -353,8 +398,9 @@ _TEXTY = {
     "type voľby nie je pocet:kredity": ("type volby není počet:kredity", "choice type is not count:credits"),
     "rovnaký názov súboru v inom priečinku": ("stejný název souboru v jiné složce", "same file name in another folder"),
     "fakulta (slovník) v XML neexistuje": ("fakulta (slovník) v XML neexistuje", "faculty (dictionary) does not exist in the XML"),
-    "predmet nie je na fakulte alebo neexistuje": (
-        "předmět není na fakultě nebo neexistuje", "course is not at the faculty or does not exist"),
+    "predmet bol naposledy vypísaný pred obdobiami šablóny alebo neexistuje": (
+        "předmět byl naposledy vypsán před obdobími šablony nebo neexistuje",
+        "course was last offered before the template terms or does not exist"),
     "predmet sa v zadaných obdobiach nevypisuje": (
         "předmět se v zadaných obdobích nevypisuje", "course is not offered in the given terms"),
     "sem nesedí s pravidelnosťou": ("sem nesouhlasí s pravidelností", "sem does not match the periodicity"),
@@ -362,6 +408,20 @@ _TEXTY = {
     "len do rozvrhu, ale bez sem": ("jen do rozvrhu, ale bez sem", "schedule only, but without sem"),
     "kredity iné než doporučené v XML": ("kredity jiné než doporučené v XML", "credits other than recommended in the XML"),
     "ukončenie iné než doporučené v XML": ("ukončení jiné než doporučené v XML", "completion other than recommended in the XML"),
+    "garant programu nemá požadovaný titul": (
+        "garant programu nemá požadovaný titul", "programme guarantor lacks the required degree"),
+    "garant predmetu Z/P nemá požadovaný titul": (
+        "garant předmětu Z/P nemá požadovaný titul", "guarantor of a Z/P course lacks the required degree"),
+    "kredity plánu mimo vymedzenia smernice": (
+        "kredity plánu mimo vymezení směrnice", "plan credits outside the limits of the directive"),
+    "spoločný univerzitný základ (SUZ) neúplný": (
+        "společný univerzitní základ (SUZ) neúplný", "common university core (SUZ) incomplete"),
+    "vedľajší plán bez jednoodborového alebo hlavného": (
+        "vedlejší plán bez jednooborového nebo hlavního", "minor plan without a single-subject or major plan"),
+    "študijný plán bez predmetu Z": ("studijní plán bez předmětu Z", "study plan without a Z course"),
+    "text len v jednom jazyku (CZ/EN)": ("text jen v jednom jazyce (CZ/EN)", "text in one language only (CZ/EN)"),
+    "garant viacerých programov rovnakého typu": (
+        "garant více programů stejného typu", "guarantor of several programmes of the same type"),
 
     # --- zistenia kontrol: struktura ---
     "YAML nie je mapa (jeden program)": ("YAML není mapa (jeden program)", "YAML is not a mapping (a single programme)"),
@@ -392,6 +452,18 @@ _TEXTY = {
     "sem {sem!r}: pocet kreditov za `/` nesedi s poctom semestrov": (
         "sem {sem!r}: počet kreditů za `/` nesouhlasí s počtem semestrů",
         "sem {sem!r}: the number of credits after `/` does not match the number of semesters"),
+    "only_warning v hlavičke {hodnota!r}: má byť zoznam, napr. [garant_programu, 'kredity_planu:single']": (
+        "only_warning v hlavičce {hodnota!r}: má být seznam, např. [garant_programu, 'kredity_planu:single']",
+        "only_warning in the header {hodnota!r}: must be a list, e.g. [garant_programu, 'kredity_planu:single']"),
+    "only_warning v hlavičke: {polozka!r} - {druh} sa označuje pre každé štúdium zvlášť, napr. {navrh}": (
+        "only_warning v hlavičce: {polozka!r} - {druh} se označuje pro každé studium zvlášť, např. {navrh}",
+        "only_warning in the header: {polozka!r} - {druh} is marked for each study separately, e.g. {navrh}"),
+    "only_warning v hlavičke: {polozka!r} nepoznáme - môže byť garant_programu, kredity_planu:štúdium a "
+    "suz:štúdium (štúdiá: {studia})": (
+        "only_warning v hlavičce: {polozka!r} neznáme - může být garant_programu, kredity_planu:studium a "
+        "suz:studium (studia: {studia})",
+        "only_warning in the header: {polozka!r} is unknown - it can be garant_programu, kredity_planu:study and "
+        "suz:study (studies: {studia})"),
     "type programu {typ!r}: ma byt bc alebo nmgr": (
         "type programu {typ!r}: má být bc nebo nmgr", "programme type {typ!r}: must be bc or nmgr"),
     "{miesto}: credits {kredity!r} ma byt cele cislo": (
@@ -405,14 +477,20 @@ _TEXTY = {
     # --- zistenia kontrol: obsah ---
     "{kod}: slovnik '{slovnik}' v xml neexistuje": (
         "{kod}: slovník '{slovnik}' v xml neexistuje", "{kod}: dictionary '{slovnik}' does not exist in the xml"),
-    "{kod}: predmet nie je na fakulte '{slovnik}' alebo neexistuje": (
-        "{kod}: předmět není na fakultě '{slovnik}' nebo neexistuje",
-        "{kod}: the course is not at faculty '{slovnik}' or does not exist"),
+    "{kod}: predmet bol naposledy vypísaný pred {obdobie} alebo neexistuje": (
+        "{kod}: předmět byl naposledy vypsán před {obdobie} nebo neexistuje",
+        "{kod}: the course was last offered before {obdobie} or does not exist"),
+    "{kod}: predmet nie je v XML (nevypisuje sa alebo neexistuje)": (
+        "{kod}: předmět není v XML (nevypisuje se nebo neexistuje)",
+        "{kod}: the course is not in the XML (it is not offered or does not exist)"),
     "{kod}: predmet sa v obdobiach \"{obdobia}\" nevypisuje": (
         "{kod}: předmět se v obdobích \"{obdobia}\" nevypisuje", "{kod}: the course is not offered in the terms \"{obdobia}\""),
     "{kod}: predmet má pravidelnosť „{pravidelnost}“{posledne} - ďalej sa už nebude vypisovať": (
         "{kod}: předmět má pravidelnost „{pravidelnost}“{posledne} - dále se už nebude vypisovat",
         "{kod}: the periodicity of the course is “{pravidelnost}”{posledne} - it will not be offered any more"),
+    "{kod}: predmet sa vypisoval naposledy v {semester}, to nie je v posledných obdobiach {obdobia} - ďalej sa už nebude vypisovať": (
+        "{kod}: předmět se vypisoval naposledy v {semester}, to není v posledních obdobích {obdobia} - dále se už nebude vypisovat",
+        "{kod}: the course was last offered in {semester}, which is not among the latest terms {obdobia} - it will not be offered any more"),
     " (naposledy v {semester})": (" (naposledy v {semester})", " (last offered in {semester})"),
     "{kod}: predmet je {pravidelnost}, mal by byť vypísaný v {obdobia}, ale naposledy bol vypísaný v {semester}": (
         "{kod}: předmět je {pravidelnost}, měl by být vypsán v {obdobia}, ale naposledy byl vypsán v {semester}",
@@ -439,6 +517,54 @@ _TEXTY = {
     "v katalogu nebude nikde": ("v katalogu nebude nikde", "it will appear nowhere in the catalogue"),
     "{miesto}: {popis} {zadane} (doporučené {navrh})": (
         "{miesto}: {popis} {zadane} (doporučeno {navrh})", "{miesto}: {popis} {zadane} (recommended {navrh})"),
+
+    # --- zistenia kontrol: garanti a kredity planov ---
+    "garant programu {garant} nemá titul {tituly}, ktorý {typ} program vyžaduje": (
+        "garant programu {garant} nemá titul {tituly}, který {typ} program vyžaduje",
+        "programme guarantor {garant} does not hold the degree {tituly} required for a {typ} programme"),
+    "garant {garant} nemá titul {tituly}, ktorý {typ} program vyžaduje pri predmete {p}": (
+        "garant {garant} nemá titul {tituly}, který {typ} program vyžaduje u předmětu {p}",
+        "guarantor {garant} does not hold the degree {tituly} required for a {p} course in a {typ} programme"),
+    "jednoodborový": ("jednooborový", "single-subject"),
+    "so špecializáciou": ("se specializací", "with specialization"),
+    "hlavný": ("hlavní", "major"),
+    "vedľajší": ("vedlejší", "minor"),
+    " v spoločnej časti": (" ve společné části", " in the common part"),
+    " (bez predmetov s neznámymi kreditmi: {kody})": (
+        " (bez předmětů s neznámými kredity: {kody})", " (without courses with unknown credits: {kody})"),
+    "{studium}: povinné a povinne voliteľné predmety majú {kredity} kr., {plan} plán má spolu {spolu} kr.": (
+        "{studium}: povinné a povinně volitelné předměty mají {kredity} kr., {plan} plán má celkem {spolu} kr.",
+        "{studium}: compulsory and elective-compulsory courses have {kredity} cr., a {plan} plan has {spolu} cr. in total"),
+    "{studium}: povinné a povinne voliteľné predmety majú {kredity} kr., {plan} plán ich vyžaduje aspoň {min} kr.{nezname}": (
+        "{studium}: povinné a povinně volitelné předměty mají {kredity} kr., {plan} plán jich vyžaduje alespoň {min} kr.{nezname}",
+        "{studium}: compulsory and elective-compulsory courses have {kredity} cr., a {plan} plan requires at least {min} cr.{nezname}"),
+    "{studium}: spoločná časť má {kredity} kr. povinných a povinne voliteľných predmetov, treba aspoň {min} kr.{nezname}": (
+        "{studium}: společná část má {kredity} kr. povinných a povinně volitelných předmětů, je třeba alespoň {min} kr.{nezname}",
+        "{studium}: the common part has {kredity} cr. of compulsory and elective-compulsory courses, at least {min} cr. are required{nezname}"),
+    "{studium}: časť špecializácie má {kredity} kr., má mať {od}-{do} kr.{nezname}": (
+        "{studium}: část specializace má {kredity} kr., má mít {od}-{do} kr.{nezname}",
+        "{studium}: the specialization part has {kredity} cr., it should have {od}-{do} cr.{nezname}"),
+    "{studium}: záverečná práca má{kde} {kredity} kr., treba aspoň {min} kr.": (
+        "{studium}: závěrečná práce má{kde} {kredity} kr., je třeba alespoň {min} kr.",
+        "{studium}: the thesis has {kredity} cr.{kde}, at least {min} cr. are required"),
+    "{studium}: SUZ - {cast} má{kde} {kredity} kr., treba {min} kr.": (
+        "{studium}: SUZ - {cast} má{kde} {kredity} kr., je třeba {min} kr.",
+        "{studium}: SUZ - {cast} has {kredity} cr.{kde}, {min} cr. are required"),
+    "{plany}: vedľajší plán smie byť len v programe, ktorý má aj {typy} plán ({kluc}: {zoznam})": (
+        "{plany}: vedlejší plán smí být jen v programu, který má i {typy} plán ({kluc}: {zoznam})",
+        "{plany}: a minor plan is allowed only in a programme that also has a {typy} plan ({kluc}: {zoznam})"),
+    "{studium}: študijný plán nemá žiadny základný teoretický predmet profilujúceho základu (p: Z)": (
+        "{studium}: studijní plán nemá žádný základní teoretický předmět profilujícího základu (p: Z)",
+        "{studium}: the study plan has no basic theoretical course of the profiling core (p: Z)"),
+    "{miesto}: {vyplneny} je vyplnené, {prazdny} chýba": (
+        "{miesto}: {vyplneny} je vyplněné, {prazdny} chybí", "{miesto}: {vyplneny} is filled in, {prazdny} is missing"),
+    "hlavička": ("hlavička", "header"),
+    "garant programu {garant} garantuje aj {programy} - smie mať najviac jeden {typ} program (jazykové mutácie sa "
+    "nerátajú)": (
+        "garant programu {garant} garantuje i {programy} - smí mít nejvýše jeden {typ} program (jazykové mutace se "
+        "nepočítají)",
+        "programme guarantor {garant} also guarantees {programy} - at most one {typ} programme is allowed (language "
+        "versions do not count)"),
 
     # --- zalozka Vytvor novy ---
     "Šablóna": ("Šablona", "Template"),

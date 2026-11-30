@@ -62,6 +62,29 @@ def bloky(yaml_dict) -> list[str]:
     return ["base"] + list(yaml_dict.get("spec") or {})
 
 
+def _uprav_only_warning(yaml_dict: dict, uprava) -> None:
+    """Studia v `only_warning:` hlavicky (`kredity_planu:uni+fundmat`): `uprava(bloky) -> nove bloky | None`
+    (None = polozku zmazat); zoznam sa prepise, len ked sa zmenil, prazdny sa zmaze."""
+    zoznam = yaml_dict.get("only_warning")
+    if not isinstance(zoznam, list):
+        return
+    novy = []
+    for polozka in zoznam:
+        druh, dvojbodka, studium = polozka.partition(":") if isinstance(polozka, str) else (polozka, "", "")
+        if dvojbodka:
+            bloky = uprava(studium.split("+"))
+            if bloky is None:
+                continue
+            polozka = f"{druh}:{'+'.join(bloky)}"
+        novy.append(polozka)
+    if novy == zoznam:
+        return
+    if novy:
+        yaml_dict["only_warning"] = novy
+    else:
+        del yaml_dict["only_warning"]
+
+
 def premenuj(yaml_dict: dict, stare: str, nove: str) -> dict:
     """Program so specializaciou `stare` premenovanou na `nove` vsade, kde sa pouziva.
 
@@ -75,6 +98,7 @@ def premenuj(yaml_dict: dict, stare: str, nove: str) -> dict:
     for popis in (yaml_dict.get("spec") or {}).values():
         if popis and popis.get("focs"):
             popis["focs"] = [nove if n == stare else n for n in popis["focs"]]
+    _uprav_only_warning(yaml_dict, lambda bloky: [nove if b == stare else b for b in bloky])
     yaml_dict = _premenuj_kluc(yaml_dict, stare, nove)
     yaml_dict["spec"] = _premenuj_kluc(yaml_dict["spec"], stare, nove)
     return yaml_dict
@@ -100,7 +124,9 @@ def _bez_spec_v_sem(hodnota, nazov):
 
 
 def zmaz(yaml_dict: dict, nazov: str) -> None:
-    """Zmaze specializaciu: popis v `spec:`, blok predmetov, vyskyty v zoznamoch a v `sem`."""
+    """Zmaze specializaciu: popis v `spec:`, blok predmetov, vyskyty v zoznamoch, v `sem` a studia s nou
+    v `only_warning:` hlavicky."""
+    _uprav_only_warning(yaml_dict, lambda bloky: None if nazov in bloky else bloky)
     for blok in bloky(yaml_dict):
         if blok != nazov:
             _bez_spec_v_sem(yaml_dict.get(blok), nazov)

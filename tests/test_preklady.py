@@ -28,7 +28,7 @@ from functions.zalozka_novy import ZALOZKY
 
 # texty, ktore sa prekladaju cez premennu (`t(popis)`); `main.py` sa neda importovat (spustil by aplikaciu)
 NEPRIAME = {*DRUHY_STRUKTURY.values(), *DRUHY_OBSAHU.values(), *DRUHY_UPOZORNENI.values(), *ZALOZKY,
-            editor_prvky.POPIS_NOBASE, editor_prvky.POPIS_ONLY_WARNING, zalozka_kontrola.POPIS_ONLY_WARNING,
+            editor_prvky.POPIS_NOBASE, editor_prvky.POPIS_ONLY_WARNING,
             "Spoločné a samostatné", "Najpodobnejší priechod"}
 # moduly aplikacie; ostatne vo `functions/` nepouziva
 MODULY = [ROOT / "main.py", *(ROOT / "functions" / f"{nazov}.py" for nazov in (

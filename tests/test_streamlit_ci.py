@@ -21,7 +21,8 @@ logging.disable(logging.WARNING)  # streamlit mimo runtime (cache) vypisuje varo
 import yaml
 from functions import editor_yaml
 from functions.editor_predmety import predmety_bloku, do_riadku, obsahy_volieb, zjednot_volby
-from functions.kontroly import kontrola_struktury, kontrola_obsahu, nacitaj_xml, DRUHY_OBSAHU
+from functions.kontroly import (kontrola_struktury, kontrola_obsahu, nacitaj_xml, ine_programy, suhrny_garantov,
+                                DRUHY_OBSAHU)
 from functions.ulozenie import uprav_text, NepodporovanaZmena
 from functions.yaml_to_json import rozober, SKIPBASE
 from functions.zalozka_kontrola import skontroluj_subor
@@ -33,13 +34,13 @@ CI = yaml.safe_load((ROOT / ".gitlab-ci.yml").read_text(encoding="utf-8"))
 MATICA = [druh for riadok in CI["content-check"]["parallel"]["matrix"] for druh in riadok["DRUH"]]
 
 
-def pipeline(text):
-    """chyby, ktore zhodia pipeline (validate, potom joby content z matice)"""
+def pipeline(text, ine=None):
+    """chyby, ktore zhodia pipeline (validate, potom joby content z matice); `ine` = ostatne programy ako v obsah.py"""
     s = kontrola_struktury(text)
     if s:
         return list(s)
     prog = yaml.safe_load(text)
-    return [c for druh in MATICA for c in kontrola_obsahu(prog, slovniky) if c.druh == druh]
+    return [c for druh in MATICA for c in kontrola_obsahu(prog, slovniky, ine) if c.druh == druh]
 
 
 def cervene_riadky(program):
@@ -50,7 +51,8 @@ def cervene_riadky(program):
             r = do_riadku(p)
             if not r["kod"].strip() or volba_ow or r.get("only_warning"):
                 continue
-            out.extend((r["kod"].strip(), t) for t in editor_yaml._problemy_riadku(r["kod"], r, slovniky))
+            out.extend((r["kod"].strip(), t) for t in editor_yaml._problemy_riadku(r["kod"], r, slovniky,
+                                                                                       program.get("type")))
         for p in z or []:
             if p != SKIPBASE and rozober(p)[0] == "volba":
                 u = rozober(p)[2]
@@ -99,12 +101,14 @@ def main():
     rnd = random.Random(int(sys.argv[2]) if len(sys.argv) > 2 else 0)
     subory = sorted((ROOT / "yaml").rglob("*.yaml"))
     texty = {s: s.read_text(encoding="utf-8") for s in subory}
+    suhrny = suhrny_garantov(subory)
+    ine = {s: ine_programy(subory, okrem=s, suhrny=suhrny) for s in subory}
     nesedi, statistika = [], {"st_chyba": 0, "pipeline_chyba": 0, "ok": 0, "nezapisatelne": 0}
     # 0) nezmenene subory: zalozka Kontrola vs pipeline
     for s in subory:
-        v = skontroluj_subor(s, slovniky)
+        v = skontroluj_subor(s, slovniky, ine=ine[s])
         st_chyby = set(v["struktura"]) | set(v["obsah"])
-        pl = set(pipeline(texty[s]))
+        pl = set(pipeline(texty[s], ine[s]))
         if st_chyby != pl:
             nesedi.append(("Kontrola", s.name, [], sorted(st_chyby ^ pl)[:3]))
     for c in range(pocet):
@@ -127,9 +131,9 @@ def main():
         except (NepodporovanaZmena, AssertionError):
             statistika["nezapisatelne"] += 1
             continue
-        pl = pipeline(text)
-        panel, _ = editor_yaml._aktualne_zistenia(novy)              # priebezny panel
-        ulozenie = list(kontrola_struktury(text)) or list(kontrola_obsahu(novy, slovniky))  # dialog pri ulozeni
+        pl = pipeline(text, ine[s])
+        panel, _ = editor_yaml._aktualne_zistenia(novy, ine[s])              # priebezny panel
+        ulozenie = list(kontrola_struktury(text)) or list(kontrola_obsahu(novy, slovniky, ine[s]))  # dialog pri ulozeni
         riadky = [] if kontrola_struktury(text) else cervene_riadky(novy)
         st_chyby = set(panel) | set(ulozenie)
         problem = sorted(st_chyby - set(pl))

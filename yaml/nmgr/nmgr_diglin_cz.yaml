@@ -39,6 +39,7 @@ gradEN: Graduates of the program will find employment, for example, in the desig
   in at least two languages and will be able to use and build linguistic resources
   and improve existing language technologies using programming tools.
 reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC, TXT_DIGILIN23SEM]
+only_warning: ['kredity_planu:visitors']
 base:
 - MV013: {p: P, sem: "local:2"}
 - PA153: {p: P, sem: "local:1"}

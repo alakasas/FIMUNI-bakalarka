@@ -3,13 +3,6 @@ Toto je sablona pre vypis vsetkych vypisanych predmetov na MUNI podla fakult
 Najde vypisane predmety a do vypisu ulozi prvu instanciu najdeneho predmetu zestupne podle obdobi
 Teda ak je predmet vypsan v obdobich podzim 2026 a take jaro 2027 ulozi sa do vypisu instancia z jaro 2027
 
-NAVOD
-Zmente obdobia a fakulty na riadku 23 na skolske roky podla potrieb !Treba dodrzat medzeri tak ako su teraz!
-chodte na https://is.muni.cz/auth/prezentator/
-Vyhladajte tento subor, zadajte vystup do souboru a vystup v XML
-Spracovanie moze trvat aj niekolko minut !!!
-vytvoreny subor premenujte na "prezentator.xml" vlozte do zlozky subjects (tato zlozka)
-
 Struktura vyzera nasledovne:
 fakulta: {
     predmet: {
@@ -19,6 +12,8 @@ fakulta: {
     },
 }
 -->
+
+
 
 <!DOCTYPE x [
 <!ENTITY obdobi "podzim 2025,jaro 2026,podzim 2026,jaro 2027">
@@ -41,7 +36,8 @@ fakulta: {
         "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
-        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
+        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/>
+        "garant": <F_PREDM_GARANT F_JMENA="longname"/> 
     },<BR/>
 	<BR/>
 </TFORMA>
@@ -64,7 +60,8 @@ fakulta: {
         "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
-        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
+        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/>
+        "garant": <F_PREDM_GARANT F_JMENA="longname"/>
     },<BR/>
 	<BR/>
 </TFORMA>
@@ -87,7 +84,8 @@ fakulta: {
         "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
-        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
+        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/>
+        "garant": <F_PREDM_GARANT F_JMENA="longname"/> 
     },<BR/>
 	<BR/>
 </TFORMA>
@@ -110,7 +108,8 @@ fakulta: {
         "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
-        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
+        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/>
+        "garant": <F_PREDM_GARANT F_JMENA="longname"/> 
     },<BR/>
 	<BR/>
 </TFORMA>
@@ -133,7 +132,8 @@ fakulta: {
         "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
-        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
+        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/>
+        "garant": <F_PREDM_GARANT F_JMENA="longname"/> 
     },<BR/>
 	<BR/>
 </TFORMA>
@@ -156,7 +156,8 @@ fakulta: {
         "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
-        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
+        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/>
+        "garant": <F_PREDM_GARANT F_JMENA="longname"/> 
     },<BR/>
 	<BR/>
 </TFORMA>
@@ -179,7 +180,8 @@ fakulta: {
         "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
-        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
+        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/>
+        "garant": <F_PREDM_GARANT F_JMENA="longname"/> 
     },<BR/>
 	<BR/>
 </TFORMA>
@@ -202,7 +204,8 @@ fakulta: {
         "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
-        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
+        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/>
+        "garant": <F_PREDM_GARANT F_JMENA="longname"/> 
     },<BR/>
 	<BR/>
 </TFORMA>
@@ -225,7 +228,8 @@ fakulta: {
         "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
-        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
+        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/>
+        "garant": <F_PREDM_GARANT F_JMENA="longname"/> 
     },<BR/>
 	<BR/>
 </TFORMA>
@@ -248,7 +252,8 @@ fakulta: {
         "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
-        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
+        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/>
+        "garant": <F_PREDM_GARANT F_JMENA="longname"/> 
     },<BR/>
 	<BR/>
 </TFORMA>
@@ -271,7 +276,8 @@ fakulta: {
         "vypsan": "<F_PREDM_VYPSAN/>",<BR/>
         "vsechna_ukonceni": "<F_PREDM_UKONCENI VSECHNA="1" ODDELOVAC=" "/>",<BR/>
         "doporucene_konceni": <F_PREDM_UKONCENI/>,<BR/>
-        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/> 
+        "doporucene_kr": <F_PREDM_KREDITY_POCET FORMAT="X"/>,<BR/>
+        "garant": <F_PREDM_GARANT F_JMENA="longname"/> 
     },<BR/>
 	<BR/>
 </TFORMA>

@@ -12,7 +12,8 @@ import sys
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from functions.kontroly import DRUHY_OBSAHU, YAML_DIR, kontrola_obsahu, nacitaj_xml, only_warning_obsahu, yaml_subory
+from functions.kontroly import (DRUHY_OBSAHU, YAML_DIR, ine_programy, suhrny_garantov, kontrola_obsahu, nacitaj_xml, only_warning_obsahu,
+                                yaml_subory)
 from vypis import chyby_a_koniec, only_warning  # pipeline_tests/ je pri spusteni skriptu v sys.path
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -26,6 +27,7 @@ if not YAML_DIR.is_dir():
 
 slovniky = nacitaj_xml()  # {"fi": {kod: {...}}, "přf": {...}, ...}
 subory = yaml_subory()
+suhrny = suhrny_garantov(subory)
 errors = []
 problem_files = []
 warnings = []
@@ -33,11 +35,12 @@ warnings = []
 for yaml_subor in subory:
     with open(yaml_subor, "r", encoding="utf-8") as file:
         yaml_dict = yaml.safe_load(file)
-    chyby_suboru = [c for c in kontrola_obsahu(yaml_dict, slovniky) if c.druh == druh]
+    ine = ine_programy(subory, okrem=yaml_subor, suhrny=suhrny)  # garant viacerych programov sa zisti len voci ostatnym suborom
+    chyby_suboru = [c for c in kontrola_obsahu(yaml_dict, slovniky, ine) if c.druh == druh]
     if chyby_suboru:
         errors.append(f"{yaml_subor.relative_to(YAML_DIR)}:\n" + "\n".join(f"  {c}" for c in chyby_suboru))
         problem_files.append(yaml_subor.name)
-    upozornenia = [c for c in only_warning_obsahu(yaml_dict, slovniky) if c.druh == druh]
+    upozornenia = [c for c in only_warning_obsahu(yaml_dict, slovniky, ine) if c.druh == druh]
     if upozornenia:
         warnings.append(f"{yaml_subor.relative_to(YAML_DIR)}:\n" + "\n".join(f"  {c}" for c in upozornenia))
 

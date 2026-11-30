@@ -20,6 +20,7 @@ gradEN: Graduates will be prepared for work roles of operators of security opera
   centers, members of CSIRT/CERT teams, junior or mid-level cybersecurity managers,
   IT system administrators, security engineers, or cybersecurity educators.
 reqs: [TXT_180KR,TXT_BACHELOR,TXT_ALLCOURSES,TXT_BCINTERNREQ]
+only_warning: ['suz:single']
 base:
 - "FSS:BSSb1203": {p: Z, sem: 1}
 - "FSS:BSSb1103": {p: Z, sem: 4}

@@ -33,6 +33,15 @@ yaml-templates-check:
   tags:
     - shared-fi
 
+# pravidla/pravidla.yaml - z neho beru kontroly tituly garantov, SUZ a kredity planov
+rules-check:
+  stage: validate
+  script:
+    - pip install pyyaml
+    - python pipeline_tests/viable_pravidla.py
+  tags:
+    - shared-fi
+
 xml-validation-check:
   stage: validate
   script:
@@ -46,7 +55,8 @@ content-check:
   stage: content
   parallel:
     matrix:
-      - DRUH: [slovnik, neexistuje, nevypisuje, semester, ukoncenie, rozvrh]
+      - DRUH: [slovnik, neexistuje, nevypisuje, semester, ukoncenie, garant_programu, garant_predmetu, kredity_planu, suz, rozvrh,
+                vedlajsi_plan, predmety_z, preklad, garant_programov]
   script:
     - pip install pyyaml
     - python pipeline_tests/obsah.py "$DRUH"

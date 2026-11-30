@@ -1,0 +1,262 @@
+{
+    "nameCZ": null,
+    "nameEN": null,
+    "trace_status": "ready",
+    "type": "bc",
+    "garantuco": null,
+    "garant": null,
+    "lang": "CZ",
+    "descCZ": null,
+    "gradCZ": null,
+    "descEN": null,
+    "gradEN": null,
+    "reqs": [
+        "TXT_180KR",
+        "TXT_BACHELOR",
+        "TXT_ALLCOURSESZAM"
+    ],
+    "base": [
+        {
+            "choice": "styl"
+        },
+        {
+            "code": "VB001"
+        },
+        {
+            "code": "SB100Reg"
+        },
+        {
+            "code": "SB100"
+        },
+        {
+            "code": "SBPrip"
+        },
+        {
+            "code": "SBAPR"
+        },
+        {
+            "choice": "lang"
+        },
+        {
+            "choice": "tv"
+        },
+        {
+            "choice": "core"
+        },
+        {
+            "code": "SOBHA"
+        },
+        {
+            "code": "SZB"
+        }
+    ],
+    "choices": {
+        "styl": {
+            "type": "1:0",
+            "list": [
+                "VB000",
+                "VB000Eng"
+            ],
+            "refnCZ": "Sazba a akademické psaní",
+            "refnEN": "Typesetting and academic writing"
+        },
+        "lang": {
+            "type": "0:3",
+            "list": [
+                "VB035",
+                "VB036",
+                "VV064"
+            ],
+            "refnCZ": "Angličtina",
+            "refnEN": "English"
+        },
+        "tv": {
+            "type": "0:2",
+            "list": [
+                {
+                    "code": "FSpS:p9*",
+                    "nazevCZ": "Předměty povinné tělesné výchovy",
+                    "nazevEN": "Courses for compulsory physical education",
+                    "credits": 1
+                }
+            ],
+            "refnCZ": "Tělesná výchova",
+            "refnEN": "Physical education"
+        },
+        "core": {
+            "type": "0:9",
+            "list": [
+                {
+                    "code": "*:CORE*",
+                    "nazevCZ": "Předměty s prefixem CORE",
+                    "nazevEN": "Courses with prefix CORE",
+                    "credits": 3
+                }
+            ],
+            "refnCZ": "Společenskovědní a přírodovědní rozhled",
+            "refnEN": "Social science, natural sciences, and humanities background"
+        }
+    },
+    "focs": [
+        "first",
+        "second"
+    ],
+    "spec": {
+        "first": {
+            "nameCZ": null,
+            "nameEN": null,
+            "descCZ": "",
+            "recoCZ": "",
+            "descEN": "",
+            "recoEN": "",
+            "base": [],
+            "plan": {
+                "1": [
+                    {
+                        "code": "VB035"
+                    }
+                ],
+                "2": [
+                    {
+                        "code": "VB036"
+                    },
+                    {
+                        "choice": "tv",
+                        "credits": 1
+                    }
+                ],
+                "3": [
+                    {
+                        "code": "VB001"
+                    },
+                    {
+                        "choice": "tv",
+                        "credits": 1
+                    }
+                ],
+                "4": [
+                    {
+                        "code": "SB100Reg"
+                    },
+                    {
+                        "choice": "core",
+                        "credits": 3
+                    }
+                ],
+                "5": [
+                    {
+                        "choice": "styl"
+                    },
+                    {
+                        "code": "SB100"
+                    },
+                    {
+                        "code": "SBAPR",
+                        "credits": 5
+                    },
+                    {
+                        "choice": "core",
+                        "credits": 3
+                    }
+                ],
+                "6": [
+                    {
+                        "code": "SBPrip"
+                    },
+                    {
+                        "code": "SBAPR",
+                        "credits": 5
+                    },
+                    {
+                        "choice": "core",
+                        "credits": 3
+                    },
+                    {
+                        "code": "SOBHA"
+                    },
+                    {
+                        "code": "SZB"
+                    }
+                ]
+            }
+        },
+        "second": {
+            "nameCZ": null,
+            "nameEN": null,
+            "descCZ": "",
+            "recoCZ": "",
+            "descEN": "",
+            "recoEN": "",
+            "base": [],
+            "plan": {
+                "1": [
+                    {
+                        "code": "VB035"
+                    }
+                ],
+                "2": [
+                    {
+                        "code": "VB036"
+                    },
+                    {
+                        "choice": "tv",
+                        "credits": 1
+                    }
+                ],
+                "3": [
+                    {
+                        "code": "VB001"
+                    },
+                    {
+                        "choice": "tv",
+                        "credits": 1
+                    }
+                ],
+                "4": [
+                    {
+                        "code": "SB100Reg"
+                    },
+                    {
+                        "choice": "core",
+                        "credits": 3
+                    }
+                ],
+                "5": [
+                    {
+                        "choice": "styl"
+                    },
+                    {
+                        "code": "SB100"
+                    },
+                    {
+                        "code": "SBAPR",
+                        "credits": 5
+                    },
+                    {
+                        "choice": "core",
+                        "credits": 3
+                    }
+                ],
+                "6": [
+                    {
+                        "code": "SBPrip"
+                    },
+                    {
+                        "code": "SBAPR",
+                        "credits": 5
+                    },
+                    {
+                        "choice": "core",
+                        "credits": 3
+                    },
+                    {
+                        "code": "SOBHA"
+                    },
+                    {
+                        "code": "SZB"
+                    }
+                ]
+            }
+        }
+    }
+}

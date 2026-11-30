@@ -141,7 +141,7 @@ def _uprav_blok(riadky, kluc, povodny, novy):
 
 # klucove hodnoty hlavicky programu (skalary a `reqs`), ktore sa prepisuju cele
 HLAVICKA = ["nameCZ", "nameEN", "trace_status", "note_status", "type", "garantuco", "garant",
-            "lang", "descCZ", "descEN", "gradCZ", "gradEN", "reqs"]
+            "lang", "descCZ", "descEN", "gradCZ", "gradEN", "reqs", "only_warning"]
 
 
 # zoznam specializacii programu - prepisuje sa cely ako hodnota hlavicky
@@ -158,7 +158,8 @@ def _bez_chvosta(riadky, zaciatok, koniec):
 def _uprav_hodnotu(riadky, kluc, novy):
     """Riadky s hodnotou kluca hlavicky prepisane; komentare za nou ostanu.
 
-    Kluc, ktory v subore nie je (novy zoznam specializacii), sa vlozi pred `base:`.
+    Kluc hlavicky, ktory v subore nie je (`only_warning`), sa vlozi za posledny kluc hlavicky; ostatne (novy zoznam
+    specializacii) pred `base:`.
     """
     nastavenia = dict(Dumper=yaml.SafeDumper, allow_unicode=True, sort_keys=False)
     if isinstance(novy, list):  # `reqs: [A, B]` - hodnota v zlozenych zatvorkach, kluc nie
@@ -166,6 +167,10 @@ def _uprav_hodnotu(riadky, kluc, novy):
     else:
         nove = yaml.dump({kluc: novy}, default_flow_style=False, **nastavenia).rstrip("\n").split("\n")
     zaciatok, koniec = _najdi_kluc(riadky, kluc)
+    if zaciatok is None and kluc in HLAVICKA:
+        konce = [_bez_chvosta(riadky, z, k) for z, k in (_najdi_kluc(riadky, h) for h in HLAVICKA) if z is not None]
+        if konce:
+            return riadky[:max(konce)] + nove + riadky[max(konce):]
     if zaciatok is None:
         pred = next((z for z in (_najdi_kluc(riadky, k)[0] for k in ("base", "spec")) if z is not None), len(riadky))
         return riadky[:pred] + nove + riadky[pred:]
@@ -300,7 +305,9 @@ def uprav_text(text: str, povodny: dict, novy: dict, premenovania: dict | None =
     # `site:` bez poloziek ma hodnotu None - jeho zmazanie by sa porovnanim hodnot neprejavilo
     zmenene = [k for k in {*povodny, *novy} if (k in povodny) != (k in novy) or povodny.get(k) != novy.get(k)]
     for kluc in zmenene:
-        if kluc in HLAVICKA or kluc in ZOZNAMY:
+        if kluc == "only_warning" and kluc not in novy:  # posledny druh odznaceny - kluc zmizne cely
+            riadky = _zmaz_kluc(riadky, kluc)
+        elif kluc in HLAVICKA or kluc in ZOZNAMY:
             riadky = _uprav_hodnotu(riadky, kluc, novy.get(kluc))
         elif kluc == "spec":
             riadky = _uprav_spec(riadky, povodny.get("spec"), novy.get("spec") or {})

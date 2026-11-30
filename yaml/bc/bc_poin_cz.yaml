@@ -11,6 +11,7 @@ gradCZ: ''
 descEN: ''
 gradEN: ''
 reqs: [TXT_BACHELOR,TXT_ALLCOURSES]
+only_warning: ['kredity_planu:single', 'suz:single']
 base:
 - IB000ext
 - IB114
