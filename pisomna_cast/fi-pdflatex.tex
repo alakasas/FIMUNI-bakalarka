@@ -26,10 +26,10 @@
   nocolorbold, %% The `nocolorbold` option disables the usage of the
                %% blue color for bold text, instead using black. Replace
                %% with `colorbold` to use blue for bold text.
-  lof,         %% The `lof` option prints the List of Figures. Replace
-               %% with `nolof` to hide the List of Figures.
-  lot,         %% The `lot` option prints the List of Tables. Replace
-               %% with `nolot` to hide the List of Tables.
+  nolof,       %% The `nolof` option hides the List of Figures. Replace
+               %% with `lof` to print the List of Figures.
+  nolot,       %% The `nolot` option hides the List of Tables. Replace
+               %% with `lot` to print the List of Tables.
 ]{fithesis4}
 %% The following section sets up the locales used in the thesis.
 \usepackage[resetfonts]{cmap} %% We need to load the T2A font encoding
@@ -58,8 +58,8 @@
     advisor     = {doc. RNDr. Vojtěch Řehák, Ph.D.},
     title       = {Inovácia správy katalógu študijných programov Fakulty informatiky},
     TeXtitle    = {Inovácia správy katalógu študijných programov Fakulty informatiky},
-    keywords    = {študijný program, katalóg študijných programov, YAML, JSON, validácia údajov, kontinuálna integrácia, Python, Streamlit},
-    TeXkeywords = {študijný program, katalóg študijných programov, YAML, JSON, validácia údajov, kontinuálna integrácia, Python, Streamlit},
+    keywords    = {YAML, gitlab pipeline, Python, Streamlit},
+    TeXkeywords = {YAML, gitlab pipeline, Python, Streamlit},
     declaration = {%
       Vyhlasujem, že som túto bakalársku prácu vypracoval sám. Všetky zdroje a~informačné pramene, ktoré som použil pri vypracovaní tejto práce, boli citované v~texte a~sú uvedené v~zozname použitých zdrojov a~literatúry.
 
@@ -70,9 +70,9 @@
       Vyhlasujem, že som pri vypracovaní tejto práce použil nástroj Claude Code na rýchlejšie písanie kódu, overovanie jeho korektnosti a~kontrolu pravopisu. Po použití tohto nástroja som vykonal kontrolu obsahu a~preberám zaň plnú zodpovednosť.
     },
     abstract    = {%
-      Práca sa zaoberá správou údajov o~študijných programoch Fakulty informatiky Masarykovej univerzity. Tieto údaje sa udržiavali vo viacerých formátoch určených predovšetkým na strojové spracovanie a~upravovali sa ručne, čo bolo pre človeka neprehľadné a~náchylné na chyby. Navrhli sme nový formát, ktorý je čitateľný pre človeka a~z~ktorého sa dajú generovať katalógy zverejňované na stránkach fakulty. Formát odstraňuje duplicitu a zjednodšuje narábanie s informáciami.
+      Práca sa zaoberá správou údajov o~študijných programoch Fakulty informatiky Masarykovej univerzity. Tieto údaje sa udržiavali vo viacerých formátoch určených predovšetkým na strojové spracovanie a~upravovali sa ručne, čo bolo pre človeka neprehľadné a~náchylné na chyby. Navrhli sme nový formát, ktorý je čitateľný pre človeka a~z~ktorého sa dajú generovať katalógy zverejňované na stránkach fakulty. Formát odstraňuje duplicitu a~zjednodušuje narábanie s~informáciami.
 
-      Nad formátom sme vytvorili kontroly správnosti, ktoré porovnávajú údaje so zoznamom predmetov z~Informačného systému Masarykovej univerzity. Súčasťou práce je webová aplikácia, ktorá umožňuje prevod medzi formátmi oboma smermi, a prináša velké množstvo pomocných funkci ktore zjednodusuju vyrabanie a zmeny v udajoch.
+      Nad formátom sme vytvorili kontroly správnosti, ktoré porovnávajú údaje so zoznamom predmetov z~Informačného systému Masarykovej univerzity. Súčasťou práce je webová aplikácia, ktorá umožňuje prevod medzi formátmi oboma smermi a~prináša veľké množstvo pomocných funkcií, ktoré zjednodušujú vytváranie údajov a~ich zmeny.
     },
     thanks      = {%
       Ďakujem vedúcemu práce doc.~RNDr.~Vojtěchovi Řehákovi, Ph.D., za odborné vedenie, cenné rady a~čas, ktorý mi venoval počas konzultácií. Taktiež mu ďakujem za možnosť prispôsobiť si tému tejto bakalárskej práce na mieru a~za jeho zhovievavosť v~tomto procese.
@@ -124,15 +124,15 @@
 
 Univerzity spravujú o~študijných programoch veľké množstvo údajov, od názvu a~popisu programu až po zoznam predmetov a~ich rozdelenie do semestrov. Tieto údaje sa pravidelne menia a~je kladený veľký dôraz na to, aby v~nich neboli chyby. Na ich správu je preto vhodné používať spôsob, ktorý je prehľadný pre človeka a~zároveň umožňuje strojové spracovanie a~kontrolu.
 
-Cieľom tejto bakalárskej práce je navrhnúť lepší spôsob, ako spravovať informácie o~študijných programoch v~katalógoch Fakulty informatiky. Informácie sa menia takmer každý rok a~terajší spôsob ich správy je neefektívny. 
+Cieľom tejto bakalárskej práce je navrhnúť lepší spôsob, ako spravovať informácie o~študijných programoch v~katalógoch Fakulty informatiky Masarykovej univerzity. Informácie sa menia takmer každý rok a~terajší spôsob ich správy je neefektívny. 
 
-Prvá časť práce sa venuje analýze súčasného stavu, teda tomu, aké údaje katalógy obsahujú, ako sú usporiadané a~ako sa s~nimi pracuje. Prieskum rôznych formátov prinesie informáciu, že katalógy, ktoré sú vo formáte JSON, tvoria dobrý základ, na ktorom bude zvyšná časť práce stavať. Jeho hlavným problémom je duplicita informácií, ktorá sa vyrieši pridaním nových kľúčov, a~neprehľadnosť, s~ktorou pomôže prevod do formátu YAML.
+Prvá časť práce sa venuje analýze súčasného stavu, teda tomu, aké údaje katalógy obsahujú, ako sú usporiadané a~ako sa s~nimi pracuje. Prieskum rôznych formátov prinesie informáciu, že katalógy, ktoré sú vo formáte JSON, tvoria dobrý základ, na ktorom bude zvyšná časť práce stavať. Hlavným problémom katalógov sú duplicitné informácie, ktoré sa vyriešia pridaním nových kľúčov. Podobne veľkou komplikáciou je neprehľadnosť, s~ktorou pomôže prevod do formátu YAML.
 
-Ďalšia časť sa zaoberá tým, ako vytvoriť nový formát. Popisuje, v~čom sa líši od samotných katalógov a~aké má výhody. S~novým formátom sú neoddeliteľne späté aj kontroly. Keďže sa tieto súbory ukladajú na fakultný GitLab, na kontrolu sa bude používať GitLab pipeline. Tá umožní automatické overenie korektnosti súborov a~údajov v~nich pri každom pokuse o~nahranie. Údaje sa porovnávajú so zoznamom, ktorý je priamo prevzatý z~Informačného systému Masarykovej univerzity.
+Ďalšia časť sa zaoberá tým, ako vytvoriť nový formát. Popisuje, v~čom sa líši od katalógov a~aké má výhody. S~novým formátom sú neoddeliteľne späté aj kontroly. Keďže sa tieto súbory ukladajú na fakultný GitLab, na kontrolu sa bude používať GitLab pipeline. Tá umožní automatické overenie korektnosti súborov a~údajov v~nich pri každom pokuse o~nahranie. Údaje sa porovnávajú so zoznamom, ktorý je priamo prevzatý z~Informačného systému Masarykovej univerzity.
 
 Posledná časť sa zaoberá implementáciou. Ukazuje celé nové webové rozhranie naprogramované v~Pythone za pomoci frameworku Streamlit. Slúži ako alternatívny, jednoduchší a~interaktívnejší spôsob práce s~novým formátom. Taktiež prináša pomocné funkcie, ktoré správu informácií uľahčujú. To sú napríklad editor s~priebežnou kontrolou, vyhľadanie predmetu v~programoch alebo porovnanie dvoch študijných plánov. 
 
-Výsledným produktom práce je funkčný systém s~webovým rozhraním, ktorý zjednodušuje a~zefektívňuje spravovanie katalógov na Fakulte informatiky. Okrem toho prináša prehľadný spôsob pre vytváranie samotného študijného programu od začiatku.
+Výsledným produktom práce je funkčný systém s~webovým rozhraním, ktorý zjednodušuje a~zefektívňuje spravovanie katalógov na Fakulte informatiky Masarykovej univerzity. Okrem toho prináša prehľadný spôsob vytvárania študijného programu od začiatku.
 %% Motivácia, cieľ práce, prehľad kapitol.
 
 \chapter{Súčasný stav a možnosti riešenia}
@@ -141,14 +141,14 @@ Výsledným produktom práce je funkčný systém s~webovým rozhraním, ktorý 
 
 
 
-Fakulta informatiky Masarykovej univerzity (FI~MUNI) spravuje množstvo údajov o~štúdiu a~výučbe. Patria medzi ne aj rozsiahle informácie o~študijných programoch. Medzi najdôležitejšie patria predmety, ktoré musí študent absolvovať, aby úspešne ukončil štúdium. Patrí k~nim však aj omnoho viac, napríklad názov programu, jeho popis, garant alebo vyučovací jazyk. Keďže študijných programov je viacero, musí existovať systematický spôsob ukladania týchto informácií. V~čase vzniku práce sa však údaje ukladali na viacerých miestach a~v~rôznych formátoch. Hlavné boli dva druhy súborov:
+Fakulta informatiky Masarykovej univerzity (FI~MUNI) spravuje množstvo údajov o~štúdiu a~výučbe. Sú medzi nimi aj rozsiahle informácie o~študijných programoch. Medzi najdôležitejšie patria predmety, ktoré musí študent absolvovať, aby úspešne ukončil štúdium. Súčasťou týchto informácií je však aj omnoho viac, napríklad názov programu, jeho popis, garant alebo vyučovací jazyk. Keďže študijných programov je viacero, musí existovať systematický spôsob ukladania týchto informácií. V~čase vzniku práce sa však údaje ukladali na viacerých miestach a~v~rôznych formátoch. Hlavné boli dva druhy súborov:
 
 \begin{itemize}
-  \item \textbf{Šablóny} sú uložené priamo v~Informačnom systéme Masarykovej univerzity (IS~MU) \cite{ismu} ako strom sekcií a~predmetov, ktorý sa upravuje vo webovej aplikácii \cite{napovedasablony}. Od roku 2026 ich IS~MU vie exportovať do formátu CSV \cite{rfc4180}, čo je tabuľkový formát. Súbor sa potom dá upraviť v~tabuľkovom editore a~opäť importovať \cite{exportsablon}. Obsahujú veľké množstvo podrobných údajov o~predmetoch daného študijného programu. Slúžia hlavne na automatizovanú kontrolu splnenia určitých podmienok štúdia. Existuje viacero druhov šablón. Kontrolné šablóny slúžia na overenie, či boli študentom splnené všetky podmienky potrebné na pristúpenie k~štátnej záverečnej skúške. Môže ich však používať aj študent, aby zistil, ktoré predmety ešte musí absolvovať na dokončenie štúdia. Akreditačné šablóny majú rovnaký formát a~líšia sa len čiastočne predmetmi a~informáciami, ktoré obsahujú. Existujú aj ďalšie druhy šablón, no tie sa v~čase vzniku práce už nepoužívali.
-  \item \textbf{Katalógy} sú súbory vo formáte JSON \cite{rfc8259}, čo je slovníkový formát. Údajov o~predmetoch majú menej, zato obsahujú aj ostatné informácie o~študijnom programe a~tiež odporúčaný priebeh štúdia, teda rozdelenie predmetov do semestrov, pre každý študijný plán programu. Slúžia na zverejnenie študijných plánov a~odporúčaného priebehu štúdia na stránkach fakulty. Využívajú ich hlavne študenti, ktorí s~nimi pracujú každý semester pri registrácii a~zápise predmetov. Keďže nie sú len súčasťou IS~MU, ale sú verejne dostupné, môžu ich využívať aj uchádzači o~štúdium. Môžu si v~nich pozrieť konkrétne predmety, ktoré jednotlivé študijné programy vyžadujú, a~na základe toho sa lepšie rozhodnúť, ktorý si vyberú.
+  \item \textbf{Šablóny} sú uložené priamo v~Informačnom systéme Masarykovej univerzity (IS~MU) \cite{ismu} ako strom sekcií a~predmetov, ktorý sa upravuje vo webovej aplikácii \cite{napovedasablony}. Od roku 2026 ich IS~MU vie exportovať do formátu CSV \cite{rfc4180}, čo je tabuľkový formát. Súbor sa potom dá upraviť v~tabuľkovom editore a~opäť importovať \cite{exportsablon}. Obsahujú veľké množstvo podrobných údajov o~predmetoch daného študijného programu. Slúžia hlavne na automatizovanú kontrolu splnenia určitých podmienok štúdia. Existuje viacero druhov šablón. Kontrolné šablóny slúžia na overenie, či boli študentom splnené všetky podmienky potrebné na pristúpenie k~štátnej záverečnej skúške. Môže ich však používať aj študent, aby zistil, ktoré predmety ešte musí absolvovať na dokončenie štúdia. Akreditačné šablóny majú rovnaký formát a~líšia sa len čiastočne predmetmi a~informáciami, ktoré obsahujú. Zachytávajú podobu študijného programu tak, ako bola predložená a~schválená v~akreditácii, takže sú podkladom akreditačného spisu a~dá sa na nich overiť, či sa program od tejto podoby neodchýlil. Na kontrolu štúdia konkrétneho študenta neslúžia. Existujú aj ďalšie druhy šablón, no tie sa v~čase vzniku práce už nepoužívali.
+  \item \textbf{Katalógy} sú súbory vo formáte JSON \cite{rfc8259}, čo je slovníkový formát. Neobsahujú len predmety ktoré študent musí absolvovať, ale aj ostatné informácie o~študijnom programe a~tiež odporúčaný priebeh štúdia, teda rozdelenie predmetov do semestrov, pre každý študijný plán programu. Slúžia na zverejnenie študijných plánov a~odporúčaného priebehu štúdia na stránkach fakulty. Využívajú ich hlavne študenti, ktorí s~nimi pracujú každý semester pri registrácii a~zápise predmetov. Keďže nie sú len súčasťou IS~MU, ale sú verejne dostupné, môžu ich využívať aj uchádzači o~štúdium. Môžu si v~nich pozrieť konkrétne predmety, ktoré jednotlivé študijné programy vyžadujú, a~na základe toho sa lepšie rozhodnúť, ktorý si vyberú.
 \end{itemize}
 
-Hlavným problémom oboch druhov súborov bolo ich určenie predovšetkým na strojové spracovanie. Z~tohto dôvodu boli pre človeka neprehľadné a~ťažko sa v~nich orientoval. Na akúkoľvek zmenu bolo treba otvoriť súbor a~údaje v~ňom ručne prepísať. Správnosť údajov o~štúdiu je pritom kľúčová pre študentov aj pre vedenie fakulty. Pri vytváraní alebo úprave študijného programu však ľahko dochádzalo k~chybe, napríklad k~preklepu v~kóde predmetu alebo k~zaradeniu predmetu do iného semestra, než v~ktorom sa vyučoval. Takéto chyby boli nenápadné a~ľahko sa prehliadli, no ich oprava si mohla vyžiadať niekoľko hodín práce. V~najhoršom prípade mohli spôsobiť kolíziu alebo nesúlad, ktorý si vyžiadal zmenu študijného plánu. Podobné problémy bolo potrebné odhaliť čo najskôr a~ideálne im úplne predísť.
+Hlavným problémom oboch druhov súborov bolo ich určenie predovšetkým na strojové spracovanie. Formáty sa síce dali vizualizovať, no pri katalógoch sa informácie vo vizualizácii nedali meniť, čo spôsobovalo veľkú náročnosť zmien údajov. Správnosť údajov o~štúdiu je pritom kľúčová pre študentov aj pre vedenie fakulty. Pri vytváraní alebo úprave študijného programu však ľahko dochádzalo k~chybe, napríklad k~preklepu v~kóde predmetu alebo k~zaradeniu predmetu do iného semestra, než v~ktorom sa vyučoval. Takéto chyby boli nenápadné a~ľahko sa prehliadli, no ich oprava si mohla vyžiadať niekoľko hodín práce. V~najhoršom prípade mohli spôsobiť kolíziu alebo nesúlad, ktorý si vyžiadal zmenu študijného plánu. Podobné problémy bolo potrebné odhaliť čo najskôr a~ideálne im úplne predísť.
 
 Študijné programy spravujú predovšetkým garanti jednotlivých programov. Nové programy vznikajú len zriedka, no menšie úpravy a~návrhy zmien, napríklad presun predmetu do iného semestra alebo zmena povinných predmetov, sa robia prakticky každý rok. Keďže sa zmeny robia často a~riešenie malo byť dostupné každému, kto so študijnými programami pracuje, bolo potrebné čo najviac znížiť jeho technickú náročnosť.
 
@@ -191,7 +191,7 @@ Zistili sme, že najlepšie bude zostať pri slovníkovom formáte, ktorý sa v~
 \end{itemize}
 
 \section{Štruktúra katalógu}
-Ako sme už povedali, katalógy sú vo formáte JSON. Pri tejto práci sme samotné katalógy nijako nemenili ani neupravovali. Aj napriek tomu považujeme za užitočné opísať ich štruktúru. Jednotlivé časti rozpisujeme pomerne podrobne, čitateľ však nemusí sledovať každý detail -- stačí, aby mal hrubú predstavu o~tom, ako je katalóg zostavený. Vďaka nej budú zrozumiteľnejšie rozhodnutia, ktoré sme urobili pri návrhu formátu YAML. Ukáže sa na nej aj to, prečo prerobenie správy katalógov nebolo vyslovene nevyhnutné, no určite praktické a~užitočné. Vychádzame z~katalógov aktuálneho akademického roka \cite{katalogfi}. Ďalej ich nazývame \emph{referenčné katalógy}, pretože s~nimi v~sekcii~\ref{sec:overenie} porovnávame výstup nášho generátora.
+Ako sme už povedali, katalógy sú vo formáte JSON. Pri tejto práci sme katalógy nijako nemenili ani neupravovali. Aj napriek tomu považujeme za užitočné opísať ich štruktúru. Jednotlivé časti rozpisujeme pomerne podrobne, čitateľ však nemusí sledovať každý detail -- stačí, aby mal hrubú predstavu o~tom, ako je katalóg zostavený. Vďaka nej budú zrozumiteľnejšie rozhodnutia, ktoré sme urobili pri návrhu formátu YAML. Ukáže sa na nej aj to, prečo prerobenie správy katalógov nebolo vyslovene nevyhnutné, no určite praktické a~užitočné. Vychádzame z~katalógov aktuálneho akademického roka \cite{katalogfi}. Ďalej ich nazývame \emph{referenčné katalógy}, pretože s~nimi v~sekcii~\ref{sec:overenie} porovnávame výstup nášho generátora.
 
 
 %%%presunut do sekie o kontrole
@@ -208,7 +208,7 @@ Poradie klúčov nie je nijak vynútené. Vo všetkých katalógoch sú skoro v 
       \item \texttt{garant}, \texttt{garantuco} -- meno garanta programu a~jeho UČO, teda identifikátor osoby v~IS~MU
       \item \texttt{descCZ}, \texttt{descEN} -- popis štúdia
       \item \texttt{gradCZ}, \texttt{gradEN} -- uplatnenie absolventa
-      \item \texttt{reqs} -- zoznam identifikátorov všeobecných podmienok ukončenia štúdia. V~bakalárskych programoch sú to napríklad \texttt{TXT\_180KR} a~\texttt{TXT\_BACHELOR}. Samotné texty podmienok v~katalógu nie sú.
+      \item \texttt{reqs} -- zoznam identifikátorov všeobecných podmienok ukončenia štúdia. V~bakalárskych programoch sú to napríklad \texttt{TXT\_180KR} a~\texttt{TXT\_BACHELOR}. Texty podmienok v~katalógu nie sú.
       \item \texttt{trace\_status} -- stav katalógu, \texttt{ready} alebo \texttt{pro info}
     \end{itemize}
 
@@ -229,11 +229,11 @@ Poradie klúčov nie je nijak vynútené. Vo všetkých katalógoch sú skoro v 
 
   \item \textbf{Voľby} (\texttt{choices}) -- táto časť definuje skupiny predmetov, z~ktorých treba splniť len niektoré. Každá voľba má svoj názov, pod ktorým sa na ňu odkazuje, a~obsahuje:
     \begin{itemize}
-      \item \texttt{list} -- zoznam predmetov vo voľbe. Položkou je buď samotný kód predmetu, alebo kód spolu s~ďalšími údajmi. Môže to byť aj odkaz na inú voľbu.
+      \item \texttt{list} -- zoznam predmetov vo voľbe. Položkou je buď kód predmetu, alebo kód spolu s~ďalšími údajmi. Môže to byť aj odkaz na inú voľbu.
       \item \texttt{type} -- požiadavka na splnenie voľby v~tvare \texttt{N:M}. Ak je prvé číslo nulové, treba z~voľby získať \texttt{M} kreditov, inak treba absolvovať \texttt{N} predmetov.
       \item \texttt{refnCZ}, \texttt{refnEN} -- názvy voľby
     \end{itemize}
-    Samotná definícia voľby nijak požidavky na štúdium nemení. Aby voľba na niečo vplývala, treba ju použiť v~požiadavkách na ukončenie alebo v~odporúčanom priebehu štúdia.
+    Definícia voľby nijako požiadavky na štúdium nemení. Aby voľba na niečo vplývala, treba ju použiť v~požiadavkách na ukončenie alebo v~odporúčanom priebehu štúdia.
 
   \item \textbf{Popisy študijných plánov} (\texttt{spec}) -- v~tejto časti je zapísané všetko, čo je špecifické pre jednotlivé študijné plány. Popis tu majú aj zamerania z~kľúča \texttt{focs}. Každý plán má:
     \begin{itemize}
@@ -273,7 +273,7 @@ Presunutím kódu na začiatok riadku však vzniká nový problém. Nesmieme zab
 Hlavná zmena, ktorú sme urobili, sa týka odporúčaného priebehu štúdia jednotlivých študijných plánov. Keď sa naň pozrieme podrobnejšie, zistíme, že je to takmer identická kópia požiadaviek na ukončenie rozdelená do jednotlivých semestrov.
 %% TODO: odkaz na sekciu o `nobase:`, ked bude napisana
 
-Do každej požiadavky preto pridávame kľúč \texttt{sem}, ktorého hodnotou je číslo semestra -- v~bakalárskom programe 1~až~6, v~magisterskom 1~až~4. Číslo hovorí, do ktorého semestra odporúčaného priebehu sa má požiadavka zaradiť. Treba pamätať na to, že požiadavky sú zapísané vo všeobecnom zozname aj v~zoznamoch jednotlivých študijných plánov, zatiaľ čo odporúčaný priebeh má len študijný plán. Dáva to zmysel, pretože nikto nemôže študovať samotný program bez toho, aby študoval podľa niektorého z~jeho študijných plánov. Ak kľúč \texttt{sem} pridáme do požiadavky zo všeobecného zoznamu, požiadavka sa zaradí do odporúčaného priebehu každého študijného plánu. Ak ho pridáme do požiadavky konkrétneho študijného plánu, zaradí sa len do odporúčaného priebehu tohto plánu.
+Do každej požiadavky preto pridávame kľúč \texttt{sem}, ktorého hodnotou je číslo semestra -- v~bakalárskom programe 1~až~6, v~magisterskom 1~až~4. Číslo hovorí, do ktorého semestra odporúčaného priebehu sa má požiadavka zaradiť. Treba pamätať na to, že požiadavky sú zapísané vo všeobecnom zozname aj v~zoznamoch jednotlivých študijných plánov, zatiaľ čo odporúčaný priebeh má len študijný plán. Dáva to zmysel, pretože nikto nemôže študovať program bez toho, aby študoval podľa niektorého z~jeho študijných plánov. Ak kľúč \texttt{sem} pridáme do požiadavky zo všeobecného zoznamu, požiadavka sa zaradí do odporúčaného priebehu každého študijného plánu. Ak ho pridáme do požiadavky konkrétneho študijného plánu, zaradí sa len do odporúčaného priebehu tohto plánu.
 
 Takéto riešenie je veľmi jednoduché a~elegantné. V~katalógoch však nastávajú rôzne prípady, ktoré vyžadujú rozdeliť povinnosti rôznym spôsobom. Preto sa ponúka rozšíriť možnosti zápisu v~kľúči \texttt{sem}.
 
@@ -382,7 +382,7 @@ Bakalárske študijné plány, v~združenom štúdiu hlavný plán, musia obsaho
 
 Výsledok týchto kontrol nie je vždy jednoznačný. Smernica pripúšťa výnimky, napríklad pre učiteľské programy, a~pri textových požiadavkách, ako je \enquote{získať celkovo 66~kreditov}, vieme kredity odhadnúť len zdola. Programy uskutočňované spolu s~inými fakultami majú navyše v~YAMLe len časť, ktorú zabezpečuje Fakulta informatiky. Chyby kreditov a~SUZ preto môže človek pri konkrétnom programe znížiť na upozornenie (sekcia~\ref{sec:pipeline}).
 
-Pravidlá sa v~čase menia. Preto sme tieto informácie zapísali do premenných v~samostatnom súbore a~v~kóde používame len tie. Ak by sa smernica zmenila, stačí upraviť konkrétne údaje v~tomto súbore. Súbor obsahuje tituly garantov podľa typu programu a~profilu predmetu, kódy predmetov záverečnej práce, časti SUZ s~kreditmi a~kódmi predmetov a~kreditové vymedzenie každého typu študijného plánu.
+Pravidlá sa v~čase menia. Preto sme ich nezapísali do kódu, ale do samostatného súboru \texttt{pravidla.yaml}. Ten je vo formáte YAML, takže sa v~ňom vyzná každý, kto s~programami pracuje. Obsahuje tituly garantov podľa typu programu a~profilu predmetu, kódy predmetov záverečnej práce, časti SUZ s~kreditmi a~kódmi predmetov a~kreditové vymedzenie každého typu študijného plánu. Pri každej hodnote je v~komentári článok smernice alebo časť checklistu, z~ktorých vychádza. Kontroly tieto údaje čítajú až pri svojom spustení, takže ak by sa smernica zmenila, stačí v~súbore upraviť konkrétne hodnoty a~kódu sa netreba dotýkať. Jeho tvar overujeme rovnako ako samotné programy.
 
 \section{GitLab pipeline}
 \label{sec:pipeline}
@@ -405,7 +405,7 @@ Celú praktickú časť sme napísali v~jazyku Python~\cite{python}. Prvým dôv
 
 Knižnica PyYAML prevedie súbor na bežné dátové typy Pythonu: z~mapy sa stane slovník, zo zoznamu zoznam, z~hodnôt reťazce, čísla a~logické hodnoty. Program tak dostane presne tú štruktúru, ktorú vidí človek v~súbore, a~katalóg z~nej skladá priamym prepisom. Má to aj jednu nevýhodu, ktorá nás neskôr stála dosť práce: načítaním sa stratí všetko, čo nie je údaj, teda komentáre aj spôsob zalomenia dlhých textov. Keby sme súbor po každej úprave zapísali späť knižnicou, prišli by sme o~ne. Ako sme to vyriešili, opisujeme v~sekcii~\ref{sec:editor}.
 
-Samotný formát sa dá upravovať v~ktoromkoľvek textovom editore a~prevod do katalógu by stačilo spúšťať z~príkazového riadka. Pre kontroly, vyhľadávanie a~porovnávanie to však neplatí: ich výstup je potrebné vidieť pri práci so súborom, nie až po jeho uložení. Chceli sme tiež, aby sa k~údajom dostal aj človek, ktorý s~YAMLom nikdy nepracoval. Preto sme nad celou funkcionalitou vytvorili grafické rozhranie vo frameworku Streamlit~\cite{streamlit}. Je to knižnica na tvorbu webových aplikácií, v~ktorej sa celé rozhranie píše ako obyčajný skript v~Pythone, takže sme nemuseli písať HTML, JavaScript ani samostatný server.
+Formát sa dá upravovať v~ktoromkoľvek textovom editore a~prevod do katalógu by stačilo spúšťať z~príkazového riadka. Pre kontroly, vyhľadávanie a~porovnávanie to však neplatí: ich výstup je potrebné vidieť pri práci so súborom, nie až po jeho uložení. Chceli sme tiež, aby sa k~údajom dostal aj človek, ktorý s~YAMLom nikdy nepracoval. Preto sme nad celou funkcionalitou vytvorili grafické rozhranie vo frameworku Streamlit~\cite{streamlit}. Je to knižnica na tvorbu webových aplikácií, v~ktorej sa celé rozhranie píše ako obyčajný skript v~Pythone, takže sme nemuseli písať HTML, JavaScript ani samostatný server.
 
 \section{Generátor katalógov}
 \label{sec:generator}
@@ -436,7 +436,7 @@ Aplikácia má šesť záložiek a~každej z~nich je venovaná jedna podsekcia. 
 
 \subsection{Konverzia}
 
-Prvá záložka je samotný prevod (obrázok~\ref{obr:konverzia}). Má dve tlačidlá, jedno pre každý smer: YAML~$\rightarrow$~JSON a~JSON~$\rightarrow$~YAML. Pod tlačidlom každého smeru sa dá vybrať, ktoré súbory sa majú previesť. Keď nie je vybraný žiadny, prevedú sa všetky. Nad tlačidlami si človek vyberie, čo sa má stať so súborom, ktorý v~cieľovom priečinku už je: preskočiť ho, uložiť nový pod prvým voľným číslom, alebo ho prepísať.
+Prvá záložka je prevod (obrázok~\ref{obr:konverzia}). Má dve tlačidlá, jedno pre každý smer: YAML~$\rightarrow$~JSON a~JSON~$\rightarrow$~YAML. Pod tlačidlom každého smeru sa dá vybrať, ktoré súbory sa majú previesť. Keď nie je vybraný žiadny, prevedú sa všetky. Nad tlačidlami si človek vyberie, čo sa má stať so súborom, ktorý v~cieľovom priečinku už je: preskočiť ho, uložiť nový pod prvým voľným číslom alebo ho prepísať.
 
 Výsledok nie je výpis riadkov, ale štyri počty: koľko súborov je nových, koľko sa zmenilo, koľko zostalo bez zmeny a~pri koľkých nastala chyba. Pri 21~programoch je totiž zaujímavé práve to, či sa niečo zmenilo. Chyby a~záznamy, ktoré sa pri opačnom prevode do YAMLu zapísať nedali, sa vypíšu pod počtami. Chyba v~jednom súbore nezastaví prevod ostatných.
 
@@ -452,7 +452,7 @@ Výsledok nie je výpis riadkov, ale štyri počty: koľko súborov je nových, 
 
 Druhá záložka odpovedá na otázku, v~ktorých študijných programoch sa daný predmet nachádza (obrázok~\ref{obr:hladanie}). Je to otázka, ktorá v~praxi vzniká často: pred zmenou semestra, pred zmenou ukončenia a~najmä predtým, než sa predmet prestane vypisovať. Bez nástroja znamená prejsť všetky súbory a~v~každom aj zoznamy volieb.
 
-Predmet sa vyberá podľa kódu aj podľa názvu. Výsledkom je karta pre každý program, v~ktorom predmet je. Bakalárske programy sú v~ľavom stĺpci, nadväzujúce magisterské v~pravom. Najdôležitejší údaj, názov programu, je nadpisom karty, názov študijného plánu je menší nadpis pod ním a~samotný spôsob, akým tam predmet je, je malým písmom. Pri povinnom predmete je to jediné slovo, pri voľbe sa vypíše jej názov, požiadavka a~pod ňou celý jej zoznam, takže je hneď vidieť, s~čím predmet súťaží. Výsledok sa počíta vždy priamo zo súborov, takže ukazuje aj práve uložené zmeny.
+Predmet sa vyberá podľa kódu aj podľa názvu. Výsledkom je karta pre každý program, v~ktorom predmet je. Bakalárske programy sú v~ľavom stĺpci, nadväzujúce magisterské v~pravom. Najdôležitejší údaj, názov programu, je nadpisom karty, názov študijného plánu je menší nadpis pod ním a~spôsob, akým tam predmet je, je malým písmom. Pri povinnom predmete je to jediné slovo, pri voľbe sa vypíše jej názov, požiadavka a~pod ňou celý jej zoznam, takže je hneď vidieť, s~čím predmet súťaží. Výsledok sa počíta vždy priamo zo súborov, takže ukazuje aj práve uložené zmeny.
 
 \begin{figure}[htbp]
   \centering
@@ -474,11 +474,11 @@ Predmet sa vyberá podľa kódu aj podľa názvu. Výsledkom je karta pre každ�
   \label{obr:porovnanie}
 \end{figure}
 
-Tretia záložka porovná dva študijné plány (obrázok~\ref{obr:porovnanie}). Rozhranie im hovorí štúdiá, pretože obsah štúdia je daný až študijným plánom, nie samotným programom. Plán sa vyberá v~dvoch krokoch: najprv program, potom študijný plán v~ňom. Ak je vybraný len jeden plán, nie je čo porovnávať a~aplikácia namiesto porovnania vypíše jeho prehľad.
+Tretia záložka porovná dva študijné plány (obrázok~\ref{obr:porovnanie}). Rozhranie im hovorí štúdiá, pretože obsah štúdia je daný až študijným plánom, nie programom. Plán sa vyberá v~dvoch krokoch: najprv program, potom študijný plán v~ňom. Ak je vybraný len jeden plán, nie je čo porovnávať a~aplikácia namiesto porovnania vypíše jeho prehľad.
 
 Výpis má dva stĺpce vedľa seba a~dve sekcie. V~prvej je to, čo majú oba plány spoločné, v~druhej to, čo má každý z~nich samostatne. Vďaka tomu sa dajú porovnať aj dva ročníky toho istého programu. Voľba je orámovaná sekcia s~názvom a~požiadavkou v~hlavičke a~so svojím zoznamom predmetov.
 
-Farby sú tri: spoločné je neutrálne, prvý plán oranžový a~druhý modrý. V~spoločnej sekcii sa zvýrazní len ten údaj, ktorý nesedí --- semester, ukončenie, kredity alebo profil predmetu --- a~riadok dostane v~ľavom stĺpci značku, pretože samotná farba sa v~dlhom výpise ľahko prehliadne. Za každou sekciou je súčet kreditov zvlášť za každý plán. Kredity a~ukončenie predmetu berieme zo zoznamu predmetov z~Prezentátora, semester z~YAMLu.
+Farby sú tri: spoločné je neutrálne, prvý plán oranžový a~druhý modrý. V~spoločnej sekcii sa zvýrazní len ten údaj, ktorý nesedí --- semester, ukončenie, kredity alebo profil predmetu --- a~riadok dostane v~ľavom stĺpci značku, pretože farba sa v~dlhom výpise ľahko prehliadne. Za každou sekciou je súčet kreditov zvlášť za každý plán. Kredity a~ukončenie predmetu berieme zo zoznamu predmetov z~Prezentátora, semester z~YAMLu.
 
 Porovnať sa dá dvoma spôsobmi. Pri prvom je spoločné to, čo majú oba plány rovnako zapísané, teda ten istý predmet, ten istý text alebo tá istá voľba. Druhý spôsob hľadá najpodobnejší priechod oboma plánmi: do spoločnej časti vyberie čo najviac predmetov, aj tých, ktoré sú v~jednom pláne povinné a~v~druhom len vo voľbe. Prvý spôsob teda ukazuje, ako sú programy napísané, druhý to, nakoľko sa dajú študovať spoločne.
 
@@ -517,7 +517,7 @@ Chyby editor ukazuje priebežne. Panel nad hlavičkou vypisuje zistenia aktuáln
   \label{obr:ulozenie}
 \end{figure}
 
-Ukladanie je miesto, kde sa prejavila nevýhoda knižnice spomenutá v~úvode kapitoly. YAML neprepisujeme celý, v~pôvodnom texte súboru nahradíme iba tie položky, ktoré sa zmenili, takže komentáre a~zalomenie dlhých textov zostanú zachované. Výsledok potom načítame späť a~overíme, že zodpovedá upravenému programu. Pred samotným zápisom sa spustia tie isté kontroly, aké spúšťa pipeline. Keď niečo nájdu, uloženie sa zastaví a~ukáže sa dialóg (obrázok~\ref{obr:ulozenie}), v~ktorom sú oddelene vypísané problémy vzniknuté touto úpravou, problémy, ktoré v~súbore boli už predtým, a~rozdiel oproti pôvodnému textu. Človek môže uloženie potvrdiť aj napriek nim. Výnimkou sú chyby štruktúry, ktoré uloženie zastavia úplne, pretože z~takého súboru by sa katalóg nevygeneroval alebo by v~ňom časť ticho chýbala.
+Ukladanie je miesto, kde sa prejavila nevýhoda knižnice spomenutá v~úvode kapitoly. YAML neprepisujeme celý, v~pôvodnom texte súboru nahradíme iba tie položky, ktoré sa zmenili, takže komentáre a~zalomenie dlhých textov zostanú zachované. Výsledok potom načítame späť a~overíme, že zodpovedá upravenému programu. Pred zápisom sa spustia tie isté kontroly, aké spúšťa pipeline. Keď niečo nájdu, uloženie sa zastaví a~ukáže sa dialóg (obrázok~\ref{obr:ulozenie}), v~ktorom sú oddelene vypísané problémy vzniknuté touto úpravou, problémy, ktoré v~súbore boli už predtým, a~rozdiel oproti pôvodnému textu. Človek môže uloženie potvrdiť aj napriek nim. Výnimkou sú chyby štruktúry, ktoré uloženie zastavia úplne, pretože z~takého súboru by sa katalóg nevygeneroval alebo by v~ňom časť ticho chýbala.
 
 Okrem predmetov, volieb a~textov sa dajú upravovať aj študijné plány: ich popisy, členstvo v~zozname, premenovanie, pridanie a~zmazanie. Pri premenovaní editor zmení názov plánu na všetkých miestach, kde sa objavuje, teda aj v~zápisoch semestrov.
 
@@ -560,7 +560,7 @@ Posledná záložka vytvorí nový program zo šablóny (obrázok~\ref{obr:novy}
   \label{obr:novy}
 \end{figure}
 
-Názov, ktorý už existuje, záložka odmietne, pretože katalóg sa volá podľa názvu súboru a~pri prevode by jeden prepísal druhý. Samotné šablóny kontroluje aj pipeline --- musí z~nich ísť vygenerovať katalóg, inak by nový program začínal chybou, ktorú nespôsobil jeho autor.
+Názov, ktorý už existuje, záložka odmietne, pretože katalóg sa volá podľa názvu súboru a~pri prevode by jeden prepísal druhý. Šablóny kontroluje aj pipeline --- musí sa z~nich dať vygenerovať katalóg, inak by nový program začínal chybou, ktorú nespôsobil jeho autor.
 
 \FloatBarrier
 \section{Overenie nástroja}
