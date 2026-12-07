@@ -1,14 +1,14 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
 [0] Config.pm:310> INFO - Logfile is 'fi-pdflatex.blg'
-[51] biber:340> INFO - === Mon Nov 30, 2026, 18:55:14
-[63] Biber.pm:419> INFO - Reading 'fi-pdflatex.bcf'
-[108] Biber.pm:979> INFO - Found 19 citekeys in bib section 0
-[121] Biber.pm:4419> INFO - Processing section 0
-[140] Biber.pm:4610> INFO - Looking for bibtex file 'literatura.bib' for section 0
-[142] bibtex.pm:1713> INFO - LaTeX decoding ...
-[159] bibtex.pm:1519> INFO - Found BibTeX data source 'literatura.bib'
-[283] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[283] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
-[283] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'sk-SK'
-[294] bbl.pm:660> INFO - Writing 'fi-pdflatex.bbl' with encoding 'UTF-8'
-[299] bbl.pm:763> INFO - Output to fi-pdflatex.bbl
+[83] biber:340> INFO - === Thu Dec  3, 2026, 17:37:43
+[96] Biber.pm:419> INFO - Reading 'fi-pdflatex.bcf'
+[153] Biber.pm:979> INFO - Found 21 citekeys in bib section 0
+[165] Biber.pm:4419> INFO - Processing section 0
+[174] Biber.pm:4610> INFO - Looking for bibtex file 'literatura.bib' for section 0
+[175] bibtex.pm:1713> INFO - LaTeX decoding ...
+[189] bibtex.pm:1519> INFO - Found BibTeX data source 'literatura.bib'
+[328] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
+[328] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[328] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'sk-SK'
+[344] bbl.pm:660> INFO - Writing 'fi-pdflatex.bbl' with encoding 'UTF-8'
+[351] bbl.pm:763> INFO - Output to fi-pdflatex.bbl

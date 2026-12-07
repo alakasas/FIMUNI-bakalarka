@@ -70,12 +70,18 @@
       Vyhlasujem, že som pri vypracovaní tejto práce použil nástroj Claude Code na rýchlejšie písanie kódu, overovanie jeho korektnosti a~kontrolu pravopisu. Po použití tohto nástroja som vykonal kontrolu obsahu a~preberám zaň plnú zodpovednosť.
     },
     abstract    = {%
-      Práca sa zaoberá správou údajov o~študijných programoch Fakulty informatiky Masarykovej univerzity. Tieto údaje sa udržiavali vo viacerých formátoch určených predovšetkým na strojové spracovanie a~upravovali sa ručne, čo bolo pre človeka neprehľadné a~náchylné na chyby. Navrhli sme formát YAML, v~ktorom je každý študijný program zapísaný na jednom mieste a~v~podobe čitateľnej pre človeka a~z~ktorého sa automaticky generujú katalógy vo formáte JSON zverejňované na stránkach fakulty. Formát odstraňuje duplicitu a zjednodšuje narábanie s informáciami.
+      Práca sa zaoberá správou údajov o~študijných programoch Fakulty informatiky Masarykovej univerzity. Tieto údaje sa udržiavali vo viacerých formátoch určených predovšetkým na strojové spracovanie a~upravovali sa ručne, čo bolo pre človeka neprehľadné a~náchylné na chyby. Navrhli sme nový formát, ktorý je čitateľný pre človeka a~z~ktorého sa dajú generovať katalógy zverejňované na stránkach fakulty. Formát odstraňuje duplicitu a zjednodšuje narábanie s informáciami.
 
-      Nad formátom sme vytvorili kontroly správnosti, ktoré porovnávajú údaje so zoznamom predmetov z~Informačného systému Masarykovej univerzity a~overujú vybrané pravidlá univerzitnej smernice, napríklad tituly garantov a~kreditové vymedzenie študijných plánov. Súčasťou práce je webová aplikácia vo frameworku Streamlit, ktorá umožňuje prevod medzi formátmi oboma smermi, vyhľadanie predmetu v~programoch, porovnanie študijných plánov, úpravu súborov a~ich kontrolu.
+      Nad formátom sme vytvorili kontroly správnosti, ktoré porovnávajú údaje so zoznamom predmetov z~Informačného systému Masarykovej univerzity. Súčasťou práce je webová aplikácia, ktorá umožňuje prevod medzi formátmi oboma smermi, a prináša velké množstvo pomocných funkci ktore zjednodusuju vyrabanie a zmeny v udajoch.
     },
     thanks      = {%
-      Ďakujem vedúcemu práce doc.~RNDr.~Vojtěchovi Řehákovi, Ph.D., za odborné vedenie, cenné rady a~čas, ktorý mi venoval počas konzultácií. Ďakujem aj svojej rodine a~priateľom za podporu počas celého štúdia.
+      Ďakujem vedúcemu práce doc.~RNDr.~Vojtěchovi Řehákovi, Ph.D., za odborné vedenie, cenné rady a~čas, ktorý mi venoval počas konzultácií. Taktiež mu ďakujem za možnosť prispôsobiť si tému tejto bakalárskej práce na mieru a~za jeho zhovievavosť v~tomto procese.
+
+      Ďalej by som chcel poďakovať svojej triednej učiteľke z~Párovského gymnázia Mgr.~Kataríne Magdinovej. Dala mi skvelé matematické základy pre úspech na tejto škole. Hlavne vo mne vzbudila záujem o~programovanie, ktorý som nikdy predtým nemal. Bez jej výučby a~pomoci počas posledných dvoch rokov na strednej škole by som nikdy nemal záujem ani vedomosti na to, aby som sa dostal až sem. Za to Vám veľmi ďakujem.
+
+      Nechcem opomenúť ani svojich kamarátov zo strednej školy, ktorí prišli na túto fakultu so mnou. Prvý rok bol časovo aj psychicky najťažší. Bez ich prítomnosti, skvelých konverzácií pri obede v~Padagali a~pomoci s~preberaným učivom by som to vzdal veľmi skoro.
+
+      Najväčšie poďakovanie patrí mojim rodičom, Darine Mateičkovej a~Vladimírovi Mateičkovi. Aj napriek ich opozícii voči štúdiu na gymnáziu a~na vysokej škole mi nechali plnú kontrolu nad rozhodnutím, kam pôjdem študovať, a~to v~dnešnej dobe nie je samozrejmosť. Taktiež im ďakujem za ich štedrú finančnú podporu, bez ktorej by som si nemohol dovoliť študovať v~zahraničí.
     },
     bib         = literatura.bib,
     %% Remove the following line to use the JVS 2018 faculty logo.
@@ -116,6 +122,17 @@
 \markright{\textsc{Úvod}}
 \addcontentsline{toc}{chapter}{Úvod}
 
+Univerzity spravujú o~študijných programoch veľké množstvo údajov, od názvu a~popisu programu až po zoznam predmetov a~ich rozdelenie do semestrov. Tieto údaje sa pravidelne menia a~je kladený veľký dôraz na to, aby v~nich neboli chyby. Na ich správu je preto vhodné používať spôsob, ktorý je prehľadný pre človeka a~zároveň umožňuje strojové spracovanie a~kontrolu.
+
+Cieľom tejto bakalárskej práce je navrhnúť lepší spôsob, ako spravovať informácie o~študijných programoch v~katalógoch Fakulty informatiky. Informácie sa menia takmer každý rok a~terajší spôsob ich správy je neefektívny. 
+
+Prvá časť práce sa venuje analýze súčasného stavu, teda tomu, aké údaje katalógy obsahujú, ako sú usporiadané a~ako sa s~nimi pracuje. Prieskum rôznych formátov prinesie informáciu, že katalógy, ktoré sú vo formáte JSON, tvoria dobrý základ, na ktorom bude zvyšná časť práce stavať. Jeho hlavným problémom je duplicita informácií, ktorá sa vyrieši pridaním nových kľúčov, a~neprehľadnosť, s~ktorou pomôže prevod do formátu YAML.
+
+Ďalšia časť sa zaoberá tým, ako vytvoriť nový formát. Popisuje, v~čom sa líši od samotných katalógov a~aké má výhody. S~novým formátom sú neoddeliteľne späté aj kontroly. Keďže sa tieto súbory ukladajú na fakultný GitLab, na kontrolu sa bude používať GitLab pipeline. Tá umožní automatické overenie korektnosti súborov a~údajov v~nich pri každom pokuse o~nahranie. Údaje sa porovnávajú so zoznamom, ktorý je priamo prevzatý z~Informačného systému Masarykovej univerzity.
+
+Posledná časť sa zaoberá implementáciou. Ukazuje celé nové webové rozhranie naprogramované v~Pythone za pomoci frameworku Streamlit. Slúži ako alternatívny, jednoduchší a~interaktívnejší spôsob práce s~novým formátom. Taktiež prináša pomocné funkcie, ktoré správu informácií uľahčujú. To sú napríklad editor s~priebežnou kontrolou, vyhľadanie predmetu v~programoch alebo porovnanie dvoch študijných plánov. 
+
+Výsledným produktom práce je funkčný systém s~webovým rozhraním, ktorý zjednodušuje a~zefektívňuje spravovanie katalógov na Fakulte informatiky. Okrem toho prináša prehľadný spôsob pre vytváranie samotného študijného programu od začiatku.
 %% Motivácia, cieľ práce, prehľad kapitol.
 
 \chapter{Súčasný stav a možnosti riešenia}
@@ -625,6 +642,13 @@ príkazom. Návratová hodnota nula znamená, že všetko sedí.
 \markright{\textsc{Záver}}
 \addcontentsline{toc}{chapter}{Záver}
 
+Cieľom tejto bakalárskej práce bolo navrhnúť lepší spôsob, ako spravovať informácie o~študijných programoch v~katalógoch Fakulty informatiky.
+
+Po analýze existujúcich formátov sme zistili, že katalógy vo formáte JSON sú určené predovšetkým na strojové spracovanie, obsahujú duplicitné údaje a~ich ručná úprava je neprehľadná a~náchylná na chyby. Spomedzi porovnávaných formátov sme zvolili YAML, ktorý je prehľadný pre človeka, podporuje komentáre a~je kompatibilný s~formátom JSON. Navrhli sme v~ňom štruktúru, v~ktorej sa minimalizujú duplicity, a~vytvorili sme generátor, ktorý z~nej katalóg vyrobí. Generátor zvláda aj opačný prevod, takže existujúce katalógy sa dajú do nového formátu previesť automaticky.
+
+Nad navrhnutým formátom sme vytvorili kontroly, ktoré porovnávajú údaje s~databázou predmetov z~Informačného systému Masarykovej univerzity a~s~pravidlami univerzity pre tvorbu študijných programov. Spúšťajú sa v~GitLab pipeline pri každej zmene, takže chyba sa odhalí skôr, než sa dostane do zverejneného katalógu. Celú funkcionalitu sprístupňuje webová aplikácia, v~ktorej sa dajú súbory prevádzať, upravovať v~editore s~priebežnou kontrolou, kontrolovať, vyhľadávať v~nich predmety a~porovnávať študijné plány.
+
+Do navrhnutého formátu sme previedli 21~študijných programov fakulty. Výsledkom práce je funkčný systém, ktorý zjednodušuje a~zefektívňuje správu katalógov a~zároveň stráži správnosť údajov. Okrem toho prináša prehľadný spôsob, ako vytvoriť nový študijný program od začiatku. V~budúcnosti sa ponúka tento nástroj pridať do IS~MU, aby bol dostupnejší. Taktiež by bolo možné zistiť, ako funguje spracovanie informácií o~štúdiu na iných fakultách, a~zvážiť využitie tohto systému aj tam. Ak je spravovanie informácií na iných miestach rovnako náročné, ako bolo doteraz na Fakulte informatiky, tak by sa tým dalo ušetriť veľké množstvo času desiatkam osôb a~vyhnúť sa nespočetným chybám.
 %% Splnené ciele, obmedzenia, možné pokračovanie.
 
 \printbibliography[heading=bibintoc]

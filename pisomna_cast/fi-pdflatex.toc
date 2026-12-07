@@ -26,6 +26,22 @@
 \contentsline {section}{\numberline {4.3}Overenie nástroja}{34}{section.4.3}%
 \contentsline {chapter}{Záver}{36}{chapter*.20}%
 \contentsline {chapter}{Bibliografia}{37}{chapter*.21}%
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
+\babel@toc {czech}{}\relax 
+\babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
 \babel@toc {slovak}{}\relax 
 \babel@toc {english}{}\relax 
