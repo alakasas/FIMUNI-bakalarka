@@ -1,5 +1,5 @@
 % $ biblatex auxiliary file $
-% $ biblatex bbl format version 3.2 $
+% $ biblatex bbl format version 3.3 $
 % Do not modify the above lines!
 %
 % This is an auxiliary file used by the 'biblatex' package.
@@ -18,8 +18,8 @@
 
 
 \refsection{0}
-  \datalist[entry]{none/global//global/global}
-    \entry{ismu}{online}{}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{ismu}{online}{}{}
       \name{author}{1}{}{%
         {{hash=d472d721addf9aa08ebbd209e187f7c2}{%
            family={{Masarykova univerzita}},
@@ -27,10 +27,12 @@
       }
       \strng{namehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{fullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{fullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{bibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authorbibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authornamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authorfullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{authorfullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
       \field{extraname}{1}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
@@ -49,7 +51,7 @@
       \verb https://is.muni.cz/
       \endverb
     \endentry
-    \entry{napovedasablony}{online}{}
+    \entry{napovedasablony}{online}{}{}
       \name{author}{1}{}{%
         {{hash=d472d721addf9aa08ebbd209e187f7c2}{%
            family={{Masarykova univerzita}},
@@ -57,10 +59,12 @@
       }
       \strng{namehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{fullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{fullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{bibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authorbibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authornamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authorfullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{authorfullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
       \field{extraname}{2}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
@@ -80,7 +84,7 @@
       \verb https://is.muni.cz/napoveda/predmety/sablony
       \endverb
     \endentry
-    \entry{rfc4180}{online}{}
+    \entry{rfc4180}{online}{}{}
       \name{author}{1}{}{%
         {{hash=991aa0aed55e5b5b5017acf76e103b75}{%
            family={Shafranovich},
@@ -93,10 +97,12 @@
       }
       \strng{namehash}{991aa0aed55e5b5b5017acf76e103b75}
       \strng{fullhash}{991aa0aed55e5b5b5017acf76e103b75}
+      \strng{fullhashraw}{991aa0aed55e5b5b5017acf76e103b75}
       \strng{bibnamehash}{991aa0aed55e5b5b5017acf76e103b75}
       \strng{authorbibnamehash}{991aa0aed55e5b5b5017acf76e103b75}
       \strng{authornamehash}{991aa0aed55e5b5b5017acf76e103b75}
       \strng{authorfullhash}{991aa0aed55e5b5b5017acf76e103b75}
+      \strng{authorfullhashraw}{991aa0aed55e5b5b5017acf76e103b75}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
@@ -119,7 +125,7 @@
       \verb https://www.rfc-editor.org/rfc/rfc4180
       \endverb
     \endentry
-    \entry{exportsablon}{online}{}
+    \entry{exportsablon}{online}{}{}
       \name{author}{1}{}{%
         {{hash=2558f6fbf96df9d9c743d308ad809473}{%
            family={{Vývojový tým IS MU}},
@@ -127,10 +133,12 @@
       }
       \strng{namehash}{2558f6fbf96df9d9c743d308ad809473}
       \strng{fullhash}{2558f6fbf96df9d9c743d308ad809473}
+      \strng{fullhashraw}{2558f6fbf96df9d9c743d308ad809473}
       \strng{bibnamehash}{2558f6fbf96df9d9c743d308ad809473}
       \strng{authorbibnamehash}{2558f6fbf96df9d9c743d308ad809473}
       \strng{authornamehash}{2558f6fbf96df9d9c743d308ad809473}
       \strng{authorfullhash}{2558f6fbf96df9d9c743d308ad809473}
+      \strng{authorfullhashraw}{2558f6fbf96df9d9c743d308ad809473}
       \field{sortinit}{4}
       \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
@@ -153,7 +161,7 @@
       \verb https://is.muni.cz/blog/is_info/nov_20260608_sablony
       \endverb
     \endentry
-    \entry{rfc8259}{online}{}
+    \entry{rfc8259}{online}{}{}
       \name{author}{1}{}{%
         {{hash=3e2f0f38495aebf8b91a698c2ccbfae3}{%
            family={Bray},
@@ -166,10 +174,12 @@
       }
       \strng{namehash}{3e2f0f38495aebf8b91a698c2ccbfae3}
       \strng{fullhash}{3e2f0f38495aebf8b91a698c2ccbfae3}
+      \strng{fullhashraw}{3e2f0f38495aebf8b91a698c2ccbfae3}
       \strng{bibnamehash}{3e2f0f38495aebf8b91a698c2ccbfae3}
       \strng{authorbibnamehash}{3e2f0f38495aebf8b91a698c2ccbfae3}
       \strng{authornamehash}{3e2f0f38495aebf8b91a698c2ccbfae3}
       \strng{authorfullhash}{3e2f0f38495aebf8b91a698c2ccbfae3}
+      \strng{authorfullhashraw}{3e2f0f38495aebf8b91a698c2ccbfae3}
       \field{sortinit}{5}
       \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
       \field{labelnamesource}{author}
@@ -192,7 +202,7 @@
       \verb https://www.rfc-editor.org/rfc/rfc8259
       \endverb
     \endentry
-    \entry{xml10}{online}{}
+    \entry{xml10}{online}{}{}
       \name{author}{5}{}{%
         {{hash=3e2f0f38495aebf8b91a698c2ccbfae3}{%
            family={Bray},
@@ -225,10 +235,12 @@
       }
       \strng{namehash}{f6461792ecb37b1c0dbd34b618328d3e}
       \strng{fullhash}{f6461792ecb37b1c0dbd34b618328d3e}
+      \strng{fullhashraw}{f6461792ecb37b1c0dbd34b618328d3e}
       \strng{bibnamehash}{f6461792ecb37b1c0dbd34b618328d3e}
       \strng{authorbibnamehash}{f6461792ecb37b1c0dbd34b618328d3e}
       \strng{authornamehash}{f6461792ecb37b1c0dbd34b618328d3e}
       \strng{authorfullhash}{f6461792ecb37b1c0dbd34b618328d3e}
+      \strng{authorfullhashraw}{f6461792ecb37b1c0dbd34b618328d3e}
       \field{sortinit}{6}
       \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
       \field{labelnamesource}{author}
@@ -251,7 +263,7 @@
       \verb https://www.w3.org/TR/xml/
       \endverb
     \endentry
-    \entry{nurseitov2009}{inproceedings}{}
+    \entry{nurseitov2009}{inproceedings}{}{}
       \name{author}{4}{}{%
         {{hash=d35702b7fedfa9cd87ffa77c6e5449f2}{%
            family={Nurseitov},
@@ -276,10 +288,12 @@
       }
       \strng{namehash}{e5b9da3502209c42db1c16aaf4675771}
       \strng{fullhash}{e5b9da3502209c42db1c16aaf4675771}
+      \strng{fullhashraw}{e5b9da3502209c42db1c16aaf4675771}
       \strng{bibnamehash}{e5b9da3502209c42db1c16aaf4675771}
       \strng{authorbibnamehash}{e5b9da3502209c42db1c16aaf4675771}
       \strng{authornamehash}{e5b9da3502209c42db1c16aaf4675771}
       \strng{authorfullhash}{e5b9da3502209c42db1c16aaf4675771}
+      \strng{authorfullhashraw}{e5b9da3502209c42db1c16aaf4675771}
       \field{sortinit}{7}
       \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
@@ -302,7 +316,7 @@
       \verb https://www.cs.montana.edu/izurieta/pubs/IzurietaCAINE2009.pdf
       \endverb
     \endentry
-    \entry{toml100}{online}{}
+    \entry{toml100}{online}{}{}
       \true{moreauthor}
       \true{morelabelname}
       \name{author}{2}{}{%
@@ -319,10 +333,12 @@
       }
       \strng{namehash}{9e0ab84eec77de9d810193a2ba74fe94}
       \strng{fullhash}{9e0ab84eec77de9d810193a2ba74fe94}
+      \strng{fullhashraw}{9e0ab84eec77de9d810193a2ba74fe94}
       \strng{bibnamehash}{9e0ab84eec77de9d810193a2ba74fe94}
       \strng{authorbibnamehash}{9e0ab84eec77de9d810193a2ba74fe94}
       \strng{authornamehash}{9e0ab84eec77de9d810193a2ba74fe94}
       \strng{authorfullhash}{9e0ab84eec77de9d810193a2ba74fe94}
+      \strng{authorfullhashraw}{9e0ab84eec77de9d810193a2ba74fe94}
       \field{sortinit}{8}
       \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
       \field{labelnamesource}{author}
@@ -344,7 +360,7 @@
       \verb https://toml.io/en/v1.0.0
       \endverb
     \endentry
-    \entry{yaml122}{online}{}
+    \entry{yaml122}{online}{}{}
       \name{author}{3}{}{%
         {{hash=af524d39d04a6d5f268ba8f9b03ccda3}{%
            family={Ben-Kiki},
@@ -366,10 +382,12 @@
       }
       \strng{namehash}{838650295a24faa3ff0133dd8c1a41d5}
       \strng{fullhash}{838650295a24faa3ff0133dd8c1a41d5}
+      \strng{fullhashraw}{838650295a24faa3ff0133dd8c1a41d5}
       \strng{bibnamehash}{838650295a24faa3ff0133dd8c1a41d5}
       \strng{authorbibnamehash}{838650295a24faa3ff0133dd8c1a41d5}
       \strng{authornamehash}{838650295a24faa3ff0133dd8c1a41d5}
       \strng{authorfullhash}{838650295a24faa3ff0133dd8c1a41d5}
+      \strng{authorfullhashraw}{838650295a24faa3ff0133dd8c1a41d5}
       \field{sortinit}{9}
       \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
@@ -392,7 +410,7 @@
       \verb https://yaml.org/spec/1.2.2/
       \endverb
     \endentry
-    \entry{eriksson2011}{thesis}{}
+    \entry{eriksson2011}{thesis}{}{}
       \name{author}{2}{}{%
         {{hash=93ca6b87c6e60858e38b686da16b08f3}{%
            family={Eriksson},
@@ -410,10 +428,12 @@
       }
       \strng{namehash}{1e3f66876c107d510a1b666d91837ede}
       \strng{fullhash}{1e3f66876c107d510a1b666d91837ede}
+      \strng{fullhashraw}{1e3f66876c107d510a1b666d91837ede}
       \strng{bibnamehash}{1e3f66876c107d510a1b666d91837ede}
       \strng{authorbibnamehash}{1e3f66876c107d510a1b666d91837ede}
       \strng{authornamehash}{1e3f66876c107d510a1b666d91837ede}
       \strng{authorfullhash}{1e3f66876c107d510a1b666d91837ede}
+      \strng{authorfullhashraw}{1e3f66876c107d510a1b666d91837ede}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -434,7 +454,7 @@
       \verb https://www.csc.kth.se/utbildning/kandidatexjobb/datateknik/2011/sammanfattning/victor.hallberg.malin.eriksson.abstract.html
       \endverb
     \endentry
-    \entry{katalogfi}{online}{}
+    \entry{katalogfi}{online}{}{}
       \name{author}{1}{}{%
         {{hash=027bc5975dc52d51e455131678ccf01e}{%
            family={{Fakulta informatiky Masarykovy univerzity}},
@@ -442,10 +462,12 @@
       }
       \strng{namehash}{027bc5975dc52d51e455131678ccf01e}
       \strng{fullhash}{027bc5975dc52d51e455131678ccf01e}
+      \strng{fullhashraw}{027bc5975dc52d51e455131678ccf01e}
       \strng{bibnamehash}{027bc5975dc52d51e455131678ccf01e}
       \strng{authorbibnamehash}{027bc5975dc52d51e455131678ccf01e}
       \strng{authornamehash}{027bc5975dc52d51e455131678ccf01e}
       \strng{authorfullhash}{027bc5975dc52d51e455131678ccf01e}
+      \strng{authorfullhashraw}{027bc5975dc52d51e455131678ccf01e}
       \field{extraname}{1}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
@@ -464,7 +486,7 @@
       \verb https://www.fi.muni.cz/catalogue-current/
       \endverb
     \endentry
-    \entry{smernica}{misc}{}
+    \entry{smernica}{misc}{}{}
       \name{author}{1}{}{%
         {{hash=d472d721addf9aa08ebbd209e187f7c2}{%
            family={{Masarykova univerzita}},
@@ -472,10 +494,12 @@
       }
       \strng{namehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{fullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{fullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{bibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authorbibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authornamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authorfullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{authorfullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
       \field{extraname}{3}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
@@ -489,7 +513,7 @@
       \field{year}{2025}
       \field{dateera}{ce}
     \endentry
-    \entry{jsonlint}{online}{}
+    \entry{jsonlint}{online}{}{}
       \name{author}{1}{}{%
         {{hash=b6688c844a0138152e346cdf87b5c62f}{%
            family={{JSONLint}},
@@ -497,10 +521,12 @@
       }
       \strng{namehash}{b6688c844a0138152e346cdf87b5c62f}
       \strng{fullhash}{b6688c844a0138152e346cdf87b5c62f}
+      \strng{fullhashraw}{b6688c844a0138152e346cdf87b5c62f}
       \strng{bibnamehash}{b6688c844a0138152e346cdf87b5c62f}
       \strng{authorbibnamehash}{b6688c844a0138152e346cdf87b5c62f}
       \strng{authornamehash}{b6688c844a0138152e346cdf87b5c62f}
       \strng{authorfullhash}{b6688c844a0138152e346cdf87b5c62f}
+      \strng{authorfullhashraw}{b6688c844a0138152e346cdf87b5c62f}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -518,7 +544,7 @@
       \verb https://jsonlint.com/json-to-yaml
       \endverb
     \endentry
-    \entry{sourceoftruth}{online}{}
+    \entry{sourceoftruth}{online}{}{}
       \name{author}{1}{}{%
         {{hash=5dbaee2bd1f68bfb2185d56f91e4b038}{%
            family={Kumar},
@@ -531,10 +557,12 @@
       }
       \strng{namehash}{5dbaee2bd1f68bfb2185d56f91e4b038}
       \strng{fullhash}{5dbaee2bd1f68bfb2185d56f91e4b038}
+      \strng{fullhashraw}{5dbaee2bd1f68bfb2185d56f91e4b038}
       \strng{bibnamehash}{5dbaee2bd1f68bfb2185d56f91e4b038}
       \strng{authorbibnamehash}{5dbaee2bd1f68bfb2185d56f91e4b038}
       \strng{authornamehash}{5dbaee2bd1f68bfb2185d56f91e4b038}
       \strng{authorfullhash}{5dbaee2bd1f68bfb2185d56f91e4b038}
+      \strng{authorfullhashraw}{5dbaee2bd1f68bfb2185d56f91e4b038}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
       \field{labelnamesource}{author}
@@ -556,7 +584,7 @@
       \verb https://www.thedataops.org/source-of-truth/
       \endverb
     \endentry
-    \entry{prezentator}{online}{}
+    \entry{prezentator}{online}{}{}
       \name{author}{1}{}{%
         {{hash=d472d721addf9aa08ebbd209e187f7c2}{%
            family={{Masarykova univerzita}},
@@ -564,10 +592,12 @@
       }
       \strng{namehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{fullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{fullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{bibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authorbibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authornamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authorfullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{authorfullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
       \field{extraname}{4}
       \field{sortinit}{1}
       \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
@@ -587,7 +617,7 @@
       \verb https://is.muni.cz/auth/prezentator/
       \endverb
     \endentry
-    \entry{checklist}{misc}{}
+    \entry{checklist}{misc}{}{}
       \name{author}{1}{}{%
         {{hash=d472d721addf9aa08ebbd209e187f7c2}{%
            family={{Masarykova univerzita}},
@@ -595,10 +625,12 @@
       }
       \strng{namehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{fullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{fullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{bibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authorbibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authornamehash}{d472d721addf9aa08ebbd209e187f7c2}
       \strng{authorfullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{authorfullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
       \field{extraname}{5}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
@@ -611,7 +643,69 @@
       \field{year}{2026}
       \field{dateera}{ce}
     \endentry
-    \entry{gitlab}{online}{}
+    \entry{radkvality}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=d472d721addf9aa08ebbd209e187f7c2}{%
+           family={{Masarykova univerzita}},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{fullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{fullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{bibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{authorbibnamehash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{authornamehash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{authorfullhash}{d472d721addf9aa08ebbd209e187f7c2}
+      \strng{authorfullhashraw}{d472d721addf9aa08ebbd209e187f7c2}
+      \field{extraname}{6}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{langid}{czech}
+      \field{month}{5}
+      \field{subtitle}{Vnitřní předpis Masarykovy univerzity, ve znění účinném od 1.~května 2024}
+      \field{title}{Řád kvality studijních programů Masarykovy univerzity}
+      \field{year}{2024}
+      \field{dateera}{ce}
+    \endentry
+    \entry{narizeni}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=3e69a1233292b59860a39368629e798b}{%
+           family={{Vláda České republiky}},
+           familyi={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{3e69a1233292b59860a39368629e798b}
+      \strng{fullhash}{3e69a1233292b59860a39368629e798b}
+      \strng{fullhashraw}{3e69a1233292b59860a39368629e798b}
+      \strng{bibnamehash}{3e69a1233292b59860a39368629e798b}
+      \strng{authorbibnamehash}{3e69a1233292b59860a39368629e798b}
+      \strng{authornamehash}{3e69a1233292b59860a39368629e798b}
+      \strng{authorfullhash}{3e69a1233292b59860a39368629e798b}
+      \strng{authorfullhashraw}{3e69a1233292b59860a39368629e798b}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{24}
+      \field{langid}{czech}
+      \field{month}{8}
+      \field{title}{Nařízení vlády č.~274/2016 Sb., o~standardech pro akreditace ve vysokém školství}
+      \field{urlday}{7}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2016}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.zakonyprolidi.cz/cs/2016-274
+      \endverb
+      \verb{url}
+      \verb https://www.zakonyprolidi.cz/cs/2016-274
+      \endverb
+    \endentry
+    \entry{gitlab}{online}{}{}
       \name{author}{1}{}{%
         {{hash=f1beeea59b5d05c17b7a8cfb2cb0a76c}{%
            family={{GitLab Inc.}},
@@ -619,12 +713,14 @@
       }
       \strng{namehash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
       \strng{fullhash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
+      \strng{fullhashraw}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
       \strng{bibnamehash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
       \strng{authorbibnamehash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
       \strng{authornamehash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
       \strng{authorfullhash}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \strng{authorfullhashraw}{f1beeea59b5d05c17b7a8cfb2cb0a76c}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{langid}{english}
@@ -640,7 +736,7 @@
       \verb https://about.gitlab.com/
       \endverb
     \endentry
-    \entry{gitlabfi}{online}{}
+    \entry{gitlabfi}{online}{}{}
       \name{author}{1}{}{%
         {{hash=027bc5975dc52d51e455131678ccf01e}{%
            family={{Fakulta informatiky Masarykovy univerzity}},
@@ -648,13 +744,15 @@
       }
       \strng{namehash}{027bc5975dc52d51e455131678ccf01e}
       \strng{fullhash}{027bc5975dc52d51e455131678ccf01e}
+      \strng{fullhashraw}{027bc5975dc52d51e455131678ccf01e}
       \strng{bibnamehash}{027bc5975dc52d51e455131678ccf01e}
       \strng{authorbibnamehash}{027bc5975dc52d51e455131678ccf01e}
       \strng{authornamehash}{027bc5975dc52d51e455131678ccf01e}
       \strng{authorfullhash}{027bc5975dc52d51e455131678ccf01e}
+      \strng{authorfullhashraw}{027bc5975dc52d51e455131678ccf01e}
       \field{extraname}{2}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{langid}{english}
@@ -670,7 +768,7 @@
       \verb https://www.fi.muni.cz/tech/unix/gitlab/ci.html.en
       \endverb
     \endentry
-    \entry{python}{online}{}
+    \entry{python}{online}{}{}
       \name{author}{1}{}{%
         {{hash=c7b5508dc5e59a2846d22617276cc27c}{%
            family={{Python Software Foundation}},
@@ -678,12 +776,14 @@
       }
       \strng{namehash}{c7b5508dc5e59a2846d22617276cc27c}
       \strng{fullhash}{c7b5508dc5e59a2846d22617276cc27c}
+      \strng{fullhashraw}{c7b5508dc5e59a2846d22617276cc27c}
       \strng{bibnamehash}{c7b5508dc5e59a2846d22617276cc27c}
       \strng{authorbibnamehash}{c7b5508dc5e59a2846d22617276cc27c}
       \strng{authornamehash}{c7b5508dc5e59a2846d22617276cc27c}
       \strng{authorfullhash}{c7b5508dc5e59a2846d22617276cc27c}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \strng{authorfullhashraw}{c7b5508dc5e59a2846d22617276cc27c}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{langid}{english}
@@ -700,7 +800,7 @@
       \verb https://docs.python.org/3/reference/
       \endverb
     \endentry
-    \entry{pyyaml}{online}{}
+    \entry{pyyaml}{online}{}{}
       \name{author}{1}{}{%
         {{hash=86ebec103a5990f6fb18bb886d615e33}{%
            family={Simonov},
@@ -710,12 +810,14 @@
       }
       \strng{namehash}{86ebec103a5990f6fb18bb886d615e33}
       \strng{fullhash}{86ebec103a5990f6fb18bb886d615e33}
+      \strng{fullhashraw}{86ebec103a5990f6fb18bb886d615e33}
       \strng{bibnamehash}{86ebec103a5990f6fb18bb886d615e33}
       \strng{authorbibnamehash}{86ebec103a5990f6fb18bb886d615e33}
       \strng{authornamehash}{86ebec103a5990f6fb18bb886d615e33}
       \strng{authorfullhash}{86ebec103a5990f6fb18bb886d615e33}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \strng{authorfullhashraw}{86ebec103a5990f6fb18bb886d615e33}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{langid}{english}
@@ -731,7 +833,7 @@
       \verb https://pyyaml.org/wiki/PyYAMLDocumentation
       \endverb
     \endentry
-    \entry{streamlit}{online}{}
+    \entry{streamlit}{online}{}{}
       \name{author}{1}{}{%
         {{hash=0713b5b673632d356a22e9aecbfffd57}{%
            family={{Streamlit Inc.}},
@@ -739,12 +841,14 @@
       }
       \strng{namehash}{0713b5b673632d356a22e9aecbfffd57}
       \strng{fullhash}{0713b5b673632d356a22e9aecbfffd57}
+      \strng{fullhashraw}{0713b5b673632d356a22e9aecbfffd57}
       \strng{bibnamehash}{0713b5b673632d356a22e9aecbfffd57}
       \strng{authorbibnamehash}{0713b5b673632d356a22e9aecbfffd57}
       \strng{authornamehash}{0713b5b673632d356a22e9aecbfffd57}
       \strng{authorfullhash}{0713b5b673632d356a22e9aecbfffd57}
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \strng{authorfullhashraw}{0713b5b673632d356a22e9aecbfffd57}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{langid}{english}

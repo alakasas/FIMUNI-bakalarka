@@ -6,7 +6,7 @@
 Pocita telo prace od `\\chapter*{Uvod}` po `\\printbibliography`, teda BEZ titulky,
 vyhlasenia, zhrnutia, obsahu, zoznamov a bibliografie. Z textu zahodi LaTeXove prikazy,
 komentare, `\\cite` a `\\label`; obsah `\\texttt{}`, `\\emph{}` a podobnych zachova, lebo
-sa vytlaci. Ukazky kodu (`verbatim`, `lstlisting`) vypise zvlast - zvycajne sa do rozsahu
+sa vytlaci. Ukazky kodu (`verbatim`, `lstlisting`, `\\lstinputlisting`) vypise zvlast - zvycajne sa do rozsahu
 textu nepocitaju.
 """
 
@@ -20,12 +20,15 @@ NORMOSTRANA = 1800
 ZAKLAD = Path(__file__).resolve().parent
 
 UKAZKA = r"\\begin\{(verbatim|lstlisting)\}(.*?)\\end\{\1\}"
+# `\lstinputlisting[...]{subor}` - ukazka vlozena zo suboru (jej obsah treba precitat z disku)
+VLOZENA = r"\\lstinputlisting\s*(\[[^\]]*\])?\{([^{}]*)\}"
 
 
 def ocisti(tex: str) -> str:
     """LaTeX -> holy text, ktory sa v PDF vytlaci (bez ukazok kodu)."""
     tex = re.sub(r"(?<!\\)%.*", "", tex)                    # komentare
     tex = re.sub(UKAZKA, " ", tex, flags=re.DOTALL)         # ukazky kodu sa pocitaju zvlast
+    tex = re.sub(VLOZENA, " ", tex)                         # inak by sa ratal nazov suboru
     # prikazy, ktore sa v texte vobec nevytlacia
     tex = re.sub(r"\\(label|addcontentsline|markright|printbibliography)\s*(\[[^\]]*\])?(\{[^{}]*\})*", " ", tex)
     tex = re.sub(r"\\cite\s*\{[^{}]*\}", " ", tex)
@@ -68,6 +71,10 @@ def main() -> int:
     print(f"  NORMOSTRAN:         {ns(len(text)):>7.1f}")
 
     ukazky = [m.group(2) for m in re.finditer(UKAZKA, zdroj, flags=re.DOTALL)]  # len obsah, bez begin/end
+    for m in re.finditer(VLOZENA, zdroj):  # vlozene ukazky - cesta je relativna k .tex suboru
+        subor = cesta.parent / m.group(2)
+        if subor.exists():
+            ukazky.append(subor.read_text(encoding="utf-8"))
     if ukazky:
         znakov = sum(len(re.sub(r"\s+", " ", u).strip()) for u in ukazky)
         print(f"\n  ukazky kodu ({len(ukazky)}x): {znakov} znakov = {ns(znakov):.2f} ns"

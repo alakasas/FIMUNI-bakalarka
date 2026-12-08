@@ -102,3 +102,10 @@ Stav: 2026-11-30.
 
 13. **Položka s `only_warning` sa neignoruje.** Kontroluje sa ako každá iná, nález sa len vypíše ako
     `WARNING` a job kvôli nemu nezlyhá; aplikácia ho ukazuje ako upozornenie.
+
+19. **`nobase` a odkaz na voľbu sú v kóde, v texte zámerne nie.** Rozhodnutie 2026-12-08: sú to zložité veci,
+    ktoré v práci nemajú byť opísané ani ukázané v príklade. Kód ich má v plnom rozsahu (kľúč `nobase`,
+    `{choice: X}` v bloku aj v zozname voľby, kontroly `rozvrh` a `kontrola_volieb`, v editore stĺpec
+    „len do rozvrhu“, tlačidlá „＋ Odkaz na voľbu“ a `SKIPBASE`). Preto aj **obrázky `editor.png`
+    a `editor_volba.png` (2026-12-08) sú snímané nad kópiou projektu, v ktorej sa tieto prvky
+    nevykresľujú** — editor v aplikácii má o stĺpec a o tlačidlá viac než obrázok v práci.

@@ -1,0 +1,60 @@
+nameCZ: Ukázkový program
+nameEN: Sample Programme
+trace_status: ready
+type: bc
+garantuco: '111111'
+garant: doc. RNDr. Jana Nováková, Ph.D.
+lang: CZ
+descCZ: Program je ukázkou formátu, ve skutečnosti se neuskutečňuje.
+descEN: The programme is a format example, it is not really taught.
+gradCZ: Absolvent se uplatní jako ukázka.
+gradEN: The graduate will find employment as an example.
+reqs: [TXT_180KR, TXT_BACHELOR]
+
+variants: [uni, major, minor]
+
+base:
+- IB000: {p: Z, sem: 1}
+- IB002: {p: Z, sem: "uni:2 major:3"}
+- SZB
+- SBAPR: {sem: "5,6/5,5"}
+- lang:
+    type: "0:3"
+    list:
+    - VB035
+    - VB036: {sem: 2, credits: 3, completion: z}
+    - VV064: {only_warning: true}
+    refnCZ: Angličtina
+    refnEN: English
+- textCZ: Získat celkově 180 kreditů.
+  textEN: Obtain 180 credits in total.
+
+uni:
+- PB152: {p: P, sem: 3}
+- prog:
+    type: "1:0"
+    sem: 4
+    list: [PB161, PB162]
+    refnCZ: Programování
+    refnEN: Programming
+
+major:
+- PV004: {p: P, sem: 4}
+
+minor:
+- IB015: {p: Z, sem: 2}
+
+spec:
+  uni:
+    nameCZ: Jednooborový
+    nameEN: Single-subject
+    descCZ: Plán pro studium jediného programu.
+    descEN: A plan for studying a single programme.
+    recoCZ: Předměty doporučujeme zapisovat v uvedeném pořadí.
+    recoEN: We recommend enrolling in the courses in the given order.
+  major:
+    nameCZ: Hlavní
+    nameEN: Major
+  minor:
+    nameCZ: Vedlejší
+    nameEN: Minor

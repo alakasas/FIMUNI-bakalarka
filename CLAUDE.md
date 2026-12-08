@@ -500,23 +500,54 @@ orezáva prepínač jazyka. Chyby na obrázku `ulozenie.png` sú do kópie prida
 so zlým semestrom). `kontrola.png` a `novy.png` (2026-11-30) sú snímané v Linuxe cez Playwright Chromium
 (`.venv`), s tými istými nastaveniami a so skrytou hlavičkou Streamlitu. Kontrola ukazuje skutočné chyby
 z kontrol smernice (`bc_ucit_cz` rozbalený, `nmgr_swing_cz` zbalený). Streamlit sa posúva vo vnútornom
-kontajneri, preto `full_page` nestačí: treba vysoký viewport a orezať biely spodok.
+kontajneri, preto `full_page` nestačí: treba vysoký viewport a orezať biely spodok (`clip`).
+`editor.png` a `editor_volba.png` (2026-12-08) sú snímané nad kópiou projektu, v ktorej sa **`nobase`
+a odkaz na voľbu nevykresľujú** — skryje ich `"nobase": None` v `column_config`, prázdny stĺpec namiesto
+checkboxu v hlavičke voľby a vynechané tlačidlá „＋ Odkaz na voľbu“; `editor.png` je orezaný od prepínača
+jazyka (y = 64) po koniec zoznamu „Nesedí s XML“, `editor_volba.png` je snímka samotného orámovaného
+kontajnera voľby `progbase`. Vyšší orez sa do strany aj s popisom ešte zmestí, ďalší riadok už nie.
 
 `python pisomna_cast/normostrany.py` vypíše rozsah textu v normostranách (1 800 znakov s
 medzerami) celkovo aj po kapitolách. Počíta telo od `\chapter*{Úvod}` po `\printbibliography`,
-takže bez titulky, vyhlásenia, zhrnutia, obsahu, zoznamov a bibliografie; ukážky kódu
-(`verbatim`, `lstlisting`) vypisuje zvlášť a do rozsahu textu ich nepridáva.
+takže bez titulky, vyhlásenia, zhrnutia, obsahu, zoznamov, bibliografie a **prílohy**; ukážky kódu
+(`verbatim`, `lstlisting`, aj súbory vložené cez `\lstinputlisting`) vypisuje zvlášť a do rozsahu
+textu ich nepridáva. Stav 2026-12-08: **36,8 ns textu** (38,6 s ukážkami).
 
-**`listings` padá na UTF-8 vnútri ukážky** (`ročně` → `Invalid UTF-8 byte`), preto je ukážka
-exportu z prezentátora v `verbatim`. Keď bude treba `lstlisting` s českým textom, do `\lstset`
-treba doplniť `literate` mapovanie pre písmená s diakritikou.
+**Výpisy YAMLu a JSONu** sa vkladajú zo súborov (`\lstinputlisting[style=vypis]{…}`), nepíšu sa do
+`.tex` — tak sa nemôžu rozísť so skutočnosťou. Štýl `vypis` je v preambule.
+**`listings` padá na UTF-8 vnútri ukážky** (`ročně` → `Invalid UTF-8 byte`), preto má štýl `literate`
+mapovanie diakritiky; **znak, ktorý v ňom nie je, zhodí preklad**, a vtedy ho treba doplniť. Ukážka
+exportu z prezentátora zostala v `verbatim` (bola tam skôr, než štýl vznikol). `upquote` drží vo
+výpisoch rovné apostrofy (`'111111'`, nie `’111111’`).
 
-### Členenie, na ktoré text smeruje (stav 2026-11-17)
+**Príklad, na ktorom text vysvetľuje oba formáty, je v `pisomna_cast/priklad/`** — vymyslený program
+s `variants` (`uni`, `major`, `minor`), zostavený tak, aby na 60 riadkoch ukázal všetky zápisy
+formátu, ktoré text opisuje. `ukazka.yaml` je zdroj a vkladá sa celý; `ukazka.json` z neho vyrobí generátor (postup je
+v `priklad/README.md`); `ukazka_katalog.json` a `ukazka_plan.json` sú **ručne skrátené** úryvky toho
+istého katalógu pre výpisy v kapitolách 1 a 2 (vynechané časti sú `...`) — po zmene `ukazka.yaml`
+ich treba zosúladiť. Program nie je v `yaml/`, takže kontroly ani CI o ňom nevedia.
+
+**`nobase:` a odkaz na voľbu (`{choice: X}`) sa v práci nespomínajú vôbec** (rozhodnutie 2026-12-08) —
+sú to komplexné veci, ktoré v texte nemajú byť opísané ani ukázané v príklade. Nemá ich preto ani
+`priklad/ukazka.yaml` a vypadli aj z chýb štruktúry („odkaz na voľbu, ktorá v súbore nie je“), z opisu
+druhov obsahu („len do rozvrhu“ bez semestra) a zo stĺpcov tabuľky predmetov v opise editora. Pri
+ďalších úpravách textu ich nepridávaj. Preto sú aj snímky editora z kópie projektu, v ktorej sa
+nevykresľujú (vyššie) — zapísané je to v `nezhody_s_kodom.md` ako bod 19.
+
+**Príloha nie je napísaná a text sa na ňu už neodvoláva** (odkaz `\ref{app:priklad}` z 1. kapitoly
+zrušený 2026-12-08, preklad je bez nevyriešených `\ref`). Mala to byť A „Obsah elektronickej prílohy“
+a B „Príklad skutočného programu“ s celým `nmgr_swing_cz.yaml` a prvými 62 riadkami jeho katalógu.
+`nmgr_swing_cz.yaml` má ale na riadku 67 `nobase: true`, takže ak príloha vznikne, treba vybrať program
+bez `nobase`.
+
+### Členenie, na ktoré text smeruje (stav 2026-12-07)
 
 1. **Súčasný stav a možnosti riešenia** — prehľad a kontext, možné formáty, popis katalógu JSON
-   (presunutý sem z neskoršej kapitoly)
-2. **Návrh formátu YAML** — formát v rozsahu, v akom je potrebný na prevod do JSON
-3. **Kontroly** — ako overujeme správnosť a odhaľujeme chyby
+   (presunutý sem z neskoršej kapitoly) aj s výpisom vymysleného katalógu
+2. **Návrh formátu YAML** — formát v rozsahu, v akom je potrebný na prevod do JSON: presunutie
+   volieb, zmena kľúča, **štruktúra súboru** (celý vymyslený program vo výpise) a `sem`
+3. **Kontroly** — ako overujeme správnosť a odhaľujeme chyby: zdroj pravdy, overovanie oproti XML,
+   pravidlá smernice a Rádu kvality, **druhy zistení** (štruktúra / obsah / upozornenia), pipeline
 4. **Implementácia a aplikácia** — generátor, Streamlit GUI, editor
 
 Rozdelenie je zmysluplné (*čo ukladáme → ako overujeme, že je to správne → ako to človek
@@ -539,12 +570,6 @@ text alebo kód. Keď pri kontrole textu nájdeš ďalšiu takú nezhodu, dopí�
   štruktúru katalógu odvoláva a popis nesie motiváciu, ktorá má stáť pred výberom.
 - V 1. kapitole **odkomentovať odstavec zavádzajúci termín *špecializácia*** (zastrešuje
   `specializations`/`focs`/`variants`). 2. kapitola na tom termíne stojí, inak nie je zavedený.
-- V 2. kapitole dať **„Štruktúra súboru“ pred „Nahradenie odporúčaného plánu“** — čitateľ inak
-  narazí na `base` a bloky špecializácií skôr, než vie, ako YAML vyzerá. Sekcia „Zápisy semestrov
-  a požiadaviek“ sa s plánom prekrýva: mini-jazyk `sem` je už opísaný tam, nechať v nej len `type`.
-- **`nobase:`** patrí do 2. kapitoly (ovplyvňuje prevod), **`only_warning`** do 3. (je to vlastnosť
-  kontrol). Výnimky „predmet v pláne, ktorý nie je v `base`“ a `SKIPBASE` tiež do 2. kapitoly —
-  sekcia o pláne ich zjednodušuje a odkazuje na ne komentárom `%% TODO`.
 - 3. kapitola musí oddeliť **kontrolu údajov** (`kontroly.py`, druhy zistení, `only_warning`, CI) od
   **overenia nástroja** (porovnanie s referenčnými katalógmi, testy). Výsledky a diskusia odchýlok
   patria na koniec práce, nie do návrhu.
@@ -552,8 +577,10 @@ text alebo kód. Keď pri kontrole textu nájdeš ďalšiu takú nezhodu, dopí�
   opísaná len ako pomôcka pre čitateľa, lebo generátor ju nepoužíva — `rozober()` rozhoduje podľa
   obsahu položky. Ak má byť záväzná, treba ju doplniť do `functions/yaml_to_json.py`; v `.tex` je
   na to `%% TODO`.
-- Komentár v `\section{Výsledky}` má zastarané čísla. Aktuálne: **21 programov, 16 presne,
-  6 akceptovaných rozdielov** (`tests/run_tests.py`).
+- Sekcia „Overenie nástroja“ má zastarané čísla: píše **15 presne a 6 súborov s rozdielmi**.
+  `tests/run_tests.py` dnes hlási **21 programov, 14 presne, 7 rozdielov v 7 súboroch** (8 riadkov
+  výpisu, `nmgr_swing` má jeden rozdiel na dvoch riadkoch). Tabuľka `tab:odchylky` je správna,
+  nesedí len veta nad ňou.
 
 ### Konvencie textu
 
@@ -567,10 +594,12 @@ text alebo kód. Keď pri kontrole textu nájdeš ďalšiu takú nezhodu, dopí�
   holé „plán“ (to je študijný plán). **Voľba** je zavedená raz ako povinný blok smernice s povinne
   voliteľnými predmetmi, ďalej len *voľba*. Profil `P` = predmet profilujúceho základu, `Z` = základný
   teoretický predmet profilujúceho základu. Záložka „Porovnanie štúdií“ porovnáva študijné plány.
-  **Referenčné katalógy** pre exporty v `support_jsons/`. Smernica a checklist RVH sú v bibliografii
-  ako `smernica` a `checklist`.
+  **Referenčné katalógy** pre exporty v `support_jsons/`. Predpisy sú v bibliografii ako `smernica`,
+  `checklist`, `radkvality` (Řád kvality studijních programů MU) a `narizeni` (nariadenie vlády
+  274/2016 Sb.) — všetky štyri sú v PDF aj v `zdroje/`.
 - `~` ako nezlomiteľná medzera po jednoslovných predložkách a v `IS~MU`, `FI~MUNI`.
-- Kódy a kľúče v `\texttt{}`; dlhšie ukážky YAMLu majú k dispozícii `listings`.
+- Kódy a kľúče v `\texttt{}`; celé ukážky YAMLu a JSONu sa vkladajú zo súborov
+  (`\lstinputlisting[style=vypis]`), nepíšu sa do `.tex`.
 
 ### Pasce LaTeXu, na ktoré text už narazil
 
@@ -585,6 +614,9 @@ text alebo kód. Keď pri kontrole textu nájdeš ďalšiu takú nezhodu, dopí�
   vo 4. kapitole je preto `\FloatBarrier` (balík `placeins`); novej podsekcii s obrázkom ho treba dať tiež.
   Snímky sú vysoké (až 83 % strany), preto sú v preambule uvoľnené `\topfraction` a spol. a `figure` stojí v kóde
   **pred** odsekom, ktorý naň odkazuje — za odsekom sa obrázok presunul až za celý text podsekcie.
+- **Dlhý `\texttt{}` uprostred odseku pretečie okraj** (`\texttt{specializations}` v jednej vete s dvoma
+  ďalšími kľúčmi dal Overfull 23 pt). Vetu treba preskladať; kontrola je `grep -c Overfull` v `.log`
+  — pred úpravou ich bolo 8, po úprave musí byť rovnako.
 - Odkazy: `\label{kap:yaml}`, `\label{kap:overenie}`, `\label{sec:formaty}`. Na kapitolu, ktorá ešte
   neexistuje, radšej „v nasledujúcej kapitole“ než nedefinované `\ref`.
 

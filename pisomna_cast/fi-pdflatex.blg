@@ -1,14 +1,14 @@
-[0] Config.pm:307> INFO - This is Biber 2.19
-[0] Config.pm:310> INFO - Logfile is 'fi-pdflatex.blg'
-[83] biber:340> INFO - === Thu Dec  3, 2026, 17:37:43
-[96] Biber.pm:419> INFO - Reading 'fi-pdflatex.bcf'
-[153] Biber.pm:979> INFO - Found 21 citekeys in bib section 0
-[165] Biber.pm:4419> INFO - Processing section 0
-[174] Biber.pm:4610> INFO - Looking for bibtex file 'literatura.bib' for section 0
-[175] bibtex.pm:1713> INFO - LaTeX decoding ...
-[189] bibtex.pm:1519> INFO - Found BibTeX data source 'literatura.bib'
-[328] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
-[328] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[328] Biber.pm:4239> INFO - Sorting list 'none/global//global/global' of type 'entry' with template 'none' and locale 'sk-SK'
-[344] bbl.pm:660> INFO - Writing 'fi-pdflatex.bbl' with encoding 'UTF-8'
-[351] bbl.pm:763> INFO - Output to fi-pdflatex.bbl
+[0] Config.pm:329> INFO - This is Biber 2.22
+[0] Config.pm:332> INFO - Logfile is 'fi-pdflatex.blg'
+[326] biber-MSWIN64:342> INFO - === 
+[444] Biber.pm:421> INFO - Reading 'fi-pdflatex.bcf'
+[636] Biber.pm:1002> INFO - Found 23 citekeys in bib section 0
+[668] Biber.pm:4487> INFO - Processing section 0
+[696] Biber.pm:4680> INFO - Looking for bibtex file 'literatura.bib' for section 0
+[792] bibtex.pm:1713> INFO - LaTeX decoding ...
+[857] bibtex.pm:1519> INFO - Found BibTeX data source 'literatura.bib'
+[1097] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1098] UCollate.pm:68> INFO - Overriding locale 'sk-SK' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1098] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'sk-SK'
+[1158] bbl.pm:676> INFO - Writing 'fi-pdflatex.bbl' with encoding 'UTF-8'
+[1174] bbl.pm:779> INFO - Output to fi-pdflatex.bbl

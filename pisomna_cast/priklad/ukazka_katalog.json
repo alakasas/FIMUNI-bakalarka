@@ -1,0 +1,100 @@
+{
+    "nameCZ": "Ukázkový program",
+    "nameEN": "Sample Programme",
+    "trace_status": "ready",
+    "type": "bc",
+    "garantuco": "111111",
+    "garant": "doc. RNDr. Jana Nováková, Ph.D.",
+    "lang": "CZ",
+    "descCZ": "Program je ukázkou formátu, ...",
+    "gradCZ": "Absolvent se uplatní jako ukázka.",
+    "descEN": "The programme is a format example, ...",
+    "gradEN": "The graduate will find employment as an example.",
+    "reqs": [
+        "TXT_180KR",
+        "TXT_BACHELOR"
+    ],
+    "base": [
+        {
+            "code": "IB000",
+            "profile": "Z"
+        },
+        {
+            "code": "IB002",
+            "profile": "Z"
+        },
+        {
+            "code": "SZB"
+        },
+        {
+            "code": "SBAPR"
+        },
+        {
+            "choice": "lang"
+        },
+        {
+            "textCZ": "Získat celkově 180 kreditů.",
+            "textEN": "Obtain 180 credits in total."
+        }
+    ],
+    "choices": {
+        "lang": {
+            "type": "0:3",
+            "list": [
+                "VB035",
+                {
+                    "code": "VB036",
+                    "completion": "z",
+                    "credits": 3
+                },
+                "VV064"
+            ],
+            "refnCZ": "Angličtina",
+            "refnEN": "English"
+        },
+        "prog": { ... }
+    },
+    "variants": [
+        "uni",
+        "major",
+        "minor"
+    ],
+    "spec": {
+        "uni": {
+            "nameCZ": "Jednooborový",
+            "nameEN": "Single-subject",
+            "descCZ": "Plán pro studium jediného programu.",
+            "recoCZ": "Předměty doporučujeme zapisovat v uvedeném pořadí.",
+            "descEN": "A plan for studying a single programme.",
+            "recoEN": "We recommend enrolling ...",
+            "base": [
+                {
+                    "code": "PB152",
+                    "profile": "P"
+                },
+                {
+                    "choice": "prog"
+                }
+            ],
+            "plan": {
+                "1": [
+                    {
+                        "code": "IB000"
+                    }
+                ],
+                "2": [ ... ],
+                "3": [ ... ],
+                "4": [ ... ],
+                "5": [
+                    {
+                        "code": "SBAPR",
+                        "credits": 5
+                    }
+                ],
+                "6": [ ... ]
+            }
+        },
+        "major": { ... },
+        "minor": { ... }
+    }
+}
