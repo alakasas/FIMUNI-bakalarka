@@ -1,0 +1,17 @@
+---
+nameCZ:
+nameEN:
+trace_status:
+type: nmgr
+garantuco:
+garant:
+lang:
+descCZ:
+gradCZ:
+descEN:
+gradEN:
+reqs: []
+
+base:
+
+spec: {}

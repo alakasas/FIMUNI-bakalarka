@@ -1,0 +1,112 @@
+---
+nameCZ:
+nameEN:
+trace_status: ready
+type: bc
+garantuco:
+garant:
+lang: CZ
+descCZ:
+gradCZ:
+descEN:
+gradEN:
+reqs: [TXT_180KR, TXT_BACHELOR, TXT_VARIANTINF, TXT_ALLCOURSESVAR]
+
+variants: [uni, major, minor]
+
+base:
+- VB001: {sem: 3}
+- SBPrip: {sem: 6}
+- SBAPR: {sem: "5,6/5,5"}
+- SOBHA: {sem: 6}
+- SZB: {sem: 6}
+- styl:
+    type: "1:0"
+    list: [VB000: {sem: "uni:5 major:6"}, VB000Eng]
+    refnCZ: Akademické psaní
+    refnEN: Academic writing
+- lang:
+    type: "0:3"
+    list:
+    - VB035: {sem: 1}
+    - VB036: {sem: 2}
+    - VV064
+    refnCZ: Angličtina
+    refnEN: English
+- core:
+    type: "0:9"
+    sem: "uni:4,5,6/3,3,3 major:3,5,6/3,3,3"
+    list: ["*:CORE*": {credits: 3, nazevCZ: Předměty s prefixem CORE, nazevEN: Courses with prefix CORE}]
+    refnCZ: Společenskovědní a přírodovědní rozhled
+    refnEN: Social science, natural sciences, and humanities background
+- tv:
+    type: "0:2"
+    sem: "1,2/1,1"
+    list: ["FSpS:p9*": {credits: 1, nazevCZ: Předměty povinné tělesné výchovy, nazevEN: Courses for compulsory physical education}]
+    refnCZ: Tělesná výchova
+    refnEN: Physical education
+
+uni:
+- textCZ: Absolvovat povinné předměty programu.
+  textEN: Pass all obligatory courses of the program.
+- textCZ: Splnit podmínky alespoň jednoho povinně volitelného zaměření.
+  textEN: Fulfil the conditions of at least one focus group.
+- textCZ: Předměty povinně volitelného zaměření
+  textEN: Courses of selected focus group
+  sem: "3,4,5,6"
+  nobase: true
+
+major:
+- textCZ: Absolvovat povinné předměty programu.
+  textEN: Pass all obligatory courses of the program.
+- textCZ: Splnit studijní variantu Minor jiného studijního programu.
+  textEN: Fulfill conditions of Minor of another study program.
+- minorsem:
+    nobase: true
+    type: "0:15"
+    list: []
+    sem: "3,4,5,6"
+    refnCZ: Minor
+    refnEN: Minor
+
+minor:
+
+first:
+
+second:
+
+spec:
+  uni:
+    nameCZ: Jednooborové studium informatiky
+    nameEN: Single-field study of Informatics
+    descCZ: ""
+    recoCZ: ""
+    descEN: ""
+    recoEN: ""
+    focs:
+    - first
+    - second
+  major:
+    nameCZ: Major
+    nameEN: Major
+    descCZ: ""
+    recoCZ: ""
+    descEN: ""
+    recoEN: ""
+  minor:
+    nameCZ: Minor
+    nameEN: Minor
+    descCZ: ""
+    recoCZ: ""
+    descEN: ""
+    recoEN: ""
+  first:
+    nameCZ:
+    nameEN:
+    descCZ:
+    descEN:
+  second:
+    nameCZ:
+    nameEN:
+    descCZ:
+    descEN:

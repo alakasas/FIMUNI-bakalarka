@@ -1,0 +1,269 @@
+# Pravidla, podla ktorych kontroly overuju studijne programy (functions/kontroly.py - CI aj zalozka Kontrola).
+#
+# Zdroje: Smernica MU c. 1/2024 Pravidla pre tvorbu studijnych programov (ucinna od 1. 9. 2025), Checklist pre
+#         studijne programy na predkladanie navrhov na schvalenie RVH (verzia jul 2026), Rad kvality studijnych
+#         programov MU, nariadenie vlady c. 274/2016 Sb. a udaje o predmetoch z IS MU. Vsetky su v zdroje/.
+# Ked sa predpis zmeni, upravuje sa tento subor, nie kod. Jeho tvar overuje CI
+# (job `rules-check`, pipeline_tests/viable_pravidla.py) a kontroly so zlym suborom nespustia.
+#
+# Obsah: `garanti` tituly garantov, `zaverecna_praca` kody predmetov prace, `suz` spolocny univerzitny zaklad,
+#        `vedlajsi_plan_s` typy planov popri vedlajsom, `plany` kreditove vymedzenie, `predmety` pravidelnost
+#        vypisovania predmetov a `zdroje` odkial sa pravidlo berie (aplikacia to ukaze v bubline pri hlaske).
+# V kode zostava to, co je vyznamom nasho formatu, nie pravidlom predpisu: ako sa z YAMLu urcuje typ planu,
+#        co je studium, a ako sa pocitaju kredity poloziek.
+#
+# Typ programu je `type` z YAMLu programu (bc / nmgr). Typ planu sa urcuje z YAMLu (functions/kontroly.py, typ_planu):
+#   specializations -> specializacia; variants -> jednoodborovy, major -> hlavny, minor -> vedlajsi;
+#   focs typ planu neurcuju (su to povinne volitelne skupiny, program je jednoodborovy).
+# Vzory kodov predmetov: `*` je lubovolny text, velkost pismen nerozhoduje; kod s fakultou sa pise `FSpS:p9*`.
+# Tituly sa hladaju ako samostatne slova mena garanta (`Ph.D.` v `RNDr. Jan Novák, Ph.D.`); `"*"` = hocijaky garant
+# (titul sa nevyzaduje, v YAMLe ho treba dat do uvodzoviek).
+# `PhD` (zahranicny zapis bez bodiek) a `Dr.` (zahranicny doktorat, `Dr. rer. nat.`, aj cesky Dr. z rokov 1990-1998)
+# platia ako ekvivalent `Ph.D.`.
+
+garanti:
+  # garant programu ma aspon jeden z titulov (checklist, cast 3) - chyba obsahu, zhodi CI
+  program:
+    bc: [prof., doc., Ph.D., PhD, Dr., CSc.]
+    nmgr: [prof., doc.]
+  # garant predmetu profilujuceho zakladu podla `p` predmetu (checklist, cast 3) - chyba obsahu, zhodi CI;
+  # co tu nie je, titul predpisany nema (rovnako ako `["*"]`)
+  predmet:
+    bc:
+      Z: [prof., doc., Ph.D., PhD, Dr., CSc.]
+      P: ["*"]
+    nmgr:
+      Z: [prof., doc.]
+      P: [prof., doc., Ph.D., PhD, Dr., CSc.]
+
+# predmety zamerane na pripravu zaverecnej prace (smernica cl. 9, 11, 14, 16) - ich kredity sa porovnavaju
+# s `praca` v `plany`
+zaverecna_praca: [SBAPR, SDIPR]
+
+# spolocny univerzitny zaklad, SUZ (smernica cl. 5 pism. l a cl. 8 ods. 3) - 15 kreditov: 9 CORE, 4 cudzi jazyk,
+# 2 telesna vychova; chyba obsahu ako `plany`
+suz:
+  # v programe v inom jazyku, distancnom a v spolupraci plati SUZ "primerane" - kontroluje sa len v tychto jazykoch
+  jazyky_programu: [CZ]
+  # cast SUZ = predmety a volby, ktorych vsetky predmety zodpovedaju niektoremu vzoru; `nazov` sa vypisuje
+  # v hlaseni, preto je v kazdom jazyku rozhrania (`sk` je zdrojovy jazyk kodu, mimo aplikacie sa vypisuje on)
+  casti:
+    vseobecny_prehlad:
+      nazov: {sk: všeobecný prehľad (CORE), cs: všeobecný přehled (CORE), en: "general knowledge (CORE)"}
+      kredity: 9
+      predmety: ["CORE*", "*:CORE*"]
+    # na FI volba anglictiny (VB035, VB036, VV064) za 3 kr. a English Exam VB001 za 1 kr.
+    jazyk:
+      nazov: {sk: "cudzí jazyk (angličtina, VB001)", cs: "cizí jazyk (angličtina, VB001)",
+              en: "foreign language (English, VB001)"}
+      kredity: 4
+      predmety: [VB001, VB035, VB036, VV064]
+    telesna_vychova:
+      nazov: {sk: telesná výchova, cs: tělesná výchova, en: physical education}
+      kredity: 2
+      predmety: ["FSpS:p9*"]
+
+# kreditove vymedzenie studijnych planov (smernica cl. 9-16, checklist cast 4) - chyby obsahu (zhodia CI); plan,
+# pre ktory plati vynimka, ich znizi na upozornenie v hlavicke: `only_warning: ['kredity_planu:minor', 'suz:single']`
+#   spolu          rozsah planu; povinne a povinne volitelne predmety sa don musia zmestit
+#   min            najmenej kreditov povinnych a povinne volitelnych predmetov (zvysok su volitelne)
+#   spolocne       najmenej v spolocnej casti planu so specializaciou (co maju vsetky specializacie)
+#   specializacia  [od, do] - kredity casti specializacie (bez volitelnych predmetov)
+#   praca          najmenej kreditov za zaverecnu pracu (pri specializacii v spolocnej casti)
+#   suz            plan obsahuje SUZ (pri specializacii v spolocnej casti)
+# typy planov, popri ktorych smie byt v programe vedlajsi plan (smernica cl. 11 ods. 3, cl. 16 ods. 4) - program
+# s vedlajsim planom bez nich je chyba obsahu `vedlajsi_plan`
+vedlajsi_plan_s: [jednoodborovy, hlavny]
+
+plany:
+  bc:
+    jednoodborovy:
+      spolu: 180
+      min: 135
+      praca: 10
+      suz: true
+      clanok: čl. 9 odst. 2 a 3
+      citacia: >-
+        Celkový rozsah studijní zátěže předmětů jednooborového studijního plánu činí 180 kreditů, z nichž
+        nejméně 10 je vyhrazeno předmětům zaměřeným na přípravu závěrečné práce, pokud ji studijní program
+        předepisuje. Povinné a povinně volitelné předměty a další předměty profilujícího základu
+        v jednooborovém studijním plánu převažují; součet jejich kreditové zátěže významně převyšuje
+        135 kreditů.
+    specializacia:
+      spolu: 180
+      spolocne: 90
+      specializacia: [60, 90]
+      praca: 10
+      suz: true
+      clanok: čl. 10 odst. 4 až 6
+      citacia: >-
+        Celkový rozsah studijní zátěže předmětů studijního plánu se specializací činí 180 kreditů; zahrnuje
+        předměty společné části a předměty části specializace. Předmětům společné části je vyhrazeno 90 až
+        120 kreditů, z nichž nejméně 90 je vyhrazeno povinným předmětům a dalším předmětům profilujícího
+        základu včetně nejméně 10 kreditů vyhrazených předmětům zaměřeným na přípravu závěrečné práce,
+        pokud ji studijní program předepisuje. (…) Část specializace neobsahuje volitelné předměty.
+    hlavny:
+      spolu: 120
+      min: 95
+      praca: 10
+      suz: true
+      clanok: čl. 11 odst. 4
+      citacia: >-
+        Rozsah studijní zátěže předmětů hlavního studijního plánu činí 120 kreditů, z nichž nejméně 10 je
+        vyhrazeno předmětům zaměřeným na přípravu závěrečné práce, pokud ji studijní program předepisuje.
+        Volitelným předmětům je v hlavním studijním plánu vyhrazeno nejvýše 25 kreditů.
+    vedlajsi:
+      spolu: 60
+      min: 60
+      clanok: čl. 11 odst. 5
+      citacia: >-
+        Pro dosažení úplné studijní zátěže předmětů bakalářského studijního programu je hlavní studijní
+        plán v konkrétním studiu doplněn o 60 kreditů odpovídajících předmětům v přidruženém vedlejším
+        studijním plánu zařazeném do jiného studijního programu. (…) Vedlejší studijní plán nezahrnuje
+        volitelné předměty.
+  nmgr:
+    jednoodborovy:
+      spolu: 120
+      min: 90
+      praca: 20
+      clanok: čl. 14 odst. 2 a 3
+      citacia: >-
+        Celkový rozsah studijní zátěže předmětů jednooborového studijního plánu činí 120 kreditů, z nichž
+        nejméně 20 je vyhrazeno předmětům zaměřeným na přípravu diplomové práce. Povinné a povinně volitelné
+        předměty a další předměty profilujícího základu v jednooborovém studijním plánu převažují; součet
+        jejich kreditové zátěže významně převyšuje 90 kreditů.
+    specializacia:
+      spolu: 120
+      spolocne: 60
+      specializacia: [40, 60]
+      praca: 20
+      clanok: čl. 15 odst. 2 až 4
+      citacia: >-
+        Celkový rozsah studijní zátěže předmětů studijního plánu se specializací činí 120 kreditů; zahrnuje
+        předměty společné části a předměty části specializace. Předmětům společné části je vyhrazeno 60 až
+        80 kreditů, z nichž nejméně 60 je vyhrazeno povinným předmětům a dalším předmětům profilujícího
+        základu včetně nejméně 20 kreditů vyhrazených předmětům zaměřeným na přípravu diplomové práce. (…)
+        Část specializace neobsahuje volitelné předměty.
+    hlavny:
+      spolu: 80
+      min: 60
+      praca: 20
+      clanok: čl. 16 odst. 5
+      citacia: >-
+        Rozsah studijní zátěže předmětů hlavního studijního plánu činí 80 kreditů, z nichž nejméně 20 je
+        vyhrazeno předmětům zaměřeným na přípravu diplomové práce. Volitelným předmětům je v hlavním
+        studijním plánu vyhrazeno nejvýše 20 kreditů.
+    vedlajsi:
+      spolu: 40
+      min: 40
+      clanok: čl. 16 odst. 6
+      citacia: >-
+        Pro dosažení úplné studijní zátěže předmětů navazujícího magisterského studijního programu je
+        hlavní studijní plán v konkrétním studiu doplněn o 40 kreditů odpovídajících předmětům v přidruženém
+        vedlejším studijním plánu zařazeném do jiného studijního programu. (…) Vedlejší studijní plán
+        nezahrnuje volitelné předměty.
+
+# pravidelnost predmetu z XML (kluc `pravidelnost` v exporte z Prezentatora) - co z nej plynie pre kontroly
+# obsahu. Hodnoty su presne tie retazce, ktore pouziva IS MU; ked ich zmeni, upravuje sa tento subor.
+predmety:
+  # pravidelnost predmetu, ktory ju v XML neuvadza (a pravidelnost, ktoru `obdobia` nepozna)
+  predvolena: jednou ročně
+  # v kolkych poslednych obdobiach sablony ma byt predmet vypisany (`nevypisuje_sa`)
+  obdobia:
+    "každý semestr": 1
+    "jednou ročně": 2
+    "jednou za dva roky": 4
+    "jednou za tři roky": 6
+    "naposledy": 2
+    # predmet vypisany jednorazovo nema svoje obdobie roka, preto nie je ani v `rocne`
+    "jednorázově": 2
+  # pravidelnosti, pri ktorych sa predmet vypisuje raz do roka: neparny semester = podzim, pary = jaro
+  # (`kontrola_semestrov`)
+  rocne: ["jednou ročně", "jednou za dva roky", "jednou za tři roky"]
+  # predmet sa vypisuje posledny raz - v poriadku je, kym je to v poslednych `obdobia` obdobiach sablony
+  posledny_raz: naposledy
+  # predmet, ktory sa uz dalej vypisovat nebude (v programe by nemal byt) - chyba vzdy
+  konciace: ["již není vypisováno"]
+
+# zdroje zisteni: odkial sa pravidlo berie a doslovna citacia, ktoru aplikacia ukaze pri hlaske (zalozka
+# Kontrola aj editor). Kluc je druh zistenia (`DRUHY_OBSAHU` v functions/kontroly.py) - ze zdroj ma kazdy
+# druh obsahu, strazi CI (`viable_yaml.py`). `predpis` je nazov dokumentu, `clanok` jeho cast a `citacia`
+# doslovne znenie; citacie su z predpisov v zdroje/, teda po cesky, a neprekladaju sa.
+# Pri kreditoch planu je presnejsi zdroj pri samotnych cislach (`clanok` a `citacia` v `plany`).
+zdroje:
+  slovnik:
+    predpis: Údaje o předmětech z IS MU (Prezentátor)
+    clanok: slovníky fakult v exportu
+  neexistuje:
+    predpis: Údaje o předmětech z IS MU (Prezentátor)
+    clanok: období ze šablony pro export
+  nevypisuje:
+    predpis: Údaje o předmětech z IS MU (Prezentátor)
+    clanok: klíče pravidelnost a semester
+  semester:
+    predpis: Údaje o předmětech z IS MU (Prezentátor)
+    clanok: klíče pravidelnost a semester
+  ukoncenie:
+    predpis: Údaje o předmětech z IS MU (Prezentátor)
+    clanok: klíč vsechna_ukonceni
+  ine_kredity:
+    predpis: Údaje o předmětech z IS MU (Prezentátor)
+    clanok: klíč doporucene_kr
+  ine_ukoncenie:
+    predpis: Údaje o předmětech z IS MU (Prezentátor)
+    clanok: klíč doporucene_konceni
+  rozvrh:
+    predpis: Formát YAML (vlastní pravidlo nástroje)
+    clanok: klíč nobase
+  garant_programu:
+    predpis: Checklist pro předkládání návrhů SP na RVH
+    clanok: část 3 (personální zabezpečení)
+    citacia: >-
+      Navržený garant studijního programu má kvalifikaci: pro Bc. studijní programy – Ph.D., CSc., doc.
+      nebo prof.; pro Mgr. a PhD studijní programy – doc. nebo prof.
+  garant_predmetu:
+    predpis: Checklist pro předkládání návrhů SP na RVH
+    clanok: část 3 (personální zabezpečení)
+    citacia: >-
+      Garant základního teoretického předmětu profilujícího základu (Z) – Bc. studijní program: prof.,
+      doc., Ph.D. nebo CSc.; Mgr. studijní program: prof. nebo doc. Garant předmětu profilujícího základu
+      (P) – Mgr. studijní program: prof., doc., Ph.D. nebo CSc.
+  garant_programov:
+    predpis: Nařízení vlády č. 274/2016 Sb.
+    clanok: příloha, Hlava II, část A bod 1
+    citacia: >-
+      Akademický pracovník může být na vysokých školách: a) garantem nejvýše jednoho studijního programu,
+      b) garantem nejvýše jednoho bakalářského studijního programu a jednoho magisterského studijního
+      programu téhož, blízkého nebo příbuzného obsahového zaměření, (…) uskutečňovaných v českém jazyce
+      a v případě studijního programu téhož obsahového zaměření v českém a cizím jazyce.
+  kredity_planu:
+    predpis: Směrnice MU č. 1/2024
+    clanok: čl. 9 až 16
+  suz:
+    predpis: Směrnice MU č. 1/2024
+    clanok: čl. 5 písm. l) a čl. 8 odst. 3
+    citacia: >-
+      Společným univerzitním základem [se rozumí] povinné nebo povinně volitelné předměty zpravidla
+      rozšiřující znalosti a dovednosti absolventa nad rámec jeho hlavní disciplíny. Společný univerzitní
+      základ sestává z 15 kreditů, z nichž 9 kreditů je vyhrazeno CORE předmětům, 4 kredity předmětům
+      cizího jazyka a 2 kredity předmětům tělesné výchovy.
+  vedlajsi_plan:
+    predpis: Směrnice MU č. 1/2024
+    clanok: čl. 11 odst. 3 a čl. 16 odst. 4
+    citacia: >-
+      Studijní program může obsahovat vedlejší studijní plán, obsahuje-li současně jednooborový studijní
+      plán nebo hlavní studijní plán.
+  predmety_z:
+    predpis: Řád kvality studijních programů MU
+    clanok: čl. 4 odst. 3 písm. n)
+    citacia: >-
+      V případě bakalářských a magisterských studijních programů [je součástí charakteristiky studijního
+      programu] studijní plán nebo více studijních plánů vymezujících povinné předměty, povinně volitelné
+      předměty, volitelné předměty, předměty profilujícího základu a základní teoretické předměty
+      profilujícího základu studijního programu, součásti státních zkoušek.
+  preklad:
+    predpis: Řád kvality studijních programů MU
+    clanok: čl. 4 odst. 1
+    citacia: >-
+      Základním dokumentem o studijním programu je charakteristika studijního programu; je zpracována
+      v českém a anglickém jazyce a případně v dalších jazycích, v nichž je studijní program uskutečňován.

@@ -1,0 +1,9 @@
+# Aplikacia zapisuje do YAMLov a nema ziadne prihlasenie, takze bezi len na tomto pocitaci:
+# `127.0.0.1` ju nevystavi do siete (Streamlit inak pocuva na vsetkych rozhraniach).
+# Plati pre `python main.py` aj pre `streamlit run main.py`; v `main.py` je ten isty prepinac
+# pre pripad, ze sa tento subor s projektom neskopiruje.
+[server]
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false

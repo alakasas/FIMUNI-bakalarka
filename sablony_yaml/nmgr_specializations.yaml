@@ -1,0 +1,40 @@
+---
+nameCZ:
+nameEN:
+trace_status: ready
+type: nmgr
+garantuco:
+garant:
+lang: CZ
+descCZ:
+gradCZ:
+descEN:
+gradEN:
+reqs: [TXT_120KR, TXT_MASTER, TXT_ALLCOURSESSPEC, TXT_SPECCHOICE, TXT_NMGRINTERNREQ_OUR]
+specializations: [first, second]
+
+base:
+- SOBHA: {sem: 4}
+- SZMGR: {sem: 4}
+- SDIPR: {sem: "3,4/5,15"}
+
+first:
+
+second:
+
+spec:
+  first:
+    nameCZ:
+    nameEN:
+    descCZ: ""
+    recoCZ: ""
+    descEN: ""
+    recoEN: ""
+
+  second:
+    nameCZ:
+    nameEN:
+    descCZ: ""
+    recoCZ: ""
+    descEN: ""
+    recoEN: ""

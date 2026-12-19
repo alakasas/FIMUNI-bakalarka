@@ -1,0 +1,95 @@
+---
+nameCZ: Kyberbezpečnost
+nameEN: Cybersecurity
+trace_status: ready
+type: bc
+garantuco: '98724'
+garant: doc. RNDr. Jan Vykopal, Ph.D.
+lang: CZ
+descCZ: Program reaguje na rostoucí zájem ze strany jak absolventů středních škol,
+  tak již zaměstnaných uchazečů bez formálního vzdělání v oboru, kteří vykonávají
+  profese, kde se vyžadují a očekávají znalosti a dovednosti z oblasti kyberbezpečnosti.
+gradCZ: Absolventi budou připraveni pro výkon profesí jako jsou operátoři dohledových
+  center (SOC), členové týmů CSIRT/CERT, nižší, příp. střední management kyberbezpečnosti,
+  příp. správci a bezpečnostní inženýři IT systémů a aplikací, ale i školicí pracovníci
+  v oblasti kyberbezpečnosti.
+descEN: The program will meet the growing interest of both high school graduates and
+  already employed jobseekers without formal education in the field who carry out
+  professions where knowledge and skills in cybersecurity.
+gradEN: Graduates will be prepared for work roles of operators of security operations
+  centers, members of CSIRT/CERT teams, junior or mid-level cybersecurity managers,
+  IT system administrators, security engineers, or cybersecurity educators.
+reqs: [TXT_180KR,TXT_BACHELOR,TXT_ALLCOURSES,TXT_BCINTERNREQ]
+only_warning: ['suz:single']
+base:
+- "FSS:BSSb1203": {p: Z, sem: 1}
+- "FSS:BSSb1103": {p: Z, sem: 4}
+- "PrF:BVV14K": {sem: 3}
+- "PrF:BI201K": {sem: 4}
+- "PrF:BI301K": {sem: 5}
+- "PrF:BVV03K": {p: Z, sem: 6}
+- PV080: {p: Z, sem: 2}
+- PV017: {p: P, sem: 3}
+- PB177: {p: P, sem: 3}
+- PV210: {p: P, sem: 3}
+- PV157: {p: P, sem: 5}
+- IB000: {sem: 1}
+- IB002: {sem: 2, credits: 5, completion: k}
+- IB110: {sem: 4}
+- IB111: {p: Z, sem: 1}
+- PB007: {p: P, sem: 3}
+- PB015: {sem: 4}
+- PB111: {sem: 2}
+- PB112: {sem: 2, credits: 3, completion: z}
+- PB151: {p: Z, sem: 1}
+- PB152: {p: Z, sem: 2}
+- PB156: {p: Z, sem: 2}
+- PB156cv: {p: P, sem: 2}
+- PB168: {p: Z, sem: 1}
+- PV004: {p: P, sem: 2}
+- PV028: {p: P, sem: 5}
+- PV175: {p: P, sem: 3}
+- styl:
+    type: "1:0"
+    list:
+    - VB000: {sem: 6}
+    - VB000Eng
+    - PB029
+    refnCZ: Sazba a akademické psaní
+    refnEN: Typesetting and academic writing
+- VB001: {sem: 3}
+- SB200Reg: {sem: 4}
+- SB200: {sem: 5}
+- SBAPR: {sem: "5,6/2,8"}
+- lang:
+    type: 0:3
+    list: [VB035: {sem: 1}, VB036: {sem: 2}, VV064]
+    refnCZ: Angličtina
+    refnEN: English
+- tv:
+    type: "0:2"
+    sem: "1,4/1,1"
+    list:
+    - "FSpS:p9*": {credits: 1, nazevCZ: Předměty povinné tělesné výchovy, nazevEN: Courses for compulsory physical education}
+    refnCZ: Tělesná výchova
+    refnEN: Physical education
+- voluntary:
+    type: "0:0"
+    credits: 0
+    sem: "5,6"
+    list: ["FSS:BSSb1152", "PrF:MVV57911K", PA211, PV280, PV285, PV300, IV130, MB141, PB161]
+    refnCZ: Relevantní nepovinné kurzy
+    refnEN: Relevant voluntary courses
+- SOBHA: {sem: 6}
+- SZB: {sem: 6}
+- PB152cv: {p: P, sem: 3, only_warning: true}
+
+spec:
+  single:
+    nameCZ: Jednooborové studium kyberbezpečnosti
+    nameEN: Single-field study of Cybersecurity
+    descCZ: ""
+    recoCZ: ""
+    descEN: ""
+    recoEN: ""
+    planId: '26541'

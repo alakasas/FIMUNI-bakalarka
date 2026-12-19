@@ -1,0 +1,76 @@
+# oficialny obraz python z AWS ECR Public (zrkadlo Docker Hubu): anonymne stahovanie z Docker Hubu
+# zdielane runnery FI narazaju na limit ("429 Too Many Requests") a job zlyha este pred spustenim
+image: public.ecr.aws/docker/library/python:3.12
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+
+# validate - veci, ktore rozbiju funkcionalitu (neplatny YAML / XML, struktura, z ktorej sa neda
+#            vygenerovat katalog); ked zlyha, content sa nespusti - nad pokazenou strukturou nema zmysel
+# content  - jeden job pre kazdy druh chyby obsahu; bezia nezavisle, kazdy vypise vsetky najdene problemy
+stages:
+  - validate
+  - content
+  # - build
+
+yaml-structure-check:
+  stage: validate
+  script:
+    - pip install pyyaml
+    - python pipeline_tests/viable_yaml.py
+  tags:
+    - shared-fi
+
+yaml-templates-check:
+  stage: validate
+  script:
+    - pip install pyyaml
+    - python pipeline_tests/viable_sablony.py
+  tags:
+    - shared-fi
+
+# pravidla/pravidla.yaml - z neho beru kontroly tituly garantov, SUZ a kredity planov
+rules-check:
+  stage: validate
+  script:
+    - pip install pyyaml
+    - python pipeline_tests/viable_pravidla.py
+  tags:
+    - shared-fi
+
+xml-validation-check:
+  stage: validate
+  script:
+    - pip install pyyaml
+    - python pipeline_tests/viable_xml.py
+  tags:
+    - shared-fi
+
+# DRUH = kluce `DRUHY_OBSAHU` vo functions/kontroly.py (pri novom druhu ho treba pridat aj sem)
+content-check:
+  stage: content
+  parallel:
+    matrix:
+      - DRUH: [slovnik, neexistuje, nevypisuje, semester, ukoncenie, garant_programu, garant_predmetu, kredity_planu, suz, rozvrh,
+                vedlajsi_plan, predmety_z, preklad, garant_programov]
+  script:
+    - pip install pyyaml
+    - python pipeline_tests/obsah.py "$DRUH"
+  tags:
+    - shared-fi
+
+# generate-json:
+#   stage: build
+#   script:
+#     - pip install pyyaml streamlit
+#     - python tests/run_tests.py
+#   tags:
+#     - shared-fi
+#   artifacts:
+#     paths:
+#       - json/
+#     expire_in: 10 minutes
